@@ -11,15 +11,18 @@ fi
 if [[ -e "$TARGET" ]]; then
   if grep -Fq "$PROJECT_DIR/src/hotkey_daemon.py" "$TARGET"; then
     printf 'Hotkey autostart already installed at %s\n' "$TARGET"
-    exit 0
+  else
+    backup="$TARGET.before-voice-typing-$(date +%Y%m%d-%H%M%S)"
+    cp -a "$TARGET" "$backup"
+    printf 'Existing autostart entry saved to %s\n' "$backup"
+    install -m 0644 "$SOURCE" "$TARGET"
+    printf 'Installed F8 hotkey autostart at %s\n' "$TARGET"
   fi
-  backup="$TARGET.before-voice-typing-$(date +%Y%m%d-%H%M%S)"
-  cp -a "$TARGET" "$backup"
-  printf 'Existing autostart entry saved to %s\n' "$backup"
+else
+  mkdir -p "$HOME/.config/autostart"
+  install -m 0644 "$SOURCE" "$TARGET"
+  printf 'Installed F8 hotkey autostart at %s\n' "$TARGET"
 fi
-mkdir -p "$HOME/.config/autostart"
-install -m 0644 "$SOURCE" "$TARGET"
-printf 'Installed F8 hotkey autostart at %s\n' "$TARGET"
 
 if [[ -n "${DISPLAY:-}" ]]; then
   mkdir -p "$HOME/.local/state/voice-typing"

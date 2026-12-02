@@ -79,6 +79,10 @@ def main() -> int:
         armed = True
         while True:
             event = dpy.next_event()
+            # The root window also receives unrelated X11 notifications. Some
+            # event classes have no `detail` field, so filter by type first.
+            if event.type not in (X.KeyPress, X.KeyRelease):
+                continue
             if event.detail != keycode:
                 continue
             if event.type == X.KeyRelease:

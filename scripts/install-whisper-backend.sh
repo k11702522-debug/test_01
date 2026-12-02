@@ -6,12 +6,16 @@ set -euo pipefail
 for command in git cmake glslc xclip; do
   if ! command -v "$command" >/dev/null 2>&1; then
     printf 'Missing prerequisite: %s\n' "$command" >&2
-    printf 'Install packages: build-essential cmake git libvulkan-dev glslc xclip\n' >&2
+    printf 'Install packages: build-essential cmake git libvulkan-dev spirv-headers glslc xclip\n' >&2
     exit 1
   fi
 done
 if [[ ! -f /usr/include/vulkan/vulkan.h ]]; then
   printf 'Missing Vulkan development headers. Install package: libvulkan-dev\n' >&2
+  exit 1
+fi
+if ! dpkg-query -W -f='${db:Status-Abbrev}' spirv-headers 2>/dev/null | grep -q '^ii'; then
+  printf 'Missing SPIR-V CMake headers package. Install package: spirv-headers\n' >&2
   exit 1
 fi
 

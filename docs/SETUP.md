@@ -8,7 +8,7 @@ Run in a normal Linux Mint terminal, not the isolated agent shell:
 
 ```bash
 sudo apt update
-sudo apt install build-essential cmake libvulkan-dev glslc xclip
+sudo apt install build-essential cmake libvulkan-dev spirv-headers glslc xclip
 cd ~/Hermes_Workspace/voice-typing
 ./scripts/install-whisper-backend.sh
 ```

@@ -34,14 +34,17 @@ Useful commands:
 ~/Hermes_Workspace/voice-typing/bin/voice-typing cancel
 ```
 
-## Bind a desktop shortcut
+## Enable the F8 hotkey
 
-In Linux Mint, open **System Settings → Keyboard → Shortcuts → Custom Shortcuts**. Add a shortcut with this command:
+Install the user-session listener and its desktop autostart entry:
 
-```text
-/home/konstantin/Hermes_Workspace/voice-typing/bin/voice-typing toggle
+```bash
+cd ~/Hermes_Workspace/voice-typing
+./scripts/install-hotkey.sh
 ```
 
-Choose a free combination such as `Ctrl+Alt+V`. The same shortcut starts and stops dictation. The hotkey can be changed later without changing the app.
+The listener grabs F8 globally. Press F8 once to begin recording and again to stop, transcribe, and open the editable review dialog. If it cannot connect to the current desktop session, log out and back in once; the autostart entry will start it then. To remove the hotkey listener later, run `./scripts/uninstall-hotkey.sh`.
+
+The same action remains available from a terminal with `bin/voice-typing toggle`.
 
 The Herdr terminal maps `Ctrl+Shift+V` to paste, while other applications use `Ctrl+V`; the prototype selects the appropriate key for Herdr windows.

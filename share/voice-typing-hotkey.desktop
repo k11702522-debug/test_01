@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Voice typing hotkey
+Comment=Global F8 shortcut for local voice typing
+Exec=/usr/bin/python3 /home/konstantin/Hermes_Workspace/voice-typing/src/hotkey_daemon.py
+Terminal=false
+NoDisplay=true
+X-GNOME-Autostart-enabled=true

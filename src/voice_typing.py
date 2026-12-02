@@ -148,18 +148,23 @@ def transcribe(audio: Path, output_base: Path) -> str:
         raise RuntimeError(f"Не найден whisper-cli: {whisper}")
     if not model.is_file():
         raise RuntimeError(f"Не найдена модель распознавания: {model}")
-    subprocess.run(
+    result = subprocess.run(
         [
             str(whisper), "--model", str(model), "--file", str(audio),
             "--language", "ru", "--device", device, "--output-txt",
             "--output-file", str(output_base), "--no-timestamps", "--suppress-nst",
         ],
-        check=True,
+        check=False,
         stdout=subprocess.DEVNULL,
         stderr=subprocess.PIPE,
         text=True,
         timeout=240,
     )
+    if result.returncode:
+        details = [line.strip() for line in (result.stderr or "").splitlines() if line.strip()]
+        details = details[-3:]
+        suffix = ": " + " | ".join(details) if details else ""
+        raise RuntimeError(f"whisper-cli завершился с кодом {result.returncode}{suffix}")
     transcript_path = output_base.with_suffix(".txt")
     return transcript_path.read_text(encoding="utf-8").strip()
 
@@ -215,7 +220,13 @@ def paste_text(text: str, target_window: int) -> None:
         window_class = run_output(["xdotool", "getwindowclassname", str(target_window)])
     except (OSError, subprocess.SubprocessError):
         pass
-    paste_keys = ["ctrl+shift+v"] if "herdr" in window_class.lower() else ["ctrl+v"]
+    class_lower = window_class.lower()
+    if "xterm" in class_lower:
+        paste_keys = ["shift+Insert"]
+    elif any(name in class_lower for name in ("herdr", "terminal", "kitty", "alacritty", "konsole", "terminator", "tilix", "guake")):
+        paste_keys = ["ctrl+shift+v"]
+    else:
+        paste_keys = ["ctrl+v"]
     subprocess.run(["xdotool", "windowactivate", "--sync", str(target_window)], check=True, timeout=3)
     subprocess.run(["xdotool", "key", "--clearmodifiers", *paste_keys], check=True, timeout=3)
     time.sleep(0.35)

@@ -34,7 +34,10 @@ LOCK = RUNTIME / "lock"
 def notify(message: str, urgency: str = "normal") -> None:
     try:
         subprocess.run(
-            ["notify-send", "--app-name", APP, "--urgency", urgency, APP, message],
+            [
+                "notify-send", "--app-name", APP, "--urgency", urgency,
+                "--hint=boolean:suppress-sound:true", APP, message,
+            ],
             check=False,
             stdout=subprocess.DEVNULL,
             stderr=subprocess.DEVNULL,

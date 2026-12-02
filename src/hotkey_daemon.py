@@ -33,7 +33,10 @@ def log(message: str) -> None:
 
 def notify(message: str, urgency: str = "normal") -> None:
     subprocess.run(
-        ["notify-send", "--app-name", "Voice typing", "--urgency", urgency, "Voice typing", message],
+        [
+            "notify-send", "--app-name", "Voice typing", "--urgency", urgency,
+            "--hint=boolean:suppress-sound:true", "Voice typing", message,
+        ],
         stdout=subprocess.DEVNULL,
         stderr=subprocess.DEVNULL,
         check=False,

@@ -1,0 +1,312 @@
+#!/usr/bin/env python3
+"""Toggle local Russian dictation and paste the reviewed transcript into X11."""
+
+from __future__ import annotations
+
+import fcntl
+import json
+import os
+import signal
+import subprocess
+import sys
+import tempfile
+import time
+from pathlib import Path
+
+APP = "Voice typing"
+DEFAULT_WHISPER = Path.home() / ".local/opt/voice-typing/whisper.cpp/build/bin/whisper-cli"
+DEFAULT_MODEL = Path.home() / ".local/share/voice-typing/models/ggml-large-v3-turbo-q5_0.bin"
+
+
+def runtime_dir() -> Path:
+    base = Path(os.environ.get("XDG_RUNTIME_DIR", tempfile.gettempdir()))
+    path = base / f"voice-typing-{os.getuid()}"
+    path.mkdir(mode=0o700, parents=True, exist_ok=True)
+    path.chmod(0o700)
+    return path
+
+
+RUNTIME = runtime_dir()
+STATE = RUNTIME / "state.json"
+LOCK = RUNTIME / "lock"
+
+
+def notify(message: str, urgency: str = "normal") -> None:
+    try:
+        subprocess.run(
+            ["notify-send", "--app-name", APP, "--urgency", urgency, APP, message],
+            check=False,
+            stdout=subprocess.DEVNULL,
+            stderr=subprocess.DEVNULL,
+            timeout=3,
+        )
+    except (FileNotFoundError, subprocess.TimeoutExpired):
+        pass
+
+
+def run_output(argv: list[str], timeout: float = 3) -> str:
+    result = subprocess.run(
+        argv, check=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+        text=True, timeout=timeout,
+    )
+    return result.stdout.strip()
+
+
+def read_state() -> dict | None:
+    try:
+        return json.loads(STATE.read_text(encoding="utf-8"))
+    except FileNotFoundError:
+        return None
+    except (OSError, json.JSONDecodeError):
+        notify("Состояние записи повреждено. Выполни voice-typing cancel.", "critical")
+        return {"status": "broken"}
+
+
+def write_state(state: dict) -> None:
+    temporary = STATE.with_suffix(".tmp")
+    temporary.write_text(json.dumps(state), encoding="utf-8")
+    temporary.chmod(0o600)
+    temporary.replace(STATE)
+
+
+def command_exists(command: str) -> bool:
+    from shutil import which
+    return which(command) is not None
+
+
+def start_recording() -> None:
+    required = ["pw-record", "xdotool", "notify-send"]
+    missing = [name for name in required if not command_exists(name)]
+    if missing:
+        notify("Не найдены команды: " + ", ".join(missing), "critical")
+        return
+
+    try:
+        target = run_output(["xdotool", "getactivewindow"])
+        target_id = int(target, 10)
+        audio = RUNTIME / f"dictation-{time.time_ns()}.wav"
+        log = RUNTIME / "recorder.log"
+        log_handle = log.open("ab")
+        process = subprocess.Popen(
+            [
+                "pw-record", "--media-type", "Audio", "--media-category", "Capture",
+                "--media-role", "Communication", "--rate", "16000", "--channels", "1",
+                "--format", "s16", str(audio),
+            ],
+            stdin=subprocess.DEVNULL,
+            stdout=log_handle,
+            stderr=log_handle,
+            start_new_session=True,
+            close_fds=True,
+        )
+        log_handle.close()
+        time.sleep(0.25)
+        if process.poll() is not None:
+            audio.unlink(missing_ok=True)
+            notify("Не удалось открыть микрофон. Проверь PipeWire и источник записи.", "critical")
+            return
+        write_state({
+            "status": "recording",
+            "pid": process.pid,
+            "target_window": target_id,
+            "audio": str(audio),
+            "started_at": time.time(),
+        })
+        notify("Идёт запись. Нажми горячую клавишу ещё раз, чтобы остановить.")
+    except (OSError, ValueError, subprocess.SubprocessError) as exc:
+        notify(f"Не удалось начать запись: {exc}", "critical")
+
+
+def stop_recorder(pid: int) -> bool:
+    try:
+        cmdline = Path(f"/proc/{pid}/cmdline").read_bytes().replace(b"\0", b" ")
+    except OSError:
+        return False
+    if b"pw-record" not in cmdline:
+        return False
+    try:
+        os.killpg(pid, signal.SIGINT)
+    except ProcessLookupError:
+        return False
+    deadline = time.monotonic() + 10
+    while time.monotonic() < deadline:
+        try:
+            stat = Path(f"/proc/{pid}/stat").read_text(encoding="ascii")
+            if stat.rsplit(")", 1)[1].strip().startswith("Z"):
+                return True
+        except OSError:
+            return True
+        time.sleep(0.1)
+    return False
+
+
+def transcribe(audio: Path, output_base: Path) -> str:
+    whisper = Path(os.environ.get("VOICE_TYPING_WHISPER", str(DEFAULT_WHISPER))).expanduser()
+    model = Path(os.environ.get("VOICE_TYPING_MODEL", str(DEFAULT_MODEL))).expanduser()
+    device = os.environ.get("VOICE_TYPING_DEVICE", "1")
+    if not whisper.is_file():
+        raise RuntimeError(f"Не найден whisper-cli: {whisper}")
+    if not model.is_file():
+        raise RuntimeError(f"Не найдена модель распознавания: {model}")
+    subprocess.run(
+        [
+            str(whisper), "--model", str(model), "--file", str(audio),
+            "--language", "ru", "--device", device, "--output-txt",
+            "--output-file", str(output_base), "--no-timestamps", "--suppress-nst",
+        ],
+        check=True,
+        stdout=subprocess.DEVNULL,
+        stderr=subprocess.PIPE,
+        text=True,
+        timeout=240,
+    )
+    transcript_path = output_base.with_suffix(".txt")
+    return transcript_path.read_text(encoding="utf-8").strip()
+
+
+def review_transcript(text: str) -> str | None:
+    if not command_exists("zenity"):
+        raise RuntimeError("Не найден zenity; установи пакет zenity")
+    result = subprocess.run(
+        [
+            "zenity", "--text-info", "--editable", "--title=Проверь распознанный текст",
+            "--width=760", "--height=360",
+        ],
+        input=text,
+        stdout=subprocess.PIPE,
+        stderr=subprocess.DEVNULL,
+        text=True,
+        check=False,
+        timeout=300,
+    )
+    if result.returncode != 0:
+        return None
+    return result.stdout.strip()
+
+
+def paste_text(text: str, target_window: int) -> None:
+    if not command_exists("xclip"):
+        raise RuntimeError("Не найден xclip; установи пакет xclip")
+    if not command_exists("xdotool"):
+        raise RuntimeError("Не найден xdotool")
+
+    # Preserve plain-text clipboard content when available.
+    old_clipboard = b""
+    try:
+        old_clipboard = subprocess.run(
+            ["xclip", "-selection", "clipboard", "-o"],
+            stdout=subprocess.PIPE,
+            stderr=subprocess.DEVNULL,
+            timeout=1.5,
+            check=False,
+        ).stdout
+    except (OSError, subprocess.TimeoutExpired):
+        pass
+
+    subprocess.run(
+        ["xclip", "-selection", "clipboard", "-i"],
+        input=text.encode("utf-8"), check=True, timeout=3,
+    )
+    time.sleep(0.15)
+
+    # Herdr maps Ctrl+Shift+V to terminal paste; Ctrl+V is reserved for images.
+    window_class = ""
+    try:
+        window_class = run_output(["xdotool", "getwindowclassname", str(target_window)])
+    except (OSError, subprocess.SubprocessError):
+        pass
+    paste_keys = ["ctrl+shift+v"] if "herdr" in window_class.lower() else ["ctrl+v"]
+    subprocess.run(["xdotool", "windowactivate", "--sync", str(target_window)], check=True, timeout=3)
+    subprocess.run(["xdotool", "key", "--clearmodifiers", *paste_keys], check=True, timeout=3)
+    time.sleep(0.35)
+
+    if old_clipboard:
+        subprocess.run(
+            ["xclip", "-selection", "clipboard", "-i"],
+            input=old_clipboard, check=False, timeout=3,
+        )
+
+
+def finish_recording(state: dict) -> None:
+    audio = Path(state["audio"])
+    output_base = RUNTIME / f"transcript-{time.time_ns()}"
+    try:
+        if not stop_recorder(int(state["pid"])):
+            raise RuntimeError("Не удалось штатно остановить запись")
+        if not audio.is_file() or audio.stat().st_size < 4096:
+            raise RuntimeError("Запись пустая или слишком короткая")
+        notify("Распознаю речь локально…")
+        transcript = transcribe(audio, output_base)
+        if not transcript:
+            raise RuntimeError("Речь не распознана; текст не вставлен")
+        reviewed = review_transcript(transcript)
+        if reviewed is None:
+            notify("Вставка отменена.")
+            return
+        if not reviewed:
+            notify("Текст пустой; вставка отменена.")
+            return
+        paste_text(reviewed, int(state["target_window"]))
+        notify("Текст вставлен. Проверь его перед отправкой.")
+    except (OSError, ValueError, KeyError, RuntimeError, subprocess.SubprocessError) as exc:
+        notify(f"Диктовка не завершена: {exc}", "critical")
+    finally:
+        audio.unlink(missing_ok=True)
+        output_base.with_suffix(".txt").unlink(missing_ok=True)
+        STATE.unlink(missing_ok=True)
+
+
+def toggle() -> None:
+    with LOCK.open("a+") as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        state = read_state()
+        if state is None:
+            start_recording()
+            return
+        if state.get("status") == "processing":
+            notify("Предыдущая диктовка ещё обрабатывается.")
+            return
+        if state.get("status") != "recording":
+            notify("Неизвестное состояние записи. Выполни voice-typing cancel.", "critical")
+            return
+        state["status"] = "processing"
+        write_state(state)
+        fcntl.flock(lock, fcntl.LOCK_UN)
+    finish_recording(state)
+
+
+def cancel() -> None:
+    with LOCK.open("a+") as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        state = read_state()
+        if not state:
+            notify("Сейчас диктовка не записывается.")
+            return
+        if state.get("status") == "recording":
+            pid = state.get("pid")
+            if pid:
+                stop_recorder(int(pid))
+        audio = state.get("audio")
+        if audio:
+            Path(audio).unlink(missing_ok=True)
+        STATE.unlink(missing_ok=True)
+    notify("Запись отменена и удалена.")
+
+
+def main() -> int:
+    command = sys.argv[1] if len(sys.argv) > 1 else "toggle"
+    if command == "toggle":
+        toggle()
+    elif command == "cancel":
+        cancel()
+    elif command == "status":
+        state = read_state()
+        print(state.get("status", "idle") if state else "idle")
+    else:
+        print("Usage: voice-typing [toggle|cancel|status]", file=sys.stderr)
+        return 2
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

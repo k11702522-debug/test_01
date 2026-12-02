@@ -1,0 +1,47 @@
+# Local setup
+
+The dictation prototype uses PipeWire for recording, upstream `whisper.cpp` built with Vulkan for local recognition, Zenity for review, and XClip/XDoTool to paste at the cursor. The audio file and transcript are temporary files in the user's runtime directory and are removed after the attempt. The model and third-party build live outside this Git repository.
+
+## Build the local recognition backend
+
+Run in a normal Linux Mint terminal, not the isolated agent shell:
+
+```bash
+sudo apt update
+sudo apt install build-essential cmake libvulkan-dev glslc xclip
+cd ~/Hermes_Workspace/voice-typing
+./scripts/install-whisper-backend.sh
+```
+
+The script clones the upstream `whisper.cpp` v1.9.6 tag to `~/.local/src/voice-typing/whisper.cpp`, builds its `whisper-cli` with Vulkan, and downloads the multilingual `large-v3-turbo-q5_0` model to `~/.local/share/voice-typing/models/`. It does not install system packages or use `sudo` itself.
+
+The current laptop's `vulkaninfo` lists the RTX 3050 as GPU1. The dictation command uses device 1 by default. Change it for a session with `VOICE_TYPING_DEVICE=0` or `VOICE_TYPING_DEVICE=1` if the backend's own device listing differs.
+
+## Start/stop dictation
+
+The same command toggles recording:
+
+```bash
+~/Hermes_Workspace/voice-typing/bin/voice-typing toggle
+```
+
+First invocation starts recording; the next stops it, transcribes in Russian, and opens an editable review dialog. Accepting inserts the reviewed text into the window that was focused when recording began. Canceling discards it. It never presses Enter.
+
+Useful commands:
+
+```bash
+~/Hermes_Workspace/voice-typing/bin/voice-typing status
+~/Hermes_Workspace/voice-typing/bin/voice-typing cancel
+```
+
+## Bind a desktop shortcut
+
+In Linux Mint, open **System Settings → Keyboard → Shortcuts → Custom Shortcuts**. Add a shortcut with this command:
+
+```text
+/home/konstantin/Hermes_Workspace/voice-typing/bin/voice-typing toggle
+```
+
+Choose a free combination such as `Ctrl+Alt+V`. The same shortcut starts and stops dictation. The hotkey can be changed later without changing the app.
+
+The Herdr terminal maps `Ctrl+Shift+V` to paste, while other applications use `Ctrl+V`; the prototype selects the appropriate key for Herdr windows.

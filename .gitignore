@@ -1,0 +1,16 @@
+# Audio, models, runtime caches, logs, and local configuration
+*.wav
+*.flac
+*.mp3
+*.m4a
+recordings/
+models/
+.cache/
+logs/
+.env
+.env.*
+!.env.example
+__pycache__/
+*.py[cod]
+.venv/
+venv/

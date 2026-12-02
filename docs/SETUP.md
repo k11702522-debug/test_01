@@ -1,6 +1,6 @@
 # Local setup
 
-The dictation prototype uses PipeWire for recording, upstream `whisper.cpp` built with Vulkan for local recognition, Zenity for review, and XClip/XDoTool to paste at the cursor. The audio file and transcript are temporary files in the user's runtime directory and are removed after the attempt. The model and third-party build live outside this Git repository.
+The dictation tool uses PipeWire for recording, upstream `whisper.cpp` built with Vulkan for local recognition, and XClip/XDoTool to paste at the cursor. The audio file and transcript are temporary files in the user's runtime directory and are removed after the attempt. The model and third-party build live outside this Git repository.
 
 ## Build the local recognition backend
 
@@ -25,7 +25,7 @@ The same command toggles recording:
 ~/Hermes_Workspace/voice-typing/bin/voice-typing toggle
 ```
 
-First invocation starts recording; the next stops it, transcribes in Russian, and opens an editable review dialog. Accepting inserts the reviewed text into the window that was focused when recording began. Canceling discards it. It never presses Enter.
+First invocation starts recording; the next stops it, transcribes in Russian, and pastes the text into the window that was focused when recording began. Check the text in the composer and press Enter yourself when ready. The tool never presses Enter or submits the message.
 
 Useful commands:
 
@@ -43,7 +43,7 @@ cd ~/Hermes_Workspace/voice-typing
 ./scripts/install-hotkey.sh
 ```
 
-The listener grabs F8 globally. Press F8 once to begin recording and again to stop, transcribe, and open the editable review dialog. If it cannot connect to the current desktop session, log out and back in once; the autostart entry will start it then. To remove the hotkey listener later, run `./scripts/uninstall-hotkey.sh`.
+The listener grabs F8 globally. Press F8 once to begin recording and again to stop and transcribe. The result is pasted directly into the original window, so you can check it and press Enter yourself. If the listener cannot connect to the current desktop session, log out and back in once; the autostart entry will start it then. To remove the hotkey listener later, run `./scripts/uninstall-hotkey.sh`.
 
 The same action remains available from a terminal with `bin/voice-typing toggle`.
 

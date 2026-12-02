@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Toggle local Russian dictation and paste the reviewed transcript into X11."""
+"""Toggle local Russian dictation and paste its transcript into X11."""
 
 from __future__ import annotations
 
@@ -169,26 +169,6 @@ def transcribe(audio: Path, output_base: Path) -> str:
     return transcript_path.read_text(encoding="utf-8").strip()
 
 
-def review_transcript(text: str) -> str | None:
-    if not command_exists("zenity"):
-        raise RuntimeError("Не найден zenity; установи пакет zenity")
-    result = subprocess.run(
-        [
-            "zenity", "--text-info", "--editable", "--title=Проверь распознанный текст",
-            "--width=760", "--height=360",
-        ],
-        input=text,
-        stdout=subprocess.PIPE,
-        stderr=subprocess.DEVNULL,
-        text=True,
-        check=False,
-        timeout=300,
-    )
-    if result.returncode != 0:
-        return None
-    return result.stdout.strip()
-
-
 def paste_text(text: str, target_window: int) -> None:
     if not command_exists("xclip"):
         raise RuntimeError("Не найден xclip; установи пакет xclip")
@@ -265,15 +245,8 @@ def finish_recording(state: dict) -> None:
         transcript = transcribe(audio, output_base)
         if not transcript:
             raise RuntimeError("Речь не распознана; текст не вставлен")
-        reviewed = review_transcript(transcript)
-        if reviewed is None:
-            notify("Вставка отменена.")
-            return
-        if not reviewed:
-            notify("Текст пустой; вставка отменена.")
-            return
-        paste_text(reviewed, int(state["target_window"]))
-        notify("Текст вставлен. Проверь его перед отправкой.")
+        paste_text(transcript, int(state["target_window"]))
+        notify("Текст распознан и вставлен. Проверь его и нажми Enter для отправки.")
     except (OSError, ValueError, KeyError, RuntimeError, subprocess.SubprocessError) as exc:
         notify(f"Диктовка не завершена: {exc}", "critical")
     finally:

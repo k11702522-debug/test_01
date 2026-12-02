@@ -47,4 +47,4 @@ The listener grabs F8 globally. Press F8 once to begin recording and again to st
 
 The same action remains available from a terminal with `bin/voice-typing toggle`.
 
-The Herdr terminal maps `Ctrl+Shift+V` to paste, while other applications use `Ctrl+V`; the prototype selects the appropriate key for Herdr windows.
+Terminal windows use their terminal paste shortcut (`Ctrl+Shift+V`, or `Shift+Insert` for XTerm); Herdr and other regular application windows use `Ctrl+V`.

@@ -214,7 +214,8 @@ def paste_text(text: str, target_window: int) -> None:
     )
     time.sleep(0.15)
 
-    # Herdr maps Ctrl+Shift+V to terminal paste; Ctrl+V is reserved for images.
+    # Use terminal paste only for actual terminal windows. Herdr itself is an
+    # Electron window and its chat/composer uses the standard Ctrl+V shortcut.
     window_class = ""
     try:
         window_class = run_output(["xdotool", "getwindowclassname", str(target_window)])
@@ -223,13 +224,24 @@ def paste_text(text: str, target_window: int) -> None:
     class_lower = window_class.lower()
     if "xterm" in class_lower:
         paste_keys = ["shift+Insert"]
-    elif any(name in class_lower for name in ("herdr", "terminal", "kitty", "alacritty", "konsole", "terminator", "tilix", "guake")):
+    elif any(name in class_lower for name in ("terminal", "kitty", "alacritty", "konsole", "terminator", "tilix", "guake")):
         paste_keys = ["ctrl+shift+v"]
     else:
         paste_keys = ["ctrl+v"]
     subprocess.run(["xdotool", "windowactivate", "--sync", str(target_window)], check=True, timeout=3)
     subprocess.run(["xdotool", "key", "--clearmodifiers", *paste_keys], check=True, timeout=3)
-    time.sleep(0.35)
+    time.sleep(1.0)
+
+    try:
+        log_path = Path.home() / ".local/state/voice-typing/hotkey.log"
+        log_path.parent.mkdir(parents=True, exist_ok=True)
+        with log_path.open("a", encoding="utf-8") as handle:
+            handle.write(
+                f"{time.strftime('%Y-%m-%d %H:%M:%S')} paste shortcut={'+'.join(paste_keys)} "
+                f"target={target_window} class={window_class or 'unknown'}\n"
+            )
+    except OSError:
+        pass
 
     if old_clipboard:
         subprocess.run(

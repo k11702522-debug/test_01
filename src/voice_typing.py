@@ -214,17 +214,20 @@ def paste_text(text: str, target_window: int) -> None:
     )
     time.sleep(0.15)
 
-    # Use terminal paste only for actual terminal windows. Herdr itself is an
-    # Electron window and its chat/composer uses the standard Ctrl+V shortcut.
+    # Read WM_CLASS with xprop; xdotool does not provide getwindowclassname
+    # on every packaged version, which previously left this as `unknown`.
     window_class = ""
     try:
-        window_class = run_output(["xdotool", "getwindowclassname", str(target_window)])
+        window_class = run_output(["xprop", "-id", str(target_window), "WM_CLASS"])
     except (OSError, subprocess.SubprocessError):
-        pass
+        try:
+            window_class = run_output(["xdotool", "getwindowclassname", str(target_window)])
+        except (OSError, subprocess.SubprocessError):
+            pass
     class_lower = window_class.lower()
     if "xterm" in class_lower:
         paste_keys = ["shift+Insert"]
-    elif any(name in class_lower for name in ("terminal", "kitty", "alacritty", "konsole", "terminator", "tilix", "guake")):
+    elif any(name in class_lower for name in ("herdr-app", "terminal", "kitty", "alacritty", "konsole", "terminator", "tilix", "guake")):
         paste_keys = ["ctrl+shift+v"]
     else:
         paste_keys = ["ctrl+v"]

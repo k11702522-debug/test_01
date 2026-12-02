@@ -14,7 +14,7 @@ import time
 from pathlib import Path
 
 APP = "Voice typing"
-DEFAULT_WHISPER = Path.home() / ".local/opt/voice-typing/whisper.cpp/build/bin/whisper-cli"
+DEFAULT_WHISPER = Path.home() / ".local/src/voice-typing/whisper.cpp/build/bin/whisper-cli"
 DEFAULT_MODEL = Path.home() / ".local/share/voice-typing/models/ggml-large-v3-turbo-q5_0.bin"
 
 

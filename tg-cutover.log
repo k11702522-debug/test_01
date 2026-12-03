@@ -1,0 +1,70 @@
+=== 2026-11-07T17:18:35+05:00 cutover start ===
+pidfile pid: {"pid": 73920, "kind": "hermes-gateway", "argv": ["/home/konstantin/.hermes/hermes-agent/hermes_cli/main.py", "gateway", "run", "--quiet", "--idle-exit"], "start_time": 14376106, "hermes_home": "/home/konstantin/.hermes"}
+--- unit state ---
+inactive
+--- gateway.log tail ---
+2026-11-06 03:37:17,392 INFO gateway.run: Exiting: auto-started gateway idle for 600s (gateway.unmanaged_idle_exit_seconds); the next client starts a fresh gateway
+2026-11-06 03:37:17,399 INFO gateway.run: Stopping gateway...
+2026-11-06 03:37:17,405 INFO gateway.run: Shutdown phase: notify_active_sessions done at +0.01s
+2026-11-06 03:37:17,411 INFO gateway.run: Shutdown phase: drain done at +0.01s (drain took 0.01s, timed_out=False, active_at_start=0, active_now=0, cron_at_start=0, cron_now=0, api_at_start=0, api_now=0, deferred_at_start=0, deferred_now=0)
+2026-11-06 03:37:17,596 INFO gateway.run: ✓ local disconnected (0.00s)
+2026-11-06 03:37:17,597 INFO gateway.run: Shutdown phase: all adapters disconnected at +0.20s
+2026-11-06 03:37:17,602 INFO gateway.run: Shutdown phase: final-cleanup tool kill done at +0.20s
+2026-11-06 03:37:17,608 INFO gateway.run: Shutdown phase: executor quiesced at +0.21s
+2026-11-06 03:37:18,108 INFO gateway.run: Shutdown phase: SessionDB close done at +0.71s
+2026-11-06 03:37:18,123 INFO gateway.run: Gateway stopped (total teardown 0.72s)
+2026-11-06 03:37:18,130 INFO gateway.run: Gateway housekeeping stopped
+2026-11-07 17:07:13,437 INFO gateway.control_socket: Gateway control socket listening at /home/konstantin/.hermes/gateway.sock
+2026-11-07 17:07:14,414 INFO gateway.run: Starting Hermes Gateway...
+2026-11-07 17:07:14,419 INFO gateway.run: Session storage: /home/konstantin/.hermes/sessions
+2026-11-07 17:07:14,468 INFO gateway.run: Agent budget: max_iterations=500 (agent.max_turns from config.yaml, else the HERMES_MAX_ITERATIONS bridge)
+2026-11-07 17:07:14,469 INFO gateway.run: Secret redaction: ENABLED (tool output, logs, and chat responses are scrubbed before delivery)
+2026-11-07 17:07:14,717 INFO gateway.run: Previous gateway exited cleanly — skipping session suspension
+2026-11-07 17:07:14,788 WARNING gateway.run: No messaging platforms enabled.
+2026-11-07 17:07:14,789 INFO gateway.run: Gateway will continue running for cron job execution.
+2026-11-07 17:07:15,327 INFO gateway.run: Channel directory built: 0 target(s)
+2026-11-07 17:07:20,378 INFO gateway.run: Model context warmed: deepseek/deepseek-v4.1-flash-1017 -> 1000000 tokens (detected)
+2026-11-07 17:07:20,382 INFO gateway.run: Turn machinery warmed in 5.4s (20 tool schema(s) materialized)
+2026-11-07 17:07:20,538 INFO gateway.run: Press Ctrl+C to stop
+2026-11-07 17:07:20,553 INFO gateway.run: kanban dispatcher: holding singleton dispatcher lock (/home/konstantin/.hermes/kanban/.dispatcher.lock)
+2026-11-07 17:07:20,557 INFO gateway.run: kanban dispatcher: kanban.max_in_progress unset; using memory-derived default max_in_progress=8 (set kanban.max_in_progress in config.yaml to override)
+2026-11-07 17:07:20,580 INFO gateway.run: Cron scheduler will tick 1 profile(s): ['default']
+2026-11-07 17:07:20,605 INFO gateway.run: Auto-started gateway: exits after 600s with no clients, adapters, cron/kanban work or admissions (gateway.unmanaged_idle_exit_seconds)
+2026-11-07 17:07:20,624 INFO gateway.run: Gateway housekeeping started (interval=60s)
+2026-11-07 17:07:25,560 INFO gateway.run: kanban dispatcher: embedded in gateway (interval=60.0s)
+2026-11-07 17:12:01,314 INFO gateway.run: inbound message: platform=local user=uid:1000 chat=local-bbfb7ca0e108e78b382e0e4810605df02adce52430e7559fb90e58f2f83d54c2 msg='Hermes Neo, перед тобой задача автономного агента: полностью «под ключ» настроит' reply_to_id=None reply_to_text=''
+=== 2026-11-07T17:19:06+05:00 cutover done ===
+=== 2026-11-07T17:24:09+05:00 cutover start ===
+gateway pid: 73920
+still alive -> KILL
+old gateway stopped
+service start issued
+--- unit state ---
+active
+--- gateway.log (adapters) ---
+2026-11-06 01:51:26,040 INFO gateway.platforms.base: [Local] extract_local_files found 1 file(s) in response
+2026-11-06 01:51:26,041 INFO gateway.platforms.base: [Local] Sending response (3909 chars) to local-e5e028bfe28cc92e3e791fce5e2db2950573d4c008e2d69acf132f265b8f6b8d
+2026-11-06 01:51:26,049 WARNING gateway.platforms.base: [Local] send_document fallback: native file send unavailable for /home/konstantin/Hermes_Workspace/zakluchenie_youtube_400mhz.txt
+2026-11-06 03:37:17,597 INFO gateway.run: Shutdown phase: all adapters disconnected at +0.20s
+2026-11-07 17:07:14,788 WARNING gateway.run: No messaging platforms enabled.
+2026-11-07 17:07:20,605 INFO gateway.run: Auto-started gateway: exits after 600s with no clients, adapters, cron/kanban work or admissions (gateway.unmanaged_idle_exit_seconds)
+2026-11-07 17:12:01,314 INFO gateway.run: inbound message: platform=local user=uid:1000 chat=local-bbfb7ca0e108e78b382e0e4810605df02adce52430e7559fb90e58f2f83d54c2 msg='Hermes Neo, перед тобой задача автономного агента: полностью «под ключ» настроит' reply_to_id=None reply_to_text=''
+2026-11-07 17:22:33,794 INFO gateway.run: response ready: platform=local chat=local-bbfb7ca0e108e78b382e0e4810605df02adce52430e7559fb90e58f2f83d54c2 session=agent:main:local:dm:local-bbfb7ca0e108e78b382e0e4810605df02adce52430e7559fb90e58f2f83d54c2 time=632.5s api_calls=45 response=2755 chars
+2026-11-07 17:22:35,697 INFO gateway.platforms.base: [Local] Sending response (2755 chars) to local-bbfb7ca0e108e78b382e0e4810605df02adce52430e7559fb90e58f2f83d54c2
+2026-11-07 17:24:10,207 INFO gateway.run: Shutdown phase: all adapters disconnected at +0.65s
+2026-11-07 17:25:05,446 WARNING gateway.run: No env user allowlists configured. Messaging platforms default to pairing/allowlist policies and will deny unknown senders unless you configure platform allowlists (e.g., TELEGRAM_ALLOWED_USERS=your_id) or explicitly opt in with GATEWAY_ALLOW_ALL_USERS=true plus dm_policy/group_policy: open on the platform.
+2026-11-07 17:25:05,979 INFO gateway.run: Connecting to telegram...
+2026-11-07 17:25:06,033 WARNING hermes_plugins.platforms__telegram.adapter: [Telegram] Discovering Telegram API fallback IPs via DNS-over-HTTPS…
+2026-11-07 17:25:06,959 INFO hermes_plugins.platforms__telegram.adapter: [Telegram] Auto-discovered Telegram fallback IPs: 149.154.166.110
+2026-11-07 17:25:06,965 INFO hermes_plugins.platforms__telegram.adapter: [Telegram] Telegram fallback IPs active: 149.154.166.110
+2026-11-07 17:25:07,005 WARNING hermes_plugins.platforms__telegram.adapter: [Telegram] Connecting to Telegram (attempt 1/8)…
+2026-11-07 17:25:07,640 INFO plugins.platforms.telegram.telegram_network: [Telegram] Using sticky IPv4 Telegram API path 149.154.166.110 (dual-stack hostname tried last — #87015)
+2026-11-07 17:25:07,845 INFO hermes_plugins.platforms__telegram.adapter: [Telegram] Cold boot: dropping Telegram updates queued while offline (platforms.telegram.extra.drop_pending_on_cold_boot: true)
+2026-11-07 17:25:08,544 WARNING plugins.platforms.telegram.telegram_network: [Telegram] IPv4 Telegram API IP 149.154.166.110 failed: ConnectError('')
+2026-11-07 17:25:19,141 INFO plugins.platforms.telegram.telegram_network: [Telegram] Telegram API transport recovered via api.telegram.org after 149.154.166.110 failed: ConnectError('')
+2026-11-07 17:25:19,146 INFO hermes_plugins.platforms__telegram.adapter: [Telegram] Telegram polling confirmed healthy: getUpdates progressing (generation 1)
+2026-11-07 17:25:19,157 WARNING hermes_plugins.platforms__telegram.adapter: [Telegram] Connected to Telegram (polling mode)
+2026-11-07 17:25:19,242 INFO gateway.run: ✓ telegram connected
+2026-11-07 17:25:20,190 INFO gateway.run: Gateway running with 1 platform(s)
+2026-11-07 17:25:20,822 INFO hermes_plugins.platforms__telegram.adapter: [Telegram] set_my_commands OK for scope BotCommandScopeDefault (60 cmds)
+=== 2026-11-07T17:25:20+05:00 cutover done ===

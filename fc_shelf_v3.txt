@@ -1,0 +1,10 @@
+V3 START
+Python: 3.11.14 | packaged by conda-forge | (main, Oct 13 2025, 14:25:33) [GCC 14.3.0]
+Doc: Parametric_Shelf_v3
+  Width param OK
+Spreadsheet OK
+V3 START
+Python: 3.11.14 | packaged by conda-forge | (main, Oct 13 2025, 14:25:33) [GCC 14.3.0]
+Doc: Parametric_Shelf_v4
+  Width param OK
+Spreadsheet OK

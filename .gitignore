@@ -1,0 +1,20 @@
+# Общее рабочее пространство (ветка `workspace`)
+
+# Вложенные репозитории — публикуются каждый в свою ветку test_01
+/codex_test/
+/voice-typing/
+/AI_Woodworking_Studio/
+
+# Тяжёлые артефакты и выгрузки, которым не место в git
+*.squashfs
+/fc_extract/
+/sysbench-local/
+/oct31_recovery/
+/nvsrc/
+
+# Мусор сборки и кэши
+__pycache__/
+*.pyc
+.cache/
+node_modules/
+.DS_Store

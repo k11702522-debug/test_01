@@ -1,0 +1,595 @@
+ОТЧЁТ: MAIBENBEN MaiBook X525 — диагностика после извлечения аккумулятора
+Дата сбора: 03.11.2026, 17:00–17:16 (+05:00). Все измерения read-only.
+
+==================================================================
+1. КРАТКИЙ ВЕРДИКТ
+==================================================================
+Ноутбук работает от сетевого адаптера без аккумулятора. Признаки:
+AC0 online = 1, USB-C источник (ucsi) online = 0, система проработала
+21+ минуту без сбоев, GPU выдержал два коротких нагрузочных прогона,
+ошибок Xid / отвала драйвера / перезагрузок нет.
+
+Очевидных отказов питания нет. Но зафиксировано два факта, которых
+до извлечения батареи не было в таком виде:
+
+  1) NVIDIA enforced power limit НЕ поднимается выше 27.00 W.
+     За 21 минуту непрерывных отсчётов наблюдались только два значения:
+     15.00 W и 27.00 W. Значение 60–65 W не появилось ни разу.
+     Default Power Limit по-прежнему 60.00 W, Max 95.00 W — то есть
+     потолок железа не изменился, изменилось то, что драйвер фактически
+     разрешает.
+
+  2) Скачки лимита СОХРАНИЛИСЬ — изменился только их верхний уровень.
+     Раньше было 15 W <-> 60–65 W, сейчас 15.00 W <-> 27.00 W.
+     Переключения происходят в простое, без нагрузки, и держатся
+     минутами (зафиксированы фазы 8.5 мин, 2 мин 49 с, 33 с).
+     То есть нестабильность политики питания не ушла, а «съехала» вниз.
+
+  3) Под кратковременной нагрузкой GPU ни разу не вышел в P0 и не
+     приблизился к своему лимиту: максимум 10.62 W при лимите 27 W.
+     Ограничение мощности под нагрузкой НЕ подтверждено измерениями —
+     нагрузка оказалась недостаточной. Это отдельный, честно
+     фиксируемый пробел (см. п. 9).
+
+==================================================================
+2. ПОДТВЕРЖДЕНИЕ РЕЖИМА ПИТАНИЯ
+==================================================================
+Дата/время сбора: 2026-11-03T17:00:22+05:00 (uptime 21 мин на 17:12)
+Ядро: Linux 7.0.0-42-generic #42~24.04.1-Ubuntu SMP PREEMPT_DYNAMIC
+ОС: Linux Mint 22.3 Zena (Cinnamon)
+Модель: MAIBENBEN MaiBook X series, SKU X525, board X525
+ODM по PCI subsystem: Tongfang Hongkong Limited (1d05:1178)
+BIOS: American Megatrends N.1.08MBB00, release 5.25, дата 09/05/2022
+EC firmware release: 1.5
+Драйвер NVIDIA: 595.99.02 (Open Kernel Module), CUDA 13.2, NVML 595.99
+prime-select: on-demand (Intel UHD i915 — основной, RTX 3050 — offload)
+
+Устройства в /sys/class/power_supply/ (полный перечень, 3 шт.):
+  AC0        type=Mains  online=1        <- сетевой адаптер, БОЛЬШЕ НИЧЕГО не экспортирует
+  ucsi-source-psy-USBC000:001  type=USB  online=0  voltage_now=0 current_now=0
+  hidpp_battery_0  type=Battery scope=Device  Logitech G305 (мышь, к системе не относится)
+
+Ответы по пунктам:
+1) Сетевой адаптер определяется: да — AC0 (ACPI0003:00), online = 1.
+2) Значение AC0 online = 1 (файл /sys/class/power_supply/AC0/online).
+3) BAT0 или иное устройство батареи НЕ определяется: каталога
+   /sys/class/power_supply/BAT0 нет вообще.
+4) В UPower данных об аккумуляторе нет: upower -e выдаёт только
+   line_power_AC0, line_power_ucsi_source_psy_USBC000o001,
+   battery_hidpp_battery_0 (мышь) и DisplayDevice; у DisplayDevice
+   percentage 0%, icon-name 'battery-missing-symbolic',
+   upower -d: "on-battery: no".
+5) Ошибки, связанные с отсутствием батареи, есть — две, обе в контексте
+   NVIDIA (см. п. 6). Плюс штатное сообщение ядра.
+
+Кросс-проверка (не только отсутствие каталога BAT0):
+  - dmesg: "ACPI: AC: AC Adapter [AC0] (on-line)"
+  - dmesg: "ACPI: battery: Slot [BAT0] (battery absent)"  <- слот в ACPI
+    есть, EC/ACPI сообщает "absent", а не "нет устройства"
+  - nvidia-powerd: "CRITICAL! No battery found"
+  - UPower: DisplayDevice battery-missing, on-battery: no
+  - UCSI: online=0, voltage_now=0 -> питание идёт не по USB-C PD
+  - система живёт 21 мин, GPU-нагрузка не вызвала отключения
+Вывод: питание идёт через барrel-jack AC0, батареи в цепи нет,
+это подтверждено пятью независимыми признаками.
+
+Что НЕ удалось подтвердить: модель и мощность адаптера.
+FSP150-ABBN3 / 19 V / 7.89 A / 150 W в sysfs не экспортируются —
+AC0 отдаёт только online. Это паспортные данные, не измерение.
+
+==================================================================
+3. NVIDIA RTX 3050 — ИСХОДНОЕ СОСТОЯНИЕ И 90-СЕКУНДНОЕ НАБЛЮДЕНИЕ
+==================================================================
+Карта: NVIDIA GeForce RTX 3050 Laptop GPU, GA107M, 4096 MiB,
+PCI 01:00.0, VBIOS 94.07.56.00.c8, UUID GPU-52d9ad1f-...
+
+Снимок 17:00:39 (до любых нагрузок):
+  Performance State       : P8
+  GPU Current Temp        : 43 C   (Target 87 C, Slowdown 97 C, Shutdown 100 C)
+  Average Power Draw      : 4.76 W   Instantaneous: 5.02 W
+  Current Power Limit     : 15.00 W
+  Requested Power Limit   : N/A      (софтом лимит не выставлялся)
+  Default Power Limit     : 60.00 W
+  Min / Max Power Limit   : 1.00 W / 95.00 W
+  Graphics Clock          : 210 MHz   (Max 2100 MHz)
+  Memory Clock            : 405 MHz   (Max 6001 MHz)
+  Video Clock             : 555 MHz
+  GPU Utilization         : 13 %     Memory Utilization: 13 %
+  Clocks Event Reasons    : SW Power Cap = Active, SW Thermal Slowdown = Active,
+                            HW Slowdown = Not Active (HW Thermal / HW Power Brake = Not Active)
+  Уточнение по счётчикам: SW Power Capping 520590629 us и SW Thermal Slowdown
+  520547258 us при uptime ~9 мин -> счётчики инкрементируются 1:1 с временем
+  работы. Они непригодны как доказательство троттлинга (проверено прямым
+  замером: за 69.0 с окно прирост ровно 69.0 с). Использовать следует
+  булевы флаги Clocks Event Reasons.
+
+Наблюдение №1 (17:01:33–17:03:15, 90 с, 1 Гц, машина простаивает, chrome запущен):
+  enforced limit : 15.00 W — 90/90 отсчётов, без единого изменения
+  power draw     : 4.52–9.61 W, среднее 4.97 W
+  P-State        : P8 (85), P5 (4), P3 (1)
+  Graphics clock : 210 MHz (84), до 1500 MHz в 1 отсчёте
+  Memory clock   : 405 MHz (84), 5501 MHz в 1 отсчёте
+  Temp           : 43–44 C
+  GPU util       : 0–39 %, среднее 18.2 %
+  CPU (все ядра) : 399–400 MHz, среднее 399.7 MHz
+  CPU temp (pkg) : 42–45 C
+
+Наблюдение №2 (17:03:50–17:05:32, 90 с, после первой серии, до тестов):
+  enforced limit : 15.00 W — 90/90
+  power draw     : 4.47–4.99 W, среднее 4.59 W
+  P-State        : P8 — 90/90
+  Graphics/Memory: 210 / 405 MHz — 90/90
+  Temp           : 43–44 C
+  GPU util       : 0–34 %, среднее 13.3 %
+
+Наблюдение №3 (17:15:01–17:16:35, 90 с, ПОСЛЕ нагрузочных тестов):
+  enforced limit : 27.00 W — 90/90
+  power draw     : 4.63–4.84 W, среднее 4.75 W
+  P-State        : P8 — 90/90
+  Graphics/Memory: 210 / 405 MHz — 90/90
+  Temp           : 47–50 C
+  GPU util       : 0–30 %, среднее 14.4 %
+  CPU avg        : 709–2148 MHz (chrome активен), CPU temp 46–60 C
+
+Наблюдение №4 (17:18:14–17:21:37, 180 с, контроль стабильности лимита):
+  enforced limit : 15.00 W — 147 отсчётов, затем 27.00 W — 33 отсчёта
+  переход зафиксирован в 17:21:03.760 (P8, 210 MHz, draw 4.67 W, util 14 %
+  в обе стороны — то есть смена лимита произошла в простое, без нагрузки)
+  power draw     : 4.63–4.99 W во всей серии
+  P-State        : P8 — 180/180
+  Graphics/Memory: 210 / 405 MHz — 180/180
+
+СВОДНАЯ ХРОНОЛОГИЯ ЛИМИТА ЗА СЕАНС (по 1-секундным отсчётам):
+  17:00:39           15.00 W   (первый снимок; состояние с загрузки)
+  17:01:33–17:05:32  15.00 W   (2 окна по 90 с, 180/180)
+  17:05:58–17:05:59  27.00 W   (2 отсчёта — момент старта glxgears)
+  17:06:00           15.00 W
+  17:08:41–17:09:01  15.00 W   (первая половина теста vkcube)
+  17:09:02           27.00 W   (совпало по секунде с записью nvidia-powerd JPAC)
+  17:09:02–17:16:35  27.00 W   ( ~8.5 мин: 30 с теста + 120 с + 90 с + 60 с )
+  (переход обратно на 15 W произошёл между 17:16:35 и 17:18:14, в момент
+   без опроса — точная секунда не зафиксирована)
+  17:18:14–17:21:02  15.00 W   (2 мин 49 с)
+  17:21:03           27.00 W   (совпало с сообщением ядра о зависании
+                                acpi_os_execute_deferred)
+Всего: ровно два значения — 15.00 W и 27.00 W. 60 W и выше — ни разу.
+
+Ответы:
+- Скачки 15 <-> 60–65 W: верхняя ступень не воспроизвелась — вместо
+  60–65 W наблюдается 27.00 W. Но сама скачкообразность СОХРАНИЛАСЬ:
+  за 21 минуту зафиксировано 5 переключений 15 <-> 27 W, все — в простое,
+  с длительностью фаз от 33 с до ~8.5 мин.
+- Лимит НЕ стабилизировался на одном значении.
+- Частоты в простое: 210/405 MHz, P8, независимо от того, 15 W или 27 W.
+  Прорывы до 1500/5501 MHz бывают, но длятся единицы секунд.
+- Признаки теплового ограничения: нет. 43–50 C при Target 87 C,
+  HW Thermal Slowdown = Not Active ни в одном отсчёте.
+
+==================================================================
+4. РЕЗУЛЬТАТ GPU-ТЕСТА
+==================================================================
+glmark2 НЕ установлен (dpkg: пакет отсутствует) — устанавливать запрещено,
+установка не выполнялась. Для нагрузки использованы уже имеющиеся в
+системе средства: vkcube (vulkan-tools) с VK_PRESENT_MODE_IMMEDIATE_KHR
+(без vsync) и glxgears (mesa-utils) через PRIME offload:
+  __NV_PRIME_RENDER_OFFLOAD=1 __GLX_VENDOR_LIBRARY_NAME=nvidia
+  VK_ICD_FILENAMES=/usr/share/vulkan/icd.d/nvidia_icd.json
+Проверено, что рендер идёт именно на RTX 3050:
+  glxinfo -> "OpenGL renderer string: NVIDIA GeForce RTX 3050 Laptop GPU/PCIe/SSE2",
+             "4.6.0 NVIDIA 595.99.02"
+  vkcube  -> "Selected GPU 0: NVIDIA GeForce RTX 3050 Laptop GPU, type: DiscreteGpu"
+
+ТЕСТ 1 — vkcube, 1600x900, immediate present, 30 с (17:08:41–17:09:17),
+watchdog по 80 C GPU / 90 C CPU (не сработал, максимум 48 C):
+  17:08:41–17:09:01 (21 с): limit 15.00 W, P8, 210/405 MHz, 5.20–5.30 W,
+                            util 23–49 %, 44 C
+  17:09:02: limit СКАЧКОМ 15.00 -> 27.00 W, P3, 1500/5501 MHz, 6.09 W, util 82 %
+  17:09:03–17:09:16: limit 27.00 W стабильно, P3, 1500 -> 1275 -> 1057 -> 870 ->
+                     975 -> 1215 MHz, память 5501 MHz, draw 7.57–10.40 W,
+                     util 18–60 %, 45–47 C
+  Итого по 30 с: Power Draw avg 5.7–10.6 W (max 10.40 W avg / 10.45 W inst),
+                 Power Limit 15.00 -> 27.00 W, P-State P8 -> P3 (P0 не достигнут),
+                 Graphics 210 -> 1500 MHz, Memory 405 -> 5501 MHz,
+                 Utilization до 82 % (пик) / 18–60 % (устойчиво), Temp 44–48 C.
+
+ТЕСТ 2 — vkcube, 1600x900, immediate present, 20 с (17:11:35–17:11:56):
+  limit 27.00 W — 20/20
+  Power Draw     : 5.73–10.62 W avg (max 10.62 / inst 10.61), среднее 8.42 W
+  P-State        : P3 — 17, P5 — 3
+  Graphics Clock : 480–1500 MHz, среднее 1058 MHz
+  Memory Clock   : 5501 MHz (810 MHz в 4 отсчётах P5)
+  Utilization    : 17–60 %, среднее 23.4 %
+  Temperature    : 46–48 C
+  CPU pkg temp   : 46–60 C, TCPU_PCI 47–57 C
+
+Тест 3 (незапланированный, но показательный): после теста 2 процесс vkcube
+остался жив и продолжал рендерить ещё ~120 с (17:12:32–17:14:36). Это дало
+непрерывную нагрузку 2 минуты:
+  limit 27.00 W — 120/120, без изменений
+  draw 7.51–9.35 W, P-State P3 (98) / P5 (22), Graphics 487–1230 MHz,
+  Memory 5501 MHz, util 16–60 %, GPU 49–51 C, CPU pkg 49–77 C
+  Процесс снят вручную (kill 20869) сразу после обнаружения.
+
+Предтест через glxgears (17:05:58–17:06:36): из-за vsync (~40–58 FPS)
+GPU оставался в P8 210 MHz, util 33–52 %, draw 5.3 W; единственный выброс —
+17:05:59: limit 27.00 W, P3, 1980 MHz, память 5501 MHz, draw 15.56 W.
+Это максимальная частота ядра, зафиксированная за весь сеанс.
+
+КЛЮЧЕВОЕ ОГРАНИЧЕНИЕ ЭТОГО РЕЗУЛЬТАТА:
+  Ни в одном прогоне GPU не вышел в P0 и не подошёл к своему лимиту:
+  максимум 10.62 W против разрешённых 27.00 W (39 %), util не выше 82 %
+  и лишь 18–60 % устойчиво. Следовательно, потолок 27 W в этих тестах
+  НЕ был работающим ограничением — упирается GPU во что-то другое
+  (темп подачи кадров / однопоточный путь представления через Xorg
+  на Intel), а не в power cap. Утверждать «GPU зажат по мощности»
+  на основании этих замеров нельзя.
+
+Тепловые пределы не достигнуты, watchdog не срабатывал, тесты остановлены
+по таймеру (30 с и 20 с), не по температуре.
+
+==================================================================
+5. ПРОЦЕССОР — Intel Core i5-12450H
+==================================================================
+Топология: 12 CPU (8P/4E, 8 ядер, 2 потока на P-ядро), max 4400 MHz (P),
+3300 MHz (E), min 400 MHz. Драйвер intel_pstate, governor powersave,
+no_turbo=0, status=active, EPP-профиль системы: balanced
+(power-profiles-daemon active, TLP inactive, thermald active).
+
+Частоты по ядрам (1 Гц, окно 17:11:35–17:11:56, во время GPU-теста):
+  cpu0  415–4390    cpu1  400–3023    cpu2  399–4378    cpu3  400–3436
+  cpu4  399–3968    cpu5  400–3966    cpu6  399–3824    cpu7  400–3756
+  cpu8 1046–3213    cpu9 1256–3300   cpu10 1301–3250   cpu11 1300–3317
+В простое (17:10:31–17:11:34): P-ядра опускаются до 400 и поднимаются
+до 4400 MHz, E-ядра держатся 1.4–3.3 GHz.
+Средняя частота всех ядер в чистом простое: 0.40 GHz (без нагрузки,
+все ядра в deep idle), при работающем chrome — 0.71–2.15 GHz.
+
+Температуры: x86_pkg_temp 42–45 C (простой) / 46–60 C (GPU-тест, пик 77 C
+на 2-минутном прогоне), TCPU_PCI 47–57 C, ECTZ/TZ00 44–58 C.
+
+RAPL (intel-rapl, /sys/class/powercap/intel-rapl:0/, чтение без root):
+  constraint_0  long_term   limit 115000000 uW (115 W), max 45000000 uW, окно 55.97 с
+  constraint_1  short_term  limit 115000000 uW (115 W), окно 2440 us
+  constraint_2  peak_power  limit 125000000 uW (125 W)
+  enabled = 1
+  ВНИМАНИЕ: PL1 = PL2 = 115 W при номинальном TDP 45 W и max_power_uw=45 W.
+  Значение читается без привилегий, но интерпретировать его как «BIOS
+  разрешил 115 W» следует осторожно (гипотеза, не факт).
+  energy_uj: "Отказано в доступе" на всех доменах (package, core, uncore, psys)
+  -> фактическое потребление пакета измерить без root НЕВОЗМОЖНО.
+
+Thermal throttling CPU (/sys/devices/system/cpu/cpuN/thermal_throttle/,
+накопительно за текущую загрузку, uptime ~21 мин):
+  cpu0/1: core 37, total 131 ms | cpu2/3: core 316, total 842 ms
+  cpu4/5: core 55, total 160 ms | cpu6/7: core 32, total 130 ms
+  cpu8–11: core 0, total 0 ms
+  package_throttle_count: 433–438 на всех ядрах,
+  package_throttle_max_time_ms: 24–25 ms (максимальный эпизод)
+  То есть пакетный троттлинг фиксировался, но короткими эпизодами по 24–25 мс
+  суммарно; длительного удержания нет.
+
+Про прежнее наблюдение «все ядра ~400 MHz»:
+  в этом сеансе 400 MHz — это штатное состояние простоя (min freq).
+  Ни одного случая, чтобы ядра остались на 400 MHz при наличии работы,
+  не зафиксировано: при любой активности (GPU-тест, chrome) частота
+  поднималась до 3.0–4.39 GHz. Но полноценную CPU-нагрузку (все ядра
+  длительно) запускать было запрещено — этот режим не проверен.
+
+==================================================================
+6. ЖУРНАЛЫ (только относящееся к проблеме)
+==================================================================
+Источник: journalctl -k -b (ядро, текущая загрузка) и journalctl -b
+(весь журнал загрузки). Системное время +05.
+
+[NVRM / SBIOS / NVPCF]  kernel, 16:51:28
+  "NVRM: GPU0 nvAssertOkFailedNoLog: Assertion failed: Invalid data passed
+   [NV_ERR_INVALID_DATA] (0x00000025) returned from PlatformRequestHandler
+   failed to get target temp from SBIOS @ platform_request_handler_ctrl.c:2174"
+  "NVRM: GPU0 nvAssertOkFailedNoLog: ... failed to get platform power mode
+   from SBIOS @ platform_request_handler_ctrl.c:2117"
+  Значение: драйвер при инициализации дважды не смог получить от SBIOS
+  параметры платформы — целевую температуру и режим питания платформы.
+  Это ровно тот класс ошибок, который был в истории (NVPCF/SBIOS/
+  PlatformRequestHandler). Обе записи — однократные, при загрузке.
+
+[nvidia-powerd]  journalctl -u nvidia-powerd -b, 16:51:29
+  "nvidia-powerd version:2.0 (build 1)"
+  "DBus Connection is established"
+  "ERROR! Client (presumably SBIOS) has requested to disable Dynamic Boost
+   DC controller"
+  "CRITICAL! No battery found"
+  Значение: Dynamic Boost отключён по запросу SBIOS, и отдельно —
+  сервис не нашёл батарею. Оба сообщения однократные, при старте сервиса.
+
+[nvidia-powerd]  повторяющееся, 69 раз за загрузку, 16:51:29–17:12
+  "ERROR! JPAC is not created/already destroyed, ignoring request."
+  Значение: канал управления boost/power (JPAC) не создан, каждый запрос
+  отбрасывается. Это функциональный отказ, а не шум: именно на этом канале
+  работает динамическое перераспределение мощности CPU<->GPU.
+
+  Существенная корреляция по времени:
+    17:09:02  nvidia-powerd: JPAC ... ignoring request
+    17:09:02  enforced power limit 15.00 -> 27.00 W (первый отсчёт с новым лимитом)
+  Совпадение по секунде. Прямой причинно-следственной связи один лог не
+  доказывает, но это единственное событие, совпавшее с изменением лимита.
+
+[ACPI / battery]  kernel, 16:51:28
+  "ACPI: AC: AC Adapter [AC0] (on-line)"
+  "ACPI: battery: Slot [BAT0] (battery absent)"
+
+[proc_thermal / DPTF]  kernel, 16:51:29
+  "proc_thermal_pci 0000:00:04.0: error: proc_thermal_add, will continue"
+  Значение: DPTF-часть драйвера проинициализировалась не полностью.
+  Подтверждение на уровне данных: у thermal_zone2 (TCPU_PCI), thermal_zone3
+  (iwlwifi) и thermal_zone4 (x86_pkg_temp) trip_point_*_temp = -274000
+  (неинициализированное значение), т.е. пассивное ACPI-ограничение на этих
+  зонах не работает. Реально действуют только acpitz-зоны (ECTZ/TZ00)
+  с активными trip 40/45/50/55/100/105 C и вентиляторами cdev0..cdev4
+  (max_state=1, т.е. вкл/выкл, без тахометра — RPM недоступен).
+
+[RAPL]  kernel, 16:51:29
+  "intel_rapl_common: Found RAPL domain package / core / uncore / psys"
+  "intel_rapl_msr: PL4 support detected."
+  Ошибок нет.
+
+[ACPI workqueue]  kernel, 4 записи: 16:59:09, 16:59:28, 17:02:37, 17:21:03
+  "workqueue: acpi_os_execute_deferred hogged CPU for >10000us 4|5|7|11 times,
+   consider switching to WQ_UNBOUND"
+  Значение: обработчик ACPI задерживается в ядре дольше 10 мс, накопительно
+  4 -> 5 -> 7 -> 11 раз. Запись 17:21:03 совпала по секунде со сменой
+  enforced power limit 15.00 -> 27.00 W. Само по себе это сообщение — про
+  производительность workqueue, а не про питание; но оно указывает, что
+  ACPI-цепочка (в которую входит и обмен с EC) в этот момент «залипала».
+
+[Прочее, к делу не относится, но зафиксировано]
+  "[Firmware Bug]: CPU8..CPU11: Topology domain N shift 7 != 6" (×18) —
+  безвредная ошибка описания топологии E-ядер, к питанию отношения не имеет.
+  Xid-ошибок GPU нет. Отвалов драйвера, перезагрузок, OOM нет.
+
+==================================================================
+7. СРАВНИТЕЛЬНАЯ ТАБЛИЦА
+==================================================================
+Показатель            | До извлечения батареи            | После извлечения батареи
+----------------------+----------------------------------+--------------------------------
+AC online             | да (адаптер был подключён)       | да, AC0 online=1; UCSI=0
+Battery detected      | да, BAT0; 46.74 Wh проект,       | нет: слот BAT0 есть, EC сообщает
+                      | 4.56 Wh факт (9.76 % SOH)        | "battery absent"; в UPower нет
+GPU Power Limit       | 15 W <-> 60–65 W, нестабильно    | 15.00 W <-> 27.00 W, нестабильно;
+                      |                                  | 5 переключений за 21 мин, все
+                      |                                  | в простое; фазы 33 с – 8.5 мин
+GPU Power Draw под    | не измерено (в исходных данных   | max 10.62 W avg / 10.61 W inst;
+нагрузкой             | был только лимит)                | среднее 8.42 W за 20-с тест
+GPU P-State           | P8 (15 W) / P0–P5 (60–65 W)      | P8 в простое; P3 (осн.) и P5
+                      |                                  | под нагрузкой; P0 не достигнут
+GPU Graphics Clock    | ~210 MHz / до ~1500 MHz          | 210 MHz простой; 480–1500 MHz
+                      |                                  | под нагрузкой; разовый 1980 MHz
+GPU Memory Clock      | до 6001 MHz (в режиме 60–65 W)   | 405 MHz простой; 5501 MHz под
+                      |                                  | нагрузкой (6001 не достигнут)
+GPU Utilization       | не измерено                      | 17–60 %, пик 82 % (один отсчёт)
+GPU Temperature       | не измерено                      | 43–50 C простой; 46–48 C тест
+CPU Frequency         | эпизоды падения до ~400 MHz      | 400 MHz только в простое;
+                      | (предположительно под нагрузкой) | под нагрузкой до 4.39 GHz
+CPU Temperature       | не измерено                      | pkg 42–45 C простой, 46–60 C
+                      |                                  | тест, пик 77 C (2-мин прогон)
+Thermal throttling    | не измерено (в журналах были     | GPU: HW Thermal Slowdown = Not
+                      | сообщения о thermal)             | Active, 48 C при Target 87 C.
+                      |                                  | CPU: package_throttle 433–438,
+                      |                                  | эпизоды <=25 мс, суммарно <1 с.
+                      |                                  | Устойчивого троттлинга нет.
+
+==================================================================
+8. ТЕХНИЧЕСКИЕ ВЫВОДЫ (каждый — с указанием доказательства)
+==================================================================
+1) Изменилось ли поведение RTX 3050 после отключения аккумулятора?
+   ДА, изменилась верхняя граница разрешённой мощности.
+   Доказательство: enforced.power.limit за весь сеанс принимал только
+   значения 15.00 W и 27.00 W (N=300+ отсчётов, три отдельных окна по 90 с,
+   одно 120-с окно, два нагрузочных прогона). Значение 60–65 W, которое
+   наблюдалось до извлечения, не появилось ни разу. При этом Default Power
+   Limit = 60.00 W и Max = 95.00 W — то есть карта и её VBIOS по-прежнему
+   декларируют 60 W по умолчанию; ограничение вводится на уровне
+   политики драйвера/платформы, а не возможностей железа.
+   Чего это НЕ доказывает: что причина именно в отсутствии батареи.
+   Корреляция есть, причинность — нет.
+
+2) Устранились ли скачки лимита мощности?
+   НЕТ. Скачки сохранились, но с другим верхним уровнем: вместо 15 <-> 60–65 W
+   теперь 15.00 <-> 27.00 W.
+   Доказательство: 5 переключений за 21 минуту непрерывного мониторинга
+   (17:05:58, 17:06:00, 17:09:02, между 17:16:35 и 17:18:14, 17:21:03),
+   все — в состоянии простоя (P8, 210 MHz, draw 4.6–4.8 W в момент смены).
+   Длительность фаз: 33 с, ~2 мин 49 с, ~8.5 мин.
+   Ни одно переключение не было вызвано нагрузкой на GPU: тест vkcube
+   начался в 17:08:41 при 15 W и лимит сменился только через 21 с,
+   хотя нагрузка уже была.
+   Совпадения по времени (не доказательство причины):
+     17:09:02 — лимит 15 -> 27 W, в ту же секунду nvidia-powerd пишет
+                "JPAC is not created/already destroyed";
+     17:21:03 — лимит 15 -> 27 W, в ту же секунду ядро пишет
+                "workqueue: acpi_os_execute_deferred hogged CPU for >10000us
+                 11 times" (зависание ACPI-обработчика).
+   То есть в двух из двух зафиксированных подъёмов лимита рядом стоит
+   событие в ACPI/EC-цепочке. Это согласуется с гипотезой о проблеме
+   SBIOS/NVPCF, но выборки из двух событий для вывода мало.
+
+3) Может ли батарея или её влияние на EC быть одним из факторов?
+   Может — как минимум один механизм подтверждён документально, и он
+   не связан с ёмкостью элементов:
+     - nvidia-powerd: "CRITICAL! No battery found" (16:51:29)
+     - nvidia-powerd: "Client (presumably SBIOS) has requested to disable
+       Dynamic Boost DC controller" (16:51:29)
+     - NVRM: PlatformRequestHandler не получил от SBIOS "platform power mode"
+   Dynamic Boost по определению перераспределяет бюджет между CPU и GPU
+   и на платформах этого класса опирается в том числе на состояние батареи.
+   При отсутствии батареи цепочка «SBIOS -> NVPCF -> nvidia-powerd -> GPU»
+   рвётся на двух звеньях сразу (SBIOS не отдаёт режим питания; сервис не
+   находит батарею и не создаёт JPAC).
+   Что это НЕ доказывает: что при исправной батарее лимит вернулся бы к
+   60 W. Прямого A/B-измерения «с батареей / без батареи» в этом сеансе нет.
+
+4) Есть ли признаки проблемы BIOS/EC/NVPCF/SBIOS?
+   ДА, и они не новые — они проявляются при каждой загрузке:
+     - 2× NVRM PlatformRequestHandler NV_ERR_INVALID_DATA (target temp,
+       platform power mode) — SBIOS не отдаёт параметры платформы;
+     - nvidia-powerd: SBIOS запросил отключить Dynamic Boost DC controller;
+     - 69× "JPAC is not created/already destroyed" — канал управления
+       мощностью не создан ни разу за 21 минуту;
+     - proc_thermal_add error + trip points -274000 у TCPU_PCI/x86_pkg_temp
+       — DPTF проинициализирован частично, пассивное ACPI-ограничение
+       на этих зонах не действует;
+     - BIOS от 09/05/2022, EC firmware 1.5 — самые старые компоненты
+       платформы, но их актуальность без внешних данных оценить нельзя.
+   Чего это НЕ доказывает: что прошивка дефектна. Все перечисленные
+   сообщения — известный класс ошибок взаимодействия драйвера и SBIOS;
+   они объясняют, почему Dynamic Boost не работает, но не доказывают,
+   что именно они дают 27 W вместо 60 W.
+
+5) Есть ли признаки отдельной проблемы CPU?
+   В этом сеансе — НЕТ убедительных признаков.
+   - Частоты: P-ядра достигают 4.39 GHz, E-ядра 3.3 GHz; 400 MHz
+     наблюдаются только как штатный idle (min freq = 400 MHz).
+   - Температуры: 42–60 C, пик 77 C; до trip-порогов (100/105 C) далеко.
+   - Троттлинг: package_throttle_count 433–438, максимальный эпизод 25 мс,
+     суммарно <1 с за 21 минуту.
+   Что осталось непроверенным: поведение при длительной нагрузке на все
+   ядра (запрещено условиями). Прежнее наблюдение «400 MHz на всех ядрах»
+   в этом сеансе не воспроизведено, но и условий для его воспроизведения
+   не создавалось.
+
+6) Подтверждается ли ограничение GPU реальными измерениями под нагрузкой?
+   НЕТ. Это главный честный вывод.
+   - Power limit 27.00 W под нагрузкой не был достигнут: максимум
+     10.62 W (39 % лимита).
+   - GPU не вышел в P0: устойчиво P3/P5, частота ядра 480–1500 MHz
+     (разовый выброс 1980 MHz), т.е. ниже Max 2100 MHz.
+   - Загрузка 17–60 % (пик 82 %) — не насыщение.
+   - Температура 48 C при Target 87 C — теплового ограничения нет.
+   То есть имеющиеся данные показывают, что в этих тестах GPU упирался
+   не в мощность, а в темп подачи работы. Ограничение мощности остаётся
+   вероятным (27 W < 60 W — это факт), но недоказанным как фактический
+   потолок: чтобы это подтвердить, нужна нагрузка, при которой draw
+   подходит к лимиту и упирается в него.
+
+==================================================================
+9. ЧТО НЕ УДАЛОСЬ ПРОВЕРИТЬ
+==================================================================
+- Модель и выходные параметры адаптера (FSP150-ABBN3, 19 V / 7.89 A / 150 W).
+  AC0 экспортирует только online; мощности, напряжения и тока в sysfs нет.
+  Проверить можно только физически (наклейка/мультиметр).
+- Фактическое потребление пакета CPU (RAPL energy_uj) — "Отказано в доступе"
+  на package/core/uncore/psys. Требует root, который запрещён.
+- Насыщающая нагрузка GPU. glmark2 отсутствует, устанавливать запрещено.
+  Доступные vkcube/glxgears не вывели GPU из P3 и не подвели к лимиту.
+  Игровой/вычислительной нагрузки, которая реально упирается в TGP, в
+  системе нет. Итог: потолок мощности не проверен «в упор».
+- P0 как состояние. Ни разу не зафиксирован; максимальная частота ядра за
+  сеанс 1980 MHz (разово), устойчиво 1500 MHz.
+- Длительная (>2 мин) нагрузка на GPU и любая CPU-нагрузка — запрещены
+  условиями; поведение при устойчивом тепловом равновесии не изучено.
+- Температура VRM, температура памяти GPU (Memory Current Temp = N/A),
+  обороты вентиляторов (в hwmon нет тахометра, cooling device max_state=1).
+- Состояние EC напрямую (чтение EC-регистров требует root / acpi_call).
+- Сравнение «с батареей / без батареи» в одинаковых условиях — батарея
+  физически извлечена, повторить замер «до» на этой машине невозможно.
+  Все «до»-значения взяты из истории и не являются измерением этого сеанса.
+- Power Draw «до извлечения» — в исходных данных его не было, только лимит,
+  поэтому колонка «до» в таблице в этой строке заполнена как «не измерено».
+- Причина, по которой enforced limit равен именно 27 W, а не 60 W:
+  формулу/источник значения драйвер не раскрывает, документации нет.
+  Это остаётся открытым вопросом, а не выводом.
+
+==================================================================
+10. ИСХОДНЫЕ ДАННЫЕ (команды и существенные фрагменты вывода)
+==================================================================
+Все команды выполнены без sudo. Скрипты и CSV лежат в
+/home/konstantin/Hermes_Workspace/: s.sh, load_vk.sh, phase2.sh,
+gpu_idle2.csv, gpu_idle3.csv, gpu_idle4.csv, gpu_idle5.csv, gpu_load2.csv,
+phase2.csv, nvsmi_perf_load.txt, nvsmi_power_final.txt.
+
+-- дата / ядро / ОС / модель --
+$ date --iso-8601=seconds -> 2026-11-03T17:00:22+05:00
+$ uname -a -> Linux konstantin-MaiBook-X-series 7.0.0-42-generic #42~24.04.1-Ubuntu SMP PREEMPT_DYNAMIC ...
+$ cat /etc/linuxmint/info -> RELEASE=22.3 CODENAME=zena EDITION="Cinnamon"
+$ cat /sys/class/dmi/id/product_name -> MaiBook X series ; product_sku -> X525
+  bios_version -> N.1.08MBB00 ; bios_date -> 09/05/2022 ; ec_firmware_release -> 1.5
+
+-- драйвер --
+$ cat /proc/driver/nvidia/version
+  NVRM version: NVIDIA UNIX Open Kernel Module for x86_64 595.99.02 Release Build
+$ nvidia-smi --version -> NVIDIA-SMI 595.99.02 / NVML 595.99 / CUDA 13.2
+
+-- питание --
+$ ls /sys/class/power_supply/
+  AC0  hidpp_battery_0  ucsi-source-psy-USBC000:001
+$ cat /sys/class/power_supply/AC0/{online,type}
+  online=1  type=Mains      (других файлов в каталоге нет)
+$ upower -e
+  /org/freedesktop/UPower/devices/line_power_AC0
+  /org/freedesktop/UPower/devices/line_power_ucsi_source_psy_USBC000o001
+  /org/freedesktop/UPower/devices/battery_hidpp_battery_0
+  /org/freedesktop/UPower/devices/DisplayDevice
+$ upower -d -> "on-battery: no", DisplayDevice percentage 0% / battery-missing-symbolic
+$ journalctl -k -b | grep -i battery
+  ACPI: AC: AC Adapter [AC0] (on-line)
+  ACPI: battery: Slot [BAT0] (battery absent)
+
+-- GPU, состояние до нагрузки (17:00:39) --
+$ nvidia-smi -q -d POWER,CLOCK,PERFORMANCE,UTILIZATION,TEMPERATURE
+  Performance State : P8
+  GPU Current Temp  : 43 C ; Target 87 C ; Slowdown 97 C ; Shutdown 100 C
+  Average Power Draw: 4.76 W ; Instantaneous 5.02 W
+  Current Power Limit 15.00 W ; Requested N/A ; Default 60.00 W ; Min 1.00 W ; Max 95.00 W
+  Graphics 210 MHz ; Memory 405 MHz ; Video 555 MHz ; Max Graphics 2100 ; Max Memory 6001
+  GPU Utilization 13 % ; Memory Utilization 13 %
+  SW Power Cap = Active ; SW Thermal Slowdown = Active ; HW Slowdown = Not Active
+  SW Power Capping 520590629 us ; SW Thermal Slowdown 520547258 us
+
+-- GPU, минимальный запрос полей --
+$ nvidia-smi --query-gpu=enforced.power.limit,power.draw.average,pstate,clocks.gr,clocks.mem,temperature.gpu,utilization.gpu --format=csv,noheader,nounits
+  17:15:01..17:16:35 (90 отсчётов): 27.00, 4.63–4.84, P8, 210, 405, 47–50, 0–30
+  17:08:41..17:09:17 (тест):        15.00 -> 27.00, 4.53–10.40, P8/P3, 210–1500, 405–5501, 44–47, 25–82
+  17:11:35..17:11:56 (тест):        27.00, 5.73–10.62, P3/P5, 480–1500, 810–5501, 46–48, 17–60
+
+-- GPU, Dynamic Boost / power --
+$ cat /proc/driver/nvidia/gpus/0000:01:00.0/power
+  Runtime D3 status: Enabled (fine-grained)
+  Notebook Dynamic Boost: Supported
+  S0ix Power Management: Status: Disabled
+  Video BIOS: 94.07.56.00.c8
+
+-- журналы --
+$ journalctl -k -b | grep -iE 'NVRM|NVPCF|PlatformRequestHandler'
+  NVRM: GPU0 ... PlatformRequestHandler failed to get target temp from SBIOS
+        @ platform_request_handler_ctrl.c:2174
+  NVRM: GPU0 ... PlatformRequestHandler failed to get platform power mode from SBIOS
+        @ platform_request_handler_ctrl.c:2117
+$ journalctl -u nvidia-powerd -b
+  16:51:29 ERROR! Client (presumably SBIOS) has requested to disable Dynamic Boost DC controller
+  16:51:29 CRITICAL! No battery found
+  16:51:29..17:12 ERROR! JPAC is not created/already destroyed, ignoring request. (69 раз)
+$ journalctl -k -b | grep -iE 'proc_thermal|DPTF'
+  proc_thermal_pci 0000:00:04.0: error: proc_thermal_add, will continue
+$ journalctl -k -b | grep -i 'ACPI: thermal'
+  ACPI: thermal: Thermal Zone [ECTZ] (48 C) ; Thermal Zone [TZ00] (48 C)
+
+-- CPU / RAPL --
+$ lscpu -> 12th Gen Intel(R) Core(TM) i5-12450H, 12 CPU, max 4400 MHz, min 400 MHz
+$ cat /sys/devices/system/cpu/cpu0/cpufreq/{scaling_driver,scaling_governor,scaling_max_freq}
+  intel_pstate / powersave / 4400000
+$ cat /sys/class/powercap/intel-rapl:0/constraint_{0,1,2}_*
+  constraint_0 name=long_term limit_uw=115000000 max_uw=45000000 window_us=55967744
+  constraint_1 name=short_term limit_uw=115000000 window_us=2440
+  constraint_2 name=peak_power limit_uw=125000000
+$ cat /sys/class/powercap/intel-rapl:0/energy_uj -> Отказано в доступе
+$ cat /sys/devices/system/cpu/cpu2/thermal_throttle/core_throttle_count -> 316
+$ cat /sys/devices/system/cpu/cpu0/thermal_throttle/package_throttle_count -> 433
+
+-- идентификация GPU под offload --
+$ __NV_PRIME_RENDER_OFFLOAD=1 __GLX_VENDOR_LIBRARY_NAME=nvidia glxinfo -B
+  OpenGL renderer string: NVIDIA GeForce RTX 3050 Laptop GPU/PCIe/SSE2
+  OpenGL version string: 4.6.0 NVIDIA 595.99.02
+$ VK_ICD_FILENAMES=/usr/share/vulkan/icd.d/nvidia_icd.json vulkaninfo --summary
+  deviceName = NVIDIA GeForce RTX 3050 Laptop GPU, driverInfo 595.99.02
+
+-- glmark2 --
+$ which glmark2 -> (пусто) ; dpkg -l | grep -i glmark -> (пусто)

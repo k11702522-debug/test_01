@@ -1,0 +1,2 @@
+276 frames in 5.0 seconds = 55.184 FPS
+295 frames in 5.0 seconds = 58.947 FPS

@@ -1,0 +1,8 @@
+=== V7 START ===
+FreeCAD: 1.1.4
+Python: 3.11.14
+Doc: Parametric_Shelf_v7
+=== V7 START ===
+FreeCAD: 1.1.4
+Python: 3.11.14
+Doc: Parametric_Shelf_v8

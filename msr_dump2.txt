@@ -1,0 +1,69 @@
+=== MSR probe #2 2026-11-03T21:41:25+05:00 ===
+--- статический снимок (простой) ---
+cpu0 0x198 IA32_PERF_STATUS (current ratio) = 0x00001fac00002400  ratio=36.00  -> ~3600 MHz
+cpu0 0x199 IA32_PERF_CTL                    = 0x0000000000001400
+cpu0 0x19A IA32_CLOCK_MODULATION            = 0x0000000000000000  duty_code=0 (100.00% duty)  modulation_enabled=0
+cpu0 0x19B IA32_THERM_INTERRUPT             = 0x0000000000000013
+cpu0 0x1A0 IA32_MISC_ENABLE                 = 0x0000000000850089
+cpu0 0x1B0 IA32_ENERGY_PERF_BIAS            = 0x0000000000000006
+cpu0 0x1FC MSR_POWER_CTL                    = 0x0000000000ec005b
+cpu0 0x610 PKG_POWER_LIMIT                  = 0x0042839800df8398
+cpu0 0x606 RAPL_POWER_LIMIT                 = 0x00000000000a0e03
+cpu0 0x774 HWP_REQUEST                      = 0x0000000066003806  min=6 max=56 desired=0 epp=102
+cpu0 0x775 HWP_REQUEST_PACKAGE              = 0x0000000000000000  min=0 max=0 desired=0 epp=0
+cpu0 0x771 HWP_CAPABILITIES                 = 0x0000000001121a38
+cpu0 0x64F CORE_PERF_LIMIT_REASONS          = 0x0000000019030000
+cpu0 0x6B1 PKG_PERF_LIMIT_REASONS           = 0x0000000001020000
+
+cpu1 0x198 IA32_PERF_STATUS (current ratio) = 0x00001fac00002400  ratio=36.00  -> ~3600 MHz
+cpu1 0x199 IA32_PERF_CTL                    = 0x0000000000001400
+cpu1 0x19A IA32_CLOCK_MODULATION            = 0x0000000000000000  duty_code=0 (100.00% duty)  modulation_enabled=0
+cpu1 0x19B IA32_THERM_INTERRUPT             = 0x0000000000000013
+cpu1 0x1A0 IA32_MISC_ENABLE                 = 0x0000000000850089
+cpu1 0x1B0 IA32_ENERGY_PERF_BIAS            = 0x0000000000000006
+cpu1 0x1FC MSR_POWER_CTL                    = 0x0000000000ec005b
+cpu1 0x610 PKG_POWER_LIMIT                  = 0x0042839800df8398
+cpu1 0x606 RAPL_POWER_LIMIT                 = 0x00000000000a0e03
+cpu1 0x774 HWP_REQUEST                      = 0x0000000066003806  min=6 max=56 desired=0 epp=102
+cpu1 0x775 HWP_REQUEST_PACKAGE              = 0x0000000000000000  min=0 max=0 desired=0 epp=0
+cpu1 0x771 HWP_CAPABILITIES                 = 0x0000000001121a38
+cpu1 0x64F CORE_PERF_LIMIT_REASONS          = 0x0000000019030000
+cpu1 0x6B1 PKG_PERF_LIMIT_REASONS           = 0x0000000001020000
+
+cpu8 0x198 IA32_PERF_STATUS (current ratio) = 0x00001f3100000400  ratio=4.00  -> ~400 MHz
+cpu8 0x199 IA32_PERF_CTL                    = 0x0000000000001400
+cpu8 0x19A IA32_CLOCK_MODULATION            = 0x0000000000000000  duty_code=0 (100.00% duty)  modulation_enabled=0
+cpu8 0x19B IA32_THERM_INTERRUPT             = 0x0000000000000013
+cpu8 0x1A0 IA32_MISC_ENABLE                 = 0x0000000000850089
+cpu8 0x1B0 IA32_ENERGY_PERF_BIAS            = 0x0000000000000006
+cpu8 0x1FC MSR_POWER_CTL                    = 0x0000000000ec005b
+cpu8 0x610 PKG_POWER_LIMIT                  = 0x0042839800df8398
+cpu8 0x606 RAPL_POWER_LIMIT                 = 0x00000000000a0e03
+cpu8 0x774 HWP_REQUEST                      = 0x0000000066002104  min=4 max=33 desired=0 epp=102
+cpu8 0x775 HWP_REQUEST_PACKAGE              = 0x0000000000000000  min=0 max=0 desired=0 epp=0
+cpu8 0x771 HWP_CAPABILITIES                 = 0x00000000010e0f21
+cpu8 0x64F CORE_PERF_LIMIT_REASONS          = 0x0000000019030000
+cpu8 0x6B1 PKG_PERF_LIMIT_REASONS           = 0x0000000001020000
+
+cpu9 0x198 IA32_PERF_STATUS (current ratio) = 0x0000200b00001a00  ratio=26.00  -> ~2600 MHz
+cpu9 0x199 IA32_PERF_CTL                    = 0x0000000000001400
+cpu9 0x19A IA32_CLOCK_MODULATION            = 0x0000000000000000  duty_code=0 (100.00% duty)  modulation_enabled=0
+cpu9 0x19B IA32_THERM_INTERRUPT             = 0x0000000000000013
+cpu9 0x1A0 IA32_MISC_ENABLE                 = 0x0000000000850089
+cpu9 0x1B0 IA32_ENERGY_PERF_BIAS            = 0x0000000000000006
+cpu9 0x1FC MSR_POWER_CTL                    = 0x0000000000ec005b
+cpu9 0x610 PKG_POWER_LIMIT                  = 0x0042839800df8398
+cpu9 0x606 RAPL_POWER_LIMIT                 = 0x00000000000a0e03
+cpu9 0x774 HWP_REQUEST                      = 0x0000000066002104  min=4 max=33 desired=0 epp=102
+cpu9 0x775 HWP_REQUEST_PACKAGE              = 0x0000000000000000  min=0 max=0 desired=0 epp=0
+cpu9 0x771 HWP_CAPABILITIES                 = 0x00000000010e0f21
+cpu9 0x64F CORE_PERF_LIMIT_REASONS          = 0x0000000019030000
+cpu9 0x6B1 PKG_PERF_LIMIT_REASONS           = 0x0000000001020000
+
+--- динамика под нагрузкой: ratio / modulation / hwp_max / limit_reasons, 1 Гц ---
+t=0s  cpu0 ratio=  26.00 (~ 2600 MHz)  cpu8 ratio=  22.00  mod0=0x00 mod8=0x00  hwpmax0=56 hwpmax8=33  core_reasons=0x0800 pkg_reasons=0x0000
+t=1s  cpu0 ratio=   4.00 (~  400 MHz)  cpu8 ratio=   4.00  mod0=0x00 mod8=0x00  hwpmax0=56 hwpmax8=33  core_reasons=0x0001 pkg_reasons=0x0000
+t=2s  cpu0 ratio=   4.00 (~  400 MHz)  cpu8 ratio=   4.00  mod0=0x00 mod8=0x00  hwpmax0=56 hwpmax8=33  core_reasons=0x0001 pkg_reasons=0x0000
+t=3s  cpu0 ratio=   4.00 (~  400 MHz)  cpu8 ratio=   4.00  mod0=0x00 mod8=0x00  hwpmax0=56 hwpmax8=33  core_reasons=0x0001 pkg_reasons=0x0000
+t=4s  cpu0 ratio=   4.00 (~  400 MHz)  cpu8 ratio=   4.00  mod0=0x00 mod8=0x00  hwpmax0=56 hwpmax8=33  core_reasons=0x0001 pkg_reasons=0x0000
+t=5s  cpu0 ratio=   4.00 (~  400 MHz)  cpu8 ratio=   4.00  mod0=0x00 mod8=0x00  hwpmax0=56 hwpmax8=33  core_reasons=0x0001 pkg_reasons=0x0000

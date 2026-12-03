@@ -1,0 +1,8 @@
+=== V5 START ===
+Python: 3.11.14 | packaged by conda-forge | (main, Oct 13 2025, 14:25:33) [GCC 14.3.0]
+Doc: Parametric_Shelf_v5
+Spreadsheet: 7 параметров
+=== V5 START ===
+Python: 3.11.14 | packaged by conda-forge | (main, Oct 13 2025, 14:25:33) [GCC 14.3.0]
+Doc: Parametric_Shelf_v6
+Spreadsheet: 7 параметров

@@ -1,0 +1,9 @@
+Running synchronized to the vertical refresh.  The framerate should be
+approximately the same as the monitor refresh rate.
+203 frames in 5.0 seconds = 40.513 FPS
+205 frames in 5.0 seconds = 40.740 FPS
+204 frames in 5.0 seconds = 40.662 FPS
+209 frames in 5.0 seconds = 41.547 FPS
+205 frames in 5.0 seconds = 40.990 FPS
+211 frames in 5.0 seconds = 42.044 FPS
+201 frames in 5.0 seconds = 40.060 FPS

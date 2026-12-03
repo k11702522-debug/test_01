@@ -1,0 +1,3 @@
+Selected GPU 0: NVIDIA GeForce RTX 3050 Laptop GPU, type: DiscreteGpu
+Present mode specified is not supported
+

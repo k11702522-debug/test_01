@@ -1,0 +1,57 @@
+
+QUERY=pstate,utilization.gpu,clocks.current.graphics,clocks.current.memory,power.draw,enforced.power.limit,power.default_limit,temperature.gpu
+P8, 21, 210, 405, 5.33, 15.00, 60.00, 46
+exit=0
+
+QUERY=power.requested_limit
+Field "power.requested_limit" is not a valid field to query.
+
+exit=2
+
+QUERY=clocks_event_reasons.sw_power_cap,clocks_event_reasons.sw_thermal_slowdown,clocks_event_reasons.hw_thermal_slowdown,clocks_event_reasons.hw_power_brake_slowdown
+Active, Active, Not Active, Not Active
+exit=0
+--- field spellings from help ---
+
+"clocks_event_reasons.sw_power_cap" or "clocks_throttle_reasons.sw_power_cap"
+SW Power Scaling algorithm is reducing the clocks below requested clocks because the GPU is consuming too much power. E.g. SW power cap limit can be changed with nvidia-smi --power-limit=
+
+--
+
+"clocks_event_reasons.hw_power_brake_slowdown" or "clocks_throttle_reasons.hw_power_brake_slowdown"
+HW Power Brake Slowdown (reducing the core clocks by a factor of 2 or more) is engaged. This is an indicator of External Power Brake Assertion being triggered (e.g. by the system power supply)
+
+"clocks_event_reasons.sw_thermal_slowdown" or "clocks_throttle_reasons.sw_thermal_slowdown"
+SW Thermal capping algorithm is reducing clocks below requested clocks because GPU temperature is higher than Max Operating Temp.
+
+--
+
+"clocks_event_reasons_counters.sw_power_cap"
+Amount of time SW Power Scaling algorithm has reduced the clocks below requested clocks because the GPU was consuming too much power.
+
+--
+
+"clocks_event_reasons_counters.sw_thermal_slowdown"
+Amount of time SW Thermal capping algorithm has reduced clocks below requested clocks because GPU temperature was higher than Max Operating Temp.
+
+--
+
+"clocks_event_reasons_counters.hw_power_brake_slowdown"
+Amount of time External Power Brake Assertion was triggered (e.g. by the system power supply).
+
+--
+
+"enforced.power.limit" or "gpu.power.current_limit"
+The power management algorithm's power ceiling, in watts. Total board power draw is manipulated by the power management algorithm such that it stays under this value. This value is the minimum of various power limiters.
+
+"power.default_limit" or "gpu.power.default_limit"
+The default power management algorithm's power ceiling, in watts. Power Limit will be set back to Default Power Limit after driver unload.
+
+--
+
+"module.enforced.power.limit" or "module.power.current_limit"
+The power management algorithm's power ceiling for the entire module, in watts. This value is the minimum of various power limiters.
+
+"module.power.default_limit"
+The default power management algorithm's power ceiling for the entire module, in watts. Power Limit will be set back to Default Power Limit after driver unload.
+

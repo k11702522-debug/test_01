@@ -1,0 +1,71 @@
+=== packaged nvidia-powerd service documentation ===
+[Unit]
+Description=nvidia-powerd service
+StartLimitIntervalSec=infinity
+StartLimitBurst=5
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/nvidia-powerd
+Restart=on-abort
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target=== installed package versions ===
+nvidia-compute-utils-595	595.99.02-0ubuntu0.24.04.1	install ok installed
+nvidia-dkms-595-open	595.99.02-0ubuntu0.24.04.1	install ok installed
+nvidia-driver-595-open	595.99.02-0ubuntu0.24.04.1	install ok installed
+nvidia-kernel-common-595	595.99.02-0ubuntu0.24.04.1	install ok installed
+=== local apt policy ===
+nvidia-kernel-common-595:
+  Installed: 595.99.02-0ubuntu0.24.04.1
+  Candidate: 595.99.02-0ubuntu0.24.04.1
+  Version table:
+ *** 595.99.02-0ubuntu0.24.04.1 500
+        500 https://archive.ubuntu.com/ubuntu noble-updates/restricted amd64 Packages
+        500 http://security.ubuntu.com/ubuntu noble-security/restricted amd64 Packages
+        100 /var/lib/dpkg/status
+nvidia-compute-utils-595:
+  Installed: 595.99.02-0ubuntu0.24.04.1
+  Candidate: 595.99.02-0ubuntu0.24.04.1
+  Version table:
+ *** 595.99.02-0ubuntu0.24.04.1 500
+        500 https://archive.ubuntu.com/ubuntu noble-updates/restricted amd64 Packages
+        500 http://security.ubuntu.com/ubuntu noble-security/restricted amd64 Packages
+        100 /var/lib/dpkg/status
+nvidia-dkms-595-open:
+  Installed: 595.99.02-0ubuntu0.24.04.1
+  Candidate: 595.99.02-0ubuntu0.24.04.1
+  Version table:
+ *** 595.99.02-0ubuntu0.24.04.1 500
+        500 https://archive.ubuntu.com/ubuntu noble-updates/restricted amd64 Packages
+        500 http://security.ubuntu.com/ubuntu noble-security/restricted amd64 Packages
+        100 /var/lib/dpkg/status
+nvidia-driver-595-open:
+  Installed: 595.99.02-0ubuntu0.24.04.1
+  Candidate: 595.99.02-0ubuntu0.24.04.1
+  Version table:
+ *** 595.99.02-0ubuntu0.24.04.1 500
+        500 https://archive.ubuntu.com/ubuntu noble-updates/restricted amd64 Packages
+        500 http://security.ubuntu.com/ubuntu noble-security/restricted amd64 Packages
+        100 /var/lib/dpkg/status
+=== NVIDIA device nodes ===
+ls: cannot access '/dev/nvidia*': No such file or directory
+=== NVIDIA kernel modules ===
+nvidia_uvm           2056192  0
+nvidia_drm            143360  3
+nvidia_modeset       1794048  3 nvidia_drm
+nvidia              15106048  39 nvidia_uvm,nvidia_modeset
+=== proc driver GPU information ===
+--- /proc/driver/nvidia/gpus/0000:01:00.0/information
+Model: 		 NVIDIA GeForce RTX 3050 Laptop GPU
+IRQ:   		 145
+GPU UUID: 	 GPU-52d9ad1f-d30c-051d-7092-ee098f010577
+Video BIOS: 	 94.07.56.00.c8
+Bus Type: 	 PCIe
+DMA Size: 	 47 bits
+DMA Mask: 	 0x7fffffffffff
+Bus Location: 	 0000:01:00.0
+Device Minor: 	 0
+GPU Firmware: 	 595.99.02
+GPU Excluded:	 No

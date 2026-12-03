@@ -1,0 +1,5 @@
+**Что делаю:** Execute full `nvidia-smi` stat snapshot plus performance/clock details, then scan kernel logs for platform power-mode handlers.
+
+**Зачем:** Определить baseline (power limit, GPU pstate, clocks, temp, VRAM), и проверитьchyndaroscopic pojawienie sięPlatformRequestHandler / SBIOS / SMBPBI — ее главная подозрительная статья.
+
+**Bash:**

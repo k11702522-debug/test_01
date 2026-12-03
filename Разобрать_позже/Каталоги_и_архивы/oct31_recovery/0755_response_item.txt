@@ -1,0 +1,472 @@
+nv-acpi: NPCF SSDT returns zeroed power budget — Dynamic Boost stuck at VBIOS default · Issue #1345 · NVIDIA/open-gpu-kernel-modules · GitHub (https://github.com/NVIDIA/open-gpu-kernel-modules/issues/1345)
+citeturn28view0 [wordlim: 200] Crawled: today; Content type: text/html; Source: open({"ref_id":"https://github.com/NVIDIA/open-gpu-kernel-modules/issues/1345","lineno":null}); Total lines: 513
+L0: 【0†Skip to content】
+L1: ## Navigation Menu
+L2: 
+L3:   * Products
+L4: 
+L5:     *       * 【1†GitHub Repository hosting, code review, and collaboration】
+L6:       * 【2†Copilot AI coding agent for tasks, projects and automated work】
+L7: 
+L8:     * Build & Ship
+L9:       * 【3†Actions CI/CD and automation】
+L10:       * 【4†Code Quality Quality analysis, fixes, and enforcement】
+L11:       * 【5†Codespaces Cloud development environments】
+L12:     * Secure
+L13:       * 【6†Code Security Vulnerability detection and remediation】
+L14:       * 【7†Secret Protection Secret scanning and leak prevention】
+L15: 
+L16: 【8†All Features】
+L17: 
+L18:   * Developers
+L19: 
+L20:     * Learn
+L21:       * 【9†Documentation†docs.github.com】
+L22:       * 【10†Training†learn.github.com】
+L23:       * 【11†Certifications†learn.github.com】
+L24: 
+L25:     * Build
+L26:       * 【12†Build with Copilot】
+L27:       * 【13†Customize Copilot†docs.github.com】
+L28:       * 【14†Integrations】
+L29:     * Explore
+L30:       * 【15†Trending repos】
+L31:       * 【16†GitHub Sponsors】
+L32:       * 【17†Events】
+L33: 
+L34:     *       * 【18†Changelog Your source for the latest features, improvements, and fixes across GitHub products, all in one place.†github.blog】
+L35: 
+L36:   * Businesses
+L37: 
+L38:     * By Stage
+L39:       * 【19†Enterprises】
+L40:       * 【20†Team】
+L41:       * 【21†Startups】
+L42:       * 【22†Nonprofits】
+L43:     * By Industry
+L44:       * 【23†Healthcare】
+L45:       * 【24†Financial services】
+L46:       * 【25†Manufacturing】
+L47:       * 【26†Government】
+L48:       * 【27†See all industries】
+L49: 
+L50:     * Evaluate GitHub
+L51:       * 【28†Why GitHub】
+L52:       * 【29†Customer Stories】
+L53:       * 【30†Business insights】
+L54:       * 【31†Trust Center】
+L55: 
+L56:     * Add-ons
+L57:       * 【32†GitHub Advanced Security Enterprise-grade code security】
+L58:       * 【33†Copilot for business Enterprise-grade AI features】
+L59:       * 【34†Premium Support Enterprise-grade 24/7 support】
+L60:   * Resources
+L61: 
+L62:     * Learn & Connect
+L63:       * 【9†Documentation†docs.github.com】
+L64:       * 【35†Resource center】
+L65:       * 【36†Blog†github.blog】
+L66:       * 【17†Events & webinars】
+L67:       * 【37†Community Forum】
+L68:       * 【29†Customer Stories】
+L69:       * 【14†Integrations】
+L70: 
+L71:     * Support
+L72:       * 【38†Customer support†help.github.com】
+L73:       * 【10†Training†learn.github.com】
+L74:       * 【39†GitHub Status†www.githubstatus.com】
+L75: 
+L76:     * Company
+L77:       * 【40†About】
+L78:       * 【41†Partners】
+L79:       * 【18†Changelog†github.blog】
+L80:     *       * 【42†GitHub Universe The event for developers, by developers — talks, workshops, and what’s next for GitHub.†githubuniverse.com】
+L81: 
+L82:   * 【43†Pricing】
+L83: 
+L84: Search`/`
+L85: 
+L86: 【44†Sign in】
+L87: 
+L88: 【45†Sign up】
+L89: 
+L90: Appearance settings
+L91: 
+L92: You signed in with another tab or window. Reload to refresh your session. You signed out in another tab or window. Reload to refresh your session. You switched accounts on another tab or window. Reload to refresh your session. Dismiss alert
+L93:   1. 【46†NVIDIA】
+L94:   2. 【47†open-gpu-kernel-modules】
+L95: ## Repository navigation
+L96: 
+L97:   *   * 【47†Code】
+L98:   * 【48†Issues 501 (501)】
+L99:   * 【49†Pull requests 121 (121)】
+L100:   * 【50†Discussions】
+L101:   * 【51†Actions】
+L102:   * 【52†Security and quality】
+L103:   * 【53†Insights】
+L104: 
+L105: More items
+L106: 
+L107: # nv-acpi: NPCF SSDT returns zeroed power budget — Dynamic Boost stuck at VBIOS default #1345
+L108: 
+L109: New issue
+L110: 
+L111: Copy link
+L112: 
+L113: New issue
+L114: 
+L115: Copy link
+L116: 
+L117: Open
+L118: 
+L119: Open
+L120: 
+L121: 【54†nv-acpi: NPCF SSDT returns zeroed power budget — Dynamic Boost stuck at VBIOS default】#1345
+L122: 
+L123: Copy link
+L124: ## Description
+L125: 
+L126: 【55†Punch-Pain】
+L127: 
+L128: opened 【56†on Sep 8, 2026】
+L129: 
+L130: Issue body actions
+L131: ## Problem
+L132: 
+L133: On the Lenovo LOQ Essential 15IRX11 (83SC) with RTX 5050 (GB207M, 10DE:2D98), Dynamic Boost never activates. The GPU stays at the VBIOS default 35W instead of boosting to 65W (50W TGP + 15W PPAB).
+L134: The root cause is that the stock BIOS NPCF SSDT returns zeroed power budget fields in all NVPCF DSM subfunctions. The driver constructs the PMO successfully (func 0x00 bit 0 IS set), but all downstream budget data is zeroed — so Dynamic Boost offsets are computed as 0W and the GPU never leaves VBIOS defaults.
+L135: 
+L136: This was confirmed on Windows 11 with stock BIOS as well — same 45W flatline. The bug is in the ACPI tables, not the driver.
+L137: ## System Specifications
+L138: Component  | Detail
+L139: --- | ---
+L140: Machine  | Lenovo LOQ Essential 15IRX11, type 83SC
+L141: BIOS  | SECN22WW (Insyde H2O, 2026-05-21)
+L142: GPU  | NVIDIA GeForce RTX 5050 Laptop GPU, GB207M die
+L143: GPU PCI ID  | 10DE:2D98 (SubSystem 0x8FFE17AA)
+L144: GPU Architecture  | Blackwell
+L145: GPU Memory  | 8151 MiB GDDR7
+L146: VBIOS Version  | 98.07.27.00.43
+L147: VBIOS Power Limits  | TGP 50W / CTGP 35W / PPAB 15W / Max 65W
+L148: GPU Max Clocks  | Graphics 3090 MHz / Memory 12001 MHz
+L149: PCIe  | Gen5 x16 max, Gen1 x8 current
+L150: CPU  | Intel Core i5-13450HX (Raptor Lake-HX, 10C/16T)
+L151: CPU power limits  | PL1 configurable 25–60W, PL2 configurable 40–85W (Lenovo Vantage)
+L152: Kernel  | 7.2.3-1-cachyos (x86_64, CONFIG_ACPI_TABLE_UPGRADE=y)
+L153: NVIDIA driver  | 610.57.04 (open, nvidia-open)
+L154: GSP Firmware  | 610.57.04
+L155: nvidia-powerd  | v2.0 (build 1)
+L156: Inforom  | G005.0000.98.01
+L157: Bootloader  | Limine (UEFI)
+L158: ### ACPI Table Inventory
+L159: 
+L160: The firmware exposes 38 CB-01 tables via XSDT. Key tables:
+L161: XSDT #  | Type  | Size  | OEM Table ID  | Contents
+L162: --- | --- | --- | --- | ---
+L163: 1  | SSDT  | 86,813B  | CB-01  | Large peripheral SSDT
+L164: 2  | SSDT  | 262B  | CB-01  | Small auxiliary
+L165: 3  | SSDT  | 5,709B  | CB-01  | Peripheral config
+L166: 4  | SSDT  | 7,946B  | CB-01  | NPCF + GPS + PEGP — the buggy table
+L167: 12  | DSDT  | 660,250B  | CB-01  | Main DSDT (has `External(NPCF)` + `Notify(NPCF)`)
+L168: 5–22  | SSDT  | varies  | CB-01  | Remaining CB-01 tables
+L169: All 22 CB-01 SSDTs share the identity tuple `(SSDT, LENOVO, CB-01)` with OEM Revision 0x01. The NPCF-carrying table is SSDT #4 in XSDT order (0-indexed: 【57†#3】).
+L170: ### NPCF Table Structure (7,946 bytes)
+L171: 
+L172: The NPCF SSDT contains:
+L173: 
+L174:   1. PEGP OperationRegions — VBOR, NOPR (0x7387C018, 0x2027 bytes), HGOP
+L175:   2. PEG1/PEGP scope — RPCX config space, PEGP methods including GPS
+L176:   3. Scope(_SB) Device(NPCF) — NVDA0820, _DSM with UUID 36b49710-2483-11e7-9598-0800200c9a66
+L177:   4. PEGP _DOD/MXMX/MXDS/MXM — display output methods
+L178: 
+L179: The GPS method (lines 406–536) is inside PEGP scope. The NPCF device (lines 844–1186) is at `\_SB` scope.
+L180: 
+L181: ## Root Cause Analysis
+L182: ### NPCF _DSM Structure
+L183: 
+L184: The NPCF device (`\_SB.NPCF`) implements `\_DSM(UUID=36b49710-2483-11e7-9598-0800200c9a66, rev=0x200)` with these subfunctions:
+L185: 
+L186: Subfunc  | Name  | Purpose
+L187: --- | --- | ---
+L188: 0x00  | GET_SUPPORTED  | Returns bitmask of supported subfunctions
+L189: 0x01  | GET_STATIC_CONFIG_TABLES  | Static configuration (checksum-validated)
+L190: 0x02  | GET_DYNAMIC_PARAMS  | Dynamic power budget (TGPA/TPPA/MAGA offsets)
+L191: 0x08  | GET_DC_SYSTEM_POWER_LIMITS  | DC battery power limits (JPAC)
+L192: ### What the Driver Does With Each Subfunction
+L193: 
+L194: func 0x00 (`client_resource.c:2942-3002`):
+L195: 
+L196:   * Returns `Buffer(4)` — a bitmask of supported subfunctions
+L197:   * The driver tests only bit 0 (`FLD_TEST_DRF(..._FUNC_GET_SUPPORTED_IS_SUPPORTED, _NO, ...)`)
+L198:   * If bit 0 = 1 → PMO constructs, driver proceeds to func 0x02
+L199:   * The stock BIOS returns `Buffer(4){0xBF,0x06,0x00,0x00}` — bit 0 IS set
+L200:   * So the driver enters the dynamic boost path, but all data is zeroed
+L201: 
+L202: func 0x02 (`client_resource.c:3100-3173`):
+L203:   * Returns a 49-byte buffer with this memory layout:
+L204: 
+L205:     `Offset  Size  Field         Description
+L206:     ------  ----  ------------  -----------
+L207:     0x00    1     headerSize    Must be 0x05
+L208:     0x01    1     commonSize    Must be 0x10
+L209:     0x02    1     entrySize     Must be 0x1C
+L210:     0x03    1     version       Must match driver's requested version
+L211:     0x04    1     entryCount    Number of controller entries (1 on LOQ)
+L212:     --- common section (0x10 bytes) ---
+L213:     0x05    2     TGPA          CTGP AC offset in 125mW units
+L214:                                 Driver: pParams->ctgpOffsetmW = 125 * TGPA
+L215:     0x07    2     TGPD          CTGP DC offset
+L216:     --- entry section (0x1C bytes per entry) ---
+L217:     0x19    2     TPPA          Target PP AC offset
+L218:     0x1B    2     TPPD          Target PP DC offset
+L219:     0x1D    2     MAGA          Max AC GPU offset
+L220:     0x21    2     MIGA          Max idle GPU offset
+L221:     0x25    2     DROP          Delta response offset
+L222:     0x29    4     LTBC          Long-term budget cap
+L223:     0x2D    4     STBC          Short-term budget cap
+L224:     `
+L225: The driver validates at `client_resource.c:3121-3135`:
+L226: 
+L227:     if ((headerOut.headerSize != 0x05) ||
+L228:         (headerOut.commonSize != 0x10) ||
+L229:         (headerOut.entrySize  != 0x1C))
+L230:     {
+L231:         status = NV_ERR_INVALID_DATA;
+L232:     }
+L233: 
+L234: Stock BIOS returns all-zeroed fields — TGPA=0x0000, TPPA=0x0000, MAGA=0x0000. The driver computes:
+L235: 
+L236:   * `ctgpOffsetmW = 125 * 0 = 0W` — no CTGP boost
+L237:   * `targetTppOffsetmW = 125 * 0 = 0W` — no PP offset
+L238:   * `maxOutputOffsetmW = 125 * 0 = 0W` — no max output boost
+L239: Result: Dynamic Boost is "supported" (bit 0 set) but all offsets are 0W. The GPU stays at VBIOS default 35W.
+L240: 
+L241: func 0x01 — 14-byte static config with two's complement checksum:
+L242: 
+L243:   * Sum all bytes except the last
+L244:   * Negate: `(~sum) + 1` (one-byte two's complement)
+L245:   * Must equal the last byte
+L246:   * Stock BIOS: checksum 0xAB, data correct
+L247: 
+L248: func 0x08 — 22-byte DC system power limits (only used on battery, not relevant to AC dynamic boost)
+L249: ### GPS Pipeline Issues (Secondary)
+L250: 
+L251: The GPS (GPU Power Steering) method in the same SSDT has three additional problems:
+L252: 
+L253:   1. GPSS guard blocks GPS calls: PEGP's `_DSM` checks `If ((GPSS != Zero))` before dispatching to `GPS()`. GPSS is a field in an OperationRegion (NOPR at 0x7387C018) that may not be mapped when `_INI` runs. The nvidia driver probes GPS at boot before NPCF's `_INI` sets GPSS=1.
+L254:   2. Missing GETPPL (func 0x24): The GPS switch statement has no `Case(0x24)`, so it falls through to `Default → Return(0x80000002)`. The driver's `platform_request_handler_ctrl.c:629-641` expects a 12-byte buffer `{Version=0x00010000, PL1, PL2}`. Without it, `NV_ERR_INVALID_DATA` fires at line 2174.
+L255:   3. GPSP buffer too small: The SSDT allocates `Buffer(0x28)` (40 bytes), but the driver's `PFM_REQ_HNDLR_PSHAREDATA` struct is 44 bytes (0x2C). The `ppmd` field at offset 0x28 is outside the buffer. The PPMD sensor is never populated, causing `NV_ERR_INVALID_DATA` at line 2117.
+L256: ## Evidence
+L257: 
+L258: Stock BIOS func 0x02 return (49 bytes):
+L259: 
+L260:     `TGPA (offset 0x05): 0x0000 = 0W    ← should be 65W (0x0208)
+L261:     TGPD (offset 0x07): 0x0000 = 0W
+L262:     TPPA (offset 0x19): 0x0000 = 0W    ← should be 135W (0x0438)
+L263:     MAGA (offset 0x1D): 0x0000 = 0W    ← should be 120W (0x03C0)
+L264:     `
+L265: 
+L266: func 0x00 return: `Buffer(4){0xBF,0x06,0x00,0x00}` — bit 0 IS set, so PMO constructs. But all downstream func 0x02/0x01 fields are zeroed.
+L267: nvidia-smi after boot (stock):
+L268: 
+L269:     `Current Power Limit:  35.00W  (VBIOS default — never boosts)
+L270:     Default Power Limit:  35.00W
+L271:     Max Power Limit:      65.00W  (hardware maximum, never reached)
+L272:     Requested Power Limit: N/A    (nvidia-powerd never requests boost)
+L273:     `
+L274: 
+L275: nvidia-powerd: Runs, DBus connected, zero activity logs. Falls back to "SBIOS support not found for NVPCF GET_SUPPORTED" → default TPP.
+L276: dmesg:
+L277: 
+L278:     `NVRM: GPU0 PlatformRequestHandler failed to get target temp from SBIOS @ platform_request_handler_ctrl.c:2174
+L279:     NVRM: GPU0 PlatformRequestHandler failed to get platform power mode from SBIOS @ platform_request_handler_ctrl.c:2117
+L280:     `
+L281: 
+L282: GPS func 0x24 (GETPPL): Returns `0x80000002` (not implemented — Case(0x24) missing from switch)
+L283: 
+L284: GPS func 0x2A (PSHAREPARAMS): Returns 40-byte buffer but `RETN=0x00000000` — no sensors declared, PPMD never populated
+L285: ## Fix
+L286: 
+L287: ACPI SSDT override via `CONFIG_ACPI_TABLE_UPGRADE` initrd mechanism. Two changes:
+L288: ### 1. NPCF Device Embedded in DSDT
+L289: 
+L290: Embed `Device(NPCF)` at `Scope(\_SB)` in the DSDT. The nvidia-acpi driver hardcodes `pathname "\\_SB.NPCF._DSM"` (`nv-acpi.c:785-793`) — NPCF must be at `\_SB` scope.
+L291: Complete NPCF device with corrected budgets:
+L292: 
+L293:     Scope (\_SB)
+L294:     {
+L295:         Device (NPCF)
+L296:         {
+L297:             Name (_HID, "NVDA0820")
+L298:             Name (_UID, "NPCF")
+L299:             Name (_STA, 0x0F)
+L300: 
+L301:             Method (_INI, 0, NotSerialized)
+L302:             {
+L303:                 If (CondRefOf (\_SB.PC00.PEG1.PEGP.GPSS))
+L304:                     ^^PC00.PEG1.PEGP.GPSS = One
+L305:                 If (CondRefOf (\_SB.PC00.PEG1.PEGP.NPCS))
+L306:                     ^^PC00.PEG1.PEGP.NPCS = One
+L307:             }
+L308:             Method (_DSM, 4, Serialized)
+L309:             {
+L310:                 If ((Arg0 == ToUUID ("36b49710-2483-11e7-9598-0800200c9a66")))
+L311:                 {
+L312:                     Return (NPCF (Arg0, Arg1, Arg2, Arg3))
+L313:                 }
+L314:                 Return (Buffer (One) { 0x00 })
+L315:             }
+L316: 
+L317:             Method (NPCF, 4, NotSerialized)
+L318:             {
+L319:                 Switch (ToInteger (Arg2))
+L320:                 {
+L321:                     Case (Zero)
+L322:                     {
+L323:                         Return (Buffer (4)
+L324:                         {
+L325:                             0x07, 0x01, 0x00, 0x00   // bit0=PMO, bit8=DC support
+L326:                         })
+L327:                     }
+L328:                     Case (One)
+L329:                     {
+L330:                         // 14-byte static config — checksum 0xAB
+L331:                         Return (Buffer (0x0E)
+L332:                         {
+L333:                             0x20, 0x03, 0x01, 0x00, 0x25, 0x04, 0x05,
+L334:                             0x01, 0x01, 0x01, 0x00, 0x00, 0x00, 0xAB
+L335:                         })
+L336:                     }
+L337:                     Case (0x02)
+L338:                     {
+L339:                         // 49-byte dynamic params
+L340:                         Name (PBD2, Buffer (0x31)
+L341:                         {
+L342:                             0x25, 0x05, 0x10, 0x1C, 0x01  // header: ver=0x25, hdr=5, com=16, ent=28, count=1
+L343:                         })
+L344:                         CreateWordField (PBD2, 0x05, TGPA)  // CTGP AC offset
+L345:                         CreateWordField (PBD2, 0x07, TGPD)  // CTGP DC offset
+L346:                         CreateWordField (PBD2, 0x19, TPPA)  // Target PP AC
+L347:                         CreateWordField (PBD2, 0x1B, TPPD)  // Target PP DC
+L348:                         CreateWordField (PBD2, 0x1D, MAGA)  // Max AC GPU
+L349:                         CreateWordField (PBD2, 0x21, MIGA)  // Max Idle GPU
+L350:                         TGPA = 0x0208   // 65W (520 * 125mW)
+L351:                         TPPA = 0x0438   // 135W (1080 * 125mW)
+L352:                         MAGA = 0x03C0   // 120W (960 * 125mW)
+L353:                         Return (PBD2)
+L354:                     }
+L355:                     Case (0x08)
+L356:                     {
+L357:                         // 22-byte DC system power limits
+L358:                         Return (Buffer (0x16)
+L359:                         {
+L360:                             0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+L361:                             0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+L362:                             0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+L363:                             0x00
+L364:                         })
+L365:                     }
+L366:                 }
+L367:                 Return (Buffer (One) { 0x00 })
+L368:             }
+L369:         }
+L370:     }
+L371: Budget values explained:
+L372: 
+L373:   * `TGPA = 0x0208` → 520 × 125mW = 65,000mW = 65W (TGP + CTGP + PPAB)
+L374:   * `TPPA = 0x0438` → 1080 × 125mW = 135,000mW = 135W (total platform power budget)
+L375:   * `MAGA = 0x03C0` → 960 × 125mW = 120,000mW = 120W (max AC GPU allocation)
+L376: The driver extracts these at `client_resource.c:3160-3173`:
+L377: 
+L378:     pParams->ctgpOffsetmW = (NvS32)125 * (NvS16)DRF_VAL(..._CMD0_CTGP_AC_OFFSET, commonOut.param0);
+L379:     pParams->targetTppOffsetmW = (NvS32)125 * (NvS16)DRF_VAL(..._CMD0_SIGNED0, entriesOut.param1);
+L380:     pParams->maxOutputOffsetmW = (NvS32)125 * (NvS16)DRF_VAL(..._CMD0_SIGNED0, entriesOut.param2);
+L381: ### 2. GPS Pipeline Fix (SSDT#4)
+L382: 
+L383: The GPS method in the NPCF SSDT needs three patches:
+L384: 
+L385: a) Remove GPSS guard from _DSM dispatcher (line 232):
+L386: 
+L387:     // BEFORE:
+L388:     If ((\_SB.PC00.PEG1.PEGP.GPSS != Zero))
+L389:     { Return (\_SB.PC00.PEG1.PEGP.GPS (Arg0, Arg1, Arg2, Arg3)) }
+L390: 
+L391:     // AFTER: (guard removed)
+L392:     Return (\_SB.PC00.PEG1.PEGP.GPS (Arg0, Arg1, Arg2, Arg3))
+L393: b) Add Case(0x24) for GETPPL:
+L394: 
+L395:     Case (0x24)  // GPS_FUNC_GETPPL
+L396:     {
+L397:         Return (Buffer (0x0C)
+L398:         {
+L399:             0x00, 0x00, 0x01, 0x00,  // Version: Major=1 (0x00010000)
+L400:             0xC8, 0xAF, 0x00, 0x00,  // PL1: 45000 mW (45W)
+L401:             0xE8, 0xFD, 0x00, 0x00   // PL2: 65000 mW (65W)
+L402:         })
+L403:     }
+L404: The driver validates at `platform_request_handler_ctrl.c:629-641`:
+L405: 
+L406:     if (FLD_TEST_DRF(0000_CTRL_PFM_REQ_HNDLR, _PPL_ARG0_VERSION, _MAJOR, _V1,
+L407:                      acpiParamsEx.output[0]))  // output[0] bits 31:16 must == 1
+L408: c) Enlarge GPSP buffer from 0x28 to 0x2C and set PPMD status bit:
+L409: 
+L410:     // BEFORE: Buffer(0x28) with 9 DWordFields (missing CTGP, PPMD)
+L411:     // AFTER:  Buffer(0x2C) with 11 DWordFields
+L412: 
+L413:     Name (GPSP, Buffer (0x2C) {})  // was 0x28 (40 bytes)
+L414:     CreateDWordField (GPSP, 0x00, RETN)
+L415:     CreateDWordField (GPSP, 0x04, VRV1)
+L416:     CreateDWordField (GPSP, 0x08, TGPU)
+L417:     CreateDWordField (GPSP, 0x0C, PDTS)
+L418:     CreateDWordField (GPSP, 0x10, SFAN)
+L419:     CreateDWordField (GPSP, 0x14, SKNT)
+L420:     CreateDWordField (GPSP, 0x18, CPUE)
+L421:     CreateDWordField (GPSP, 0x1C, TMP1)
+L422:     CreateDWordField (GPSP, 0x20, TMP2)
+L423:     CreateDWordField (GPSP, 0x24, CTGP)  // NEW: maps to driver ctgp at offset 0x24
+L424:     CreateDWordField (GPSP, 0x28, PPMD)  // NEW: maps to driver ppmd at offset 0x28
+L425: 
+L426:     // In Case(Zero) — SUPPORTED_FIELDS query:
+L427:     RETN = 0x00010100  // bit 8 = TGPU, bit 16 = PPMD
+L428:     // was 0x00000000 — no sensors declared
+L429: The driver reads PPMD at `platform_request_handler_ctrl.c:1208-1219`:
+L430: 
+L431:     if (0 != DRF_VAL(..._PSHARE_PARAMS_STATUS, _PPMD, pPShareParams->status))
+L432:     {
+L433:         _pfmreqhndlrUpdatePpmdLimit(pPlatformRequestHandler, pGpu, NV_TRUE);
+L434:     }
+L435: ### 3. OEM Revision Bump (All 22 CB-01 SSDTs)
+L436: 
+L437: Every CB-01 SSDT must have OEM Revision ≥ 0x02. The kernel's `acpi_table_initrd_override()` silently skips if `firmware_rev >= initrd_rev`. Factory SSDTs have rev 0x01. Hex-patch byte offset 24-27 from `01 00 00 00` to `02 00 00 00` and recalculate the ACPI checksum.
+L438: ### After Fix
+L439: 
+L440:     `Current Power Limit:  65.00W  (Dynamic Boost active)
+L441:     Synthetic load:       65W sustained (cuda-matmul 30s)
+L442:     Genshin Impact avg:   53.1W (with CPU -75mV undervolt on shared heatsink)
+L443:     AE_ALREADY_EXISTS:    0 (was 242)
+L444:     Touchpad:             working (preserved)
+L445:     GPS GETPPL:           {V1, PL1=45W, PL2=65W}
+L446:     GPS PSHAREPARAMS:     44-byte buffer with PPMD=7 sensor
+L447:     `
+L448: ## Key Driver Paths
+L449:   * `nv-acpi.c:785-793` — hardcodes `pathname "\\_SB.NPCF._DSM"` for all NVPCF DSM calls
+L450:   * `nv-acpi.c:361-365` — namespace walk discovers NPCF, overwrites globals unconditionally (last-wins)
+L451:   * `client_resource.c:2942-3002` — `cliresCtrlCmdSystemNVPCFGetPowerModeInfo_IMPL` dispatches via `osCallACPI_DSM`
+L452:   * `client_resource.c:2992-2994` — GET_SUPPORTED checks only bit 0 of `supportedFuncs`
+L453:   * `client_resource.c:3100-3173` — func 0x02 validates header (0x05/0x10/0x1C), extracts TGPA/TPPA/MAGA
+L454:   * `client_resource.c:2898-2940` — func 0x01 `_validateConfigStaticTable_2x` two's complement checksum
+L455:   * `dynamic-power.c:1202-1223` — `os_get_dynamic_boost_support` probes via func 0x00
+L456:   * `platform_request_handler_ctrl.c:601-643` — GETPPL (func 0x24) validates Major version = 1
+L457:   * `platform_request_handler_ctrl.c:1060-1088` — `pfmreqhndlrCallACPI_EX` copies input→output, calls `osCallACPI_DSM`
+L458:   * `platform_request_handler_ctrl.c:2174` — TGPU sensor update fails when PSHAREPARAMS incomplete
+L459:   * `platform_request_handler_ctrl.c:2117` — PPMD sensor update fails when ppmd field missing
+L460:   * `os.c:2934-3048` — `osCallACPI_DSM` maps function IDs to GUIDs and revisions
+L461: ## Question for Maintainers
+L462: 
+--------------------------------------------------------------------------------
+Internal Error ()
+citeturn28view1 [wordlim: 200] Source: open({"ref_id":"https://lore-kernel.gnuweeb.org/platform-driver-x86/CAGJopWKOPVKpQKwh0J%2BNUig35gixh6eOJDxeXYyZSM83KGSk7w%40mail.gmail.com/T/","lineno":null}); 
+Failed to fetch https://lore-kernel.gnuweeb.org/platform-driver-x86/CAGJopWKOPVKpQKwh0J%2BNUig35gixh6eOJDxeXYyZSM83KGSk7w%40mail.gmail.com/T/: Cache miss--------------------------------------------------------------------------------
+Internal Error ()
+citeturn28view2 [wordlim: 200] Source: open({"ref_id":"https://github.com/NVIDIA/open-gpu-kernel-modules/tree/595.99.02/kernel-open","lineno":null}); 
+Failed to fetch https://github.com/NVIDIA/open-gpu-kernel-modules/tree/595.99.02/kernel-open: Cache miss

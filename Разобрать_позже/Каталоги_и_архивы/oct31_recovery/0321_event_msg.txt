@@ -1,0 +1,129 @@
+# Результат проверки PR #91 и файлов
+
+Ничего в системе не менял. Пакет Ubuntu 26.04 был извлечён во временный каталог `/tmp`, хэши и содержимое считаны, каталог удалён по завершении команды.
+
+## 1. Полный diff Canonical PR #91
+
+Получен patch PR [по прямому URL](https://github.com/canonical/nvidia-graphics-drivers/pull/91.patch), commit `5e15b20e3f401d2784c37b3acbdecba52284846d`. В нём **7 изменений packaging**, добавляющих 5 строк и удаляющих 4:
+
+- `debian/nvidia-driver-595.docs` и `debian/templates/nvidia-driver-flavour.docs.in`: D-Bus policy убирается из списка документации.
+- `debian/nvidia-kernel-common-595.docs` и соответствующий шаблон: unit убирается из списка документации.
+- `debian/nvidia-kernel-common-595.install` и шаблон install добавляют:
+  - `NVIDIA-Linux/nvidia-dbus.conf` → `usr/share/dbus-1/system.d`
+  - `NVIDIA-Linux/systemd/system/nvidia-powerd.service` → `lib/systemd/system`
+- `debian/rules` добавляет:
+  - `dh_installsystemd --name=nvidia-powerd --no-start --no-stop-on-upgrade --no-restart-after-upgrade`
+
+Diff **не добавляет и не редактирует содержимое** unit или policy. Он перенаправляет те же два файла NVIDIA из документации в runtime-пути и добавляет их обработку debhelper. В `dh_installsystemd` не указан `--no-enable`, но указан `--no-start`: при применении этого packaging install unit интегрируется с systemd, но его не запускают немедленно во время установки пакета.
+
+На просмотренной странице PR #91 был открыт и помечен как неразвёрнутый. Поэтому этот diff пока не следует считать опубликованным Noble-обновлением. [Страница PR Canonical #91](https://github.com/canonical/nvidia-graphics-drivers/pull/91)
+
+## 2. D-Bus policy для NVIDIA 595.99.02
+
+PR ссылается на `NVIDIA-Linux/nvidia-dbus.conf`. NVIDIA 595.99.02 указывает этот файл в документации как поставляемый с драйвером; руководство описывает его установку в `/etc/dbus-1/system.d/`. [Руководство NVIDIA 595.99.02](https://download.nvidia.com/XFree86/Linux-x86_64/595.99.02/README/dynamicboost.html)
+
+Для проверки я извлёк D-Bus policy из официального Ubuntu-пакета `nvidia-kernel-common-595` версии `595.99.02-0ubuntu0.26.04.1`, не устанавливая пакет. Его точный URL:
+
+[`nvidia-kernel-common-595_595.99.02-0ubuntu0.26.04.1_amd64.deb`](https://archive.ubuntu.com/ubuntu/pool/restricted/n/nvidia-graphics-drivers-595/nvidia-kernel-common-595_595.99.02-0ubuntu0.26.04.1_amd64.deb)
+
+Полученное содержимое:
+
+```xml
+<busconfig>
+  <type>system</type>
+  <policy user="root">
+    <allow own="nvidia.powerd.server"/>
+  </policy>
+  <policy context="default">
+    <allow send_destination="nvidia.powerd.server"/>
+  </policy>
+</busconfig>
+```
+
+SHA256 файла из этого пакета:
+
+`67d5c6989ac21625db5a62984a0ecf0d55d241065c29c90a58bbbe63ad8f6a81`
+
+**Граница проверки:** это хэш файла из Canonical-пакета с тем же upstream-драйвером 595.99.02, но с Ubuntu build suffix `0ubuntu0.26.04.1`. Сам PR не содержит байтов policy или её SHA256. Поскольку PR направляет в пакет тот же путь `NVIDIA-Linux/nvidia-dbus.conf`, содержимое пакета — сильное подтверждение ожидаемого файла; однако независимого SHA256 из NVIDIA для исходного `.run` payload я не получил. В документации NVIDIA описано расположение и порядок установки policy, но не её XML-содержимое.
+
+Policy в Ubuntu-пакете даёт root право владеть `nvidia.powerd.server`, а остальным процессам разрешает отправку сообщений только этому bus name. В ней нет широких `send_requested_reply`/`receive_requested_reply`. NVIDIA-форум после CVE-2022-31608 также обсуждал сужение таких разрешений, но приведённый там вариант не полностью совпадает с policy из Canonical-пакета. Поэтому не следует подменять проверенную policy случайным форумным вариантом. [Обсуждение D-Bus policy на NVIDIA Developer Forums](https://forums.developer.nvidia.com/t/nvidia-dbus-conf-lead-to-high-security-concerns/215303)
+
+Локального `nvidia-dbus.conf` в каталогах документации установленных пакетов не нашлось. Runtime policy в системе, согласно предыдущей проверке, также отсутствует.
+
+## 3. Сверка systemd unit
+
+SHA256 установленного Noble-файла `/usr/share/doc/nvidia-kernel-common-595/nvidia-powerd.service`:
+
+`d9f702287262d15b61bc4df0f97622331a0d4f19f222bd7ef78ae086c23dac95`
+
+Этот файл содержит `StartLimitIntervalSec=infinity`, `StartLimitBurst=5`, `ExecStart=/usr/bin/nvidia-powerd`, `Restart=on-abort`, `RestartSec=10` и `WantedBy=multi-user.target`.
+
+PR убирает **именно этот источник** из `.docs` и добавляет тот же `NVIDIA-Linux/systemd/system/nvidia-powerd.service` в `.install`. Значит, unit, который предлагает PR для Noble, побайтно соответствует уже установленному документированному unit: SHA256 выше.
+
+В unit из официального Ubuntu-пакета 26.04.1 есть дополнительная строка:
+
+```ini
+SuccessExitStatus=1
+```
+
+SHA256 этого файла:
+
+`535acc736f559b0a956ab49ac44e61cbf6240bb597b4c44d97e8c53383dd8167`
+
+Этой строки **нет** в локальном Noble unit и PR #91 её не добавляет. Она меняет классификацию завершения с кодом `1` в systemd; не следует переносить этот 26.04-вариант в Noble, если цель — в точности следовать PR.
+
+## 4. Совместимость и безопасность
+
+- **Высокая совместимость по версии NVIDIA:** локальный unit и извлечённая policy относятся к upstream 595.99.02; PR нацелена на ветку `595-noble`.
+- **Не устанавливать целый пакет из Ubuntu 26.04.** Его build suffix другой. Проверенный D-Bus-файл — только конфигурационные данные, а не бинарный компонент, но это всё равно сборка другого выпуска Ubuntu.
+- **Наиболее точно Noble-PR соответствует** локальному unit-документу плюс policy из NVIDIA payload 595.99.02. Canonical diff перемещает их, не меняя содержимое. У policy есть хэш извлечённого файла из Ubuntu 26.04.1, но нет опубликованного в PR хэша исходного payload.
+- Policy из Canonical-пакета узко ограничена именем сервиса и выглядит безопаснее исторических широких правил; однако такая проверка не заменяет проверку содержимого подлинного Noble-пакета после выхода SRU.
+- При ручной установке файлы не будут принадлежать установленному Noble-пакету. Будущие обновления могут доставить свои копии в `/usr/share` и `/lib`, оставив дублирующие ручные файлы в `/etc`.
+
+### Главный вывод
+
+**Да, восстановить Dynamic Boost с этими файлами технически обоснованно:** unit берётся из установленного пакета именно той версии, для которой PR его переносит; D-Bus policy получена из официального Ubuntu-пакета, собранного с тем же upstream-драйвером 595.99.02. Но самый чистый путь — дождаться Noble SRU по PR #91. Для ручного пути остаётся небольшая граница криптографической проверки policy: SHA256 получен из Canonical 26.04.1, а сам PR не публикует хэш исходного файла.
+
+Даже корректные unit и policy **не исправят** SBIOS-ошибки `NV_ERR_INVALID_DATA (0x25)`. Они восстановят отсутствующий программный компонент, но Dynamic Boost всё ещё зависит от того, как SBIOS/EC отвечает драйверу. NVIDIA описывает контроллер как управляемый firmware и ограниченный системным бюджетом, сообщаемым SBIOS. [Документация NVIDIA по Dynamic Boost](https://download.nvidia.com/XFree86/Linux-x86_64/595.99.02/README/dynamicboost.html)
+
+## 5. Инструкция установки — только для будущего согласованного применения
+
+Следующий пример ничего не делает сейчас. Он предполагает, что пользователь отдельно решит применять ручную настройку. D-Bus policy скачивается во временный каталог; версия пакета и SHA256 проверяются до установки. Unit копируется из уже установленного Noble-пакета.
+
+```bash
+tmp="$(mktemp -d /tmp/nvidia-dynamicboost.XXXXXX)"
+url="https://archive.ubuntu.com/ubuntu/pool/restricted/n/nvidia-graphics-drivers-595/nvidia-kernel-common-595_595.99.02-0ubuntu0.26.04.1_amd64.deb"
+
+curl -fL -o "$tmp/package.deb" "$url"
+test "$(dpkg-deb -f "$tmp/package.deb" Version)" = "595.99.02-0ubuntu0.26.04.1"
+dpkg-deb -x "$tmp/package.deb" "$tmp/root"
+
+echo "67d5c6989ac21625db5a62984a0ecf0d55d241065c29c90a58bbbe63ad8f6a81  $tmp/root/usr/share/dbus-1/system.d/nvidia-dbus.conf" | sha256sum -c -
+
+sudo install -D -o root -g root -m 0644 \
+  /usr/share/doc/nvidia-kernel-common-595/nvidia-powerd.service \
+  /etc/systemd/system/nvidia-powerd.service
+sudo install -D -o root -g root -m 0644 \
+  "$tmp/root/usr/share/dbus-1/system.d/nvidia-dbus.conf" \
+  /etc/dbus-1/system.d/nvidia-dbus.conf
+
+sudo systemctl daemon-reload
+sudo systemctl enable nvidia-powerd.service
+sudo reboot
+```
+
+Перезагрузка позволяет D-Bus загрузить policy и systemd запустить включённый unit. После неё проверять `systemctl status nvidia-powerd`, `journalctl -b -u nvidia-powerd` и `nvidia-smi -q -d POWER,PERFORMANCE`. Этот план не гарантирует исчезновения SBIOS-ошибок или перехода лимита выше 15 W.
+
+## 6. Инструкция отката
+
+Поскольку оба файла отсутствовали до ручной установки, откат удаляет только добавленные файлы и отключает службу:
+
+```bash
+sudo systemctl disable --now nvidia-powerd.service
+sudo rm -f /etc/systemd/system/nvidia-powerd.service
+sudo rm -f /etc/dbus-1/system.d/nvidia-dbus.conf
+sudo systemctl daemon-reload
+sudo reboot
+```
+
+Если к тому времени будет установлен официальный Noble-пакет с этими файлами, сначала потребуется сверить владельцев файлов через `dpkg-query -S`; не удалять пакетно управляемые файлы вручную.

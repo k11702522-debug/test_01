@@ -1,0 +1,183 @@
+=== powerd package owner ===
+nvidia-kernel-common-595: /usr/bin/nvidia-powerd
+=== installed NVIDIA package files related to services/dbus/powerd ===
+nvidia-compute-utils-595: /usr/lib/systemd/system
+nvidia-compute-utils-595: /usr/lib/systemd/system/nvidia-persistenced.service
+nvidia-kernel-common-595: /lib/systemd/system
+nvidia-kernel-common-595: /lib/systemd/system/nvidia-hibernate.service
+nvidia-kernel-common-595: /lib/systemd/system/nvidia-resume.service
+nvidia-kernel-common-595: /lib/systemd/system/nvidia-suspend-then-hibernate.service
+nvidia-kernel-common-595: /lib/systemd/system/nvidia-suspend.service
+nvidia-kernel-common-595: /lib/systemd/system/systemd-hibernate.service.d
+nvidia-kernel-common-595: /lib/systemd/system/systemd-hibernate.service.d/nvidia-suspend-nofreeze.conf
+nvidia-kernel-common-595: /lib/systemd/system/systemd-hybrid-sleep.service.d
+nvidia-kernel-common-595: /lib/systemd/system/systemd-hybrid-sleep.service.d/nvidia-suspend-nofreeze.conf
+nvidia-kernel-common-595: /lib/systemd/system/systemd-suspend-then-hibernate.service.d
+nvidia-kernel-common-595: /lib/systemd/system/systemd-suspend-then-hibernate.service.d/nvidia-suspend-nofreeze.conf
+nvidia-kernel-common-595: /lib/systemd/system/systemd-suspend.service.d
+nvidia-kernel-common-595: /lib/systemd/system/systemd-suspend.service.d/nvidia-suspend-nofreeze.conf
+nvidia-kernel-common-595: /lib/systemd/system-sleep
+nvidia-kernel-common-595: /lib/systemd/system-sleep/nvidia
+nvidia-kernel-common-595: /usr/bin/nvidia-powerd
+nvidia-kernel-common-595: /usr/share/doc/nvidia-kernel-common-595/nvidia-powerd.service
+=== installed NVIDIA systemd units ===
+=== NVIDIA unit/dbus files present ===
+/usr/lib/systemd/system-sleep/nvidia
+/usr/lib/systemd/system/systemd-hybrid-sleep.service.d/nvidia-suspend-nofreeze.conf
+/usr/lib/systemd/system/nvidia-hibernate.service
+/usr/lib/systemd/system/systemd-hibernate.service.d/nvidia-suspend-nofreeze.conf
+/usr/lib/systemd/system/systemd-suspend-then-hibernate.service.d/nvidia-suspend-nofreeze.conf
+/usr/lib/systemd/system/nvidia-persistenced.service
+/usr/lib/systemd/system/nvidia-suspend.service
+/usr/lib/systemd/system/nvidia-suspend-then-hibernate.service
+/usr/lib/systemd/system/systemd-suspend.service.d/nvidia-suspend-nofreeze.conf
+/usr/lib/systemd/system/nvidia-resume.service
+/lib/systemd/system-sleep/nvidia
+/lib/systemd/system/systemd-hybrid-sleep.service.d/nvidia-suspend-nofreeze.conf
+/lib/systemd/system/nvidia-hibernate.service
+/lib/systemd/system/systemd-hibernate.service.d/nvidia-suspend-nofreeze.conf
+/lib/systemd/system/systemd-suspend-then-hibernate.service.d/nvidia-suspend-nofreeze.conf
+/lib/systemd/system/nvidia-persistenced.service
+/lib/systemd/system/nvidia-suspend.service
+/lib/systemd/system/nvidia-suspend-then-hibernate.service
+/lib/systemd/system/systemd-suspend.service.d/nvidia-suspend-nofreeze.conf
+/lib/systemd/system/nvidia-resume.service
+=== NVIDIA DBus config contents (matching files only) ===
+=== CPUFreq per CPU ===
+--- /sys/devices/system/cpu/cpu0/cpufreq
+scaling_driver=intel_pstate
+scaling_governor=powersave
+scaling_available_governors=performance powersave
+scaling_min_freq=400000
+scaling_max_freq=4400000
+energy_performance_preference=balance_performance
+--- /sys/devices/system/cpu/cpu1/cpufreq
+scaling_driver=intel_pstate
+scaling_governor=powersave
+scaling_available_governors=performance powersave
+scaling_min_freq=400000
+scaling_max_freq=4400000
+energy_performance_preference=balance_performance
+--- /sys/devices/system/cpu/cpu10/cpufreq
+scaling_driver=intel_pstate
+scaling_governor=powersave
+scaling_available_governors=performance powersave
+scaling_min_freq=400000
+scaling_max_freq=3300000
+energy_performance_preference=balance_performance
+--- /sys/devices/system/cpu/cpu11/cpufreq
+scaling_driver=intel_pstate
+scaling_governor=powersave
+scaling_available_governors=performance powersave
+scaling_min_freq=400000
+scaling_max_freq=3300000
+energy_performance_preference=balance_performance
+--- /sys/devices/system/cpu/cpu2/cpufreq
+scaling_driver=intel_pstate
+scaling_governor=powersave
+scaling_available_governors=performance powersave
+scaling_min_freq=400000
+scaling_max_freq=4400000
+energy_performance_preference=balance_performance
+--- /sys/devices/system/cpu/cpu3/cpufreq
+scaling_driver=intel_pstate
+scaling_governor=powersave
+scaling_available_governors=performance powersave
+scaling_min_freq=400000
+scaling_max_freq=4400000
+energy_performance_preference=balance_performance
+--- /sys/devices/system/cpu/cpu4/cpufreq
+scaling_driver=intel_pstate
+scaling_governor=powersave
+scaling_available_governors=performance powersave
+scaling_min_freq=400000
+scaling_max_freq=4400000
+energy_performance_preference=balance_performance
+--- /sys/devices/system/cpu/cpu5/cpufreq
+scaling_driver=intel_pstate
+scaling_governor=powersave
+scaling_available_governors=performance powersave
+scaling_min_freq=400000
+scaling_max_freq=4400000
+energy_performance_preference=balance_performance
+--- /sys/devices/system/cpu/cpu6/cpufreq
+scaling_driver=intel_pstate
+scaling_governor=powersave
+scaling_available_governors=performance powersave
+scaling_min_freq=400000
+scaling_max_freq=4400000
+energy_performance_preference=balance_performance
+--- /sys/devices/system/cpu/cpu7/cpufreq
+scaling_driver=intel_pstate
+scaling_governor=powersave
+scaling_available_governors=performance powersave
+scaling_min_freq=400000
+scaling_max_freq=4400000
+energy_performance_preference=balance_performance
+--- /sys/devices/system/cpu/cpu8/cpufreq
+scaling_driver=intel_pstate
+scaling_governor=powersave
+scaling_available_governors=performance powersave
+scaling_min_freq=400000
+scaling_max_freq=3300000
+energy_performance_preference=balance_performance
+--- /sys/devices/system/cpu/cpu9/cpufreq
+scaling_driver=intel_pstate
+scaling_governor=powersave
+scaling_available_governors=performance powersave
+scaling_min_freq=400000
+scaling_max_freq=3300000
+energy_performance_preference=balance_performance
+=== BAT0 ===
+present=1
+status=Full
+capacity=100
+charge_now=400000
+charge_full=400000
+charge_full_design=4100000
+voltage_now=12080000
+current_now=0
+=== AC adapter ===
+online=1
+=== hwmon names and temperature inputs ===
+--- /sys/class/hwmon/hwmon0 name=AC0
+--- /sys/class/hwmon/hwmon1 name=acpitz
+temp1_input=48000
+temp2_input=48000
+--- /sys/class/hwmon/hwmon2 name=BAT0
+--- /sys/class/hwmon/hwmon3 name=r8169_0_300:00
+temp1_input=45000
+--- /sys/class/hwmon/hwmon4 name=nvme
+temp1_label=Composite
+temp1_input=27850
+--- /sys/class/hwmon/hwmon5 name=ucsi_source_psy_USBC000:001
+--- /sys/class/hwmon/hwmon6 name=coretemp
+temp10_label=Core 8
+temp14_label=Core 12
+temp1_label=Package id 0
+temp22_label=Core 20
+temp23_label=Core 21
+temp24_label=Core 22
+temp25_label=Core 23
+temp2_label=Core 0
+temp6_label=Core 4
+temp10_input=40000
+temp14_input=43000
+temp1_input=45000
+temp22_input=44000
+temp23_input=43000
+temp24_input=43000
+temp25_input=43000
+temp2_input=45000
+temp6_input=44000
+--- /sys/class/hwmon/hwmon7 name=iwlwifi_1
+temp1_input=46000
+--- /sys/class/hwmon/hwmon8 name=hidpp_battery_0
+=== nvidia-smi q ===
+NVIDIA-SMI has failed because it couldn't communicate with the NVIDIA driver. Make sure that the latest NVIDIA driver is installed and running.
+
+=== current-boot kernel messages ===
+Oct 28 12:46:02 konstantin-MaiBook-X-series kernel: r8169 0000:03:00.0 eth0: RTL8125B, b0:25:aa:52:1d:5e, XID 641, IRQ 134
+Oct 28 12:46:02 konstantin-MaiBook-X-series kernel: NVRM: loading NVIDIA UNIX Open Kernel Module for x86_64  595.99.02  Release Build  (dvs-builder@U22-I3-AF05-06-2)  Wed Aug 26 05:20:50 UTC 2026
+Oct 28 12:46:02 konstantin-MaiBook-X-series kernel: NVRM: GPU0 nvAssertOkFailedNoLog: Assertion failed: Invalid data passed [NV_ERR_INVALID_DATA] (0x00000025) returned from PlatformRequestHandler failed to get target temp from SBIOS @ platform_request_handler_ctrl.c:2174
+Oct 28 12:46:02 konstantin-MaiBook-X-series kernel: NVRM: GPU0 nvAssertOkFailedNoLog: Assertion failed: Invalid data passed [NV_ERR_INVALID_DATA] (0x00000025) returned from PlatformRequestHandler failed to get platform power mode from SBIOS @ platform_request_handler_ctrl.c:2117

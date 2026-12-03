@@ -1,0 +1,313 @@
+Ubuntu 26.10 release notes - Ubuntu release notes (https://documentation.ubuntu.com/release-notes/26.10/)
+citeturn3search0 [wordlim: 200] Published: 2 weeks ago; Crawled: 2 days ago; For details, refer to Ubuntu 26.10 is switching to dbus-broker. ... Ubuntu 26.10 ships with the Linux kernel 7.3. ...     * The 615 series replaces 595 and 610, including their `-server` variants. ...     * The 615 series ships only the open kernel modules, which support Turing and newer GPUs: `nvidia-driver-615` and `nvidia-driver-615-server` are now transitional packages for `nvidia-driver-615-open` and `nvidia-driver-615-server-open`. ... For a complete list of changes, see the changelog. ... On top of that, the Ubuntu packaging of `openssh-gssapi` also includes the `ccache` patch (see LP: #1889548. ... In a future Ubuntu release, the boot loader will drop support for some less-common `/boot` configurations, including encrypted `/boot`, RAID-5/6, Apple partition tables, and file systems such as Btrfs, HFS+, XFS, and ZFS. ... On systems using TPM-backed full-disk encryption (TPM/FDE), the `snapd` service manages the boot configuration.
+
+# Ubuntu 26.10 release notes¶
+
+These release notes cover new features and changes in Ubuntu 26.10 (Stonking Stingray).
+
+For the release schedule of Ubuntu 26.10, refer to the release schedule.
+
+## Support lifespan¶
+
+Ubuntu 26.10 was released on 15 October 2026. It will be supported for 9 months, until July 2027.
+
+For details, see Ubuntu release cycle.
+
+## Upgrades¶
+
+To upgrade from a previous Ubuntu release, refer to the Ubuntu Desktop or Ubuntu Server guide.
+
+## New features and improvements¶
+
+### Desktop features¶
+
+#### GNOME 51¶
+
+Highlights across the desktop include:
+
+  * Performance: many enhancements to bring a smoother, more responsive desktop.
+
+  * Displays remembers monitor brightness across reboots and HDR changes. Frame scheduling improvements make animations smoother under load, and monitor arrangement uses improved center-aligned snapping.
+
+  * Settings adds an automatic screen rotation and orientation lock on devices with an accelerometer, improves display arrangement, and can disable the touchpad automatically when a mouse is connected. 
+#### Upgrade support on the horizon for systems running under TPM-backed FDE¶
+
+While systems running under TPM-backed FDE will not be able to upgrade from Ubuntu 26.04 LTS to Ubuntu 26.10 on release, we anticipate enabling these upgrades during the Ubuntu 26.10 lifecycle.
+
+#### System-level opt-out for Ubuntu Insights¶
+
+Administrators can now opt out of anonymous Ubuntu Insights system report collection for the entire system. Enabling the configuration overrides individual opt-ins such that they are instead interpreted as opt-outs. Users with sufficient permissions can change this setting, either in the Settings application or by using Ubuntu Insights’ command-line interface.
+
+#### New window tiling interface¶
+
+Ubuntu Desktop now shows a new popup when dragging a window to offer tiling layout options. (ubuntu/Tiling-Assistant#451)
+
+#### D-Bus is now provided by `dbus-broker`¶
+
+D-Bus is a message bus that lets processes communicate on a Linux system. The default D-Bus implementation has changed from `dbus-daemon` to `dbus-broker`.
+
+Both the system bus and the per-user session bus are now provided by `dbus-broker`.
+
+Thanks to its asynchronous, event-driven architecture, `dbus-broker` offers better accounting, reliability and scalability than `dbus-daemon`.
+
+For details, refer to Ubuntu 26.10 is switching to dbus-broker.
+
+### Server features¶
+
+#### FreeRADIUS 3.2.10¶
+
+The FreeRADIUS software was updated to version 3.2.10. Highlights include:
+
+  * Initial implementation of Protocol-Failure as per IETF draft
+
+  * Suppress secrets by default in new installations (`supress_secrets=true`)
+
+  * Many other improvements and bug fixes.
+
+Please refer to the FreeRADIUS release notes for more details.
+
+#### FRRouting 10.7.1¶
+
+The FRRouting (`frr`) software was updated to version 10.7.1. Highlights include:
+
+  * BFD authentication with keychain support (10.7.0)
+
+  * BGP IPv6 VTEP support for EVPN (10.6.0)
+
+  * BGP graceful restart for EVPN (10.6.0)
+
+  * And many more improvements and bug fixes.
+
+Refer to the respective release notes for more information:
+
+  * FRRouting 10.7.0 release notes and FRRouting 10.7.1 release notes
+
+  * FRRouting 10.6.0 release notes and FRRouting 10.6.1 release notes
+
+
+  * GPIB (IEEE 488) instrument drivers are now built for amd64 (LP: #2152714).
+
+  * EROFS page cache sharing between files with identical content (experimental) is enabled (LP: #2158501).
+
+  * Prebuilt out-of-tree kernel modules:
+
+    * ZFS has been updated to 2.4.4.
+
+    * DOCA-OFED 3.5 kernel modules are available.
+
+    * Lustre 2.17.58 kernel modules are now prebuilt for the generic kernel on amd64.
+
+  * NVIDIA drivers:
+
+    * Prebuilt kernel modules are available for the 580 and 615 driver series, including the `-server` variants.
+
+    * The 615 series replaces 595 and 610, including their `-server` variants. On upgrade, transitional packages move systems that use them to 615, for both the DKMS packages and the prebuilt kernel modules.
+
+    * The 615 series ships only the open kernel modules, which support Turing and newer GPUs: `nvidia-driver-615` and `nvidia-driver-615-server` are now transitional packages for `nvidia-driver-615-open` and `nvidia-driver-615-server-open`. The 580 series still ships both the proprietary and the open kernel modules.
+
+--------------------------------------------------------------------------------
+Ubuntu – Package Search Results -- nvidia-kernel-common-595 (https://packages.ubuntu.com/uk/nvidia-kernel-common-595)
+citeturn3search1 [wordlim: 200] Crawled: 2 weeks ago; 595.71.05-0ubuntu0.25.10.1 [security]: amd64 arm64 ...   * resolute (26.04LTS) (libs): Shared files used with the kernel module [restricted] ... ### Package nvidia-kernel-common-595-server
+--------------------------------------------------------------------------------
+UbuntuUpdates - Package "nvidia-kernel-common-595" (stonking 26.10) (https://www.ubuntuupdates.org/package/core/stonking/restricted/base/nvidia-kernel-common-595)
+citeturn3search2 [wordlim: 200] Crawled: 2 weeks ago; Ubuntu Updates.org
+
+# Package "nvidia-kernel-common-595" ... Release:  | stonking (26.10) ... ## Changelog
+--------------------------------------------------------------------------------
+Ubuntu – Details of package nvidia-kernel-common-595 in resolute-updates (https://packages.ubuntu.com/resolute-updates/libs/nvidia-kernel-common-595)
+citeturn3search3 [wordlim: 200] Crawled: 2 weeks ago; # Package: nvidia-kernel-common-595 (595.99.02-0ubuntu0.26.04.1) [restricted] ...   * Ubuntu Changelog ... ## Download nvidia-kernel-common-595
+--------------------------------------------------------------------------------
+Ubuntu 26.10 release notes - Ubuntu release notes (https://documentation.ubuntu.com/release-notes/26.10/?trk=article-ssr-frontend-pulse_little-text-block)
+citeturn3search4 [wordlim: 200] Published: 2 weeks ago; Crawled: 2 weeks ago; The Subiquity Ubuntu installer has been updated to version 26.10. ...   * Support for the `no-hardware-root-of-trust` `snapd` error kind ...   * Retry policy scripts the kernel still reports as busy, so they are no longer skipped. ... The complete list of changes is available in the upstream changelog. ... On the packaging side, squid now builds against OpenSSL 4. ... Previous versions of that service attach the instance to Ubuntu Pro by executing the pro client with the Ubuntu Pro token passed as a command-line argument (`pro attach <token>`).
+--------------------------------------------------------------------------------
+Index of /ubuntu/pool/multiverse/n/nvidia-graphics-drivers-595/ (https://mirrors.edge.kernel.org/ubuntu/pool/multiverse/n/nvidia-graphics-drivers-595/)
+citeturn3search5 [wordlim: 200] Crawled: today;     libnvidia-common-595_595.99.02-0ubuntu0.22.04.1.. ...     libnvidia-compute-595_595.71.05-0ubuntu0.25.10...
+--------------------------------------------------------------------------------
+Ubuntu – File list of package nvidia-kernel-common-595/stonking/amd64 (https://packages.ubuntu.com/stonking/amd64/nvidia-kernel-common-595/filelist)
+citeturn3search6 [wordlim: 200] Crawled: last month; # File list of package nvidia-kernel-common-595 in stonking of architecture amd64 ...     /usr/share/dbus-1/system.d/nvidia-dbus.conf
+--------------------------------------------------------------------------------
+[Bug 2144603] [NEW] nvidia-utils-590: nvidia-powerd binary installed but systemd service file missing — mobile GPU TGP capped at 95W (https://www.mail-archive.com/ubuntu-bugs%40lists.ubuntu.com/msg6249153.html)
+citeturn3search7 [wordlim: 200] Published: 7 months ago; Crawled: today; # [Bug 2144603] [NEW] nvidia-utils-590: nvidia-powerd binary installed but systemd service file missing — mobile GPU TGP capped at 95W ...     Affects: Ubuntu 24.04 (Noble) / Linux Mint 22
+--------------------------------------------------------------------------------
+UbuntuUpdates - Ubuntu Changelog (https://www.ubuntuupdates.org/packages/latest_logs?dist=&noppa=&page=19)
+citeturn3search8 [wordlim: 200] Crawled: 2 weeks ago; Note: Only updates for "head" packages where the changelog is available are shown on this page (view all). ... Packages in group:   | libnvidia-cfg1-595 libnvidia-common-595 libnvidia-compute-595 libnvidia-decode-595 libnvidia-encode-595 libnvidia-extra-595 libnvidia-fbc1-595 libnvidia-gl-595 nvidia-compute-utils-595 nvidia-dkms-595 nvidia-dkms-595-open (... see all)
+`nvidia-graphics-drivers-595 (595.99.02-0ubuntu0.24.04.1) noble; urgency=medium   * New upstream version 595.99.02 (LP: #2166991)  -- Abdur Rahman Mon, 14 Sep 2026 22:16:55 -0400`
+--------------------------------------------------------------------------------
+UbuntuUpdates - Package "nvidia-kernel-common-595" (questing 25.10) (https://www.ubuntuupdates.org/package/core/questing/multiverse/proposed/nvidia-kernel-common-595)
+citeturn3search9 [wordlim: 200] Published: 5 months ago; Crawled: 4 months ago; # Package "nvidia-kernel-common-595" ... ## Changelog ... `  nvidia-graphics-drivers-595 (595.58.03-0ubuntu0.25.10.1) questing; urgency=medium   * New upstream release 595.58.03 UDA (LP: #2146730)  -- Abdur Rahman <email address hidden> Mon, 30 Mar 2026 16:24:47 -0400`
+--------------------------------------------------------------------------------
+Blackwell laptop: NPCF (NVDA0820) at \_SB.NPCF not bound — Dynamic Boost / NVPCF inactive on HP OMEN Slim 16t-an000 (board 8D40) · Issue #1162 · NVIDIA/open-gpu-kernel-modules · GitHub (https://github.com/NVIDIA/open-gpu-kernel-modules/issues/1162)
+citeturn3search10 [wordlim: 200] Published: 5 months ago; Crawled: 2 weeks ago; (Side note: Ubuntu's `nvidia-kernel-common-595` ships the `nvidia-powerd` binary but omits its D-Bus policy and systemd unit, so it never runs out of the box; I added the standard `/usr/share/dbus-1/system.d/nvidia-dbus.conf` to get it this far — it changed nothing, PMO stays `N/A`.)
+--------------------------------------------------------------------------------
+date:20260430 (https://mail-archive.com/search?f=1&l=ubuntu-bugs%40lists.ubuntu.com&o=newest&q=date%3A20260430)
+citeturn3search11 [wordlim: 200] Published: 6 months ago; Crawled: today; >     ** Affects: nvidia-graphics-drivers-595-server (Ubuntu Noble)
+--------------------------------------------------------------------------------
+Fedora + NVIDIA keeps breaking (https://www.reddit.com/r/Fedora/comments/1sfwyq5/fedora_nvidia_keeps_breaking/)
+citeturn3reddit12 [wordlim: 200] Published: 6 months ago; On reboot it often hangs with an `nvidia-powerd.service` timeout. ... I did try the Fedora 44 Beta with the Nvidia 595 drivers and my Crimson Desert would not launch all the way. ...   Nobel tech misspelled : https://github.com/wz790/Fedora-Noble-Setup ... I'm close to going back to ubuntu since that just seemed to work but argh the snaps bother me.
+--------------------------------------------------------------------------------
+• Any packaging changes (e.g. a dependency change) need to be stated (https://documentation.ubuntu.com/_/downloads/sru/en/latest/pdf/)
+citeturn3search13 [wordlim: 200] Published: 1.1 years ago; NVidia Packaging QA ...   ubuntu-drivers install ... See the changelog entry below for a full list of changes and bugs.
+--------------------------------------------------------------------------------
+issue trying to update through discover (https://www.reddit.com/r/Kubuntu/comments/1t1vm8r/issue_trying_to_update_through_discover/)
+citeturn3reddit14 [wordlim: 200] Published: 6 months ago;     The following packages have unmet dependencies: linux-modules-nvidia-580-open-6.17.0-20-generic: Depends: nvidia-kernel-common-580 (&lt;= 580.126.09-1) but 580.142-0ubuntu0.25.10.1 is to be installed ... i go a whole initram issue on my kubuntu 26.05 after updating pakages from the discover ... 4. a tab with "additional drivers" will open, switch to NVIDIA driver (open kernel) metapackage of nvidia-driver-595-open (proprietary, tested) (maybe you have to download it first)
+--------------------------------------------------------------------------------
+GPU not loaded?? My laptop does not recognize the driver (https://www.reddit.com/r/Ubuntu/comments/1x40fsf/gpu_not_loaded_my_laptop_does_not_recognize_the/)
+citeturn3reddit15 [wordlim: 200] Published: 2 weeks ago; All three of them keep me from downloading the recommended 595 Open driver because one of those kernels is a dependency. ... I downloaded the recommended Nvidia driver months ago, and did everything the websites said. ... Zero clue on what to do with the kernel.
+--------------------------------------------------------------------------------
+I can't upgrade or install any Nvidia drivers on 25.10. (https://www.reddit.com/r/Kubuntu/comments/1sy83he/i_cant_upgrade_or_install_any_nvidia_drivers_on/)
+citeturn3reddit16 [wordlim: 200] Published: 6 months ago; I already tried installing/updating via the terminal, but the drivers would fail to install properly, leaving me without dGPU output. ...       libnvidia-fbc1-590: Depends: nvidia-kernel-common-590-590.48.01 ... - *If* you decide to perform a fresh install, feel free to pick the 26.04 release which comes with a more recent kernel and the 595.58.03 which was the latest one as of yesterday. ... ubuntu-drivers devices  (lists available 3rd party drivers) ...     Now, since you are running 25.10, ~~be aware that `nvidia-driver-595-open` isn't in the default repos (as per URL).
+--------------------------------------------------------------------------------
+Nvidia open drivers ver. 590 and 595 cannot be installed (https://www.reddit.com/r/pop_os/comments/1t65jo2/nvidia_open_drivers_ver_590_and_595_cannot_be/)
+citeturn3reddit17 [wordlim: 200] Published: 5 months ago;                               Hängt ab von: nvidia-kernel-common-595 (<= 595.58.03-1) soll aber nicht installiert werden ...                               Hängt ab von: nvidia-kernel-source-595-open (= 595.58.03-0ubuntu0.24.04.1) soll aber nicht installiert werden ...     We will be overriding Ubuntu's packaging soon to prevent confusion.
+--------------------------------------------------------------------------------
+FIX: latest 25.10 update breaks NVidia graphics (https://www.reddit.com/r/Ubuntu/comments/1t73lia/fix_latest_2510_update_breaks_nvidia_graphics/)
+citeturn3reddit18 [wordlim: 200] Published: 5 months ago;    https://askubuntu.com/questions/841876/how-to-disable-nouveau-kernel-driver ... 1) Go to "Software and Updates", "other drivers" and select "open Nvidia driver 595 (proprietary) " from selection ... You should upgrade to ubuntu 26.04 its very stable for Nvidia ...   Might be worth taking a look at, 25.10 is a bit flaky
+--------------------------------------------------------------------------------
+Pop_OS 22.04 recent update to nvidia-595-104-02 missing packages, fix included (https://www.reddit.com/r/pop_os/comments/1x8erts/pop_os_2204_recent_update_to_nvidia59510402/)
+citeturn3reddit19 [wordlim: 200] Published: last week;     NVRM version: NVIDIA UNIX Open Kernel Module for x86_64  595.104.02  Release Build  (dvs-builder@U22-    I3-H06-02-6)  Thu Sep 17 17:31:15 UTC 2026
+    GCC version:  gcc version 11.4.0 (Ubuntu 11.4.0-1ubuntu1~22.04.3) ...     | GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ...                    libnvidia-common-590 \
+--------------------------------------------------------------------------------
+Gtx 750 and system update. (https://www.reddit.com/r/voidlinux/comments/1w5n0m6/gtx_750_and_system_update/)
+citeturn3reddit20 [wordlim: 200] Published: last month;       [-] mesa-nouveau-dri-26.1.8_1              Mesa DRI drivers for NVIDIA GPUs (transitional dummy package) ...       [-] nvidia-libs-32bit-595.91.07_1          NVIDIA drivers for linux - common libraries (32bit) ...       [-] nvidia-dkms-595.91.07_1                NVIDIA drivers for linux - DKMS kernel module ...       | GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ...     echo "ignorepkg=nvidia" | sudo tee /etc/xbps.d/10-nvidia-lock.conf
+--------------------------------------------------------------------------------
+Virtual GPU Software R535  for Ubuntu (https://docs.nvidia.com/vgpu/16.0/pdf/grid-vgpu-release-notes-ubuntu.pdf)
+citeturn3search21 [wordlim: 200] Published: 11 months ago; On Red Hat Enterprise Linux 6.8 and 6.9, and CentOS 6.8 and 6.9, a segmentation fault in DBus code causes the nvidia-gridd service to exit.
+
+Virtual GPU Software R535 for Ubuntu
+--------------------------------------------------------------------------------
+Ubuntu version history (https://en.wikipedia.org/wiki/Ubuntu_version_history)
+citeturn3search22 [wordlim: 200] Crawled: last week; The release uses Wayland by default on Nvidia GPUs and ships GNOME 47. ... Additionally, it includes JPEG XL support by default and replaces the archived Mozilla Location Service with beaconDB. ... Ubuntu 26.04 Resolute Raccoon was released on 23 April 2026 and users were officially allowed to upgrade from 25.10 on 14 May. ... The Files application now provides a count when dragging and dropping multiple files and groups file notifications, while the Calendar app uses less data during synchronization. ... Ubuntu 26.10 is based on the Linux 7.3 kernel and introduces major architectural changes, such as replacing the default dbus-daemon inter-process communication bus with the more modern dbus-broker.
+--------------------------------------------------------------------------------
+Virtual GPU Software R525  for Ubuntu (https://docs.nvidia.com/vgpu/15.0/pdf/grid-vgpu-release-notes-ubuntu.pdf)
+citeturn3search23 [wordlim: 200] Published: 2.6 years ago; On Red Hat Enterprise Linux 6.8 and 6.9, and CentOS 6.8 and 6.9, a segmentation fault in DBus code causes the `nvidia-gridd` service to exit. ... Virtual GPU Software R525 for Ubuntu
+--------------------------------------------------------------------------------
+Latest Ubuntu updates unninstalled NVIDIA drivers (https://www.reddit.com/r/Ubuntu/comments/1wox1ci/latest_ubuntu_updates_unninstalled_nvidia_drivers/)
+citeturn3reddit24 [wordlim: 200] Published: last month; for me helps        sudo apt-get purge nvidia\*        and then    sudo ubuntu-drivers install ... see my post https://www.reddit.com/r/Ubuntu/comments/1wpl47b/nvidia\_kernel\_module\_missing\_for\_70034/ the 34 kernel is missing the kernel module for nvidia. you can switch back to 31 kernel. very annoying
+--------------------------------------------------------------------------------
+Just wondering when nvidia-driver-595 going to be packaged (https://www.reddit.com/r/Ubuntu/comments/1sb77qj/just_wondering_when_nvidiadriver595_going_to_be/)
+citeturn3reddit25 [wordlim: 200] Published: 7 months ago; Anyone knows what's the usual delay between release and packaging for Ubuntu for these drivers? ... I'd be surprised if it won't be in the upcoming LTS release. ... When it gets available in 25.10 I don't know, 590 is available there. ... Note that this package will conflict with the nvidia-driver-595-open package once it is available in ubuntu repos or if you upgrade to 26.04, so you should purge this package and all its dependencies before installing the one from ubuntu repos. ... `sudo add-apt-repository ppa:canonical-kernel-team/nvidia-graphics`
+--------------------------------------------------------------------------------
+nvidia kernel module missing for 7.0.0-34 (https://www.reddit.com/r/Ubuntu/comments/1wpl47b/nvidia_kernel_module_missing_for_70034/)
+citeturn3reddit26 [wordlim: 200] Published: last month;     linux-modules-nvidia-595-open-7.0.0-30-generic - Linux kernel nvidia modules for version 7.0.0-30 ... classic nvidia on ubuntu moment. always some kernel module drama after update
+--------------------------------------------------------------------------------
+Updated my system and drivers and now it doesnt function, Help! [Ubuntu, NVIDIA 3080) (https://www.reddit.com/r/Ubuntu/comments/1t1djhx/updated_my_system_and_drivers_and_now_it_doesnt/)
+citeturn3reddit27 [wordlim: 200] Published: 6 months ago; After realizing its been a minute since updating my system, I decided to use the command `sudo apt upgrade` to update everything and then I also updated my drivers (NVIDIA 3080) to `Using NVIDIA driver (open kernal) metapackage from nvidia-driver-595-open (proprietary, tested)` ... After doing that, I thought that I updated my system incorrectly, so I looked it up and saw someone said to try to use the command `sudo apt-get update && sudo apt-get dist-upgrade` to update your system, which I did by going into "Advanced options for Ubuntu" and picking an older version.
+--------------------------------------------------------------------------------
+Related topics (https://canonical-kernel-docs.readthedocs-hosted.com/_/downloads/en/latest/pdf/)
+citeturn3search28 [wordlim: 200] Published: 6 months ago; About Ubuntu Linux kernel sources
+--------------------------------------------------------------------------------
+Kubuntu (https://en.wikipedia.org/wiki/Kubuntu)
+citeturn3search29 [wordlim: 200] Crawled: last week; *  "Ubuntu 22.10 (Kinetic Kudu) End of Life reached on July 20, 2023". kubuntu.org/news. ... *  "Kubuntu 26.10 Release Notes".
+--------------------------------------------------------------------------------
+Ubuntu (Betriebssystem) (https://de.wikipedia.org/wiki/Ubuntu_%28Betriebssystem%29)
+citeturn3search30 [wordlim: 200] Crawled: 3 days ago; Ubuntu (Betriebssystem) ...   25.10  | ↑  | Questing Quokka  | 09. ...   26.10  |   | Stonking Stingray  | 15.
+--------------------------------------------------------------------------------
+Ubuntu Unity (https://en.wikipedia.org/wiki/Ubuntu_Unity)
+citeturn3search31 [wordlim: 200] Crawled: 2 weeks ago; Ubuntu Unity 26.04 Desktop running Unity 7.7.1 ... Latest release | 26.10 (Stonking Stingray) / 15 October 2026; 1 day ago ... Kernel type | Monolithic (Linux)
+--------------------------------------------------------------------------------
+Linux kernel version history (https://en.wikipedia.org/wiki/Linux_kernel_version_history)
+citeturn3search32 [wordlim: 200] Crawled: 3 days ago;   | 26th LTS release ...  Unsupported: 6.15  | 25 May 2025  | 6.15.11  | 20 August 2025  | ...  Unsupported: 6.14  | 24 March 2025  | 6.14.11  | 10 June 2025  | ... *  "[GIT PULL] Please pull powerpc/linux.git powerpc-7.3-4 tag". lore.kernel.org. ... *  "[GIT PULL] i2c fixes for v7.3-rc4". lore.kernel.org. ... *  "USB4STREAM Merged For Linux 7.2 To Quickly Send Data Between USB4 Connected Systems". www.phoronix.com.
+--------------------------------------------------------------------------------
+Versioni di Ubuntu (https://it.wikipedia.org/wiki/Versioni_di_Ubuntu)
+citeturn3search33 [wordlim: 200] Crawled: 5 days ago; *  (EN) Ubuntu 26.10 release notes, su documentation.ubuntu.com. ... *  (EN) Ubuntu to Mainline kernel version mapping (supported versions), su kernel.ubuntu.com.
+--------------------------------------------------------------------------------
+Ubuntu – Details of package nvidia-kernel-common-595 in noble-updates (https://packages.ubuntu.com/noble-updates/amd64/nvidia-kernel-common-595)
+citeturn3view0 [wordlim: 200] Crawled: last month; Content type: text/html; Source: open({"ref_id":"turn2search11","lineno":null}); Total lines: 87
+L0: 【0†packages】 Skip to content
+L1: 
+L2: [Input] [Select] [Input] 【0†all options】
+L3: 
+L4: » 【1†Ubuntu†www.ubuntu.com】 » 【0†Packages】 » 【2†noble-updates】 » 【3†libs】 » nvidia-kernel-common-595
+L5: 
+L6: [  【4†jammy】  ] [  【5†jammy-updates】  ] [  【6†noble】  ] [  noble-updates  ] [  【7†questing】  ] [  【8†questing-updates】  ] [  【9†resolute】  ] [  【10†resolute-updates】  ] [  【11†stonking】  ]
+L7: 
+L8: [ Source: 【12†nvidia-graphics-drivers-595】  ]
+L9: 
+L10: # Package: nvidia-kernel-common-595 (595.91.07-0ubuntu0.24.04.1) [multiverse]
+L11: ## Links for nvidia-kernel-common-595
+L35: ### External Resources:
+L36: 
+L37:   * 【25†Homepage†www.nvidia.com】 [www.nvidia.com]
+L38: 
+L39: ### Similar packages:
+L40: 
+L41:   * 【26†nvidia-kernel-common-390】
+L42:   * 【27†nvidia-kernel-common-470】
+L43:   * 【28†nvidia-kernel-common-510】
+L44:   * 【29†nvidia-kernel-common-575】
+L45:   * 【30†nvidia-kernel-common-610】
+L46:   * 【31†nvidia-kernel-common-550】
+L47:   * 【32†nvidia-kernel-common-570】
+L48:   * 【33†nvidia-kernel-common-580】
+L49:   * 【34†nvidia-kernel-common-590】
+L50:   * 【35†nvidia-kernel-common-545】
+L51:   * 【36†nvidia-kernel-common-535】
+L52: ## Shared files used with the kernel module
+L53: 
+L54: ## Other Packages Related to nvidia-kernel-common-595
+L55: 
+L56:   * depends
+L57:  |
+L58: 
+L59:   * recommends
+L60:  |
+L61: 
+L62:   * suggests
+L63:  |
+L64: 
+L65:   * enhances
+L66: 
+L67:   * dep: 【37†libc6】 (>= 2.38)
+L68:     GNU C Library: Shared libraries
+L69:   * dep: 【38†libpciaccess0】 (>= 0.10.7)
+L70:     Generic PCI access library for X
+L71:   * dep: 【39†nvidia-firmware-595-595.91.07】
+L72:     Firmware files used by the kernel module
+L73: ## Download nvidia-kernel-common-595
+L74: 
+L75: Download for all available architectures
+L76: Architecture  | Package Size  | Installed Size  | Files
+L77: --- | --- | --- | ---
+L78: 【40†amd64】  | 804.6 kB  | 2,887.0 kB  | [【41†list of files】]
+L79: 
+L80: This page is also available in the following languages:
+L81: 【42†Български (Bəlgarski)】 【43†Deutsch】 【44†suomi】 【45†français】 【46†magyar】 【47†日本語 (Nihongo)】 【48†Nederlands】 【49†polski】 【50†Русский (Russkij)】 【51†slovensky】 【52†svenska】 【53†Türkçe】 【54†українська (ukrajins'ka)】 【55†中文 (Zhongwen,简)】 【56†中文 (Zhongwen,繁)】
+L82: 
+L83: * * *
+L84: 
+L85: Content Copyright © 2026 【57†Canonical Ltd.†www.canonical.com】; See 【58†license terms†www.ubuntu.com】. Ubuntu is a 【59†trademark†www.ubuntu.com】 of Canonical Ltd. 【60†Learn more about this site】.
+--------------------------------------------------------------------------------
+Ubuntu – File list of package nvidia-kernel-common-595/stonking/amd64 (https://packages.ubuntu.com/stonking/amd64/nvidia-kernel-common-595/filelist)
+citeturn3view1 [wordlim: 200] Crawled: last month; Content type: text/html; Source: open({"ref_id":"turn2search0","lineno":null}); Total lines: 35
+L0: 【0†packages】 Skip to content
+L1: 
+L2: » 【1†Ubuntu†www.ubuntu.com】 » 【0†Packages】 » 【2†stonking】 » 【3†nvidia-kernel-common-595】 » 【4†amd64】 » File list
+L3: # File list of package nvidia-kernel-common-595 in stonking of architecture amd64
+L4: 
+L5:     /etc/modprobe.d/nvidia-graphics-drivers-kms.conf
+L6:     /lib/modprobe.d/nvidia-graphics-drivers.conf
+L7:     /lib/systemd/system-sleep/nvidia
+L8:     /lib/systemd/system/nvidia-hibernate.service
+L9:     /lib/systemd/system/nvidia-powerd.service
+L10:     /lib/systemd/system/nvidia-resume.service
+L11:     /lib/systemd/system/nvidia-suspend-then-hibernate.service
+L12:     /lib/systemd/system/nvidia-suspend.service
+L13:     /lib/systemd/system/systemd-hibernate.service.d/nvidia-suspend-nofreeze.conf
+L14:     /lib/systemd/system/systemd-hybrid-sleep.service.d/nvidia-suspend-nofreeze.conf
+L15:     /lib/systemd/system/systemd-suspend-then-hibernate.service.d/nvidia-suspend-nofreeze.conf
+L16:     /lib/systemd/system/systemd-suspend.service.d/nvidia-suspend-nofreeze.conf
+L17:     /lib/udev/rules.d/71-nvidia.rules
+L18:     /sbin/ub-device-create
+L19:     /usr/bin/nvidia-powerd
+L20:     /usr/bin/nvidia-sleep.sh
+L21:     /usr/share/dbus-1/system.d/nvidia-dbus.conf
+L22:     /usr/share/doc/nvidia-kernel-common-595/LICENSE
+L23:     /usr/share/doc/nvidia-kernel-common-595/changelog.Debian.gz
+L24:     /usr/share/doc/nvidia-kernel-common-595/copyright
+L25:     /usr/share/doc/nvidia-kernel-common-595/supported-gpus.json
+L26:     /usr/share/initramfs-tools/hooks/framebuffer-nvidia
+L27: This page is also available in the following languages:
+L28: 
+L29: 【5†Български (Bəlgarski)】 【6†Deutsch】 【7†suomi】 【8†français】 【9†magyar】 【10†日本語 (Nihongo)】 【11†Nederlands】 【12†polski】 【13†Русский (Russkij)】 【14†slovensky】 【15†svenska】 【16†Türkçe】 【17†українська (ukrajins'ka)】 【18†中文 (Zhongwen,简)】 【19†中文 (Zhongwen,繁)】
+L30: 
+L31: * * *

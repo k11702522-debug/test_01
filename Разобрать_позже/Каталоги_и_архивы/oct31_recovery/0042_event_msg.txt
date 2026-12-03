@@ -1,0 +1,27 @@
+[external_agent_tool_result]
+=== POWERSUPPLY ===
+AC0
+BAT0
+hidpp_battery_0
+ucsi-source-psy-USBC000:001
+ENTRY: AC0 | type=Mains | status= | charge_now= | charge_full=
+ENTRY: BAT0 | type=Battery | status=Full | charge_now=400000 | charge_full=400000
+ENTRY: hidpp_battery_0 | type=Battery | status=Discharging | charge_now= | charge_full=
+ENTRY: ucsi-source-psy-USBC000:001 | type=USB | status=Not charging | charge_now= | charge_full=
+=== ACPI PLATFORM PROFILE ===
+cat: /sys/firmware/acpi/platform_profile: Нет такого файла или каталога
+cat: /sys/firmware/acpi/platform_profile_choices: Нет такого файла или каталога
+=== POWERPROFILESCTL ===
+balanced
+  performance:
+    CpuDriver:	intel_pstate
+    Degraded:   no
+
+* balanced:
+    CpuDriver:	intel_pstate
+    PlatformDriver:	placeholder
+
+  power-saver:
+    CpuDriver:	intel_pstate
+    PlatformDriver:	placeholder
+[/external_agent_tool_result]

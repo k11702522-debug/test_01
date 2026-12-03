@@ -1,0 +1,8 @@
+--- request process ---
+   8145       01:28 /usr/local/lib/ollama/llama-server --model /usr/share/ollama/.ollama/models/blobs/sha256-5ee4f07cdb9beadbbb293e85803c569b01bd37ed059d2715faa7bb405f31caa6 --port 42041 --host 127.0.0.1 --no-webui --offline -c 4096 -np 1 --log-verbosity 4 --no-log-prefix --no-log-timestamps --no-jinja --chat-template chatml --flash-attn auto -b 512 -ub 512 --context-shift --keep 4
+--- ollama ps ---
+NAME          ID              SIZE      PROCESSOR    CONTEXT    RUNNER      UNTIL              
+qwen2.5:3b    357c53fb659c    2.2 GB    100% GPU     4096       llamacpp    4 minutes from now    
+--- GPU ---
+pstate, utilization.gpu [%], enforced.power.limit [W], power.draw [W], clocks.current.graphics [MHz], temperature.gpu, clocks_event_reasons.hw_thermal_slowdown, clocks_event_reasons.hw_power_brake_slowdown
+P8, 96 %, 15.00 W, 8.26 W, 210 MHz, 48, Not Active, Not Active

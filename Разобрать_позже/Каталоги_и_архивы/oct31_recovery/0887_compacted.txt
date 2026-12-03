@@ -1,0 +1,100 @@
+# ЗАДАНИЕ: Исследование SBIOS / ACPI / NVPCF — RTX 3050 MAIBENBEN X525
+
+Продолжай расследование проблемы ограничения мощности NVIDIA RTX 3050 Laptop GPU.
+
+## Текущий подтверждённый статус
+
+Ноутбук MAIBENBEN X525:
+
+- Intel Core i5-12450H.
+- NVIDIA RTX 3050 Laptop GPU, GA107M, 4 GB.
+- Linux Mint 22.3.
+- Kernel 7.0.0-42-generic.
+- NVIDIA 595.99.02.
+- BIOS N.1.08MBB00 от 05.09.2022.
+
+Dynamic Boost:
+
+- nvidia-powerd.service установлен, enabled и active.
+- DBus Connection is established.
+- Имя nvidia.powerd.server зарегистрировано.
+- D-Bus policy установлена.
+
+В журнале:\
+`ERROR! Client (presumably SBIOS) has requested to disable Dynamic Boost DC controller`
+
+При загрузке NVIDIA:\
+`NV_ERR_INVALID_DATA (0x00000025)`
+
+Ошибки:
+
+- failed to get target temp from SBIOS;
+- failed to get platform power mode from SBIOS.
+
+## Результат контрольного теста после установки Dynamic Boost
+
+Qwen 2.5 3B была размещена на GPU.
+
+Во время генерации:
+
+- GPU Utilization: 97%.
+- Graphics Clock: 210 MHz.
+- Memory Clock: 405 MHz.
+- P-State: P8.
+- Power Draw: 8.31 W.
+- Current Power Limit: 15 W.
+- Requested Power Limit: N/A.
+- Default Power Limit: 60 W.
+- SW Power Cap: Active.
+- SW Thermal Slowdown: Active.
+- HW Thermal Slowdown: Not Active.
+- HW Power Brake: Not Active.
+- GPU temperature: 48 °C.
+- GPU Max Operating Temp: 105 °C.
+- Memory Current Temp: N/A.
+
+После восстановления Dynamic Boost поведение GPU заметно не улучшилось.
+
+## Главная задача
+
+Установить, почему<truncated omitted_approx_tokens="772" />лера;
+- фактическое ограничение мощности при работе от адаптера.
+
+Не переноси выводы с других ноутбуков на MAIBENBEN без соответствующих доказательств.
+
+## Ограничения
+
+Строго READ-ONLY.
+
+Запрещено:
+
+- sudo;
+- установка или удаление пакетов;
+- изменение ACPI/EC/BIOS;
+- изменение параметров NVIDIA;
+- остановка или перезапуск nvidia-powerd;
+- изменение systemd и D-Bus;
+- нагрузочные тесты;
+- изменение частот CPU/GPU;
+- создание или применение ACPI override;
+- выполнение ACPI-методов с побочными эффектами.
+
+Не использовать Full Access.
+
+Если нужные данные недоступны, явно указать это.
+
+## Отчёт
+
+Дай конкретный ответ:
+
+1. Обнаружено ли устройство NVDA0820?
+2. Где оно располагается в дереве ACPI?
+3. Привязан ли к нему драйвер?
+4. Есть ли признаки неисправной или отсутствующей NVPCF-интеграции?
+5. Почему Requested Power Limit равен N/A?
+6. Чем объясняется текущий предел 15 W?
+7. Почему SW Thermal Slowdown активен при 48 °C?
+8. Какие причины подтверждены, какие только вероятны?
+9. Какой самый безопасный следующий шаг?
+
+Не исправляй систему. Не запускай ещё одну генерацию Ollama.

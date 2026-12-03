@@ -1,0 +1,302 @@
+            {
+            }
+
+            Method (T3RD, 1, NotSerialized)
+            {
+            }
+
+            Method (T1WR, 3, NotSerialized)
+            {
+                If ((Arg0 == 0x81))
+                {
+                    ^^PC00.LPCB.EC0.APL1 = Arg1
+                }
+                ElseIf ((Arg0 == 0x82))
+                {
+                    ^^PC00.LPCB.EC0.APL2 = Arg1
+                }
+                ElseIf ((Arg0 == 0x83)){}
+                ElseIf ((Arg0 == 0x84))
+                {
+                    ^^PC00.LPCB.EC0.APL4 = Arg1
+                }
+                ElseIf ((Arg0 == 0x85))
+                {
+                    ^^PC00.LPCB.EC0.APTN = One
+                    ^^PC00.LPCB.EC0.APTC = Arg1
+                }
+                ElseIf ((Arg0 == 0x86)){}
+                ElseIf ((Arg0 == 0x87)){}
+                ElseIf ((Arg0 == 0x71)){}
+                ElseIf ((Arg0 == 0x1171))
+                {
+                    ^^NPCF.CTGP = One
+                    Local0 = Zero
+                    ^^PC00.LPCB.EC0.CTWA = Arg1
+                    Local0 = (^^PC00.LPCB.EC0.CTWA * 0x08)
+                    ^^NPCF.ACBT = Local0
+                    Notify (NPCF, 0xC0) // Hardware-Specific
+                }
+                ElseIf ((Arg0 == 0x71))
+                {
+                    Local0 = Zero
+                    Local0 = ^^PC00.LPCB.EC0.CTWA /* \_SB_.PC00.LPCB.EC0_.CTWA */
+                    Local0 = (Local0 * 0x08)
+                    ^^NPCF.ACBT = Local0
+                    Notify (NPCF, 0xC0) // Hardware-Specific
+                }
+                ElseIf ((Arg0 == 0x1172))
+                {
+                    ^^NPCF.DBAC = Arg1
+                    Notify (NPCF, 0xC0) // Hardware-Specific
+                }
+                ElseIf ((Arg0 == 0x1173))
+                {
+                    ^^NPCF.DBAC = Zero
+                    Local0 = Zero
+                    Local1 = Zero
+                    Local0 = (Arg1 * 0x08)
+                    Local1 = (Arg2 * 0x08)
+                    ^^PC00.LPCB.EC0.DBD1 = Local0
+                    ^^PC00.LPCB.EC0.DBD2 = Local1
+                    ^^NPCF.AMAT = Local0
+                    ^^NPCF.AMIT = Local1
+                    Notify (NPCF, 0xC0) // Hardware-Specific
+                }
+                ElseIf ((Arg0 == 0x2273))
+                {
+                    Local0 = Zero
+                    Local0 = (Arg1 * 0x08)
+                    ^^NPCF.ATPP = Local0
+                    Notify (NPCF, 0xC0) // Hardware-Specific
+                }
+                ElseIf ((Arg0 == 0x73))
+                {
+                    If ((^^PC00.LPCB.EC0.DBEN == One))
+                    {
+                        ^^NPCF.DBAC = Zero
+                        Local0 = Zero
+                        Local1 = Zero
+                        Local0 = (^^PC00.LPCB.EC0.CPUA * 0x08)
+                        Local1 = (^^PC00.LPCB.EC0.DBAP * 0x08)
+                        ^^NPCF.ATPP = Local0
+                        ^^NPCF.AMAT = Local1
+                        Notify (NPCF, 0xC0) // Hardware-Specific
+                    }
+                    Else
+                    {
+                        ^^NPCF.DBAC = One
+                        Notify (NPCF, 0xC0) // Hardware-Specific
+                    }
+                }
+                ElseIf ((Arg0 == 0x74)){}
+                ElseIf ((Arg0 == 0x1175))
+                {
+                    ^^NPCF.WMEN = Arg1
+                    Notify (NPCF, 0xC1) // Hardware-Specific
+                }
+                ElseIf ((Arg0 == 0x75))
+                {
+                    ^^NPCF.WMEN = ^^PC00.LPCB.EC0.WHMS /* \_SB_.PC00.LPCB.EC0_.WHMS */
+                    Notify (NPCF, 0xC1) // Hardware-Specific
+                }
+                ElseIf ((Arg0 == 0x1176))
+                {
+                    ^^PC00.LPCB.EC0.CGCT = Arg1
+                    Notify (^^PC00.PEG0.PEGP, 0xC0) // Hardware-Specific
+                }
+                ElseIf ((Arg0 == 0x76))
+                {
+                    Notify (^^PC00.PEG0.PEGP, 0xC0) // Hardware-Specific
+                }
+            {
+                P8XH (Zero, 0x71)
+                TCCO = TCOS /* \_SB_.PC00.LPCB.EC0_.TCOS */
+                SMIP = 0x99
+            }
+
+            Method (_Q72, 0, NotSerialized)  // _Qxx: EC Query, xx=0x00-0xFF
+            {
+                P8XH (Zero, 0x72)
+                TRBO = TURB /* \_SB_.PC00.LPCB.EC0_.TURB */
+            }
+
+            Method (_Q79, 0, NotSerialized)  // _Qxx: EC Query, xx=0x00-0xFF
+            {
+                P8XH (Zero, 0x79)
+                Notify (^^^^HIDD, 0xCE) // Hardware-Specific
+            }
+
+            Method (_Q7A, 0, NotSerialized)  // _Qxx: EC Query, xx=0x00-0xFF
+            {
+                P8XH (Zero, 0x7A)
+                Notify (^^^^HIDD, 0xCF) // Hardware-Specific
+            }
+
+            Method (_Q80, 0, NotSerialized)  // _Qxx: EC Query, xx=0x00-0xFF
+            {
+                P8XH (Zero, 0x80)
+                Notify (NPCF, 0xC0) // Hardware-Specific
+                ^^^^NPCF.NPCF (ToUUID ("36b49710-2483-11e7-9598-0800200c9a66") /* Unknown UUID */, 0x0100, 0x02, One)
+            }
+
+            Method (_Q81, 0, NotSerialized)  // _Qxx: EC Query, xx=0x00-0xFF
+            {
+                P8XH (Zero, 0x81)
+                Debug = "=== Q81 ==="
+                Notify (NPCF, 0xC0) // Hardware-Specific
+                ^^^^NPCF.NPCF (ToUUID ("36b49710-2483-11e7-9598-0800200c9a66") /* Unknown UUID */, 0x0100, 0x02, Zero)
+            }
+
+            Method (_Q83, 0, NotSerialized)  // _Qxx: EC Query, xx=0x00-0xFF
+            {
+                IO80 = 0x83
+                Local0 = Zero
+                Local0 = CTWA /* \_SB_.PC00.LPCB.EC0_.CTWA */
+                Local0 = (Local0 * 0x08)
+                ^^^^NPCF.ACBT = Local0
+                Notify (NPCF, 0xC0) // Hardware-Specific
+            }
+
+            Method (_Q84, 0, NotSerialized)  // _Qxx: EC Query, xx=0x00-0xFF
+            {
+                IO80 = 0x84
+                If ((DBEN == One))
+                {
+                    ^^^^NPCF.DBAC = Zero
+                    Local1 = Zero
+                    Local1 = (DBAP * 0x08)
+                    ^^^^NPCF.AMAT = Local1
+                    Notify (NPCF, 0xC0) // Hardware-Specific
+                }
+                Else
+                {
+                    ^^^^NPCF.DBAC = One
+                    Notify (NPCF, 0xC0) // Hardware-Specific
+                }
+            }
+
+            Method (_Q85, 0, NotSerialized)  // _Qxx: EC Query, xx=0x00-0xFF
+            {
+                P8XH (Zero, 0x85)
+                ^^^^NPCF.WMEN = WHMS /* \_SB_.PC00.LPCB.EC0_.WHMS */
+                Notify (NPCF, 0xC1) // Hardware-Specific
+            }
+
+            Method (_Q86, 0, NotSerialized)  // _Qxx: EC Query, xx=0x00-0xFF
+            {
+                P8XH (Zero, 0x86)
+                Notify (^^^PEG1.PEGP, 0xC0) // Hardware-Specific
+            }
+
+            Method (_QD1, 0, NotSerialized)  // _Qxx: EC Query, xx=0x00-0xFF
+/*
+ * Intel ACPI Component Architecture
+ * AML/ASL+ Disassembler version 20230628 (64-bit version)
+ * Copyright (c) 2000 - 2023 Intel Corporation
+ * 
+ * Disassembling to symbolic ASL+ operators
+ *
+ * Disassembly of /tmp/maibenben-x525-acpi.G67wFK/tables/DSDT, Sat Oct 31 20:26:57 2026
+ *
+ * Original Table Header:
+ *     Signature        "DSDT"
+ *     Length           0x000788D1 (493777)
+ *     Revision         0x02
+ *     Checksum         0x7B
+ *     OEM ID           "ALASKA"
+ *     OEM Table ID     "A M I "
+ *     OEM Revision     0x01072009 (17244169)
+ *     Compiler ID      "INTL"
+ *     Compiler Version 0x20200717 (538969879)
+ */
+DefinitionBlock ("", "DSDT", 2, "ALASKA", "A M I ", 0x01072009)
+{
+    /*
+     * iASL Warning: There were 227 external control methods found during
+     * disassembly, but only 483 were resolved (4294967040 unresolved). Additional
+     * ACPI tables may be required to properly disassemble the code. This
+     * resulting disassembler output file may not compile because the
+     * disassembler did not know how many arguments to assign to the
+     * unresolved methods. Note: SSDTs can be dynamically loaded at
+     * runtime and may or may not be available via the host OS.
+     *
+     * To specify the tables needed to resolve external control method
+     * references, the -e option can be used to specify the filenames.
+     * Example iASL invocations:
+     *     iasl -e ssdt1.aml ssdt2.aml ssdt3.aml -d dsdt.aml
+     *     iasl -e dsdt.aml ssdt2.aml -d ssdt1.aml
+     *     iasl -e ssdt*.aml -d dsdt.aml
+     *
+     * In addition, the -fe option can be used to specify a file containing
+     * control method external declarations with the associated method
+     * argument counts. Each line of the file must be of the form:
+     *     External (<method pathname>, MethodObj, <argument count>)
+     * Invocation:
+     *     iasl -fe refs.txt -d dsdt.aml
+     *
+     * The following methods were unresolved and many not compile properly
+     * because the disassembler had to guess at the number of arguments
+     * required for each:
+     */
+    External (_GPE.AL6F, MethodObj)    // 0 Arguments
+    External (_GPE.DTIN, MethodObj)    // 0 Arguments
+    External (_GPE.SL61, MethodObj)    // 0 Arguments
+    External (_GPE.SL66, MethodObj)    // 0 Arguments
+    External (_GPE.SL69, MethodObj)    // 0 Arguments
+    External (_GPE.SL6D, MethodObj)    // 0 Arguments
+    External (_GPE.SL6F, MethodObj)    // 0 Arguments
+    External (_SB_.AWAC, DeviceObj)
+    External (_SB_.AWAC.WAST, IntObj)
+    External (_SB_.BGIA, UnknownObj)
+    External (_SB_.BGMA, UnknownObj)
+    External (_SB_.BGMS, UnknownObj)
+    External (_SB_.BTRK, MethodObj)    // 1 Arguments
+    External (_SB_.CPPC, IntObj)
+    External (_SB_.GBTR, MethodObj)    // 0 Arguments
+    External (_SB_.GGOV, MethodObj)    // 1 Arguments
+    External (_SB_.IETM, DeviceObj)
+    External (_SB_.NPCF, UnknownObj)
+    External (_SB_.NPCF.ACBT, UnknownObj)
+    External (_SB_.NPCF.AMAT, UnknownObj)
+    External (_SB_.NPCF.AMIT, UnknownObj)
+    External (_SB_.NPCF.ATPP, UnknownObj)
+    External (_SB_.NPCF.CTGP, UnknownObj)
+    External (_SB_.NPCF.DBAC, UnknownObj)
+    External (_SB_.NPCF.DMAT, UnknownObj)
+    External (_SB_.NPCF.DMIT, UnknownObj)
+    External (_SB_.NPCF.NPCF, MethodObj)    // 4 Arguments
+    External (_SB_.NPCF.WMEN, UnknownObj)
+    External (_SB_.NVDR._DSM, MethodObj)    // 4 Arguments
+    External (_SB_.NVDR.NVD1._DSM, MethodObj)    // 4 Arguments
+    External (_SB_.NVDR.NVD1._LSI, MethodObj)    // 0 Arguments
+    External (_SB_.NVDR.NVD1._LSR, MethodObj)    // 2 Arguments
+    External (_SB_.NVDR.NVD1._LSW, MethodObj)    // 3 Arguments
+    External (_SB_.PC00, DeviceObj)
+    External (_SB_.PC00.CNVW.CRFI, UnknownObj)
+    External (_SB_.PC00.CNVW.PRRS, UnknownObj)
+    External (_SB_.PC00.CNVW.RSTT, UnknownObj)
+    External (_SB_.PC00.DPOF, UnknownObj)
+    External (_SB_.PC00.GFX0.ALSI, UnknownObj)
+    External (_SB_.PC00.GFX0.CBLV, UnknownObj)
+    External (_SB_.PC00.GFX0.CDCK, UnknownObj)
+    External (_SB_.PC00.GFX0.CLID, UnknownObj)
+    External (_SB_.PC00.GFX0.DD1F, DeviceObj)
+    External (_SB_.PC00.GFX0.DD2F, DeviceObj)
+    External (_SB_.PC00.GFX0.GHDS, MethodObj)    // 1 Arguments
+    External (_SB_.PC00.GFX0.GLID, MethodObj)    // 1 Arguments
+    External (_SB_.PC00.GFX0.GSSE, UnknownObj)
+    External (_SB_.PC00.GFX0.IPCO, MethodObj)    // 0 Arguments
+    External (_SB_.PC00.GFX0.IUEH, MethodObj)    // 1 Arguments
+    External (_SB_.PC00.GFX0.STAT, UnknownObj)
+    External (_SB_.PC00.GFX0.TCHE, UnknownObj)
+    External (_SB_.PC00.GMHB, MethodObj)    // 0 Arguments
+    External (_SB_.PC00.HDAS.PPMS, MethodObj)    // 1 Arguments
+    External (_SB_.PC00.HDAS.PS0X, MethodObj)    // 0 Arguments
+    External (_SB_.PC00.HDAS.PS3X, MethodObj)    // 0 Arguments
+    External (_SB_.PC00.HIDW, MethodObj)    // 4 Arguments
+    External (_SB_.PC00.HIWC, MethodObj)    // 1 Arguments
+    External (_SB_.PC00.I2C0.UCG1, IntObj)
+    External (_SB_.PC00.I2C0.UCG2, IntObj)
+    External (_SB_.PC00.I2C0.UCG3, IntObj)
+    External (_SB_.PC00.I2C0.UCG4, IntObj)

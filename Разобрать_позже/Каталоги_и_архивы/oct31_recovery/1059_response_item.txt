@@ -1,0 +1,189 @@
+Chapter 44. GSP Firmware (https://download.nvidia.com/XFree86/Linux-x86_64/595.99.02/README/gsp.html)
+citeturn52search0 [wordlim: 200] Crawled: last month; Firmware files `gsp_*.bin` are installed in `/lib/firmware/nvidia/595.99.02/`. Each GSP firmware file is named after a GPU architecture (for example, `gsp_tu10x.bin` is named after Turing) and supports GPUs from one or more architectures. ... The driver can be forced to disable use of GSP firmware by setting the kernel module parameter NVreg_EnableGpuFirmware=0.
+Chapter 44. GSP Firmware
+
+## Chapter 44. GSP Firmware
+
+Some GPUs include a GPU System Processor (GSP) which can be used to offload GPU initialization and management tasks. This processor is driven by firmware files distributed with the driver. The GSP firmware is used by default on GPUs which support it.
+
+Offloading tasks which were traditionally performed by the driver on the CPU can improve performance due to lower latency access to GPU hardware internals.
+
+Firmware files `gsp_*.bin` are installed in `/lib/firmware/nvidia/595.99.02/`. Each GSP firmware file is named after a GPU architecture (for example, `gsp_tu10x.bin` is named after Turing) and supports GPUs from one or more architectures.
+
+### Query Mode
+
+The nvidia-smi utility can be used to query the current use of GSP firmware. It will display a valid version if GSP firmware is enabled, or “N/A” if disabled:
+    
+        $ nvidia-smi -q
+        ...
+           GSP Firmware Version                  : 595.99.02
+        ...
+    
+
+This information is also present in the per-GPU information file in the `/proc` file system.
+    
+        $ cat /proc/driver/nvidia/gpus/PCI-BUS-ID/information
+        ...
+           GSP Firmware:    595.99.02
+    
+
+See “What is the format of a PCI Bus ID?” for information on how to determine the PCI-BUS-ID.
+
+### Disabling GSP Mode
+
+The driver can be forced to disable use of GSP firmware by setting the kernel module parameter NVreg_EnableGpuFirmware=0.
+
+### Enabling GSP Mode
+
+The GSP firmware will be used by default for all Turing and later GPUs. The driver can be explicitly configured to use the GSP firmware by setting the kernel module parameter NVreg_EnableGpuFirmware=1.--------------------------------------------------------------------------------
+Chapter 5. Listing of Installed Components (https://download.nvidia.com/XFree86/Linux-x86_64/595.99.02/README/installedcomponents.html)
+citeturn52search1 [wordlim: 200] Crawled: last month;   * The NvFBC library (`/usr/lib/libnvidia-fbc.so.595.99.02`); The NVIDIA Framebuffer Capture library provides an interface to capture and optionally encode the framebuffer of an X server screen.
+  * The NvFBC library (`/usr/lib/libnvidia-fbc.so.595.99.02`); The NVIDIA Framebuffer Capture library provides an interface to capture and optionally encode the framebuffer of an X server screen.
+
+  * An X driver configuration file (`/usr/share/X11/xorg.conf.d/nvidia-drm-outputclass.conf`); If the X server is sufficiently new, this file will be installed to configure the X server to load the `nvidia_drv.so` driver automatically if it is started after the NVIDIA DRM kernel module (`nvidia-drm.ko`) is loaded. This feature is supported when running on a Linux kernel with CONFIG_DRM enabled.
+
+  * Predefined application profile keys and documentation for those keys can be found in the following files in the directory `/usr/share/nvidia/`: `nvidia-application-profiles-595.99.02-rc`, `nvidia-application-profiles-595.99.02-key-documentation`.
+
+See Appendix J, Application Profiles for more information.
+
+  * The OptiX library (`/usr/lib/libnvoptix.so.1`); This library implements the OptiX ray tracing engine. It is loaded by the `liboptix.so.*` library bundled with applications that use the OptiX API.
+
+OptiX also includes a data file `/usr/share/nvidia/nvoptix.bin`.
+
+  * The NVIDIA Optical Flow library (`/usr/lib/libnvidia-opticalflow.so.595.99.02`); The NVIDIA Optical Flow library can be used for hardware-accelerated computation of optical flow vectors and stereo disparity values on Turing and later NVIDIA GPUs. This is useful for some forms of computer vision and image analysis. The Optical Flow library depends on the NVCUVID library, which in turn depends on the CUDA library.
+
+  * NGX (`/usr/lib/libnvidia-ngx.so.595.99.02`); and the NVIDIA NGX Updater (`/usr/bin/nvidia-ngx-updater`); NGX is a collection of software which provides AI features to applications. Developers interested in using NGX in their applications should visit the following resources:
+
+    * https://developer.nvidia.com/rtx/ngx
+
+    * https://developer.nvidia.com/dlss
+
+NGX comes with nvidia-ngx-updater, a binary which updates NGX features without requiring a full application update. By default this functionality is disabled on Linux and needs to be enabled via a configuration file; see Chapter 38, NGX for details.
+
+--------------------------------------------------------------------------------
+ (https://www.nvidia.com/Download/processFind.aspx?psid=%24)
+citeturn52search2 [wordlim: 200] Published: 2 months ago; Crawled: last month; Image Linux x64 (AMD64/EM64T) Display Driver Image: NVIDIA Certified 595.99.02 August 27, 2026 ... Image Linux x64 (AMD64/EM64T) Display Driver Image: NVIDIA Certified 595.99.02 August 27, 2026
+  * Fixed a bug which led to a black screen when console switching on.
+  * Linux v7.0 and newer when DRM fbdev support is disabled: https://forums.developer.nvidia.com/t/linux-driver-595-71-05-still-tries-to-use-screen-info-struct-which-was-refactored-in-7-0-kernel/370825.
+
+* * *
+
+Image Linux x64 (AMD64/EM64T) Display Driver Image: NVIDIA Certified 595.99.02 August 27, 2026
+Release Highlights:
+
+  * Fixed a bug that could cause corruption when display output scaling is used on Blackwell GPUs.
+  * Fixed a bug that caused resume from suspend to fail if the system was previously hibernated: https://github.com/NVIDIA/open-gpu-kernel-modules/pull/1199.
+  * Fixed a bug which led to a black screen when console switching on.
+  * Linux v7.0 and newer when DRM fbdev support is disabled: https://forums.developer.nvidia.com/t/linux-driver-595-71-05-still-tries-to-use-screen-info-struct-which-was-refactored-in-7-0-kernel/370825.
+
+--------------------------------------------------------------------------------
+nv-acpi: NPCF SSDT returns zeroed power budget — Dynamic Boost stuck at VBIOS default · Issue #1345 · NVIDIA/open-gpu-kernel-modules · GitHub (https://github.com/NVIDIA/open-gpu-kernel-modules/issues/1345)
+citeturn52search3 [wordlim: 200] Published: last month; Crawled: 2 days ago; The nvidia driver probes GPS at boot before NPCF's `_INI` sets GPSS=1. ... Stock BIOS func 0x02 return (49 bytes): ... Falls back to "SBIOS support not found for NVPCF GET_SUPPORTED" → default TPP. ...                         // 49-byte dynamic params
+
+### GPS Pipeline Issues (Secondary)
+
+The GPS (GPU Power Steering) method in the same SSDT has three additional problems:
+
+  1. GPSS guard blocks GPS calls: PEGP's `_DSM` checks `If ((GPSS != Zero))` before dispatching to `GPS()`. GPSS is a field in an OperationRegion (NOPR at 0x7387C018) that may not be mapped when `_INI` runs. The nvidia driver probes GPS at boot before NPCF's `_INI` sets GPSS=1.
+
+  2. Missing GETPPL (func 0x24): The GPS switch statement has no `Case(0x24)`, so it falls through to `Default → Return(0x80000002)`. The driver's `platform_request_handler_ctrl.c:629-641` expects a 12-byte buffer `{Version=0x00010000, PL1, PL2}`. Without it, `NV_ERR_INVALID_DATA` fires at line 2174.
+
+  3. GPSP buffer too small: The SSDT allocates `Buffer(0x28)` (40 bytes), but the driver's `PFM_REQ_HNDLR_PSHAREDATA` struct is 44 bytes (0x2C). The `ppmd` field at offset 0x28 is outside the buffer. The PPMD sensor is never populated, causing `NV_ERR_INVALID_DATA` at line 2117.
+
+## Evidence
+
+Stock BIOS func 0x02 return (49 bytes):
+    
+    `TGPA (offset 0x05): 0x0000 = 0W    ← should be 65W (0x0208)
+    TGPD (offset 0x07): 0x0000 = 0W
+    TPPA (offset 0x19): 0x0000 = 0W    ← should be 135W (0x0438)
+    MAGA (offset 0x1D): 0x0000 = 0W    ← should be 120W (0x03C0)
+    `
+
+func 0x00 return: `Buffer(4){0xBF,0x06,0x00,0x00}` — bit 0 IS set, so PMO constructs. But all downstream func 0x02/0x01 fields are zeroed.
+
+nvidia-smi after boot (stock):
+    
+    `Current Power Limit:  35.00W  (VBIOS default — never boosts)
+    Default Power Limit:  35.00W
+    Max Power Limit:      65.00W  (hardware maximum, never reached)
+    Requested Power Limit: N/A    (nvidia-powerd never requests boost)
+    `
+
+nvidia-powerd: Runs, DBus connected, zero activity logs. Falls back to "SBIOS support not found for NVPCF GET_SUPPORTED" → default TPP.
+
+dmesg:
+    
+    `NVRM: GPU0 PlatformRequestHandler failed to get target temp from SBIOS @ platform_request_handler_ctrl.c:2174
+    NVRM: GPU0 PlatformRequestHandler failed to get platform power mode from SBIOS @ platform_request_handler_ctrl.c:2117
+--------------------------------------------------------------------------------
+Chapter 9. Known Issues (https://download.nvidia.com/XFree86/Linux-aarch64/595.99.02/README/knownissues.html)
+citeturn52search4 [wordlim: 200] Crawled: 2 months ago; NVIDIA recommends that NV-CONTROL client applications relink with version 1.10 or later of the NV-CONTROL client library (libXNVCtrl.a, in the nvidia-settings-595.99.02.tar.bz2 tarball). ... The only web released NVIDIA Linux driver that is affected by this problem (i.e., the only driver to use either version 1.8 or 1.9 of the NV-CONTROL X extension) is 1.0-8756.
+--------------------------------------------------------------------------------
+NVIDIA-open-gpu-kernel-modules: src/nvidia/src/kernel/rmapi/client_resource.c Source File - doxygen documentation | Fossies Dox (https://fossies.org/dox/NVIDIA-open-gpu-kernel-modules-615.71.09/client__resource_8c_source.html)
+citeturn52search5 [wordlim: 200] Crawled: last month; #define NVPCF0100_CTRL_DYNAMIC_TABLE_1X_INPUT_CMD_GET_TPP ... NVPCF_DYNAMIC_PARAMS_2X_HEADER_SIZE_05
+--------------------------------------------------------------------------------
+NVAPI Reference Documentation (https://docs.nvidia.com/nvapi/annotated.html)
+citeturn52search6 [wordlim: 200] Published: 8 months ago; Crawled: 8 months ago; NVIDIA - Open Source ...  C_NV_D3D1x_GRAPHICS_CAPS_V2  | ...  C_NV_VRS_HELPER_GET_SHADING_RATE_RESOURCE_PARAMS_V1  | ...  C NV_GPU_CLIENT_ILLUM_DEVICE_CONTROL_PARAMS_V1  | ...  C NV_GPU_DYNAMIC_PSTATES_INFO_EX  |
+--------------------------------------------------------------------------------
+Chapter 22. PCI-Express Runtime D3 (RTD3) Power Management (https://download.nvidia.com/XFree86/Linux-x86_64/460.32.03/README/dynamicpowermanagement.html)
+citeturn52search7 [wordlim: 200] Crawled: 5.8 years ago; `Option "NVreg_DynamicPowerManagement=0x02"` ... While turning off the NVIDIA GPU, the video memory will be kept in a low power self-refresh mode unless the following conditions are met:
+--------------------------------------------------------------------------------
+[Windows] NPCF Dynamic Boost targets eGPU instead of internal laptop GPU — RTX 5090 stuck at 95W with Thunderbolt eGPU · NVIDIA open-gpu-kernel-modules · Discussion #1075 · GitHub (https://github.com/NVIDIA/open-gpu-kernel-modules/discussions/1075)
+citeturn52search8 [wordlim: 200] Published: 7 months ago; Crawled: today; This locks the RTX 5090 Laptop at its base TDP of 95W instead of 175W.Testing performed: Condition | 5090 enforced power limit -- | -- eGPU disabled in Device Manager | 175W (correct) eGPU enabled | 95W (incorrect) eGPU enabled + NPCF disabled | 95W (no Dynamic Boost at all) eGPU enabled + NPCF cycled (disable/re-enable) | 95W eGPU enabled + MSI Center profile toggled (Extreme/Balanced/ECO via WMI) | 95W nvidia-smi -pl 175 (admin) | "Changing power management limit is not supported" NVML nvmlDeviceSetPowerManagementLimit | "Not Supported" Conclusion: NPCF is the sole source of Dynamic Boost for the laptop GPU. ...     nvidia-smi -i 00000000:02:00.0 -q -d POWER ... In my 10 Aug comment I traced the shipped `nvpcf.sys` and found the discriminator: the device-arrival handler at `0x140004020` queries `DEVPKEY_Device_Service` via `IoGetDevicePropertyData` (`0x140004182`) and compares it against the UTF-16 literal `nvlddmkm` with `RtlEqualUnicodeString` (`0x1400041c1`); on match the device enters a 16-slot table.
+--------------------------------------------------------------------------------
+NVIDIA-open-gpu-kernel-modules: src/nvidia/src/kernel/vgpu/rpc.c Source File - doxygen documentation | Fossies Dox (https://fossies.org/dox/NVIDIA-open-gpu-kernel-modules-615.71.09/rpc_8c_source.html)
+citeturn52search9 [wordlim: 200] Crawled: last month; 3264 "Failed to get resource ref: 0x%x! ... 4410 rpc_params->hRoot = hClient; ... 4422 NvHandle hClientSrc, NvHandle hObjectSrc, NvU32 flags) ... 4439 "Failed to get client under lock: 0x%x!
+--------------------------------------------------------------------------------
+Ubuntu – File list of package nvidia-kernel-source-595-open/jammy-updates/amd64 (https://packages.ubuntu.com/jammy-updates/amd64/nvidia-kernel-source-595-open/filelist)
+citeturn52search10 [wordlim: 200] Crawled: 2 weeks ago;     /usr/src/nvidia-595.99.02/nvidia/nvlink_linux.c
+--------------------------------------------------------------------------------
+Blackwell laptop: NPCF (NVDA0820) at \_SB.NPCF not bound — Dynamic Boost / NVPCF inactive on HP OMEN Slim 16t-an000 (board 8D40) · Issue #1162 · NVIDIA/open-gpu-kernel-modules · GitHub (https://github.com/NVIDIA/open-gpu-kernel-modules/issues/1162)
+citeturn52search11 [wordlim: 200] Published: 5 months ago; Crawled: 2 weeks ago;         Name (DATP, 0x0168)      // dynamic adjusted TPP ...             Return ("NVDA0820") ... So in `performance` the AML allowlist check (`HPCM ∈ {0x04, 0x11, 0x14, 0x21, 0x24, 0x31, 0x34}`) is satisfied and `_DSM` sub-func 2 of NPCF returns `ATPP=DATP`.
+--------------------------------------------------------------------------------
+Possible drm-awaiter regression on NVIDIA after latest Nobara update — severe KWin/window dragging lag fixed by restoring early GPU loading (https://www.reddit.com/r/NobaraProject/comments/1wc3e3d/possible_drmawaiter_regression_on_nvidia_after/)
+citeturn52reddit12 [wordlim: 200] Published: last month;     NVIDIA 595.99.02 ...     Libinput: client bug: timer button-debounce-debounce-event7: ...     7.2.0-202.nobara.fc44.x86_64
+--------------------------------------------------------------------------------
+Cant get Nvidia GPU working (https://www.reddit.com/r/zorinos/comments/1xcvz41/cant_get_nvidia_gpu_working/)
+citeturn52reddit13 [wordlim: 200] Published: last week; Hello, I'm just installed zorin, and I cannot get my gout to turn on, I installed the drivers, I googled for a bit and could find no working solution, I rea just on this sub that it may be the latest zorin update that's at fault? ...   | NVIDIA-SMI 595.99.02              Driver Version: 595.99.02      CUDA Version: 13.2     |
+--------------------------------------------------------------------------------
+AR9344 Data Sheet (https://raw.githubusercontent.com/Deoptim/atheros/master/AR9344_May_2012.pdf)
+citeturn52search14 [wordlim: 200] Published: 14.5 years ago; Crawled: 14.1 years ago; <tr><td>CMD0</td><td>This first command step is always present in the sequence. ... Diagram labeled “Cycle” followed by a left-to-right sequence of hexagonal blocks: CMD0, ADDR0, CMD3, ADDR1, CMD2, DEL0, DAT, CMD1, DEL1.
+--------------------------------------------------------------------------------
+BL808 Reference Manual (https://raw.githubusercontent.com/bouffalolab/bl_docs/main/BL808_RM/en/BL808_RM_en_1.3.pdf)
+citeturn52search15 [wordlim: 200] Published: 3.5 years ago; Crawled: 5 months ago; <td>These bits shall be set to the command number (CMD0-63, ACMD0-63) that is specified in bits 45-40 of the Command-Format in the Physical Layer Specification and SDIO Card Specification.</td> ... (1) Commands using only CMD line (ex.
+--------------------------------------------------------------------------------
+New NVIDIA Recommended Driver released: 595.99.02 (https://www.reddit.com/r/linux_gaming/comments/1w07sbq/new_nvidia_recommended_driver_released_5959902/)
+citeturn52reddit16 [wordlim: 200] Published: 2 months ago; # Linux x64 (AMD64/EM64T) Display Driver 595.99.02 ...     `nvidia-driver-595-open, (kernel modules provided by linux-modules-nvidia-595-open-generic-hwe-24.04)` ... X11 mainly runs fine, but on lower quality videos I still get some tearing.
+--------------------------------------------------------------------------------
+RTX 5090 Laptop on Linux: GPU hangs with Xid 8 — CUDA graphs problem and still no fix? (https://www.reddit.com/r/LocalLLaMA/comments/1xa7qs8/rtx_5090_laptop_on_linux_gpu_hangs_with_xid_8/)
+citeturn52reddit17 [wordlim: 200] Published: last week; I'm running Linux Mint on a Lenovo Legion with an NVIDIA RTX 5090 Laptop GPU (24 GB VRAM). ... I'm running 595.99.02**,** I couldn't get the newer drivers to work either.
+--------------------------------------------------------------------------------
+A step in a new direction: NVIDIA GPU kernel driver memory forensics (https://dfrws.org/wp-content/uploads/2024/07/A-step-in-a-new-direction-NVIDIA-GPU-ke_2024_Forensic-Science-International.pdf)
+citeturn52search18 [wordlim: 200] Published: 2.3 years ago; Crawled: 2.3 years ago; <tr><td>DispCapabilities</td><td>0x99db3e</td><td>_nvoc_class_def_DispCapabilities</td><td>1032</td><td>_nv001944rm</td><td>1032</td><td>0</td></tr> ... <tr><td>EventBuffer</td><td>0x63502b</td><td>_nvoc_class_def_EventBuffer</td><td>1000</td><td>_nv001959rm</td><td>1000</td><td>0</td></tr> ... <tr><td>GpuResource</td><td>0x5d5d9f</td><td>_nvoc_class_def_GpuResource</td><td>768</td><td>_nv001981rm</td><td>768</td><td>0</td></tr>
+--------------------------------------------------------------------------------
+GigaDevice  
+GD32F4xx User Manual
+
+<table id="e1"> (https://raw.githubusercontent.com/CommunityGD32Cores/gigadevice-firmware-and-docs/main/GD32F4xx/GD32F4xx_User_Manual_Rev2.5.pdf)
+citeturn52search19 [wordlim: 200] Published: 5.4 years ago; All the ACMDs shall be preceded with APP_CMD command (CMD55). ... <td>CMD0</td>
+--------------------------------------------------------------------------------
+Discovering the STM32 Microcontroller (https://raw.githubusercontent.com/wiki/kmfb21/STM32_LabWork/docs/c335_lab_manual.pdf)
+citeturn52search20 [wordlim: 200] Published: 10.8 years ago; Crawled: 11 months ago; <tr><td>CMD0</td><td>Reset the SD Card</td></tr>
+<tr><td>CMD1</td><td>Initialize card</td></tr> ... Our implementation of the SD driver is a simple port of generic/mmbc.c (see Figure 8.3). There are only a small number of routines that must be modified in order to utilize this module.
+--------------------------------------------------------------------------------
+Pop_OS 22.04 recent update to nvidia-595-104-02 missing packages, fix included (https://www.reddit.com/r/pop_os/comments/1x8erts/pop_os_2204_recent_update_to_nvidia59510402/)
+citeturn52reddit21 [wordlim: 200] Published: last week;     NVRM version: NVIDIA UNIX Open Kernel Module for x86_64  595.104.02  Release Build  (dvs-builder@U22-    I3-H06-02-6)  Thu Sep 17 17:31:15 UTC 2026 ... An indicator that still was missing need packages is that `nvidia-settings` failed to `X Screen 0`
+--------------------------------------------------------------------------------
+NVIDIA Data Center GPU Driver (https://manuals.plus/m/cc4b73ba27f236fb8a947213e387623931fddc210911e485a196bfbcd055e352.pdf)
+citeturn52search22 [wordlim: 200] Published: 5 months ago; On nvswitch based systems, the nvidia-smi topo command showed NS for some ... RN-08625-550 _v1.0   |   2
+NVIDIA Data Center GPU Driver version 560.35.03
+--------------------------------------------------------------------------------
+I upgraded to 24.04 - now suspend does not work. (https://www.reddit.com/r/pop_os/comments/1kr7glu)
+citeturn52reddit23 [wordlim: 200] Published: 1.4 years ago; Crawled: 1.4 years ago; Jan 02 08:38:58 Device-001-D-L /usr/bin/nvidia-powerd\[787\]: SBIOS support not found for NVPCF GET\_SUPPORTED function ... Jan 02 08:38:58 Device-001-D-L /usr/bin/nvidia-powerd\[787\]: Failed to initialize Dynamic Boost
+--------------------------------------------------------------------------------
+NVIDIA dGPU wakes up on every app launch causing 4-6 second delays on every app launch. Is there a proper fix? (https://www.reddit.com/r/framework/comments/1q5np6s/nvidia_dgpu_wakes_up_on_every_app_launch_causing/)
+citeturn52reddit24 [wordlim: 200] Published: 9 months ago; Just got my Framework 16 AMD Ryzen AI 7 350 with the NVIDIA dGPU module running Fedora 43 + GNOME Wayland. ...     cat /sys/bus/pci/devices/0000:c1:00.0/power/runtime_status ... SBIOS support not found for NVPCF GET_SUPPORTED ...     __GLX_VENDOR_LIBRARY_NAME=mesa
+--------------------------------------------------------------------------------
+Fix found for "NVIDIA GPU Fails to power off" (https://www.reddit.com/r/cachyos/comments/1dw2c73)
+citeturn52reddit25 [wordlim: 200] Published: 2.3 years ago; Crawled: 2.2 years ago; * options nvidia "NVreg_DynamicPowerManagement=0x03" ... NVreg\_DynamicPowerManagement=0x02

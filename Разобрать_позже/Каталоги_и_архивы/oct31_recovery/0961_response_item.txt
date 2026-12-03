@@ -1,0 +1,69 @@
+/usr/src/nvidia-595.99.02/Kbuild
+/usr/src/nvidia-595.99.02/nvidia/nv_uvm_interface.c
+/usr/src/nvidia-595.99.02/nvidia/i2c_nvswitch.c
+/usr/src/nvidia-595.99.02/nvidia/nv-imp.c
+/usr/src/nvidia-595.99.02/nvidia/nv-caps-imex.h
+/usr/src/nvidia-595.99.02/nvidia/libspdm_hkdf_sha.c
+/usr/src/nvidia-595.99.02/nvidia/ioctl_nvswitch.h
+/usr/src/nvidia-595.99.02/nvidia/nv-reg.h
+/usr/src/nvidia-595.99.02/nvidia/nv-gpio.c
+/usr/src/nvidia-595.99.02/nvidia/nv-report-err.c
+/usr/src/nvidia-595.99.02/nvidia/detect-self-hosted.h
+/usr/src/nvidia-595.99.02/nvidia/nv-bpmp.c
+/usr/src/nvidia-595.99.02/nvidia/libspdm_aead_aes_gcm.c
+/usr/src/nvidia-595.99.02/nvidia/nv-rsync.h
+/usr/src/nvidia-595.99.02/nvidia/nvlink_errors.h
+/usr/src/nvidia-595.99.02/nvidia/linux_nvswitch.c
+/usr/src/nvidia-595.99.02/nvidia/libspdm_rsa_ext.c
+/usr/src/nvidia-595.99.02/nvidia/os-interface.c
+/usr/src/nvidia-595.99.02/nvidia/nv_gpu_ops.h
+/usr/src/nvidia-595.99.02/nvidia/internal_crypt_lib.h
+/usr/src/nvidia-595.99.02/nvidia/nv-pci-table.c
+/usr/src/nvidia-595.99.02/nvidia/nvidia-sources.Kbuild
+/usr/src/nvidia-595.99.02/nvidia/export_nvswitch.h
+/usr/src/nvidia-595.99.02/nvidia/os-mlock.c
+/usr/src/nvidia-595.99.02/nvidia/nv-backlight.c
+/usr/src/nvidia-595.99.02/nvidia/nv-procfs.c
+/usr/src/nvidia-595.99.02/nvidia/nv-caps.c
+/usr/src/nvidia-595.99.02/nvidia/procfs_nvswitch.c
+/usr/src/nvidia-595.99.02/nvidia/os-usermap.c
+/usr/src/nvidia-595.99.02/nvidia/nv-acpi.c
+/usr/src/nvidia-595.99.02/nvidia/nv-mmap.c
+/usr/src/nvidia-595.99.02/nvidia/nv-tracepoint.h
+/usr/src/nvidia-595.99.02/nvidia/nv-pat.h
+/usr/src/nvidia-595.99.02/nvidia/nvlink_common.h
+/usr/src/nvidia-595.99.02/nvidia/nv-rsync.c
+/usr/src/nvidia-595.99.02/nvidia/ioctl_common_nvswitch.h
+/usr/src/nvidia-595.99.02/nvidia/nvlink_export.h
+/usr/src/nvidia-595.99.02/nvidia/libspdm_hmac_sha.c
+/usr/src/nvidia-595.99.02/nvidia/nv-nano-timer.c
+/usr/src/nvidia-595.99.02/nvidia/nv-report-err.h
+/usr/src/nvidia-595.99.02/nvidia/nvlink_linux.h
+/usr/src/nvidia-595.99.02/nvidia/nv-host1x.c
+/usr/src/nvidia-595.99.02/nvidia/nvlink_pci.h
+/usr/src/nvidia-595.99.02/nvidia/nvlink_linux.c
+/usr/src/nvidia-595.99.02/nvidia/internal/libspdm_macro_check.h
+/usr/src/nvidia-595.99.02/nvidia/internal/libspdm_lib_config.h
+/usr/src/nvidia-595.99.02/nvidia/nv-dsi-parse-panel-props.c
+/usr/src/nvidia-595.99.02/nvidia/libspdm_rand.c
+/usr/src/nvidia-595.99.02/nvidia/nv-platform-pm.c
+/usr/src/nvidia-595.99.02/nvidia/libspdm_aead.c
+find: ‘standard output’: Broken pipe
+find: write error
+total 284
+drwxr-xr-x 9 nobody nogroup   4096 Oct 25 20:25 .
+drwxr-xr-x 9 nobody nogroup   4096 Oct 28 11:42 ..
+-rw-r--r-- 1 nobody nogroup  10010 Aug 26 10:21 Kbuild
+-rw-r--r-- 1 nobody nogroup   6220 Aug 26 10:21 Makefile
+drwxr-xr-x 3 nobody nogroup   4096 Oct 25 20:25 common
+-rwxr-xr-x 1 nobody nogroup 207772 Aug 24 21:49 conftest.sh
+-rw-r--r-- 1 nobody nogroup    922 Aug 24 21:49 count-lines.mk
+-rw-r--r-- 1 nobody nogroup   1300 Sep 15 07:16 dkms.conf
+-rw-r--r-- 1 nobody nogroup   1280 Aug 24 21:49 header-presence-tests.mk
+drwxr-xr-x 5 nobody nogroup   4096 Oct 25 20:25 nvidia
+drwxr-xr-x 2 nobody nogroup   4096 Oct 25 20:25 nvidia-drm
+drwxr-xr-x 2 nobody nogroup   4096 Oct 25 20:25 nvidia-modeset
+drwxr-xr-x 2 nobody nogroup   4096 Oct 25 20:25 nvidia-peermem
+drwxr-xr-x 3 nobody nogroup  12288 Oct 25 20:25 nvidia-uvm
+-rwxr-xr-x 1 nobody nogroup   1911 Aug 24 21:49 pahole.sh
+drwxr-xr-x 2 nobody nogroup   4096 Oct 25 20:25 patches

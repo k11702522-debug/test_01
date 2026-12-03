@@ -1,0 +1,145 @@
+--- loaded NVIDIA/platform modules ---
+snd_soc_acpi_intel_match   147456  3 snd_sof_intel_hda_generic,snd_sof_pci_intel_tgl,snd_sof_pci_intel_cnl
+snd_soc_acpi_intel_sdca_quirks    12288  1 snd_soc_acpi_intel_match
+snd_soc_acpi           16384  2 snd_soc_acpi_intel_match,snd_sof_intel_hda_generic
+snd_soc_sdca          118784  2 snd_soc_acpi_intel_sdca_quirks,soundwire_bus
+snd_intel_sdw_acpi     16384  2 snd_intel_dspcfg,snd_sof_intel_hda_generic
+platform_temperature_control    20480  1 processor_thermal_device
+nvidia_uvm           2056192  0
+acpi_tad               20480  0
+acpi_pad              184320  0
+nvidia_drm            143360  3
+nvidia_modeset       1794048  3 nvidia_drm
+nvidia              15106048  50 nvidia_uvm,nvidia_modeset
+ucsi_acpi              12288  0
+typec_ucsi             77824  1 ucsi_acpi
+i2c_hid_acpi           12288  0
+drm_ttm_helper         20480  2 nvidia_drm,xe
+i2c_hid                40960  1 i2c_hid_acpi
+video                  77824  4 asus_wmi,xe,i915,nvidia_modeset
+--- aliases for NVIDIA ACPI IDs ---
+alias acpi*:NVDA2015:* snd_hda_acpi
+alias acpi*:NVDA2014:* snd_hda_acpi
+--- relevant module metadata ---
+[nvidia]
+filename:       /lib/modules/7.0.0-42-generic/updates/dkms/nvidia.ko
+alias:          char-major-195-*
+description:    NVIDIA core GPU kernel module
+version:        595.99.02
+alias:          pci:v000010DEd*sv*sd*bc06sc80i00*
+alias:          pci:v000010DEd*sv*sd*bc03sc02i00*
+alias:          pci:v000010DEd*sv*sd*bc03sc00i00*
+alias:          of:N*T*Cnvidia,tegra264-displayC*
+alias:          of:N*T*Cnvidia,tegra264-display
+alias:          of:N*T*Cnvidia,tegra234-displayC*
+alias:          of:N*T*Cnvidia,tegra234-display
+depends:        
+[nvidia_drm]
+filename:       /lib/modules/7.0.0-42-generic/updates/dkms/nvidia-drm.ko
+description:    NVIDIA DRM kernel module
+version:        595.99.02
+alias:          pci:v000010DEd*sv*sd*bc06sc80i00*
+alias:          pci:v000010DEd*sv*sd*bc03sc02i00*
+alias:          pci:v000010DEd*sv*sd*bc03sc00i00*
+depends:        nvidia-modeset,drm_ttm_helper
+[nvidia_modeset]
+filename:       /lib/modules/7.0.0-42-generic/updates/dkms/nvidia-modeset.ko
+description:    NVIDIA modeset kernel module
+version:        595.99.02
+depends:        video,nvidia
+[nvidia_uvm]
+filename:       /lib/modules/7.0.0-42-generic/updates/dkms/nvidia-uvm.ko
+description:    NVIDIA Unified Virtual Memory kernel module
+version:        595.99.02
+depends:        nvidia
+[nvpcf]
+--- NVIDIA current power/performance ---
+
+==============NVSMI LOG==============
+
+Timestamp                                              : Sat Oct 31 19:38:18 2026
+Driver Version                                         : 595.99.02
+CUDA Version                                           : 13.2
+
+Attached GPUs                                          : 1
+GPU 00000000:01:00.0
+    Performance State                                  : P0
+    Clocks Event Reasons
+        Idle                                           : Active
+        Applications Clocks Setting                    : Not Active
+        SW Power Cap                                   : Not Active
+        HW Slowdown                                    : Not Active
+            HW Thermal Slowdown                        : Not Active
+            HW Power Brake Slowdown                    : Not Active
+        Sync Boost                                     : Not Active
+        SW Thermal Slowdown                            : Not Active
+        Display Clock Setting                          : Not Active
+    Clocks Event Reasons Counters
+        SW Power Capping                               : 2532785990 us
+        Sync Boost                                     : 0 us
+        SW Thermal Slowdown                            : 2532743266 us
+        HW Thermal Slowdown                            : 0 us
+        HW Power Braking                               : 0 us
+    Sparse Operation Mode                              : N/A
+    Temperature
+        GPU Current Temp                               : 47 C
+        GPU T.Limit Temp                               : N/A
+        GPU Shutdown Temp                              : 100 C
+        GPU Slowdown Temp                              : 97 C
+        GPU Max Operating Temp                         : 105 C
+        GPU Target Temperature                         : 87 C
+        Memory Current Temp                            : N/A
+        Memory Max Operating Temp                      : N/A
+    GPU Power Readings
+        Average Power Draw                             : 10.67 W
+        Instantaneous Power Draw                       : 10.81 W
+        Current Power Limit                            : 65.00 W
+        Requested Power Limit                          : N/A
+        Default Power Limit                            : 60.00 W
+        Min Power Limit                                : 1.00 W
+        Max Power Limit                                : 95.00 W
+    Power Samples
+        Duration                                       : Not Found
+        Number of Samples                              : Not Found
+        Max                                            : Not Found
+        Min                                            : Not Found
+        Avg                                            : Not Found
+    GPU Memory Power Readings 
+        Average Power Draw                             : N/A
+        Instantaneous Power Draw                       : N/A
+    Module Power Readings
+        Average Power Draw                             : N/A
+        Instantaneous Power Draw                       : N/A
+        Current Power Limit                            : N/A
+        Requested Power Limit                          : N/A
+        Default Power Limit                            : N/A
+        Min Power Limit                                : N/A
+        Max Power Limit                                : N/A
+    EDPp Multiplier                                    : N/A
+
+--- UPower line power ---
+/org/freedesktop/UPower/devices/battery_BAT0
+/org/freedesktop/UPower/devices/battery_hidpp_battery_0
+/org/freedesktop/UPower/devices/line_power_AC0
+/org/freedesktop/UPower/devices/line_power_ucsi_source_psy_USBC000o001
+/org/freedesktop/UPower/devices/headset_dev_BA_46_51_A5_70_25
+/org/freedesktop/UPower/devices/DisplayDevice
+  native-path:          (null)
+  power supply:         no
+  updated:              Thu Jan  1 05:00:00 1970 (1793457498 seconds ago)
+  has history:          no
+  has statistics:       no
+  unknown
+    warning-level:       unknown
+    battery-level:       unknown
+    percentage:          0% (should be ignored)
+    icon-name:          '(null)'
+
+--- kernel log filtered, current boot ---
+[    9.835972] konstantin-MaiBook-X-series kernel: NVRM: GPU0 nvAssertOkFailedNoLog: Assertion failed: Invalid data passed [NV_ERR_INVALID_DATA] (0x00000025) returned from PlatformRequestHandler failed to get target temp from SBIOS @ platform_request_handler_ctrl.c:2174
+[    9.836024] konstantin-MaiBook-X-series kernel: NVRM: GPU0 nvAssertOkFailedNoLog: Assertion failed: Invalid data passed [NV_ERR_INVALID_DATA] (0x00000025) returned from PlatformRequestHandler failed to get platform power mode from SBIOS @ platform_request_handler_ctrl.c:2117
+--- nvidia-powerd journal, current boot ---
+[   18.032086] konstantin-MaiBook-X-series systemd[1]: Started nvidia-powerd.service - nvidia-powerd service.
+[   18.089450] konstantin-MaiBook-X-series nvidia-powerd[811]: nvidia-powerd version:2.0 (build 1)
+[   18.135654] konstantin-MaiBook-X-series nvidia-powerd[811]: DBus Connection is established
+[   18.215112] konstantin-MaiBook-X-series nvidia-powerd[811]: ERROR! Client (presumably SBIOS) has requested to disable Dynamic Boost DC controller

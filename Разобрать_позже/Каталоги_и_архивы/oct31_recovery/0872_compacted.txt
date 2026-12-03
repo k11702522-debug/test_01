@@ -1,0 +1,724 @@
+open-gpu-kernel-modules/src/nvidia/src/kernel/platform/platform_request_handler_ctrl.c at 595.99.02 · NVIDIA/open-gpu-kernel-modules · GitHub (https://github.com/NVIDIA/open-gpu-kernel-modules/blob/595.99.02/src/nvidia/src/kernel/platform/platform_request_handler_ctrl.c)
+citeturn33view0 [wordlim: 200] Crawled: last week; Content type: text/html; Source: find({"ref_id":"turn32view0","pattern":"failed to get target temp from SBIOS"}); Total lines: 3964
+No matching text found for "failed to get target temp from SBIOS"--------------------------------------------------------------------------------
+open-gpu-kernel-modules/src/nvidia/src/kernel/platform/platform_request_handler_ctrl.c at 595.99.02 · NVIDIA/open-gpu-kernel-modules · GitHub (https://github.com/NVIDIA/open-gpu-kernel-modules/blob/595.99.02/src/nvidia/src/kernel/platform/platform_request_handler_ctrl.c)
+citeturn33view1 [wordlim: 200] Crawled: last week; Content type: text/html; Source: find({"ref_id":"turn32view0","pattern":"_pfmreqhndlrUpdateTgpuLimit"}); Total lines: 3964
+L2498: static void _pfmreqhndlrOverrideCounter (PFM_REQ_HNDLR_SENSOR_DATA *pPfmreqhndlrData, NvU32 id, NvU32 value, NvU32 timeStamp);
+L2499: 
+L2500: static void _pfmreqhndlrCancelCounterOverride (PFM_REQ_HNDLR_SENSOR_DATA *pPfmreqhndlrData, NvU32 id, NvU32 timeStamp);
+L2501: 
+L2502: static void _pfmreqhndlrInitSupportedCounter (PFM_REQ_HNDLR_SENSOR_DATA *pPfmreqhndlrData, NvU32 id, NvBool bVolatile, NvU32 timeStamp);
+L2503: static NvBool _pfmreqhndlrIsCacheEntryStale (PFM_REQ_HNDLR_SENSOR_DATA *pPfmreqhndlrData, NvU32 counterId, NvU32 timeStamp);
+L2504: 
+L2505: static NV_STATUS _pfmreqhndlrCallPshareStatus (PlatformRequestHandler *pPlatformRequestHandler, NvBool bInit);
+L2506: 
+L2507: static NvU32 _pfmreqhndlrGetTimeStamp (PlatformRequestHandler *pPlatformRequestHandler);
+L2508: 
+L2509: static NV_STATUS _pfmreqhndlrEnablePM1 (OBJGPU *pGpu, NvBool bEnable);
+L2510: static NV_STATUS _pfmreqhndlrSetSupportedStatesFromAcpiParams(OBJGPU *pGpu, PlatformRequestHandler *pPlatformRequestHandler, NvU32 supportedSubfuncs);
+L2511: 
+L2512: static NV_STATUS _pfmreqhndlrHandleUserConfigurableTgpModePlatformCustomization(PlatformRequestHandler *pPlatformRequestHandler, OBJGPU *pGpu);
+L2513: 
+L2514: static void _pfmreqhndlrUpdatePlatformPowerModeWorkItem (NvU32 gpuInstance, void *pParams);
+L2515: 
+L2516: static void _pfmreqhndlrPlatformPowerModeStateReset (PlatformRequestHandler *pPlatformRequestHandler);
+L2517: static NV_STATUS _pfmreqhndlrUpdatePpmdLimit (PlatformRequestHandler *pPlatformRequestHandler, OBJGPU *pGpu, NvBool bInit);
+L2518: 
+L2519: static NV_STATUS _pfmreqhndlrUpdateTgpuLimit (PlatformRequestHandler *pPlatformRequestHandler, OBJGPU *pGpu);
+L2520: 
+L2521: static void _pfmreqhndlrHandlePlatformSetEdppLimitInfoWorkItem(NvU32 gpuInstance, void *pParams);
+L2522: 
+L2523: /* ------------------------ Public Functions ------------------------------ */
+L2524: 
+L2525: NV_STATUS
+L2526: 
+L2527: pfmreqhndlrControl_IMPL
+L2528: 
+L2529: (
+L2530: 
+L2531: PlatformRequestHandler *pPlatformRequestHandler,
+L2532: NvU16 command,
+L2533: 
+L2534: NvU16 locale,
+L2535: 
+L2536: NvU32 *pData
+L2537: 
+L2538: )
+L2539: 
+L2540: {
+L2541: 
+L2542: PFM_REQ_HNDLR_CONTROL_ENTRY *pPfmreqhndlrCtrlTableEntry = NULL;
+L2543: 
+L2544: if (!pPlatformRequestHandler)
+L2545: 
+L2546: {
+L2547: 
+L2548: return NV_ERR_NOT_SUPPORTED;
+L2549: 
+L2550: }
+L2551: 
+L2552: for (pPfmreqhndlrCtrlTableEntry = _PfmreqhndlrControlTable;
+L2553: 
+L2554: pPfmreqhndlrCtrlTableEntry->handler;
+L2555: 
+L2556: pPfmreqhndlrCtrlTableEntry++)
+L2557: 
+L2558: {
+L2559: 
+L2560: if (command == pPfmreqhndlrCtrlTableEntry->command)
+L2561: 
+L2562: {
+L2563: 
+L2564: return pPfmreqhndlrCtrlTableEntry->handler(pPlatformRequestHandler, locale, pData);
+L2565: 
+L2566: }
+L2567: 
+L2568: }
+L2569: 
+L2570: return NV_ERR_NOT_SUPPORTED;
+L2571: 
+L2572: }
+L2573: 
+L2574: /*!
+L2575: * Set/Remove the operating limit of a specific system-parameter (denoted by
+L2576: 
+L2577: * id) using a deferred workitem.
+L2578: 
+L2579: *
+L2580: 
+L2581: * @param[in] pPlatformRequestHandler *PlatformRequestHandler pointer
+L2582: 
+L2583: * @param[in] id Identifier of parameter (PFM_REQ_HNDLR_*_SENSOR) to update
+L2584: 
+L2585: * @param[in] limit
+L2586: 
+L2587: * New operating-limit to set for the parameter. All limits are accepted as
+L2588: 
+L2589: * unsigned integers, but internally they should be formatted based on the
+L2590: 
+L2591: * type of id/sensor they correspond to. Limits for temperature-sensors for
+L2592: * instance should be stored in NvTemp format.
+L2593: 
+L2594: * @param[in] bSet Indicates we are setting or removing the limit
+L2595: 
+L2596: *
+L2597: 
+L2598: * @return NV_OK Upon successful update
+L2599: 
+L2600: * @return NV_ERR_INVALID_ARGUMENT Invalid parameter type/id
+L2601: 
+L2602: * @return NV_ERR_INVALID_REQUEST
+L2603: 
+L2604: * Returned if the provided PlatformRequestHandler pointer was NULL or if the corresponding
+L2605: 
+L2606: * OBJGPU object could not be found.
+L2607: 
+L2608: */
+L2609: 
+L2610: NV_STATUS
+L2611: 
+L2612: pfmreqhndlrOperatingLimitUpdate_IMPL
+L2613: 
+L2614: (
+L2615: 
+L2616: PlatformRequestHandler *pPlatformRequestHandler,
+L2617: 
+L2618: NvU32 id,
+L2619: 
+L2620: NvU32 limit,
+L2621: NvBool bSet
+L2622: 
+L2623: )
+L2624: 
+L2625: {
+L2626: 
+L2627: NV_STATUS status = NV_OK;
+L2628: 
+L2629: OBJGPU *pGpu = pfmreqhndlrGetGpu(pPlatformRequestHandler);
+L2630: 
+L2631: if (id >= PFM_REQ_HNDLR_PSHAREPARAMS_COUNT)
+L2632: 
+L2633: {
+L2634: 
+L2635: return NV_ERR_INVALID_ARGUMENT;
+L2636: 
+L2637: }
+L2638: 
+L2639: NV_ASSERT_OR_RETURN(NULL != pPlatformRequestHandler, NV_ERR_INVALID_REQUEST);
+L2640: 
+L2641: if (bSet)
+L2642: 
+L2643: {
+L2644: 
+L2645: //
+L2646: 
+L2647: // Temperature limits arrive in NvTemp format but are stored in NvU32
+L2648: 
+L2649: // format. Perform the converstion. The limits will be transformed back to
+L2650: 
+L2651: // NvTemp values before they are used. Once the analogous ACPI code is
+L2652: // changed to perform an immediate conversion from NvS32 to NvTemp, the
+L2653: 
+L2654: // limits can be stored in NvTemp format directly and double-conversion can
+L2655: 
+L2656: // be removed.
+L2657: 
+L2658: //
+L2659: 
+L2660: switch (id)
+L2661: 
+L2662: {
+L2663: 
+L2664: case PFM_REQ_HNDLR_TGPU_SENSOR:
+L2665: 
+L2666: limit = NV_TYPES_NV_TEMP_TO_CELSIUS_ROUNDED((NvTemp)limit);
+L2667: 
+L2668: break;
+L2669: 
+L2670: }
+L2671: 
+L2672: status = pfmreqhndlrUpdatePerfCounter(pPlatformRequestHandler, PFM_REQ_HNDLR_LIMIT(id), limit);
+L2673: 
+L2674: if (status != NV_OK)
+L2675: 
+L2676: {
+L2677: 
+L2678: NV_PRINTF(LEVEL_ERROR, "Update perf counter failed.\n");
+L2679: 
+L2680: DBG_BREAKPOINT();
+L2681: 
+L2682: return status;
+L2683: 
+L2684: }
+L2685: 
+L2686: }
+L2687: else
+L2688: 
+L2689: {
+L2690: 
+--------------------------------------------------------------------------------
+open-gpu-kernel-modules/src/nvidia/src/kernel/platform/platform_request_handler_ctrl.c at 595.99.02 · NVIDIA/open-gpu-kernel-modules · GitHub (https://github.com/NVIDIA/open-gpu-kernel-modules/blob/595.99.02/src/nvidia/src/kernel/platform/platform_request_handler_ctrl.c)
+citeturn33view2 [wordlim: 200] Crawled: last week; Content type: text/html; Source: find({"ref_id":"turn32view0","pattern":"_pfmreqhndlrUpdatePpmdLimit"}); Total lines: 3964
+L2498: static void _pfmreqhndlrOverrideCounter (PFM_REQ_HNDLR_SENSOR_DATA *pPfmreqhndlrData, NvU32 id, NvU32 value, NvU32 timeStamp);
+L2499: 
+L2500: static void _pfmreqhndlrCancelCounterOverride (PFM_REQ_HNDLR_SENSOR_DATA *pPfmreqhndlrData, NvU32 id, NvU32 timeStamp);
+L2501: 
+L2502: static void _pfmreqhndlrInitSupportedCounter (PFM_REQ_HNDLR_SENSOR_DATA *pPfmreqhndlrData, NvU32 id, NvBool bVolatile, NvU32 timeStamp);
+L2503: static NvBool _pfmreqhndlrIsCacheEntryStale (PFM_REQ_HNDLR_SENSOR_DATA *pPfmreqhndlrData, NvU32 counterId, NvU32 timeStamp);
+L2504: 
+L2505: static NV_STATUS _pfmreqhndlrCallPshareStatus (PlatformRequestHandler *pPlatformRequestHandler, NvBool bInit);
+L2506: 
+L2507: static NvU32 _pfmreqhndlrGetTimeStamp (PlatformRequestHandler *pPlatformRequestHandler);
+L2508: 
+L2509: static NV_STATUS _pfmreqhndlrEnablePM1 (OBJGPU *pGpu, NvBool bEnable);
+L2510: static NV_STATUS _pfmreqhndlrSetSupportedStatesFromAcpiParams(OBJGPU *pGpu, PlatformRequestHandler *pPlatformRequestHandler, NvU32 supportedSubfuncs);
+L2511: 
+L2512: static NV_STATUS _pfmreqhndlrHandleUserConfigurableTgpModePlatformCustomization(PlatformRequestHandler *pPlatformRequestHandler, OBJGPU *pGpu);
+L2513: 
+L2514: static void _pfmreqhndlrUpdatePlatformPowerModeWorkItem (NvU32 gpuInstance, void *pParams);
+L2515: 
+L2516: static void _pfmreqhndlrPlatformPowerModeStateReset (PlatformRequestHandler *pPlatformRequestHandler);
+L2517: static NV_STATUS _pfmreqhndlrUpdatePpmdLimit (PlatformRequestHandler *pPlatformRequestHandler, OBJGPU *pGpu, NvBool bInit);
+L2518: 
+L2519: static NV_STATUS _pfmreqhndlrUpdateTgpuLimit (PlatformRequestHandler *pPlatformRequestHandler, OBJGPU *pGpu);
+L2520: 
+L2521: static void _pfmreqhndlrHandlePlatformSetEdppLimitInfoWorkItem(NvU32 gpuInstance, void *pParams);
+L2522: 
+L2523: /* ------------------------ Public Functions ------------------------------ */
+L2524: 
+L2525: NV_STATUS
+L2526: 
+L2527: pfmreqhndlrControl_IMPL
+L2528: 
+L2529: (
+L2530: 
+L2531: PlatformRequestHandler *pPlatformRequestHandler,
+L2532: NvU16 command,
+L2533: 
+L2534: NvU16 locale,
+L2535: 
+L2536: NvU32 *pData
+L2537: 
+L2538: )
+L2539: 
+L2540: {
+L2541: 
+L2542: PFM_REQ_HNDLR_CONTROL_ENTRY *pPfmreqhndlrCtrlTableEntry = NULL;
+L2543: 
+L2544: if (!pPlatformRequestHandler)
+L2545: 
+L2546: {
+L2547: 
+L2548: return NV_ERR_NOT_SUPPORTED;
+L2549: 
+L2550: }
+L2551: 
+L2552: for (pPfmreqhndlrCtrlTableEntry = _PfmreqhndlrControlTable;
+L2553: 
+L2554: pPfmreqhndlrCtrlTableEntry->handler;
+L2555: 
+L2556: pPfmreqhndlrCtrlTableEntry++)
+L2557: 
+L2558: {
+L2559: 
+L2560: if (command == pPfmreqhndlrCtrlTableEntry->command)
+L2561: 
+L2562: {
+L2563: 
+L2564: return pPfmreqhndlrCtrlTableEntry->handler(pPlatformRequestHandler, locale, pData);
+L2565: 
+L2566: }
+L2567: 
+L2568: }
+L2569: 
+L2570: return NV_ERR_NOT_SUPPORTED;
+L2571: 
+L2572: }
+L2573: 
+L2574: /*!
+L2575: * Set/Remove the operating limit of a specific system-parameter (denoted by
+L2576: 
+L2577: * id) using a deferred workitem.
+L2578: 
+L2579: *
+L2580: 
+L2581: * @param[in] pPlatformRequestHandler *PlatformRequestHandler pointer
+L2582: 
+L2583: * @param[in] id Identifier of parameter (PFM_REQ_HNDLR_*_SENSOR) to update
+L2584: 
+L2585: * @param[in] limit
+L2586: 
+L2587: * New operating-limit to set for the parameter. All limits are accepted as
+L2588: 
+L2589: * unsigned integers, but internally they should be formatted based on the
+L2590: 
+L2591: * type of id/sensor they correspond to. Limits for temperature-sensors for
+L2592: * instance should be stored in NvTemp format.
+L2593: 
+L2594: * @param[in] bSet Indicates we are setting or removing the limit
+L2595: 
+L2596: *
+L2597: 
+L2598: * @return NV_OK Upon successful update
+L2599: 
+L2600: * @return NV_ERR_INVALID_ARGUMENT Invalid parameter type/id
+L2601: 
+L2602: * @return NV_ERR_INVALID_REQUEST
+L2603: 
+L2604: * Returned if the provided PlatformRequestHandler pointer was NULL or if the corresponding
+L2605: 
+L2606: * OBJGPU object could not be found.
+L2607: 
+L2608: */
+L2609: 
+L2610: NV_STATUS
+L2611: 
+L2612: pfmreqhndlrOperatingLimitUpdate_IMPL
+L2613: 
+L2614: (
+L2615: 
+L2616: PlatformRequestHandler *pPlatformRequestHandler,
+L2617: 
+L2618: NvU32 id,
+L2619: 
+L2620: NvU32 limit,
+L2621: NvBool bSet
+L2622: 
+L2623: )
+L2624: 
+L2625: {
+L2626: 
+L2627: NV_STATUS status = NV_OK;
+L2628: 
+L2629: OBJGPU *pGpu = pfmreqhndlrGetGpu(pPlatformRequestHandler);
+L2630: 
+L2631: if (id >= PFM_REQ_HNDLR_PSHAREPARAMS_COUNT)
+L2632: 
+L2633: {
+L2634: 
+L2635: return NV_ERR_INVALID_ARGUMENT;
+L2636: 
+L2637: }
+L2638: 
+L2639: NV_ASSERT_OR_RETURN(NULL != pPlatformRequestHandler, NV_ERR_INVALID_REQUEST);
+L2640: 
+L2641: if (bSet)
+L2642: 
+L2643: {
+L2644: 
+L2645: //
+L2646: 
+L2647: // Temperature limits arrive in NvTemp format but are stored in NvU32
+L2648: 
+L2649: // format. Perform the converstion. The limits will be transformed back to
+L2650: 
+L2651: // NvTemp values before they are used. Once the analogous ACPI code is
+L2652: // changed to perform an immediate conversion from NvS32 to NvTemp, the
+L2653: 
+L2654: // limits can be stored in NvTemp format directly and double-conversion can
+L2655: 
+L2656: // be removed.
+L2657: 
+L2658: //
+L2659: 
+L2660: switch (id)
+L2661: 
+L2662: {
+L2663: 
+L2664: case PFM_REQ_HNDLR_TGPU_SENSOR:
+L2665: 
+L2666: limit = NV_TYPES_NV_TEMP_TO_CELSIUS_ROUNDED((NvTemp)limit);
+L2667: 
+L2668: break;
+L2669: 
+L2670: }
+L2671: 
+L2672: status = pfmreqhndlrUpdatePerfCounter(pPlatformRequestHandler, PFM_REQ_HNDLR_LIMIT(id), limit);
+L2673: 
+L2674: if (status != NV_OK)
+L2675: 
+L2676: {
+L2677: 
+L2678: NV_PRINTF(LEVEL_ERROR, "Update perf counter failed.\n");
+L2679: 
+L2680: DBG_BREAKPOINT();
+L2681: 
+L2682: return status;
+L2683: 
+L2684: }
+L2685: 
+L2686: }
+--------------------------------------------------------------------------------
+open-gpu-kernel-modules/src/nvidia/src/kernel/platform/platform_request_handler_ctrl.c at 595.99.02 · NVIDIA/open-gpu-kernel-modules · GitHub (https://github.com/NVIDIA/open-gpu-kernel-modules/blob/595.99.02/src/nvidia/src/kernel/platform/platform_request_handler_ctrl.c)
+citeturn33view3 [wordlim: 200] Crawled: last week; Content type: text/html; Source: find({"ref_id":"turn32view0","pattern":"_PPL_ARG0_VERSION"}); Total lines: 3964
+L3169: case NV0000_CTRL_PFM_REQ_HNDLR_CMD_TYPE_SET_TEMP_NUDGE_FACTOR:
+L3170: 
+L3171: case NV0000_CTRL_PFM_REQ_HNDLR_CMD_TYPE_GET_TEMP_NUDGE_FACTOR:
+L3172: 
+L3173: case NV0000_CTRL_PFM_REQ_HNDLR_CMD_TYPE_SET_TEMP_THRESHOLD_SAMPLES:
+L3174: 
+L3175: case NV0000_CTRL_PFM_REQ_HNDLR_CMD_TYPE_GET_TEMP_THRESHOLD_SAMPLES:
+L3176: 
+L3177: case NV0000_CTRL_PFM_REQ_HNDLR_CMD_TYPE_SET_TEMP_PERF_LIMITS:
+L3178: 
+L3179: case NV0000_CTRL_PFM_REQ_HNDLR_CMD_TYPE_GET_TEMP_PERF_LIMITS:
+L3180: 
+L3181: {
+L3182: 
+L3183: status = NV_ERR_NOT_SUPPORTED;
+L3184: 
+L3185: break;
+L3186: 
+L3187: }
+L3188: 
+L3189: case NV0000_CTRL_PFM_REQ_HNDLR_CMD_TYPE_SET_PM1_AVAILABLE:
+L3190: 
+L3191: {
+L3192: if (!pPlatformRequestHandler->controlData.bPM1ForcedOff)
+L3193: 
+L3194: {
+L3195: 
+L3196: status = _pfmreqhndlrEnablePM1(pGpu,
+L3197: 
+L3198: pParams->input[NV0000_CTRL_PFM_REQ_HNDLR_INPUT_PM1_AVAILABLE]);
+L3199: 
+L3200: }
+L3201: 
+L3202: else
+L3203: 
+L3204: {
+L3205: 
+L3206: status = NV_ERR_NOT_SUPPORTED;
+L3207: 
+L3208: }
+L3209: 
+L3210: break;
+L3211: 
+L3212: }
+L3213: 
+L3214: case NV0000_CTRL_PFM_REQ_HNDLR_CMD_TYPE_GET_PM1_AVAILABLE:
+L3215: 
+L3216: {
+L3217: 
+L3218: if (!pPlatformRequestHandler->controlData.bPM1ForcedOff)
+L3219: 
+L3220: {
+L3221: 
+L3222: status = pfmreqhndlrGetPerfSensorCounterById(pPlatformRequestHandler,
+L3223: 
+L3224: PFM_REQ_HNDLR_PM1_STATE_AVAIL,
+L3225: 
+L3226: &counterVal);
+L3227: 
+L3228: if (NV_OK == status)
+L3229: 
+L3230: {
+L3231: pParams->result[NV0000_CTRL_PFM_REQ_HNDLR_OUTPUT_PM1_AVAILABLE] = counterVal;
+L3232: 
+L3233: }
+L3234: 
+L3235: else
+L3236: 
+L3237: {
+L3238: 
+L3239: pParams->result[NV0000_CTRL_PFM_REQ_HNDLR_OUTPUT_PM1_AVAILABLE] = 0;
+L3240: 
+L3241: }
+L3242: 
+L3243: }
+L3244: 
+L3245: else
+L3246: 
+L3247: {
+L3248: 
+L3249: pParams->result[NV0000_CTRL_PFM_REQ_HNDLR_OUTPUT_PM1_AVAILABLE] = 0;
+L3250: 
+L3251: status = NV_ERR_NOT_SUPPORTED;
+L3252: 
+L3253: }
+L3254: 
+L3255: break;
+L3256: 
+L3257: }
+L3258: 
+L3259: case NV0000_CTRL_PFM_REQ_HNDLR_CMD_TYPE_GET_CPU_PACKAGE_LIMITS:
+L3260: 
+L3261: case NV0000_CTRL_PFM_REQ_HNDLR_CMD_TYPE_SET_CPU_PACKAGE_LIMITS:
+L3262: 
+L3263: {
+L3264: 
+L3265: NV0000_CTRL_PFM_REQ_HNDLR_CALL_ACPI_PARAMS_EX acpiParamsEx = {0};
+L3266: // Use EX type struct -- three NvU32s for both input and output for input
+L3267: 
+L3268: acpiParamsEx.inSize = NV0000_CTRL_PFM_REQ_HNDLR_PPL_ARGS_COUNT * sizeof(NvU32);
+L3269: 
+L3270: acpiParamsEx.input[NV0000_CTRL_PFM_REQ_HNDLR_PPL_ARGS_VERSION_IDX] =
+L3271: 
+L3272: FLD_SET_DRF(0000_CTRL_PFM_REQ_HNDLR, _PPL_ARG0_VERSION, _MAJOR, _V1,
+L3273: 
+L3274: acpiParamsEx.input[NV0000_CTRL_PFM_REQ_HNDLR_PPL_ARGS_VERSION_IDX]);
+L3275: 
+L3276: acpiParamsEx.outSize = NV0000_CTRL_PFM_REQ_HNDLR_PPL_ARGS_COUNT * sizeof(NvU32);
+L3277: if (pParams->cmd == NV0000_CTRL_PFM_REQ_HNDLR_CMD_TYPE_SET_CPU_PACKAGE_LIMITS)
+L3278: 
+L3279: {
+L3280: 
+L3281: acpiParamsEx.pfmreqhndlrFunc = GPS_FUNC_SETPPL;
+L3282: 
+L3283: acpiParamsEx.input[NV0000_CTRL_PFM_REQ_HNDLR_PPL_ARGS_LIMIT1_IDX] =
+L3284: 
+L3285: pParams->input[NV0000_CTRL_PFM_REQ_HNDLR_CMD_TYPE_SET_CPU_PACKAGE_LIMITS_PL1];
+L3286: 
+L3287: acpiParamsEx.input[NV0000_CTRL_PFM_REQ_HNDLR_PPL_ARGS_LIMIT2_IDX] =
+L3288: 
+L3289: pParams->input[NV0000_CTRL_PFM_REQ_HNDLR_CMD_TYPE_SET_CPU_PACKAGE_LIMITS_PL1] * 2;
+L3290: 
+L3291: }
+L3292: 
+L3293: else
+L3294: 
+L3295: {
+L3296: 
+L3297: acpiParamsEx.pfmreqhndlrFunc = GPS_FUNC_GETPPL;
+L3298: 
+L3299: }
+L3300: status = pfmreqhndlrCallACPI_EX(pGpu, &acpiParamsEx);
+L3301: 
+L3302: if (NV_OK == status)
+L3303: 
+L3304: {
+L3305: 
+L3306: // Check for major version 1
+L3307: 
+L3308: if (FLD_TEST_DRF(0000_CTRL_PFM_REQ_HNDLR, _PPL_ARG0_VERSION, _MAJOR, _V1,
+L3309: 
+L3310: acpiParamsEx.output[NV0000_CTRL_PFM_REQ_HNDLR_PPL_ARGS_VERSION_IDX]))
+L3311: 
+L3312: {
+L3313: 
+L3314: pParams->result[NV0000_CTRL_PFM_REQ_HNDLR_CMD_TYPE_GET_CPU_PACKAGE_LIMITS_PL1] =
+L3315: 
+L3316: acpiParamsEx.output[NV0000_CTRL_PFM_REQ_HNDLR_PPL_ARGS_LIMIT1_IDX];
+L3317: 
+L3318: pParams->result[NV0000_CTRL_PFM_REQ_HNDLR_CMD_TYPE_GET_CPU_PACKAGE_LIMITS_PL2] =
+L3319: acpiParamsEx.output[NV0000_CTRL_PFM_REQ_HNDLR_PPL_ARGS_LIMIT2_IDX];
+L3320: 
+L3321: }
+L3322: 
+L3323: else
+L3324: 
+L3325: {
+L3326: 
+L3327: status = NV_ERR_INVALID_DATA;
+L3328: 
+L3329: }
+L3330: 
+L3331: }
+L3332: 
+L3333: break;
+L3334: 
+L3335: }
+L3336: 
+L3337: case NV0000_CTRL_PFM_REQ_HNDLR_CMD_TYPE_GET_CPU_FREQ_LIMIT:
+L3338: 
+L3339: case NV0000_CTRL_PFM_REQ_HNDLR_CMD_TYPE_SET_CPU_FREQ_LIMIT:
+L3340: 
+L3341: {
+L3342: 
+L3343: NV0000_CTRL_PFM_REQ_HNDLR_CALL_ACPI_PARAMS_EX acpiParamsEx = {0};
+L3344: 
+L3345: // Use EX type struct -- two NvU32s for both input and output for input
+L3346: 
+L3347: acpiParamsEx.inSize = NV0000_CTRL_PFM_REQ_HNDLR_TRL_ARGS_COUNT * sizeof(NvU32);
+L3348: acpiParamsEx.input[NV0000_CTRL_PFM_REQ_HNDLR_TRL_ARGS_VERSION_IDX] =
+L3349: 
+L3350: FLD_SET_DRF(0000_CTRL_PFM_REQ_HNDLR, _TRL_ARG0_VERSION, _MAJOR, _V1,
+L3351: 
+L3352: acpiParamsEx.input[NV0000_CTRL_PFM_REQ_HNDLR_TRL_ARGS_VERSION_IDX]);
+L3353: 
+L3354: acpiParamsEx.outSize = NV0000_CTRL_PFM_REQ_HNDLR_TRL_ARGS_COUNT * sizeof(NvU32);
+L3355: 
+L3356: if (pParams->cmd == NV0000_CTRL_PFM_REQ_HNDLR_CMD_TYPE_SET_CPU_FREQ_LIMIT)
+L3357: 
+L3358: {
+L3359: 
+L3360: acpiParamsEx.pfmreqhndlrFunc = GPS_FUNC_SETTRL;
+L3361: 
+L3362: acpiParamsEx.input[NV0000_CTRL_PFM_REQ_HNDLR_TRL_ARGS_FREQ_MHZ_IDX] =
+L3363: pParams->input[NV0000_CTRL_PFM_REQ_HNDLR_CMD_TYPE_SET_CPU_FREQ_LIMIT_MHZ];
+L3364: 
+L3365: }
+L3366: 
+L3367: else
+L3368: 
+L3369: {
+L3370: 
+L3371: acpiParamsEx.pfmreqhndlrFunc = GPS_FUNC_GETTRL;
+L3372: 
+L3373: acpiParamsEx.input[NV0000_CTRL_PFM_REQ_HNDLR_TRL_ARGS_FREQ_MHZ_IDX] = 0;
+L3374: 
+L3375: }
+L3376: 
+L3377: status = pfmreqhndlrCallACPI_EX(pGpu, &acpiParamsEx);
+L3378: 
+L3379: if (NV_OK == status)
+L3380: 
+L3381: {
+L3382: 
+L3383: // Check for major version 1
+L3384: 
+L3385: if (FLD_TEST_DRF(0000_CTRL_PFM_REQ_HNDLR, _TRL_ARG0_VERSION, _MAJOR, _V1,
+L3386: 
+L3387: acpiParamsEx.output[NV0000_CTRL_PFM_REQ_HNDLR_TRL_ARGS_VERSION_IDX]))
+L3388: 
+L3389: {
+L3390: pParams->result[NV0000_CTRL_PFM_REQ_HNDLR_CMD_TYPE_GET_CPU_FREQ_LIMIT_MHZ] =
+L3391: 
+L3392: acpiParamsEx.output[NV0000_CTRL_PFM_REQ_HNDLR_TRL_ARGS_FREQ_MHZ_IDX];
+L3393: 
+L3394: }
+L3395: 
+L3396: else
+L3397: 
+L3398: {
+L3399: 
+L3400: status = NV_ERR_INVALID_DATA;
+L3401: 
+L3402: }
+L3403: 
+L3404: }
+L3405: 
+L3406: break;
+L3407: 
+L3408: }
+L3409: 
+L3410: case NV0000_CTRL_PFM_REQ_HNDLR_CMD_TYPE_GET_PPM:
+L3411: 
+L3412: {
+L3413: 
+L3414: //
+L3415: 
+L3416: // Mask is cached in pfmreqhndlrStateLoad and when we recieve SBIOS notification on battery transitions in AC.
+L3417: 
+L3418: // Index is cached in pfmreqhndlrStateLoad, SBIOS notification and in the workItem to set the Platform power mode.
+L3419: // Return the cached values instead of making ACPI calls.
+L3420: 
+L3421: //
+L3422: 
+L3423: pParams->result[NV0000_CTRL_PFM_REQ_HNDLR_CMD_TYPE_GET_PPM_INDEX] =
+L3424: 
+L3425: (NvS32) pPlatformRequestHandler->ppmData.ppmIdxCurrent;
+L3426: 
+L3427: pParams->result[NV0000_CTRL_PFM_REQ_HNDLR_CMD_TYPE_GET_PPM_AVAILABLE_MASK] =
+L3428: 
+L3429: (NvS32) pPlatformRequestHandler->ppmData.ppmMaskCurrent;
+L3430: 
+L3431: status = NV_OK;
+L3432: 
+L3433: break;
+L3434: 
+L3435: }
+L3436: 
+L3437: case NV0000_CTRL_PFM_REQ_HNDLR_CMD_TYPE_SET_PPM:
+L3438: 
+L3439: {
+L3440: 
+L3441: // Return error if platform power modes are not supported
+L3442: if (pPlatformRequestHandler->ppmData.ppmMaskCurrent == NV0000_CTRL_PFM_REQ_HNDLR_PPM_MASK_INVALID)
+L3443: 
+L3444: {
+L3445: 
+L3446: status = NV_ERR_INVALID_DATA;
+L3447: 
+L3448: break;
+L3449: 
+L3450: }
+L3451: 
+L3452: NvU8 clientPpmIdx = (NvU8) pParams->input[NV0000_CTRL_PFM_REQ_HNDLR_CMD_TYPE_SET_PPM_INDEX];
+L3453: 
+L3454: // If requested mode is same as current mode, return success
+L3455: 
+L3456: if (pPlatformRequestHandler->ppmData.ppmIdxCurrent == clientPpmIdx)
+L3457: 
+L3458: {
+L3459: 
+L3460: status = NV_OK;
+L3461: 
+L3462: break;
+L3463: 
+L3464: }
+L3465: 
+L3466: // Return error for invalid mask or if index requested is not present in the mask
+L3467: if ((clientPpmIdx == NV0000_CTRL_PFM_REQ_HNDLR_PPM_INDEX_INVALID) ||
+L3468: 
+L3469: !(pPlatformRequestHandler->ppmData.ppmMaskCurrent & NVBIT(clientPpmIdx)))
+L3470: 
+L3471: {
+L3472: 
+L3473: status = NV_ERR_INVALID_DATA;
+L3474: 
+L3475: break;
+L3476: 
+L3477: }
+L3478: 
+L3479: status = NV_ERR_BUSY_RETRY;
+L3480: 
+L3481: if (!pPlatformRequestHandler->ppmData.bWorkItemPending)
+L3482: 
+L3483: {
+L3484: 
+L3485: pPlatformRequestHandler->ppmData.ppmIdxRequested = clientPpmIdx;
+L3486: 
+L3487: // Create a workItem to change Platform Power Mode
+L3488: 
+L3489: status = osQueueWorkItem(pGpu,
+L3490: 
+L3491: _pfmreqhndlrUpdatePlatformPowerModeWorkItem,
+L3492: 
+L3493: NULL,
+L3494: 
+L3495: (OsQueueWorkItemFlags){
+--------------------------------------------------------------------------------
+open-gpu-kernel-modules/src/nvidia/src/kernel/platform/platform_request_handler_ctrl.c at 595.99.02 · NVIDIA/open-gpu-kernel-modules · GitHub (https://github.com/NVIDIA/open-gpu-kernel-modules/blob/595.99.02/src/nvidia/src/kernel/platform/platform_request_handler_ctrl.c)
+citeturn33view4 [wordlim: 200] Crawled: last week; Content type: text/html; Source: find({"ref_id":"turn32view0","pattern":"PShareParams"}); Total lines: 3964
+No matching text found for "PShareParams"

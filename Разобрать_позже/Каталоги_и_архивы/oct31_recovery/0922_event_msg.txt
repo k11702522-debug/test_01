@@ -1,0 +1,343 @@
+File appears to be binary: found 167643 non-ASCII characters, disassembling
+Binary file appears to be a valid ACPI table, disassembling
+Input file ../tables/DSDT, Length 0x788D1 (493777) bytes
+ACPI: DSDT 0x0000000000000000 0788D1 (v02 ALASKA A M I    01072009 INTL 20200717)
+Input file ../tables/dynamic/SSDT22, Length 0xFBB (4027) bytes
+ACPI: SSDT 0x0000000000000000 000FBB (v02 PmRef  ApCst    00003000 INTL 20200717)
+Pass 1 parse of [SSDT]
+Pass 2 parse of [SSDT]
+Input file ../tables/dynamic/SSDT21, Length 0x1349 (4937) bytes
+ACPI: SSDT 0x0000000000000000 001349 (v02 PmRef  ApPsd    00003000 INTL 20200717)
+Pass 1 parse of [SSDT]
+Pass 2 parse of [SSDT]
+Input file ../tables/dynamic/SSDT20, Length 0x1038 (4152) bytes
+ACPI: SSDT 0x0000000000000000 001038 (v02 PmRef  ApHwp    00003000 INTL 20200717)
+Pass 1 parse of [SSDT]
+Pass 2 parse of [SSDT]
+Input file ../tables/dynamic/SSDT19, Length 0x1BAF (7087) bytes
+ACPI: SSDT 0x0000000000000000 001BAF (v02 PmRef  ApIst    00003000 INTL 20200717)
+Pass 1 parse of [SSDT]
+Pass 2 parse of [SSDT]
+Input file ../tables/dynamic/SSDT18, Length 0x4BA (1210) bytes
+ACPI: SSDT 0x0000000000000000 0004BA (v02 PmRef  Cpu0Hwp  00003000 INTL 20200717)
+Pass 1 parse of [SSDT]
+Pass 2 parse of [SSDT]
+Input file ../tables/dynamic/SSDT17, Length 0x1AB (427) bytes
+ACPI: SSDT 0x0000000000000000 0001AB (v02 PmRef  Cpu0Psd  00003000 INTL 20200717)
+Pass 1 parse of [SSDT]
+Pass 2 parse of [SSDT]
+Input file ../tables/dynamic/SSDT16, Length 0x5E4 (1508) bytes
+ACPI: SSDT 0x0000000000000000 0005E4 (v02 PmRef  Cpu0Ist  00003000 INTL 20200717)
+Pass 1 parse of [SSDT]
+Pass 2 parse of [SSDT]
+Input file ../tables/dynamic/SSDT15, Length 0x394 (916) bytes
+ACPI: SSDT 0x0000000000000000 000394 (v02 PmRef  Cpu0Cst  00003001 INTL 20200717)
+Pass 1 parse of [SSDT]
+Pass 2 parse of [SSDT]
+Input file ../tables/SSDT14, Length 0x2D4E (11598) bytes
+ACPI: SSDT 0x0000000000000000 002D4E (v01 OptRf2 Opt2Tabl 00001000 INTL 20200717)
+Pass 1 parse of [SSDT]
+Pass 2 parse of [SSDT]
+Input file ../tables/SSDT13, Length 0x457 (1111) bytes
+ACPI: SSDT 0x0000000000000000 000457 (v02 HgRef  HgRpSsdt 00001000 INTL 20200717)
+Pass 1 parse of [SSDT]
+Pass 2 parse of [SSDT]
+Input file ../tables/SSDT12, Length 0x2B2A (11050) bytes
+ACPI: SSDT 0x0000000000000000 002B2A (v02 SocCmn SocCmn   00003000 INTL 20200717)
+Pass 1 parse of [SSDT]
+Pass 2 parse of [SSDT]
+Input file ../tables/SSDT11, Length 0x3AEA (15082) bytes
+ACPI: SSDT 0x0000000000000000 003AEA (v02 SocGpe SocGpe   00003000 INTL 20200717)
+Pass 1 parse of [SSDT]
+Pass 2 parse of [SSDT]
+Input file ../tables/SSDT10, Length 0xCE5 (3301) bytes
+ACPI: SSDT 0x0000000000000000 000CE5 (v02 INTEL  xh_adlLP 00000000 INTL 20200717)
+Pass 1 parse of [SSDT]
+Pass 2 parse of [SSDT]
+Input file ../tables/SSDT9, Length 0x14F5 (5365) bytes
+ACPI: SSDT 0x0000000000000000 0014F5 (v02 ALASKA UsbCTabl 00001000 INTL 20200717)
+Pass 1 parse of [SSDT]
+Pass 2 parse of [SSDT]
+Input file ../tables/SSDT8, Length 0x2357 (9047) bytes
+ACPI: SSDT 0x0000000000000000 002357 (v02 ALASKA TbtTypeC 00000000 INTL 20200717)
+Pass 1 parse of [SSDT]
+Pass 2 parse of [SSDT]
+Input file ../tables/SSDT7, Length 0x2A83 (10883) bytes
+ACPI: SSDT 0x0000000000000000 002A83 (v02 ALASKA PtidDevc 00001000 INTL 20200717)
+Pass 1 parse of [SSDT]
+Pass 2 parse of [SSDT]
+Input file ../tables/SSDT6, Length 0x1E89 (7817) bytes
+ACPI: SSDT 0x0000000000000000 001E89 (v02 ALASKA Ther_Rvp 00001000 INTL 20200717)
+Pass 1 parse of [SSDT]
+Pass 2 parse of [SSDT]
+Input file ../tables/SSDT5, Length 0x6927 (26919) bytes
+ACPI: SSDT 0x0000000000000000 006927 (v02 ALASKA AdlP_Rvp 00001000 INTL 20200717)
+Pass 1 parse of [SSDT]
+ACPI Error: AE_ALREADY_EXISTS, During name lookup/catalog (20230628/psobject-264)
+File appears to be binary: found 490 non-ASCII characters, disassembling
+Binary file appears to be a valid ACPI table, disassembling
+Input file ../tables/SSDT1, Length 0x38C (908) bytes
+ACPI: SSDT 0x0000000000000000 00038C (v02 PmaxDv Pmax_Dev 00000001 INTL 20200717)
+Input file ../tables/dynamic/SSDT22, Length 0xFBB (4027) bytes
+ACPI: SSDT 0x0000000000000000 000FBB (v02 PmRef  ApCst    00003000 INTL 20200717)
+Pass 1 parse of [SSDT]
+ACPI Error: AE_ALREADY_EXISTS, During name lookup/catalog (20230628/psobject-264)
+File appears to be binary: found 5040 non-ASCII characters, disassembling
+Binary file appears to be a valid ACPI table, disassembling
+Input file ../tables/SSDT2, Length 0x5D0B (23819) bytes
+ACPI: SSDT 0x0000000000000000 005D0B (v02 CpuRef CpuSsdt  00003000 INTL 20200717)
+Input file ../tables/dynamic/SSDT22, Length 0xFBB (4027) bytes
+ACPI: SSDT 0x0000000000000000 000FBB (v02 PmRef  ApCst    00003000 INTL 20200717)
+Pass 1 parse of [SSDT]
+ACPI Error: AE_ALREADY_EXISTS, During name lookup/catalog (20230628/psobject-264)
+File appears to be binary: found 3515 non-ASCII characters, disassembling
+Binary file appears to be a valid ACPI table, disassembling
+Input file ../tables/SSDT3, Length 0x2AA1 (10913) bytes
+ACPI: SSDT 0x0000000000000000 002AA1 (v02 SaSsdt SaSsdt   00003000 INTL 20200717)
+Input file ../tables/dynamic/SSDT22, Length 0xFBB (4027) bytes
+ACPI: SSDT 0x0000000000000000 000FBB (v02 PmRef  ApCst    00003000 INTL 20200717)
+Pass 1 parse of [SSDT]
+ACPI Error: AE_ALREADY_EXISTS, During name lookup/catalog (20230628/psobject-264)
+File appears to be binary: found 4428 non-ASCII characters, disassembling
+Binary file appears to be a valid ACPI table, disassembling
+Input file ../tables/SSDT4, Length 0x33D3 (13267) bytes
+ACPI: SSDT 0x0000000000000000 0033D3 (v02 INTEL  IgfxSsdt 00003000 INTL 20200717)
+Input file ../tables/dynamic/SSDT22, Length 0xFBB (4027) bytes
+ACPI: SSDT 0x0000000000000000 000FBB (v02 PmRef  ApCst    00003000 INTL 20200717)
+Pass 1 parse of [SSDT]
+ACPI Error: AE_ALREADY_EXISTS, During name lookup/catalog (20230628/psobject-264)
+File appears to be binary: found 6931 non-ASCII characters, disassembling
+Binary file appears to be a valid ACPI table, disassembling
+Input file ../tables/SSDT5, Length 0x6927 (26919) bytes
+ACPI: SSDT 0x0000000000000000 006927 (v02 ALASKA AdlP_Rvp 00001000 INTL 20200717)
+Input file ../tables/dynamic/SSDT22, Length 0xFBB (4027) bytes
+ACPI: SSDT 0x0000000000000000 000FBB (v02 PmRef  ApCst    00003000 INTL 20200717)
+Pass 1 parse of [SSDT]
+ACPI Error: AE_ALREADY_EXISTS, During name lookup/catalog (20230628/psobject-264)
+File appears to be binary: found 843 non-ASCII characters, disassembling
+Binary file appears to be a valid ACPI table, disassembling
+Input file ../tables/SSDT6, Length 0x1E89 (7817) bytes
+ACPI: SSDT 0x0000000000000000 001E89 (v02 ALASKA Ther_Rvp 00001000 INTL 20200717)
+Input file ../tables/dynamic/SSDT22, Length 0xFBB (4027) bytes
+ACPI: SSDT 0x0000000000000000 000FBB (v02 PmRef  ApCst    00003000 INTL 20200717)
+Pass 1 parse of [SSDT]
+ACPI Error: AE_ALREADY_EXISTS, During name lookup/catalog (20230628/psobject-264)
+File appears to be binary: found 1573 non-ASCII characters, disassembling
+Binary file appears to be a valid ACPI table, disassembling
+Input file ../tables/SSDT7, Length 0x2A83 (10883) bytes
+ACPI: SSDT 0x0000000000000000 002A83 (v02 ALASKA PtidDevc 00001000 INTL 20200717)
+Input file ../tables/dynamic/SSDT22, Length 0xFBB (4027) bytes
+ACPI: SSDT 0x0000000000000000 000FBB (v02 PmRef  ApCst    00003000 INTL 20200717)
+Pass 1 parse of [SSDT]
+ACPI Error: AE_ALREADY_EXISTS, During name lookup/catalog (20230628/psobject-264)
+File appears to be binary: found 3136 non-ASCII characters, disassembling
+Binary file appears to be a valid ACPI table, disassembling
+Input file ../tables/SSDT8, Length 0x2357 (9047) bytes
+ACPI: SSDT 0x0000000000000000 002357 (v02 ALASKA TbtTypeC 00000000 INTL 20200717)
+Input file ../tables/dynamic/SSDT22, Length 0xFBB (4027) bytes
+ACPI: SSDT 0x0000000000000000 000FBB (v02 PmRef  ApCst    00003000 INTL 20200717)
+Pass 1 parse of [SSDT]
+ACPI Error: AE_ALREADY_EXISTS, During name lookup/catalog (20230628/psobject-264)
+File appears to be binary: found 1174 non-ASCII characters, disassembling
+Binary file appears to be a valid ACPI table, disassembling
+Input file ../tables/SSDT9, Length 0x14F5 (5365) bytes
+ACPI: SSDT 0x0000000000000000 0014F5 (v02 ALASKA UsbCTabl 00001000 INTL 20200717)
+Input file ../tables/dynamic/SSDT22, Length 0xFBB (4027) bytes
+ACPI: SSDT 0x0000000000000000 000FBB (v02 PmRef  ApCst    00003000 INTL 20200717)
+Pass 1 parse of [SSDT]
+ACPI Error: AE_ALREADY_EXISTS, During name lookup/catalog (20230628/psobject-264)
+File appears to be binary: found 1040 non-ASCII characters, disassembling
+Binary file appears to be a valid ACPI table, disassembling
+Input file ../tables/SSDT10, Length 0xCE5 (3301) bytes
+ACPI: SSDT 0x0000000000000000 000CE5 (v02 INTEL  xh_adlLP 00000000 INTL 20200717)
+Input file ../tables/dynamic/SSDT22, Length 0xFBB (4027) bytes
+ACPI: SSDT 0x0000000000000000 000FBB (v02 PmRef  ApCst    00003000 INTL 20200717)
+Pass 1 parse of [SSDT]
+ACPI Error: AE_ALREADY_EXISTS, During name lookup/catalog (20230628/psobject-264)
+File appears to be binary: found 2496 non-ASCII characters, disassembling
+Binary file appears to be a valid ACPI table, disassembling
+Input file ../tables/SSDT11, Length 0x3AEA (15082) bytes
+ACPI: SSDT 0x0000000000000000 003AEA (v02 SocGpe SocGpe   00003000 INTL 20200717)
+Input file ../tables/dynamic/SSDT22, Length 0xFBB (4027) bytes
+ACPI: SSDT 0x0000000000000000 000FBB (v02 PmRef  ApCst    00003000 INTL 20200717)
+Pass 1 parse of [SSDT]
+ACPI Error: AE_ALREADY_EXISTS, During name lookup/catalog (20230628/psobject-264)
+File appears to be binary: found 2153 non-ASCII characters, disassembling
+Binary file appears to be a valid ACPI table, disassembling
+Input file ../tables/SSDT12, Length 0x2B2A (11050) bytes
+ACPI: SSDT 0x0000000000000000 002B2A (v02 SocCmn SocCmn   00003000 INTL 20200717)
+Input file ../tables/dynamic/SSDT22, Length 0xFBB (4027) bytes
+ACPI: SSDT 0x0000000000000000 000FBB (v02 PmRef  ApCst    00003000 INTL 20200717)
+Pass 1 parse of [SSDT]
+ACPI Error: AE_ALREADY_EXISTS, During name lookup/catalog (20230628/psobject-264)
+File appears to be binary: found 306 non-ASCII characters, disassembling
+Binary file appears to be a valid ACPI table, disassembling
+Input file ../tables/SSDT13, Length 0x457 (1111) bytes
+ACPI: SSDT 0x0000000000000000 000457 (v02 HgRef  HgRpSsdt 00001000 INTL 20200717)
+Input file ../tables/dynamic/SSDT22, Length 0xFBB (4027) bytes
+ACPI: SSDT 0x0000000000000000 000FBB (v02 PmRef  ApCst    00003000 INTL 20200717)
+Pass 1 parse of [SSDT]
+ACPI Error: AE_ALREADY_EXISTS, During name lookup/catalog (20230628/psobject-264)
+
+Intel ACPI Component Architecture
+ASL+ Optimizing Compiler/Disassembler version 20230628
+Copyright (c) 2000 - 2023 Intel Corporation
+
+External object resolution file ../tables/dynamic/SSDT22
+External object resolution file ../tables/dynamic/SSDT21
+External object resolution file ../tables/dynamic/SSDT20
+External object resolution file ../tables/dynamic/SSDT19
+External object resolution file ../tables/dynamic/SSDT18
+External object resolution file ../tables/dynamic/SSDT17
+External object resolution file ../tables/dynamic/SSDT16
+External object resolution file ../tables/dynamic/SSDT15
+External object resolution file ../tables/SSDT14
+External object resolution file ../tables/SSDT13
+External object resolution file ../tables/SSDT12
+External object resolution file ../tables/SSDT11
+External object resolution file ../tables/SSDT10
+External object resolution file  ../tables/SSDT9
+External object resolution file  ../tables/SSDT8
+External object resolution file  ../tables/SSDT7
+External object resolution file  ../tables/SSDT6
+External object resolution file  ../tables/SSDT5
+Firmware Error (ACPI): Failure creating named object [\_SB.PC00.PEG1.PEGP._PS0], AE_ALREADY_EXISTS (20230628/dswload-387)
+Could not parse external ACPI tables, AE_ALREADY_EXISTS
+External object resolution file ../tables/dynamic/SSDT22
+Firmware Error (ACPI): Failure creating named object [\_SB.PR01._CST], AE_ALREADY_EXISTS (20230628/dswload-387)
+Could not parse external ACPI tables, AE_ALREADY_EXISTS
+External object resolution file ../tables/dynamic/SSDT22
+Firmware Error (ACPI): Failure creating named object [\_SB.PR01._CST], AE_ALREADY_EXISTS (20230628/dswload-387)
+Could not parse external ACPI tables, AE_ALREADY_EXISTS
+External object resolution file ../tables/dynamic/SSDT22
+Firmware Error (ACPI): Failure creating named object [\_SB.PR01._CST], AE_ALREADY_EXISTS (20230628/dswload-387)
+Could not parse external ACPI tables, AE_ALREADY_EXISTS
+External object resolution file ../tables/dynamic/SSDT22
+Firmware Error (ACPI): Failure creating named object [\_SB.PR01._CST], AE_ALREADY_EXISTS (20230628/dswload-387)
+Could not parse external ACPI tables, AE_ALREADY_EXISTS
+External object resolution file ../tables/dynamic/SSDT22
+Firmware Error (ACPI): Failure creating named object [\_SB.PR01._CST], AE_ALREADY_EXISTS (20230628/dswload-387)
+Could not parse external ACPI tables, AE_ALREADY_EXISTS
+External object resolution file ../tables/dynamic/SSDT22
+Firmware Error (ACPI): Failure creating named object [\_SB.PR01._CST], AE_ALREADY_EXISTS (20230628/dswload-387)
+Could not parse external ACPI tables, AE_ALREADY_EXISTS
+External object resolution file ../tables/dynamic/SSDT22
+Firmware Error (ACPI): Failure creating named object [\_SB.PR01._CST], AE_ALREADY_EXISTS (20230628/dswload-387)
+Could not parse external ACPI tables, AE_ALREADY_EXISTS
+External object resolution file ../tables/dynamic/SSDT22
+Firmware Error (ACPI): Failure creating named object [\_SB.PR01._CST], AE_ALREADY_EXISTS (20230628/dswload-387)
+Could not parse external ACPI tables, AE_ALREADY_EXISTS
+External object resolution file ../tables/dynamic/SSDT22
+Firmware Error (ACPI): Failure creating named object [\_SB.PR01._CST], AE_ALREADY_EXISTS (20230628/dswload-387)
+Could not parse external ACPI tables, AE_ALREADY_EXISTS
+External object resolution file ../tables/dynamic/SSDT22
+Firmware Error (ACPI): Failure creating named object [\_SB.PR01._CST], AE_ALREADY_EXISTS (20230628/dswload-387)
+Could not parse external ACPI tables, AE_ALREADY_EXISTS
+External object resolution file ../tables/dynamic/SSDT22
+Firmware Error (ACPI): Failure creating named object [\_SB.PR01._CST], AE_ALREADY_EXISTS (20230628/dswload-387)
+Could not parse external ACPI tables, AE_ALREADY_EXISTS
+External object resolution file ../tables/dynamic/SSDT22
+Firmware Error (ACPI): Failure creating named object [\_SB.PR01._CST], AE_ALREADY_EXISTS (20230628/dswload-387)
+Could not parse external ACPI tables, AE_ALREADY_EXISTS
+External object resolution file ../tables/dynamic/SSDT22
+Firmware Error (ACPI): Failure creating named object [\_SB.PR01._CST], AE_ALREADFile appears to be binary: found 2852 non-ASCII characters, disassembling
+Binary file appears to be a valid ACPI table, disassembling
+Input file ../tables/SSDT14, Length 0x2D4E (11598) bytes
+ACPI: SSDT 0x0000000000000000 002D4E (v01 OptRf2 Opt2Tabl 00001000 INTL 20200717)
+Input file ../tables/dynamic/SSDT22, Length 0xFBB (4027) bytes
+ACPI: SSDT 0x0000000000000000 000FBB (v02 PmRef  ApCst    00003000 INTL 20200717)
+Pass 1 parse of [SSDT]
+ACPI Error: AE_ALREADY_EXISTS, During name lookup/catalog (20230628/psobject-264)
+File appears to be binary: found 387 non-ASCII characters, disassembling
+Binary file appears to be a valid ACPI table, disassembling
+Input file ../tables/dynamic/SSDT15, Length 0x394 (916) bytes
+ACPI: SSDT 0x0000000000000000 000394 (v02 PmRef  Cpu0Cst  00003001 INTL 20200717)
+Input file ../tables/dynamic/SSDT22, Length 0xFBB (4027) bytes
+ACPI: SSDT 0x0000000000000000 000FBB (v02 PmRef  ApCst    00003000 INTL 20200717)
+Pass 1 parse of [SSDT]
+ACPI Error: AE_ALREADY_EXISTS, During name lookup/catalog (20230628/psobject-264)
+File appears to be binary: found 952 non-ASCII characters, disassembling
+Binary file appears to be a valid ACPI table, disassembling
+Input file ../tables/dynamic/SSDT16, Length 0x5E4 (1508) bytes
+ACPI: SSDT 0x0000000000000000 0005E4 (v02 PmRef  Cpu0Ist  00003000 INTL 20200717)
+Input file ../tables/dynamic/SSDT22, Length 0xFBB (4027) bytes
+ACPI: SSDT 0x0000000000000000 000FBB (v02 PmRef  ApCst    00003000 INTL 20200717)
+Pass 1 parse of [SSDT]
+ACPI Error: AE_ALREADY_EXISTS, During name lookup/catalog (20230628/psobject-264)
+File appears to be binary: found 172 non-ASCII characters, disassembling
+Binary file appears to be a valid ACPI table, disassembling
+Input file ../tables/dynamic/SSDT17, Length 0x1AB (427) bytes
+ACPI: SSDT 0x0000000000000000 0001AB (v02 PmRef  Cpu0Psd  00003000 INTL 20200717)
+Input file ../tables/dynamic/SSDT22, Length 0xFBB (4027) bytes
+ACPI: SSDT 0x0000000000000000 000FBB (v02 PmRef  ApCst    00003000 INTL 20200717)
+Pass 1 parse of [SSDT]
+ACPI Error: AE_ALREADY_EXISTS, During name lookup/catalog (20230628/psobject-264)
+File appears to be binary: found 718 non-ASCII characters, disassembling
+Binary file appears to be a valid ACPI table, disassembling
+Input file ../tables/dynamic/SSDT18, Length 0x4BA (1210) bytes
+ACPI: SSDT 0x0000000000000000 0004BA (v02 PmRef  Cpu0Hwp  00003000 INTL 20200717)
+Input file ../tables/dynamic/SSDT22, Length 0xFBB (4027) bytes
+ACPI: SSDT 0x0000000000000000 000FBB (v02 PmRef  ApCst    00003000 INTL 20200717)
+Pass 1 parse of [SSDT]
+ACPI Error: AE_ALREADY_EXISTS, During name lookup/catalog (20230628/psobject-264)
+File appears to be binary: found 1541 non-ASCII characters, disassembling
+Binary file appears to be a valid ACPI table, disassembling
+Input file ../tables/dynamic/SSDT19, Length 0x1BAF (7087) bytes
+ACPI: SSDT 0x0000000000000000 001BAF (v02 PmRef  ApIst    00003000 INTL 20200717)
+Input file ../tables/dynamic/SSDT22, Length 0xFBB (4027) bytes
+ACPI: SSDT 0x0000000000000000 000FBB (v02 PmRef  ApCst    00003000 INTL 20200717)
+Pass 1 parse of [SSDT]
+ACPI Error: AE_ALREADY_EXISTS, During name lookup/catalog (20230628/psobject-264)
+File appears to be binary: found 801 non-ASCII characters, disassembling
+Binary file appears to be a valid ACPI table, disassembling
+Input file ../tables/dynamic/SSDT20, Length 0x1038 (4152) bytes
+ACPI: SSDT 0x0000000000000000 001038 (v02 PmRef  ApHwp    00003000 INTL 20200717)
+Input file ../tables/dynamic/SSDT22, Length 0xFBB (4027) bytes
+ACPI: SSDT 0x0000000000000000 000FBB (v02 PmRef  ApCst    00003000 INTL 20200717)
+Pass 1 parse of [SSDT]
+ACPI Error: AE_ALREADY_EXISTS, During name lookup/catalog (20230628/psobject-264)
+File appears to be binary: found 1000 non-ASCII characters, disassembling
+Binary file appears to be a valid ACPI table, disassembling
+Input file ../tables/dynamic/SSDT21, Length 0x1349 (4937) bytes
+ACPI: SSDT 0x0000000000000000 001349 (v02 PmRef  ApPsd    00003000 INTL 20200717)
+Input file ../tables/dynamic/SSDT22, Length 0xFBB (4027) bytes
+ACPI: SSDT 0x0000000000000000 000FBB (v02 PmRef  ApCst    00003000 INTL 20200717)
+Pass 1 parse of [SSDT]
+ACPI Error: AE_ALREADY_EXISTS, During name lookup/catalog (20230628/psobject-264)
+File appears to be binary: found 777 non-ASCII characters, disassembling
+Binary file appears to be a valid ACPI table, disassembling
+Input file ../tables/dynamic/SSDT22, Length 0xFBB (4027) bytes
+ACPI: SSDT 0x0000000000000000 000FBB (v02 PmRef  ApCst    00003000 INTL 20200717)
+Input file ../tables/dynamic/SSDT21, Length 0x1349 (4937) bytes
+ACPI: SSDT 0x0000000000000000 001349 (v02 PmRef  ApPsd    00003000 INTL 20200717)
+Pass 1 parse of [SSDT]
+ACPI Error: AE_ALREADY_EXISTS, During name lookup/catalog (20230628/psobject-264)
+Y_EXISTS (20230628/dswload-387)
+Could not parse external ACPI tables, AE_ALREADY_EXISTS
+External object resolution file ../tables/dynamic/SSDT22
+Firmware Error (ACPI): Failure creating named object [\_SB.PR01._CST], AE_ALREADY_EXISTS (20230628/dswload-387)
+Could not parse external ACPI tables, AE_ALREADY_EXISTS
+External object resolution file ../tables/dynamic/SSDT22
+Firmware Error (ACPI): Failure creating named object [\_SB.PR01._CST], AE_ALREADY_EXISTS (20230628/dswload-387)
+Could not parse external ACPI tables, AE_ALREADY_EXISTS
+External object resolution file ../tables/dynamic/SSDT22
+Firmware Error (ACPI): Failure creating named object [\_SB.PR01._CST], AE_ALREADY_EXISTS (20230628/dswload-387)
+Could not parse external ACPI tables, AE_ALREADY_EXISTS
+External object resolution file ../tables/dynamic/SSDT22
+Firmware Error (ACPI): Failure creating named object [\_SB.PR01._CST], AE_ALREADY_EXISTS (20230628/dswload-387)
+Could not parse external ACPI tables, AE_ALREADY_EXISTS
+External object resolution file ../tables/dynamic/SSDT22
+Firmware Error (ACPI): Failure creating named object [\_SB.PR01._CST], AE_ALREADY_EXISTS (20230628/dswload-387)
+Could not parse external ACPI tables, AE_ALREADY_EXISTS
+External object resolution file ../tables/dynamic/SSDT22
+Firmware Error (ACPI): Failure creating named object [\_SB.PR01._CST], AE_ALREADY_EXISTS (20230628/dswload-387)
+Could not parse external ACPI tables, AE_ALREADY_EXISTS
+External object resolution file ../tables/dynamic/SSDT22
+Firmware Error (ACPI): Failure creating named object [\_SB.PR01._CST], AE_ALREADY_EXISTS (20230628/dswload-387)
+Could not parse external ACPI tables, AE_ALREADY_EXISTS
+External object resolution file ../tables/dynamic/SSDT22
+Firmware Error (ACPI): Failure creating named object [\_SB.PR01._CST], AE_ALREADY_EXISTS (20230628/dswload-387)
+Could not parse external ACPI tables, AE_ALREADY_EXISTS
+External object resolution file ../tables/dynamic/SSDT21
+Firmware Error (ACPI): Failure creating named object [\_SB.PR01._PSD], AE_ALREADY_EXISTS (20230628/dswload-387)
+Could not parse external ACPI tables, AE_ALREADY_EXISTS

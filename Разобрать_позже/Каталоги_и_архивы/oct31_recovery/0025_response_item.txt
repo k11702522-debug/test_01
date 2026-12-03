@@ -1,0 +1,3 @@
+[external_agent_tool_call: Bash]
+command: echo '=== NVR-smi ==='; nvidia-smi --query-gpu=name,driver_version,pci.bus_id,pstate,clocks.current.graphics,clocks.current.memory,utilization.gpu,utilization.memory,memory.used,memory.total,power.draw,power.limit,power.default_limit,power.max_limit,temperature.gpu,fan.speed --format=csv; echo; echo '=== -q -d ==='; nvidia-smi -q -d POWER,PERFORMANCE,CLOCK,SUPPORTED_CLOCKS 2>&1; echo; echo '=== LOG ==='; dmesg | grep -iE 'PlatformRequestHandler|SysPwrLimit|SBIOS|SMBPBI|NVPCF|NVRM|Xid' | tail -80; echo '---journal---'; journalctl -u nvidia-powerd -b --no-pager -n 60 2>&1
+[/external_agent_tool_call]

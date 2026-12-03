@@ -1,0 +1,1 @@
+**Checking nv-acpi GPS UUID**

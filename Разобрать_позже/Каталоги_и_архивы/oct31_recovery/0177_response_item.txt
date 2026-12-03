@@ -1,0 +1,430 @@
+Chapter 3. Selecting and Downloading the NVIDIA Packages for Your System (https://download.nvidia.com/XFree86/Linux-x86_64/595.99.02/README/selectdriver.html)
+citeturn0search0 [wordlim: 200] Crawled: last month; On Linux-x86_64, that file contains both the 64-bit driver binaries as well as 32-bit compatibility driver binaries; the `NVIDIA-Linux-x86_64-595.99.02-no-compat32.run` file only contains the 64-bit driver binaries.
+Chapter 3. Selecting and Downloading the NVIDIA Packages for Your System
+
+## Chapter 3. Selecting and Downloading the NVIDIA Packages for Your System
+
+NVIDIA drivers can be downloaded from the NVIDIA website (http://www.nvidia.com).
+
+The NVIDIA graphics driver uses a Unified Driver Architecture: the single graphics driver supports all modern NVIDIA GPUs. "Legacy" GPU support has been moved from the unified driver to special legacy GPU driver releases. See Appendix A, Supported NVIDIA GPU Products for a list of legacy GPUs.
+
+The NVIDIA graphics driver is bundled in a self-extracting package named `NVIDIA-Linux-x86_64-595.99.02.run`. On Linux-x86_64, that file contains both the 64-bit driver binaries as well as 32-bit compatibility driver binaries; the `NVIDIA-Linux-x86_64-595.99.02-no-compat32.run` file only contains the 64-bit driver binaries.--------------------------------------------------------------------------------
+Chapter 23. Dynamic Boost on Linux (https://download.nvidia.com/XFree86/Linux-x86_64/590.44.01/README/dynamicboost.html)
+citeturn0search1 [wordlim: 200] Crawled: 11 months ago; The `nvidia-powerd` daemon provides support for the NVIDIA Dynamic Boost feature on Linux platforms. ... Copy the dbus configuration file `nvidia-dbus.conf` from `/usr/share/doc/NVIDIA_GLX-1.0/` to `/etc/dbus-1/system.d`.
+
+## Chapter 23. Dynamic Boost on Linux
+
+## Introduction
+
+The `nvidia-powerd` daemon provides support for the NVIDIA Dynamic Boost feature on Linux platforms. Dynamic Boost is a system-wide power controller which manages GPU and CPU power, according to the workload on the system. By shifting power between the GPU and the CPU, Dynamic Boost can deliver more power to the component that would benefit most from it, without impacting the system's total thermal and electrical budgets. This optimizes overall system performance per watt.
+
+Dynamic Boost will be active when the notebook system is powered by AC or running on battery, provided there is enough load on the GPU. Dynamic Boost is intended to improve performance on balanced as well as heavily GPU-bound or CPU-bound applications. Dynamic Boost requests the CPUFreq Governor to set the CPU frequency by updating the `/sys/devices/system/cpu/cpu*/cpufreq/scaling_max_freq` sysfs entries.
+
+Note:
+
+  1. Dynamic Boost will enforce that the total power consumption of the system remains within the total power limit reported by the SBIOS. In some rare cases when running on DC battery, this may result in a performance loss relative to performance with Dynamic Boost disabled, but will help preserve battery life.
+
+  2. The firmware of the system controls the behavior of Dynamic Boost and may disable the controller under certain conditions, for example, when the battery has low residual charge. Dynamic Boost will be enabled automatically when the system firmware notifies the driver that the conditions are favorable to enable it again.
+
+## Hardware Requirements
+
+Dynamic Boost is supported only on platforms that meet all of the following requirements:
+
+  1. Notebook form factor.
+
+  2. Ampere or newer GPUs.
+
+  3. Intel CometLake or newer Intel chipsets, or AMD Renoir, Cezanne, Rembrandt, or newer AMD chipsets.
+
+  4. SBIOS support for Dynamic Boost
+
+Run the following command to check if the SBIOS supports Dynamic Boost:
+
+`cat /proc/driver/nvidia/gpus/domain:bus:device.function/power`
+
+See “What is the format of a PCI Bus ID?” for information on how to determine the PCI-BUS-ID.
+
+Alternatively, use the following command:
+
+`nvidia-settings -q DynamicBoostSupport`
+
+## Software Requirements
+
+The system must fulfill all of the following requirements:
+
+  1. Use the systemd init daemon.
+
+  2. Support the D-Bus message bus system.
+
+  3. Use the cpufreq infrastructure.
+
+## Configuration Steps
+
+Note: The following commands must be run with root permissions
+
+  1. Copy the dbus configuration file `nvidia-dbus.conf` from `/usr/share/doc/NVIDIA_GLX-1.0/` to `/etc/dbus-1/system.d`. If the `/etc/dbus-1/system.d` directory does not exist, create it before copying the file and reboot the system so that dbus can scan the newly created directory in the next boot.
+
+  2. To enable the nvidia-powerd service, causing it to start automatically on boot:
+
+`systemctl enable nvidia-powerd.service`
+
+  3. To start the nvidia-powerd service:
+
+`systemctl start nvidia-powerd.service`
+
+Steps to Stop and disable the nvidia-powerd service:
+
+  1. To stop the service:
+
+`systemctl stop nvidia-powerd.service`
+
+  2. To disable the service such that it does not automatically start on boot:
+
+`systemctl disable nvidia-powerd.service`--------------------------------------------------------------------------------
+Chapter 22. Dynamic Boost on Linux (https://download.nvidia.com/XFree86/Linux-x86_64/610.43.03/README/dynamicboost.html)
+citeturn0search2 [wordlim: 200] Crawled: 3 months ago; The `nvidia-powerd` daemon provides support for the NVIDIA Dynamic Boost feature on Linux platforms. ... Copy the dbus configuration file `nvidia-dbus.conf` from `/usr/share/doc/NVIDIA_GLX-1.0/` to `/etc/dbus-1/system.d`.
+Chapter 22. Dynamic Boost on Linux
+
+## Chapter 22. Dynamic Boost on Linux
+
+## Introduction
+
+The `nvidia-powerd` daemon provides support for the NVIDIA Dynamic Boost feature on Linux platforms. Dynamic Boost is a system-wide power controller which manages GPU and CPU power, according to the workload on the system. By shifting power between the GPU and the CPU, Dynamic Boost can deliver more power to the component that would benefit most from it, without impacting the system's total thermal and electrical budgets. This optimizes overall system performance per watt.
+
+Dynamic Boost will be active when the notebook system is powered by AC or running on battery, provided there is enough load on the GPU. Dynamic Boost is intended to improve performance on balanced as well as heavily GPU-bound or CPU-bound applications. Dynamic Boost requests the CPUFreq Governor to set the CPU frequency by updating the `/sys/devices/system/cpu/cpu*/cpufreq/scaling_max_freq` sysfs entries.
+
+Note:
+
+  1. Dynamic Boost will enforce that the total power consumption of the system remains within the total power limit reported by the SBIOS. 
+Alternatively, use the following command:
+
+`nvidia-settings -q DynamicBoostSupport`
+
+## Software Requirements
+
+The system must fulfill all of the following requirements:
+
+  1. Use the systemd init daemon.
+
+  2. Support the D-Bus message bus system.
+
+  3. Use the cpufreq infrastructure.
+
+  4. The following sysfs files are required for Dynamic Boost to function in AC mode:
+
+     * `/sys/devices/system/cpu/cpu*/cpufreq/scaling_max_freq`
+
+     * (Intel CPU based notebooks only) `/sys/devices/system/cpu/cpu*/cpufreq/base_frequency` `/sys/devices/system/cpu/cpu*/cpufreq/cpuinfo_max_freq`
+
+     * (AMD CPU based notebooks only) `/sys/bus/cpu/devices/cpu*/acpi_cppc/nominal_freq`
+
+  5. Additionally, the following sysfs files are required for Dynamic Boost to function in Battery (DC) mode:
+
+     * `/sys/class/power_supply/BAT*/*`
+
+     * `/sys/class/hwmon/hwmon*/name`
+
+     * `/sys/class/hwmon/hwmon*/temp1_input`
+
+## Configuration Steps
+
+Note: The following commands must be run with root permissions
+
+  1. Copy the dbus configuration file `nvidia-dbus.conf` from `/usr/share/doc/NVIDIA_GLX-1.0/` to `/etc/dbus-1/system.d`. If the `/etc/dbus-1/system.d` directory does not exist, create it before copying the file and reboot the system so that dbus can scan the newly created directory in the next boot.
+
+  2. To enable the nvidia-powerd service, causing it to start automatically on boot:
+
+`systemctl enable nvidia-powerd.service`
+
+  3. To start the nvidia-powerd service:
+
+`systemctl start nvidia-powerd.service`
+
+Steps to Stop and disable the nvidia-powerd service:
+
+  1. To stop the service:
+
+`systemctl stop nvidia-powerd.service`
+
+  2. To disable the service such that it does not automatically start on boot:
+
+`systemctl disable nvidia-powerd.service`--------------------------------------------------------------------------------
+Chapter 44. GSP Firmware (https://download.nvidia.com/XFree86/Linux-x86_64/595.99.02/README/gsp.html)
+citeturn0search3 [wordlim: 200] Crawled: last month; Firmware files `gsp_*.bin` are installed in `/lib/firmware/nvidia/595.99.02/`. ...         $ cat /proc/driver/nvidia/gpus/PCI-BUS-ID/information
+Chapter 44. GSP Firmware
+
+## Chapter 44. GSP Firmware
+
+Some GPUs include a GPU System Processor (GSP) which can be used to offload GPU initialization and management tasks. This processor is driven by firmware files distributed with the driver. The GSP firmware is used by default on GPUs which support it.
+
+Offloading tasks which were traditionally performed by the driver on the CPU can improve performance due to lower latency access to GPU hardware internals.
+
+Firmware files `gsp_*.bin` are installed in `/lib/firmware/nvidia/595.99.02/`. Each GSP firmware file is named after a GPU architecture (for example, `gsp_tu10x.bin` is named after Turing) and supports GPUs from one or more architectures.
+
+### Query Mode
+
+The nvidia-smi utility can be used to query the current use of GSP firmware. It will display a valid version if GSP firmware is enabled, or “N/A” if disabled:
+    
+        $ nvidia-smi -q
+        ...
+           GSP Firmware Version                  : 595.99.02
+        ...
+    
+
+This information is also present in the per-GPU information file in the `/proc` file system.
+    
+        $ cat /proc/driver/nvidia/gpus/PCI-BUS-ID/information
+        ...
+           GSP Firmware:    595.99.02
+    
+
+See “What is the format of a PCI Bus ID?” for information on how to determine the PCI-BUS-ID.
+
+### Disabling GSP Mode
+
+The driver can be forced to disable use of GSP firmware by setting the kernel module parameter NVreg_EnableGpuFirmware=0.
+
+### Enabling GSP Mode
+
+The GSP firmware will be used by default for all Turing and later GPUs. The driver can be explicitly configured to use the GSP firmware by setting the kernel module parameter NVreg_EnableGpuFirmware=1.--------------------------------------------------------------------------------
+Chapter 5. Listing of Installed Components (https://download.nvidia.com/XFree86/Linux-x86_64/595.99.02/README/installedcomponents.html)
+citeturn0search4 [wordlim: 200] Crawled: last month; Source code is available at https://download.nvidia.com/XFree86/nvidia-xconfig/. ...   * NGX (`/usr/lib/libnvidia-ngx.so.595.99.02`); and the NVIDIA NGX Updater (`/usr/bin/nvidia-ngx-updater`); NGX is a collection of software which provides AI features to applications. ... NGX for Proton and Wine is a Microsoft Windows dynamic-link library used by Microsoft Windows applications which support NVIDIA DLSS. ... VulkanSC support is only provided in x86_64 driver packages.
+Chapter 5. Listing of Installed Components
+
+## Chapter 5. Listing of Installed Components
+
+The NVIDIA Accelerated Linux Graphics Driver consists of the following components (filenames in parentheses are the full names of the components after installation). Some paths may be different on different systems (e.g., X modules may be installed in /usr/X11R6/ rather than /usr/lib/xorg/).
+
+  * An X driver (`/usr/lib/xorg/modules/drivers/nvidia_drv.so`); this driver is needed by the X server to use your NVIDIA hardware.
+
+  * A GLX extension module for X (`/usr/lib/xorg/modules/extensions/libglxserver_nvidia.so.595.99.02`); this module is used by the X server to provide server-side GLX support.
+
+  * EGL and OpenGL ES libraries ( `/usr/lib/libEGL.so.1`, `/usr/lib/libGLESv1_CM.so.595.99.02`, and `/usr/lib/libGLESv2.so.595.99.02` ); these libraries provide the API entry points for all OpenGL ES and EGL function calls. They are loaded at run-time by applications.
+
+  * A Wayland EGL external platform library (`/usr/lib/libnvidia-egl-wayland.so.1`) and its corresponding configuration file ( `/usr/share/egl/egl_external_platform.d/10_nvidia_wayland.json` ); this library provides client-side Wayland EGL application support using either dmabuf or EGLStream buffer sharing protocols, as well as server-side protocol extensions enabling the client-side EGLStream-based buffer sharing path. The EGLStream path can only be used in combination with an EGLStream-enabled Wayland compositor, e.g: https://gitlab.freedesktop.org/ekurzinger/weston.
+
+More information can be found along with the EGL external interface and Wayland library source code at https://github.com/NVIDIA/eglexternalplatform and https://github.com/NVIDIA/egl-wayland.
+
+  * A GBM EGL external platform library (`/usr/lib/libnvidia-egl-gbm.so.1`) and its corresponding configuration file ( `/usr/share/egl/egl_external_platform.d/15_nvidia_gbm.json` ); this library provides GBM EGL application support.
+
+The source code for the GBM EGL external platform library can be found at https://github.com/NVIDIA/egl-gbm. See Chapter 41, GBM and GBM-based Wayland Compositors for more details on GBM support in the NVIDIA driver.
+
+  * A VDPAU (Video Decode and Presentation API for Unix-like systems) library for the NVIDIA vendor implementation, (`/usr/lib/vdpau/libvdpau_nvidia.so.595.99.02`); see Appendix G, VDPAU Support for details.
+
+  * The CUDA library (`/usr/lib/libcuda.so.595.99.02`) which provides runtime support for CUDA (high-performance computing on the GPU) applications.
+
+  * The CUDA Debugger library (`/usr/lib/libcudadebugger.so.595.99.02`) which provides support for debugging CUDA applications.
+
+  * Cryptography library wrappers, (`/usr/lib/libnvidia-pkcs11.so.595.99.02`) and (`/usr/lib/libnvidia-pkcs11.openssl3.so.595.99.02`), which dynamically link to the system's OpenSSL libraries (libcrypto.so.3 or libcrypto.so.1.1) and provide cryptography operations when the GPU and driver are operating in Confidential Compute mode. The driver attempts to load OpenSSL 3 first and if OpenSSL 3 is not available then it will attempt to load OpenSSL 1.1.
+
+  * The PTX JIT Compiler library (`/usr/lib/libnvidia-ptxjitcompiler.so.595.99.02`) is a JIT compiler which compiles PTX into GPU machine code and is used by the CUDA driver.
+
+  * The NVVM Compiler library (`/usr/lib/libnvidia-nvvm.so.4.0.0`) is loaded by the CUDA driver to do JIT link-time-optimization.
+
+  * Two OpenCL libraries (`/usr/lib/libOpenCL.so.1.0.0`, `/usr/lib/libnvidia-opencl.so.595.99.02`); the former is a vendor-independent Installable Client Driver (ICD) loader, and the latter is the NVIDIA Vendor ICD. A config file `/etc/OpenCL/vendors/nvidia.icd` is also installed, to advertise the NVIDIA Vendor ICD to the ICD Loader.
+
+  * The `nvidia-cuda-mps-control` and `nvidia-cuda-mps-server` applications, which allow MPI processes to run concurrently on a single GPU.
+
+  * A kernel module (`/lib/modules/`uname -r`/kernel/drivers/video/nvidia-modeset.ko`); this kernel module is responsible for programming the display engine of the GPU. User-mode NVIDIA driver components such as the NVIDIA X driver, OpenGL driver, and VDPAU driver communicate with nvidia-modeset.ko through the /dev/nvidia-modeset device file.
+
+  * The application nvidia-xconfig (`/usr/bin/nvidia-xconfig`) is NVIDIA's tool for manipulating X server configuration files. See Chapter 6, Configuring X for the NVIDIA Driver for more information.
+
+Source code is available at https://download.nvidia.com/XFree86/nvidia-xconfig/.
+
+  * The application nvidia-settings (`/usr/bin/nvidia-settings`) is NVIDIA's tool for dynamic configuration while the X server is running. See Chapter 25, Using the nvidia-settings Utility for more information.
+
+  * The libnvidia-gtk libraries (`/usr/lib/libnvidia-gtk2.so.595.99.02` and `/usr/lib/libnvidia-gtk3.so.595.99.02`); these libraries are required to provide the nvidia-settings user interface.
+
+Source code is available at https://download.nvidia.com/XFree86/nvidia-settings/.
+
+  * The application nvidia-smi (`/usr/bin/nvidia-smi`) is the NVIDIA System Management Interface for management and monitoring functionality. See Chapter 27, Using the nvidia-smi Utility for more information.
+  * The NvFBC library (`/usr/lib/libnvidia-fbc.so.595.99.02`); The NVIDIA Framebuffer Capture library provides an interface to capture and optionally encode the framebuffer of an X server screen.
+
+  * An X driver configuration file (`/usr/share/X11/xorg.conf.d/nvidia-drm-outputclass.conf`); If the X server is sufficiently new, this file will be installed to configure the X server to load the `nvidia_drv.so` driver automatically if it is started after the NVIDIA DRM kernel module (`nvidia-drm.ko`) is loaded. This feature is supported when running on a Linux kernel with CONFIG_DRM enabled.
+
+  * Predefined application profile keys and documentation for those keys can be found in the following files in the directory `/usr/share/nvidia/`: `nvidia-application-profiles-595.99.02-rc`, `nvidia-application-profiles-595.99.02-key-documentation`.
+
+See Appendix J, Application Profiles for more information.
+
+  * The OptiX library (`/usr/lib/libnvoptix.so.1`); This library implements the OptiX ray tracing engine.   * A kernel module (`/lib/modules/`uname -r`/kernel/drivers/video/nvidia-peermem.ko`); this kernel module allows Mellanox HCAs access to NVIDIA GPU memory read/write buffers without needing to copy data to host memory. See Chapter 43, GPUDirect RDMA Peer Memory Client for more information.
+
+  * NGX for Proton and Wine (`/usr/lib/nvidia/wine/nvngx.dll`); (`/usr/lib/nvidia/wine/_nvngx.dll`);
+
+NGX for Proton and Wine is a Microsoft Windows dynamic-link library used by Microsoft Windows applications which support NVIDIA DLSS.
+
+In addition to driver-side support, changes to third-party software are required in order to support DLSS within Proton and Wine.
+
+  * NvPresent (`/usr/lib/libnvidia-present.so.595.99.02`), containing a Vulkan layer implementing NVIDIA Smooth Motion. See Chapter 39, NVIDIA Smooth Motion for details.
+
+  * Firmware (`/lib/firmware/nvidia/595.99.02/gsp_*.bin`) which offloads tasks from the CPU to the GPU. See Chapter 44, GSP Firmware for more information.
+
+--------------------------------------------------------------------------------
+Chapter 23. Dynamic Boost on Linux (https://download.nvidia.com/XFree86/Linux-x86_64/570.86.16/README/dynamicboost.html)
+citeturn0search5 [wordlim: 200] Crawled: 1.8 years ago; The `nvidia-powerd` daemon provides support for the NVIDIA Dynamic Boost feature on Linux platforms. ... Copy the dbus configuration file `nvidia-dbus.conf` from `/usr/share/doc/NVIDIA_GLX-1.0/` to `/etc/dbus-1/system.d`.
+Chapter 23. Dynamic Boost on Linux
+
+## Chapter 23. Dynamic Boost on Linux
+
+Table of Contents
+
+Introduction
+Hardware Requirements
+Software Requirements
+Configuration Steps
+
+## Introduction
+
+The `nvidia-powerd` daemon provides support for the NVIDIA Dynamic Boost feature on Linux platforms. Dynamic Boost is a system-wide power controller which manages GPU and CPU power, according to the workload on the system. By shifting power between the GPU and the CPU, Dynamic Boost can deliver more power to the component that would benefit most from it, without impacting the system's total thermal and electrical budgets. This optimizes overall system performance per watt.
+
+Dynamic Boost will be active only when the notebook system is powered by AC and there is enough load on the GPU. It will not be engaged when the system is running on battery. Dynamic Boost is intended to improve performance on balanced as well as heavily GPU-bound or CPU-bound applications. Dynamic Boost requests the CPUFreq Governor to set the CPU frequency by updating the `/sys/devices/system/cpu/cpu*/cpufreq/scaling_max_freq` sysfs entries.
+
+## Hardware Requirements
+
+Dynamic Boost is supported only on platforms that meet all of the following requirements:
+
+  1. Notebook form factor.
+
+  2. Ampere or newer GPUs.
+
+  3. Intel CometLake or newer Intel chipsets, or AMD Renoir, Cezanne, Rembrandt, or newer AMD chipsets.
+
+  4. SBIOS support for Dynamic Boost
+
+Run the following command to check if the SBIOS supports Dynamic Boost:
+
+`cat /proc/driver/nvidia/gpus/domain:bus:device.function/power`
+
+See “What is the format of a PCI Bus ID?” for information on how to determine the PCI-BUS-ID.
+
+Alternatively, use the following command:
+
+`nvidia-settings -q DynamicBoostSupport`
+
+## Software Requirements
+
+The system must fulfill all of the following requirements:
+
+  1. Use the systemd init daemon.
+
+  2. Support the D-Bus message bus system.
+
+  3. Use the cpufreq infrastructure.
+
+## Configuration Steps
+
+Note: The following commands must be run with root permissions
+
+  1. Copy the dbus configuration file `nvidia-dbus.conf` from `/usr/share/doc/NVIDIA_GLX-1.0/` to `/etc/dbus-1/system.d`. If the `/etc/dbus-1/system.d` directory does not exist, create it before copying the file and reboot the system so that dbus can scan the newly created directory in the next boot.
+
+  2. To enable the nvidia-powerd service, causing it to start automatically on boot:
+
+`systemctl enable nvidia-powerd.service`
+
+  3. To start the nvidia-powerd service:
+
+`systemctl start nvidia-powerd.service`
+
+Steps to Stop and disable the nvidia-powerd service:
+
+  1. To stop the service:
+
+`systemctl stop nvidia-powerd.service`
+
+  2. To disable the service such that it does not automatically start on boot:
+
+`systemctl disable nvidia-powerd.service`--------------------------------------------------------------------------------
+Index of /XFree86/nvidia-xconfig (https://download.nvidia.com/XFree86/nvidia-xconfig/)
+citeturn0search6 [wordlim: 200] Crawled: last week;   * nvidia-xconfig-595.99.02.tar.bz2 112KB 2026-08-27 13:07
+  * nvidia-xconfig-595.80.tar.bz2.sha256sum 4.0KB 2026-05-22 15:26
+  * nvidia-xconfig-595.84.tar.bz2 112KB 2026-06-11 07:30
+  * nvidia-xconfig-595.84.tar.bz2.md5sum 512B 2026-06-11 07:30
+  * nvidia-xconfig-595.84.tar.bz2.sha256sum 4.0KB 2026-06-11 07:30
+  * nvidia-xconfig-595.91.07.tar.bz2 112KB 2026-07-29 14:38
+  * nvidia-xconfig-595.91.07.tar.bz2.md5sum 4.0KB 2026-07-29 14:38
+  * nvidia-xconfig-595.91.07.tar.bz2.sha256sum 4.0KB 2026-07-29 14:38
+  * nvidia-xconfig-595.99.02.tar.bz2 112KB 2026-08-27 13:07
+  * nvidia-xconfig-595.99.02.tar.bz2.md5sum 4.0KB 2026-08-27 13:07
+  * nvidia-xconfig-595.99.02.tar.bz2.sha256sum 4.0KB 2026-08-27 13:07
+  * nvidia-xconfig-595.104.02.tar.bz2 112KB 2026-09-17 18:19
+  * nvidia-xconfig-595.104.02.tar.bz2.md5sum 4.0KB 2026-09-17 18:20
+  * nvidia-xconfig-595.104.02.tar.bz2.sha256sum 4.0KB 2026-09-17 18:20
+  * nvidia-xconfig-595.112.07.tar.bz2 112KB 2026-10-20 10:36
+  * nvidia-xconfig-595.112.07.tar.bz2.md5sum 4.0KB 2026-10-20 10:38
+  * nvidia-xconfig-595.112.07.tar.bz2.sha256sum 4.0KB 2026-10-20 10:38
+  * nvidia-xconfig-610.43.02.tar.bz2 112KB 2026-05-21 15:34
+  * nvidia-xconfig-610.43.02.tar.bz2.md5sum 4.0KB 2026-05-21 15:34
+  * nvidia-xconfig-610.43.02.tar.bz2.sha256sum 4.0KB 2026-05-21 15:34
+  * nvidia-xconfig-610.43.03.tar.bz2 112KB 2026-07-03 15:49
+  * nvidia-xconfig-610.43.03.tar.bz2.md5sum 4.0KB 2026-07-03 15:49
+  * nvidia-xconfig-610.43.03.tar.bz2.sha256sum 4.0KB 2026-07-03 15:49
+  * nvidia-xconfig-610.57.04.tar.bz2 112KB 2026-07-29 14:34
+  * nvidia-xconfig-610.57.04.tar.bz2.md5sum 4.0KB 2026-07-29 14:34
+  * nvidia-xconfig-610.57.04.tar.bz2.sha256sum 4.0KB 2026-07-29 14:34
+  * nvidia-xconfig-615.71.09.tar.bz2 112KB 2026-09-05 00:03
+  * nvidia-xconfig-615.71.09.tar.bz2.md5sum 4.0KB 2026-09-05 00:03
+--------------------------------------------------------------------------------
+Chapter 2. Minimum Requirements (https://download.nvidia.com/XFree86/Linux-x86_64/595.99.02/README/minimumrequirements.html)
+citeturn0search7 [wordlim: 200] Crawled: last month; Linux kernel  | 4.15 and newer  | `cat /proc/version` ... Prerelease versions that are not release candidates, such as "1.10.99.1", are not supported.
+
+If you are setting up the X Window System for the first time, it is often easier to begin with one of the open source drivers that ships with X.Org (either "vga", "vesa", or "fbdev"). Once your system is operating properly with the open source driver, you may then switch to the NVIDIA driver.
+Chapter 2. Minimum Requirements
+
+## Chapter 2. Minimum Requirements
+
+Table of Contents
+
+Minimum Software Requirements
+
+## Minimum Software Requirements
+
+Software Element  | Supported versions  | Check With...
+--- | --- | ---
+Linux kernel  | 4.15 and newer  | `cat /proc/version`
+X.Org xserver  | 1.17, 1.18, 1.19, 1.20, 21.1  | `Xorg -version`
+Kernel modutils  | 2.1.121 and newer  | `insmod --version`
+glibc  | 2.27  | `/lib/libc.so.6`
+libvdpau *  | 0.2  | `pkg-config --modversion vdpau`
+libvulkan **  | 1.0.61  | `pkg-config --modversion vulkan`
+libcrypto (OpenSSL) ***  | 1.1.1, 3.0 and newer  | `openssl version`
+Wayland ****  | 1.20.0 and newer  | `pkg-config --modversion wayland-client`
+
+* Required for hardware-accelerated video playback. See Appendix G, VDPAU Support for more information.
+
+** Required for applications which use the Vulkan API.
+
+*** Required when the system operates in Confidential Compute mode. See the description of libnvidia-pkcs11 in Chapter 5, Listing of Installed Components for more information.
+--------------------------------------------------------------------------------
+Chapter 4. Installing the NVIDIA Driver (https://download.nvidia.com/XFree86/Linux-x86_64/595.99.02/README/installdriver.html)
+citeturn0search8 [wordlim: 200] Crawled: last month; After you have downloaded the file `NVIDIA-Linux-x86_64-595.99.02.run`, change to the directory containing the downloaded file, and as the `root` user run the executable: ... This will unpack `NVIDIA-Linux-x86_64-595.99.02.run`, compile a kernel interface layer for the currently running kernel (use the `--kernel-source-path` and `--kernel-output-path` options to specify a target kernel other than the currently running one), and create a new installer package with the kernel interface layer added.
+The X.509 certificate must be trusted by the kernel before the module can be loaded: we recommend ensuring that the signing key be trusted before beginning the driver installation, so that the newly signed module can be used immediately. If you do not already have a key pair suitable for module signing use, you must generate one. Please consult your distribution's documentation for details on the types of keys suitable for module signing, and how to generate them. `nvidia-installer` can generate a key pair for you at install time, but it is preferable to have a key pair already generated and trusted by the kernel before installation begins.
+
+Once you have a key pair ready, you can use that key pair in `nvidia-installer` by passing the keys to the installer on the command line with the `--module-signing-secret-key` and `--module-signing-public-key` options. As an example, it is possible to install the driver with a signed kernel module in silent mode (i.e., non-interactively) by running:
+    
+     # sh ./NVIDIA-Linux-x86_64-595.99.02.run -s \
+    --module-signing-secret-key=/path/to/signing.key \
+    --module-signing-public-key=/path/to/signing.x509
+    
+
+In the example above, `signing.key` and `signing.x509` are a private/public key pair, and the public key is already enrolled in one of the kernel's trusted module signing key sources.
+
+On UEFI systems with secure boot enabled, nvidia-installer will present a series of interactive prompts to guide users through the module signing process. As an alternative to setting the key paths on the command line, the paths can be provided interactively in response to the prompts. These prompts will also appear when building the NVIDIA kernel module against a kernel which has CONFIG_MODULE_SIG_FORCE enabled in its configuration, or if the installer is run in expert mode.
+
+--------------------------------------------------------------------------------
+Index of /XFree86/nvidia-modprobe (https://download.nvidia.com/XFree86/nvidia-modprobe/)
+citeturn0search9 [wordlim: 200] Crawled: last week;   * nvidia-modprobe-595.99.02.tar.bz2 44KB 2026-08-27 13:07
+--------------------------------------------------------------------------------
+Chapter 45. Open Linux Kernel Modules (https://download.nvidia.com/XFree86/Linux-x86_64/595.99.02/README/kernel_open.html)
+citeturn0search10 [wordlim: 200] Crawled: last month; With every driver release, the source code to the open kernel modules is published on https://github.com/NVIDIA/open-gpu-kernel-modules and a tarball is provided on https://download.nvidia.com/XFree86/. ...   * Enter and exit latencies for power-saving modes like S3, S4 and Run Time D3 (RTD3) can be longer due to additional GSP state being restored. ...         NVRM version: NVIDIA UNIX x86_64 Kernel Module  [...]
+--------------------------------------------------------------------------------
+Index of /XFree86/Linux-x86_64 (https://download.nvidia.com/XFree86/Linux-x86_64/)
+citeturn0search11 [wordlim: 200] Crawled: last week; # Index of /XFree86/Linux-x86_64 ...   * 595.99.02/
+--------------------------------------------------------------------------------
+BkNVR25LinuxWeb.book (https://download.nvidia.com/XFree86/Linux-x86/1.0-4363/NVLinuxWebNotes_4363.pdf)
+citeturn0search12 [wordlim: 200] Published: 23.5 years ago; `ftp://download.nvidia.com/XFree86/nvidia-installer/`
+--------------------------------------------------------------------------------
+NVIDIA CUDA Getting Started Guide for Linux (https://developer.download.nvidia.com/compute/cuda/5_5/rel/docs/CUDA_Getting_Started_Linux.pdf)
+citeturn0search13 [wordlim: 200] Published: 13.3 years ago;     mknod -m 666 /dev/nvidia$i c 195 $i ... More information on installing the driver is available at http://us.download.nvidia.com/
+XFree86/Linux-x86_64/319.32/README/index.html.
+--------------------------------------------------------------------------------
+NVIDIA CUDA C GETTING (https://developer.download.nvidia.com/compute/DevZone/docs/html/C/doc/CUDA_C_Getting_Started_Linux.pdf)
+citeturn0search14 [wordlim: 200] Published: 5 months ago;     mknod -m 666 /dev/nvidia$i c 195 $i ... http://us.download.nvidia.com/XFree86/Linux-x86/256.35/README/index.html.

@@ -1,0 +1,90 @@
+Получены копии ACPI-таблиц BIOS моего MAIBENBEN X525.
+
+Каталог:\
+konstantin@konstantin-MaiBook-X-series:\~$ sudo bash -c '\
+set -euo pipefail\
+\
+SRC="/sys/firmware/acpi/tables"\
+OWNER="${SUDO_USER:?Не удалось определить пользователя}"\
+GROUP="$(id -gn "$OWNER")"\
+\
+D="$(mktemp -d /tmp/maibenben-x525-acpi.XXXXXX)"\
+mkdir -p "$D/tables"\
+\
+COUNT=0\
+\
+while IFS= read -r -d "" f; do\
+&#x20;   REL="${f#"$SRC"/}"\
+&#x20;   mkdir -p "$D/tables/$(dirname "$REL")"\
+&#x20;   install -m 0600 "$f" "$D/tables/$REL"\
+&#x20;   COUNT=$((COUNT + 1))\
+done < <(\
+&#x20;   find "$SRC" -type f \\( -name DSDT -o -name "SSDT\*" \\) -print0\
+)\
+\
+if [ "$COUNT" -eq 0 ]; then\
+&#x20;   echo "ОШИБКА: DSDT/SSDT не найдены"\
+&#x20;   rm -rf "$D"\
+&#x20;   exit 1\
+fi\
+\
+chown -R "$OWNER:$GROUP" "$D"\
+\
+echo\
+echo "========== ACPI ТАБЛИЦЫ СКОПИРОВАНЫ =========="\
+echo "ACPI_TABLE_DIR=$D"\
+echo "Количество файлов: $COUNT"\
+echo\
+find "$D/tables" -type f -printf "%P — %s байт\n" | sort\
+'\
+[sudo] пароль для konstantin:     \
+\
+\========== ACPI ТАБЛИЦЫ СКОПИРОВАНЫ ==========\
+ACPI_TABLE_DIR=/tmp/maibenben-x525-acpi.G67wFK\
+Количество файлов: 23\
+\
+DSDT — 493777 байт\
+dynamic/SSDT15 — 916 байт\
+dynamic/SSDT16 — 1508 байт\
+dynamic/SSDT17 — 427 байт\
+dynamic/SSDT18 — 1210 байт\
+dynamic/SSDT19 — 7087 байт\
+dynamic/SSDT20 — 4152 байт\
+dynamic/SSDT21 — 4937 байт\
+dynamic/SSDT22 — 4027 байт\
+SSDT10 — 3301 байт\
+SSDT11 — 15082 байт\
+SSDT12 — 11050 байт\
+SSDT13 — 1111 байт\
+SSDT14 — 11598 байт\
+SSDT1 — 908 байт\
+SSDT2 — 23819 байт\
+SSDT3 — 10913 байт\
+SSDT4 — 13267 байт\
+SSDT5 — 26919 байт\
+SSDT6 — 7817 байт\
+SSDT7 — 10883 байт\
+SSDT8 — 9047 байт\
+SSDT9 — 5365 байт\
+konstantin@konstantin-MaiBook-X-series:\~$ \
+
+
+Продолжай статический анализ DSDT и всех SSDT по первоначальному заданию.
+
+Требования:
+
+1. Проверь наличие и целостность всех таблиц.
+2. Если iasl отсутствует, извлеки подходящую версию acpica-tools из официального пакета Ubuntu 24.04 во временный каталог /tmp, не устанавливая её.
+3. Выполни только статическую декомпиляцию через iasl.
+4. Исследуй NPCF.\_DSM, GPS, PEGP, GETPPL, PSHAREPARAMS и соответствующие GUID.
+5. Сверь структуру AML с исходниками NVIDIA 595.99.02.
+6. Отдельно выясни, почему номера строк ошибок в журнале отличаются от номеров строк опубликованного исходника NVIDIA. По возможности найди точный исходный код, соответствующий установленной сборке драйвера.
+7. Сопоставь результаты с NVIDIA Issue #1345, но не переноси чужие исправления на мой ноутбук.
+
+ВАЖНО: ни при каких обстоятельствах не выполняй AML-методы. Не используй acpiexec, ACPI ioctl, ACPI overrides или другие способы вызова методов BIOS.
+
+Не устанавливай пакеты, не меняй файлы системы, BIOS, EC, драйвер и настройки NVIDIA.
+
+Подготовь отчёт: какие методы существуют, какие данные возвращают согласно статическому коду, где обнаружены несоответствия и какие выводы подтверждены.
+
+Если что-либо установить невозможно, честно укажи это.

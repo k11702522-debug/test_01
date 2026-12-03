@@ -1,0 +1,7 @@
+Важная находка: сейчас `Current Power Limit: 60.00 W`, `Requested: 60.00 W`, `Default: 60.00 W` — то есть **лимит уже снят**, `SW Power Cap: Not Active`, `SW Thermal Slowdown: Not Active`, при этом такты graphics поднялись до `390 MHz`.
+
+**Что делаю:** Смотрю содержимое `/proc/driver/nvidia/gpus/*/power` (файлы питания) и делаю повторный grep по dmesg — `PlatformRequestHandler`, `SysPwrLimit`, `power limit`.
+
+**Зачем:** Проверить реальное состояние файлов питания GPU и актуальные ошибки/записи платформы питания в текущей загрузке.
+
+**Bash:**

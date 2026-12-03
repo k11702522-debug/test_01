@@ -1,0 +1,21 @@
+100  803k  100  803k    0     0   577k      0  0:00:01  0:00:01 --:--:--  577k
+=== package metadata ===
+Package: nvidia-kernel-common-595
+Version: 595.99.02-0ubuntu0.26.04.1
+Architecture: amd64
+=== policy SHA256 ===
+67d5c6989ac21625db5a62984a0ecf0d55d241065c29c90a58bbbe63ad8f6a81  /tmp/nvidia-dynamicboost-restore.INzvBf/root/usr/share/dbus-1/system.d/nvidia-dbus.conf
+=== expected hash comparison ===
+/tmp/nvidia-dynamicboost-restore.INzvBf/root/usr/share/dbus-1/system.d/nvidia-dbus.conf: OK
+=== XML validation (Python stdlib) ===
+XML well-formed; root: busconfig
+=== policy contents ===
+<busconfig>
+  <type>system</type>
+  <policy user="root">
+    <allow own="nvidia.powerd.server"/>
+  </policy>
+  <policy context="default">
+    <allow send_destination="nvidia.powerd.server"/>
+  </policy>
+</busconfig>

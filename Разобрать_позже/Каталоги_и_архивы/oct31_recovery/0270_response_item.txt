@@ -1,0 +1,86 @@
+From 5e15b20e3f401d2784c37b3acbdecba52284846d Mon Sep 17 00:00:00 2001
+From: Marc Johnson <marcj@me.com>
+Date: Fri, 21 Aug 2026 20:52:57 +0100
+Subject: [PATCH] Enable nvidia-powerd on Noble
+
+LP: #2144603
+---
+ debian/nvidia-driver-595.docs                            | 1 -
+ debian/nvidia-kernel-common-595.docs                     | 1 -
+ debian/nvidia-kernel-common-595.install                  | 2 ++
+ debian/rules                                             | 1 +
+ debian/templates/nvidia-driver-flavour.docs.in           | 1 -
+ debian/templates/nvidia-kernel-common-flavour.docs.in    | 1 -
+ debian/templates/nvidia-kernel-common-flavour.install.in | 2 ++
+ 7 files changed, 5 insertions(+), 4 deletions(-)
+
+diff --git a/debian/nvidia-driver-595.docs b/debian/nvidia-driver-595.docs
+index e5e3612db..af5503aff 100644
+--- a/debian/nvidia-driver-595.docs
++++ b/debian/nvidia-driver-595.docs
+@@ -1,4 +1,3 @@
+-NVIDIA-Linux/nvidia-dbus.conf
+ NVIDIA-Linux/LICENSE
+ NVIDIA-Linux/NVIDIA_Changelog
+ NVIDIA-Linux/README.txt
+diff --git a/debian/nvidia-kernel-common-595.docs b/debian/nvidia-kernel-common-595.docs
+index 8cbb1aaba..e9363b523 100644
+--- a/debian/nvidia-kernel-common-595.docs
++++ b/debian/nvidia-kernel-common-595.docs
+@@ -1,4 +1,3 @@
+-NVIDIA-Linux/systemd/system/nvidia-powerd.service
+ NVIDIA-Linux/supported-gpus/LICENSE
+ NVIDIA-Linux/supported-gpus/supported-gpus.json
+ 
+diff --git a/debian/nvidia-kernel-common-595.install b/debian/nvidia-kernel-common-595.install
+index af362ba23..2b1cec2a8 100644
+--- a/debian/nvidia-kernel-common-595.install
++++ b/debian/nvidia-kernel-common-595.install
+@@ -1,4 +1,6 @@
+ NVIDIA-Linux/nvidia-powerd                                     usr/bin
++NVIDIA-Linux/nvidia-dbus.conf                                  usr/share/dbus-1/system.d
++NVIDIA-Linux/systemd/system/nvidia-powerd.service              lib/systemd/system
+ NVIDIA-Linux/systemd/nvidia-sleep.sh                        usr/bin
+ NVIDIA-Linux/systemd/system-sleep/nvidia                    lib/systemd/system-sleep
+ NVIDIA-Linux/systemd/system/nvidia-hibernate.service        lib/systemd/system
+diff --git a/debian/rules b/debian/rules
+index 94e2fc7e1..4c90e0f9b 100755
+--- a/debian/rules
++++ b/debian/rules
+@@ -169,6 +169,7 @@ endif
+ 
+ 	mkdir -p $(CURDIR)/debian/nvidia-kernel-common-$(version_major)/lib/systemd
+ 	dh_installsystemd --name=nvidia-hibernate --no-start --no-stop-on-upgrade --no-restart-after-upgrade
++	dh_installsystemd --name=nvidia-powerd --no-start --no-stop-on-upgrade --no-restart-after-upgrade
+ 	dh_installsystemd --name=nvidia-resume --no-start --no-stop-on-upgrade --no-restart-after-upgrade
+ 	dh_installsystemd --name=nvidia-suspend --no-start --no-stop-on-upgrade --no-restart-after-upgrade
+ 
+diff --git a/debian/templates/nvidia-driver-flavour.docs.in b/debian/templates/nvidia-driver-flavour.docs.in
+index 196ed46f3..6b6a7ec21 100644
+--- a/debian/templates/nvidia-driver-flavour.docs.in
++++ b/debian/templates/nvidia-driver-flavour.docs.in
+@@ -1,4 +1,3 @@
+-#AMD64_ONLY#NVIDIA-Linux/nvidia-dbus.conf
+ #I386_EXCLUDED#NVIDIA-Linux/LICENSE
+ #I386_EXCLUDED#NVIDIA-Linux/NVIDIA_Changelog
+ #I386_EXCLUDED#NVIDIA-Linux/README.txt
+diff --git a/debian/templates/nvidia-kernel-common-flavour.docs.in b/debian/templates/nvidia-kernel-common-flavour.docs.in
+index d9c3029fd..7009a3959 100644
+--- a/debian/templates/nvidia-kernel-common-flavour.docs.in
++++ b/debian/templates/nvidia-kernel-common-flavour.docs.in
+@@ -1,4 +1,3 @@
+-#AMD64_ONLY#NVIDIA-Linux/systemd/system/nvidia-powerd.service
+ #I386_EXCLUDED#NVIDIA-Linux/supported-gpus/LICENSE
+ #I386_EXCLUDED#NVIDIA-Linux/supported-gpus/supported-gpus.json
+ 
+diff --git a/debian/templates/nvidia-kernel-common-flavour.install.in b/debian/templates/nvidia-kernel-common-flavour.install.in
+index 3fb17ace7..8d6f8858d 100644
+--- a/debian/templates/nvidia-kernel-common-flavour.install.in
++++ b/debian/templates/nvidia-kernel-common-flavour.install.in
+@@ -1,4 +1,6 @@
+ #AMD64_ONLY#NVIDIA-Linux/nvidia-powerd                                     usr/bin
++#AMD64_ONLY#NVIDIA-Linux/nvidia-dbus.conf                                  usr/share/dbus-1/system.d
++#AMD64_ONLY#NVIDIA-Linux/systemd/system/nvidia-powerd.service              lib/systemd/system
+ #I386_EXCLUDED#NVIDIA-Linux/systemd/nvidia-sleep.sh                        usr/bin
+ #I386_EXCLUDED#NVIDIA-Linux/systemd/system-sleep/nvidia                    lib/systemd/system-sleep
+ #I386_EXCLUDED#NVIDIA-Linux/systemd/system/nvidia-hibernate.service        lib/systemd/system

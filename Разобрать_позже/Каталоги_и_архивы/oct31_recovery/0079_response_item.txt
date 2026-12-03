@@ -1,0 +1,3 @@
+[external_agent_tool_call: Bash]
+command: echo '=== API /api/tags ==='; curl -s -m 5 http://127.0.0.1:11434/api/tags; echo; echo '=== ollama list ==='; ollama list; echo '=== ollama ps ==='; ollama ps
+[/external_agent_tool_call]

@@ -1,0 +1,307 @@
+[Bug]: nvidia-cdi-refresh.service restarts indefinitely while the driver cannot load — the 5-in-10s start limit never trips once an attempt takes over ~1 s · Issue #2110 · NVIDIA/nvidia-container-toolkit · GitHub (https://github.com/NVIDIA/nvidia-container-toolkit/issues/2110)
+citeturn15search0 [wordlim: 200] Published: last month; Crawled: 3 weeks ago; # [Bug]: nvidia-cdi-refresh.service restarts indefinitely while the driver cannot load — the 5-in-10s start limit never trips once an attempt takes over ~1 s #2110 ... Using `infinity` would avoid the fixed-window reset problem on newer systemd, but it is not portable enough for the supported distro range here. ...      * uses `StartLimitInterval=10min`, comfortably larger than `5 × (60s timeout + 1s RestartSec)`.
+
+# [Bug]: nvidia-cdi-refresh.service restarts indefinitely while the driver cannot load — the 5-in-10s start limit never trips once an attempt takes over ~1 s #2110
+
+New issue
+
+Copy link
+
+New issue
+
+Copy link
+
+Open
+
+#2118
+
+Open
+
+[Bug]: nvidia-cdi-refresh.service restarts indefinitely while the driver cannot load — the 5-in-10s start limit never trips once an attempt takes over ~1 s#2110
+
+## Description
+
+kevinpark1217
+
+opened on Sep 27, 2026
+
+Issue body actions
+
+Describe the bug
+
+When the NVIDIA kernel module is installed but cannot bind the GPU until the next reboot, `nvidia-cdi-refresh.service` restarts indefinitely. On a first driver install, for example, `nouveau` still owns the device until the reboot. Every attempt runs `nvidia-smi -L`, which tries to load `nvidia.ko` and fails, so the host loads and fails the module about every 2.3 s.
+
+The unit intends to cap this: "Limit the number of successive restarts to 5 in 10 seconds." The cap only holds when a failed attempt takes under about 1 s, because systemd's start limit is a fixed window opened by the first start. In systemd's `ratelimit_below()` (`src/basic/ratelimit.c`, unchanged through v259), a start is refused only when the 6th start lands within `StartLimitIntervalSec` of the window's first start. With `RestartSec=1s`, a cycle longer than 2.0 s means the 6th start opens a new window instead.
+
+Here a failed attempt took about 1.3 s (`nvidia-smi -L` probing the device), so the cycle was about 2.3 s. The service ran 2,391 restarts over roughly 94 minutes. The limit ("Start request repeated too quickly") tripped only when jitter happened to fit six starts into one 10 s window. Until then each cycle added:
+    
+    `NVIDIA-SMI has failed because it couldn't communicate with the NVIDIA driver. Make sure that the latest NVIDIA driver is installed and running.
+    `
+    
+    `NVRM: This can occur when another driver was loaded and
+    NVRM: obtained ownership of the NVIDIA device(s).
+    NVRM: Try unloading the conflicting kernel module (and/or
+    NVRM: reconfigure your kernel without the conflicting
+    NVRM: driver(s)), then try loading the NVIDIA kernel module
+  3. Run `journalctl -u nvidia-cdi-refresh.service -f` and `dmesg -w`. The service fails in `nvidia-smi -L` and restarts about every 2.3 s, with the kernel messages above each time. `systemctl show -p NRestarts nvidia-cdi-refresh.service` keeps climbing past 5.
+
+The same shape should apply to any state where `nvidia.ko` is in `modules.dep` but the driver can't come up this boot, which is the #1624 situation.
+
+Expected behavior
+
+The unit gives up after the intended ~5 attempts, whatever each attempt's duration, or backs off, and stays failed until the next trigger (reboot, `modules.dep` change, or a manual start). Two ways this could be done, not a prescription:
+
+  * a `StartLimitIntervalSec` sized to `StartLimitBurst × (RestartSec + worst-case attempt time)`;
+  * `RestartSteps=`/`RestartMaxDelaySec=` (systemd ≥ 254) so retries back off.
+
+Workaround
+
+Where nothing consumes the generated spec (`/var/run/cdi/nvidia.yaml`), `systemctl mask nvidia-cdi-refresh.path nvidia-cdi-refresh.service` before installing the toolkit. The postinst leaves an administrator's mask in place.
+
+Environment (please provide the following information):
+
+  * `nvidia-container-toolkit` version: 1.20.1-1 (deb, `https://nvidia.github.io/libnvidia-container/stable/deb/amd64`); the unit, path, udev and packaging files are identical on `main` as of `84e2c2c`
+  * NVIDIA Driver Version: 580.178.04 (Ubuntu `nvidia-headless-no-dkms-580-server` 580.178.04-0ubuntu0.26.04.1, precompiled modules)
+  * Host OS: Ubuntu 26.04.1 LTS
+  * Kernel Version: 7.0.0-34-generic
+  * systemd: 259 (259.5-0ubuntu3.4)
+  * Container Runtime Version: not involved (the loop is the systemd unit alone)
+  * CPU Architecture: `x86_64`
+  * GPU Model(s): GeForce GTX 950
+
+## Activity
+
+  1. ### kvnloo commented on Sep 27, 2026
+
+kvnloo
+
+on Sep 27, 2026
+
+Last edited by kvnloo
+
+More actions
+
+I reproduced the issue in the unit configuration and found one additional compatibility wrinkle.
+
+Making `StartLimitIntervalSec` larger alone still does not bound retries because an activation can take arbitrarily long. Using `infinity` would avoid the fixed-window reset problem on newer systemd, but it is not portable enough for the supported distro range here.
+
+There is also an older-systemd compatibility issue: Amazon Linux 2 uses systemd 219, where the current `[Unit]` form of `StartLimitIntervalSec=` is not supported. The older `[Service]` form using `StartLimitInterval=` and `StartLimitBurst=` works there and remains accepted by newer systemd versions.
+
+I have a small candidate that:
+
+     * moves the rate limit to the backward-compatible `[Service]` form;
+     * bounds each activation with `TimeoutStartSec=60s`;
+     * uses `StartLimitInterval=10min`, comfortably larger than `5 × (60s timeout + 1s RestartSec)`.
+
+This makes the five-attempt limit deterministic even when `nvidia-smi -L` stalls, while still allowing a later path/udev-triggered activation after the rate-limit window expires.
+
+Candidate diff: kvnloo/nvidia-container-toolkit@`main...fix/cdi-refresh-bounded-retries`
+
+If this direction looks reasonable, I can add the appropriate behavioral regression coverage and open the PR.
+
+  2. ### kvnloo commented on Sep 27, 2026
+
+kvnloo
+
+on Sep 27, 2026
+
+More actions
+
+Small correction to my previous comment after tracing the packaged unit configuration more completely.
+
+Current main already ships `10-container-engines.conf`, which applies:
+
+`TimeoutStartSec=90s`
+
+to `nvidia-cdi-refresh.service`.
+
+So I removed the proposed `60s` timeout from my candidate rather than introducing a second timeout policy.
+
+The updated candidate now:
+
+     * keeps the existing packaged `TimeoutStartSec=90s`;
+     * keeps `StartLimitBurst=5`;
+     * moves the rate-limit directives to the backward-compatible `[Service]` spelling;
+     * uses `StartLimitInterval=10min`;
+     * extends the existing systemd E2E checks to assert the effective `90s` timeout, burst, and interval together.
+
+With the packaged defaults, five failed attempts plus `RestartSec=1s` take at most roughly:
+
+`5 × (90s + 1s) = 455s`
+
+which stays inside the `600s` rate-limit window, so the sixth start is deterministically rejected.
+
+Fork validation PR:
+
+kvnloo#1
+
+I'm keeping this fork-local until the direction is confirmed and the behavioral validation is sufficient.--------------------------------------------------------------------------------
+systemd/man/systemd-system.conf.xml at main · systemd/systemd · GitHub (https://github.com/systemd/systemd/blob/main/man/systemd-system.conf.xml)
+citeturn15search1 [wordlim: 200] Crawled: 5 days ago; See <citerefentry><refentrytitle>systemd.service</refentrytitle><manvolnum>5</manvolnum></citerefentry> for details on the per-service settings. <varname>DefaultStartLimitIntervalSec=</varname> defaults to 10s. <varname>DefaultStartLimitBurst=</varname> defaults to 5.</para> <xi:include href="version-info.xml" xpointer="v209"/></listitem> </varlistentry> <varlistentry> <term><varname>ReloadLimitIntervalSec=</varname></term> <term><varname>ReloadLimitBurst=</varname></term> <listitem><para>Rate limiting for daemon-reload and (since v256) daemon-reexec requests.
+ <varname>DefaultTimeoutAbortSec=</varname> is not set by default so that all units fall back to <varname>TimeoutStopSec=</varname>. <varname>DefaultRestartSec=</varname> defaults to 100 ms. </para> <xi:include href="version-info.xml" xpointer="v209"/></listitem> </varlistentry> <varlistentry> <term><varname>DefaultDeviceTimeoutSec=</varname></term> <listitem><para>Configures the default timeout for waiting for devices. It can be changed per device via the <varname>x-systemd.device-timeout=</varname> option in <filename>/etc/fstab</filename> and <filename>/etc/crypttab</filename> (see <citerefentry><refentrytitle>systemd.mount</refentrytitle><manvolnum>5</manvolnum></citerefentry>, <citerefentry><refentrytitle>crypttab</refentrytitle><manvolnum>5</manvolnum></citerefentry>). Defaults to &DEFAULT_TIMEOUT_SEC; in the system manager and &DEFAULT_USER_TIMEOUT_SEC; in the user manager.</para> <xi:include href="version-info.xml" xpointer="v252"/></listitem> </varlistentry> <varlistentry> <term><varname>DefaultStartLimitIntervalSec=</varname></term> <term><varname>DefaultStartLimitBurst=</varname></term> <listitem><para>Configure the default unit start rate limiting, as configured per-service by <varname>StartLimitIntervalSec=</varname> and <varname>StartLimitBurst=</varname>. See <citerefentry><refentrytitle>systemd.service</refentrytitle><manvolnum>5</manvolnum></citerefentry> for details on the per-service settings. <varname>DefaultStartLimitIntervalSec=</varname> defaults to 10s. <varname>DefaultStartLimitBurst=</varname> defaults to 5.</para> <xi:include href="version-info.xml" xpointer="v209"/></listitem> </varlistentry> <varlistentry> <term><varname>ReloadLimitIntervalSec=</varname></term> <term><varname>ReloadLimitBurst=</varname></term> <listitem><para>Rate limiting for daemon-reload and (since v256) daemon-reexec requests. The setting applies to both operations, but the rate limits are tracked separately. --------------------------------------------------------------------------------
+Unknown runtime specified nvidia after system reboot. Working after restart docker daemon. · Issue #951 · NVIDIA/nvidia-docker (https://github.com/NVIDIA/nvidia-docker/issues/951)
+citeturn15search2 [wordlim: 200] Published: 7.6 years ago; Crawled: last month;     RestartSec=2 ...     # Note that StartLimit* options were moved from "Service" to "Unit" in systemd 229. ...     # Note that StartLimitInterval was renamed to StartLimitIntervalSec in systemd 230. ...     LimitNOFILE=infinity ...     `$ docker run --runtime=nvidia --rm nvidia/cuda:10.1-base nvidia-smi
+    TimeoutSec=0
+    RestartSec=2
+    Restart=always
+    
+    # Note that StartLimit* options were moved from "Service" to "Unit" in systemd 229.
+    # Both the old, and new location are accepted by systemd 229 and up, so using the old location
+    # to make them work for either version of systemd.
+    StartLimitBurst=3
+    
+    # Note that StartLimitInterval was renamed to StartLimitIntervalSec in systemd 230.
+    # Both the old, and new name are accepted by systemd 230 and up, so using the old name to make
+    # this option work for either version of systemd.
+    StartLimitInterval=60s
+    
+    # Having non-zero Limit*s causes performance problems due to accounting overhead
+    # in the kernel. We recommend using cgroups to do container-local accounting.
+    LimitNOFILE=infinity
+    LimitNPROC=infinity
+    LimitCORE=infinity
+    
+    # Comment TasksMax if your systemd version does not supports it.
+    # Only systemd 226 and above support this option.
+    TasksMax=infinity
+    
+    # set delegate yes so that systemd does not reset the cgroups of docker containers
+--------------------------------------------------------------------------------
+systemd-system.conf (https://www.freedesktop.org/software/systemd/man/258/systemd-system.conf.html)
+citeturn15search3 [wordlim: 200] Crawled: 5 months ago; Configures the default timeouts for starting, stopping and aborting of units, as well as the default time to sleep between automatic restarts of units, as configured per-unit in `TimeoutStartSec=`, `TimeoutStopSec=`, `TimeoutAbortSec=` and `RestartSec=` (for services, see systemd.service(5) for details on the per-unit settings). ... `DefaultStartLimitIntervalSec=` defaults to 10s.
+Defaults to 90 s in the system manager and 90 s in the user manager.
+
+Added in version 252.
+
+`DefaultStartLimitIntervalSec=`, `DefaultStartLimitBurst=`¶
+    
+
+Configure the default unit start rate limiting, as configured per-service by `StartLimitIntervalSec=` and `StartLimitBurst=`. See systemd.service(5) for details on the per-service settings. `DefaultStartLimitIntervalSec=` defaults to 10s. `DefaultStartLimitBurst=` defaults to 5.
+
+Added in version 209.
+
+`ReloadLimitIntervalSec=`, `ReloadLimitBurst=`¶
+    
+
+Rate limiting for daemon-reload and (since v256) daemon-reexec requests. The setting applies to both operations, but the rate limits are tracked separately. Defaults to unset, and any number of operations can be requested at any time. `ReloadLimitIntervalSec=` takes a value in seconds to configure the rate limit window, and `ReloadLimitBurst=` takes a positive integer to configure the maximum allowed number of operations within the configured time window.
+
+Added in version 253.
+--------------------------------------------------------------------------------
+systemd-system.conf (https://www.freedesktop.org/software/systemd/man/259/systemd-system.conf.html)
+citeturn15search4 [wordlim: 200] Crawled: 5 months ago; Configures the default timeouts for starting, stopping and aborting of units, as well as the default time to sleep between automatic restarts of units, as configured per-unit in `TimeoutStartSec=`, `TimeoutStopSec=`, `TimeoutAbortSec=` and `RestartSec=` (for services, see systemd.service(5) for details on the per-unit settings). ... `DefaultStartLimitIntervalSec=` defaults to 10s.
+Defaults to 90 s in the system manager and 90 s in the user manager.
+
+Added in version 252.
+
+`DefaultStartLimitIntervalSec=`, `DefaultStartLimitBurst=`¶
+    
+
+Configure the default unit start rate limiting, as configured per-service by `StartLimitIntervalSec=` and `StartLimitBurst=`. See systemd.service(5) for details on the per-service settings. `DefaultStartLimitIntervalSec=` defaults to 10s. `DefaultStartLimitBurst=` defaults to 5.
+
+Added in version 209.
+
+`ReloadLimitIntervalSec=`, `ReloadLimitBurst=`¶
+    
+
+Rate limiting for daemon-reload and (since v256) daemon-reexec requests. The setting applies to both operations, but the rate limits are tracked separately. Defaults to unset, and any number of operations can be requested at any time. `ReloadLimitIntervalSec=` takes a value in seconds to configure the rate limit window, and `ReloadLimitBurst=` takes a positive integer to configure the maximum allowed number of operations within the configured time window.
+
+Added in version 253.
+--------------------------------------------------------------------------------
+Docker Engine Dependencies JetPack 5.1 - Jetson Xavier NX - NVIDIA Developer Forums (https://forums.developer.nvidia.com/t/docker-engine-dependencies-jetpack-5-1/283974)
+citeturn15search5 [wordlim: 200] Published: 2.7 years ago; Crawled: 2.6 years ago; So my question today will be about docker engine installed on nvidia xavier nx JetPack 5.1 using Airvolute carrier board ... RestartSec=2 ... $ Note that StartLimit* options were moved from “Service” to “Unit” in systemd 229. ... $ Note that StartLimitInterval was renamed to StartLimitIntervalSec in systemd 230. ... LimitNOFILE=infinity
+Wants=network-online.target
+Requires=docker.socket
+Wants=containerd.service
+
+[Service]
+Type=notify
+$ the default is not to use systemd for cgroups because the delegate issues still
+$ exists and systemd currently does not support the cgroup feature set required
+$ for containers run by docker
+ExecStart=/usr/bin/dockerd -H fd:// --containerd=/run/containerd/containerd.sock
+ExecReload=/bin/kill -s HUP $MAINPID
+TimeoutSec=0
+RestartSec=2
+Restart=always
+
+$ Note that StartLimit* options were moved from “Service” to “Unit” in systemd 229.
+$ Both the old, and new location are accepted by systemd 229 and up, so using the old location
+$ to make them work for either version of systemd.
+StartLimitBurst=3
+
+$ Note that StartLimitInterval was renamed to StartLimitIntervalSec in systemd 230.
+$ Both the old, and new name are accepted by systemd 230 and up, so using the old name to make
+$ this option work for either version of systemd.
+StartLimitInterval=60s
+
+$ Having non-zero Limit*s causes performance problems due to accounting overhead
+$ in the kernel. We recommend using cgroups to do container-local accounting.
+LimitNOFILE=infinity
+LimitNPROC=infinity
+LimitCORE=infinity
+
+$ Comment TasksMax if your systemd version does not support it.
+$ Only systemd 226 and above support this option.
+TasksMax=infinity
+
+$ set delegate yes so that systemd does not reset the cgroups of docker containers
+Delegate=yes
+
+$ kill only the docker process, not all processes in the cgroup
+KillMode=process
+OOMScoreAdjust=-500
+
+[Install]
+WantedBy=multi-user.target
+
+--------------------------------------------------------------------------------
+service.rs - source (https://docs.rs/systemd_unit/latest/src/systemd_unit/service.rs.html)
+citeturn15search6 [wordlim: 200] Crawled: today;     435    /// RestartSec= Configures the time to sleep before restarting a service (as ...     445    /// Pass "infinity" to disable the timeout logic. ...     446    /// `DefaultTimeoutStartSec=` from the manager configuration file, except when ...     455    /// the service repeats "EXTEND_TIMEOUT_USEC=…" within the interval
+    435    /// RestartSec= Configures the time to sleep before restarting a service (as
+    436    /// configured with Restart=). Takes a unit-less value in seconds, or a time
+    437    /// span value such as "5min 20s". Defaults to 100ms.
+    438    pub restart_sec: Option<Time>,
+    439
+    440    /// `TimeoutStartSec=` Configures the time to wait for start-up. If a daemon
+    441    /// service does not signal start-up completion within the configured time,
+    442    /// the service will be considered failed and will be shut down again. The
+    443    /// precise action depends on the `TimeoutStartFailureMode=` option. Takes a
+    444    /// unit-less value in seconds, or a time span value such as "5min 20s".
+    445    /// Pass "infinity" to disable the timeout logic. Defaults to
+    446    /// `DefaultTimeoutStartSec=` from the manager configuration file, except when
+    447    /// `Type=oneshot` is used, in which case the timeout is disabled by default
+    448    /// (see systemd-system.conf(5)).
+    449    ///
+    450    /// If a service of `Type=notify` sends "EXTEND_TIMEOUT_USEC=…", this may
+    451    /// cause the start time to be extended beyond `TimeoutStartSec=`. The first
+    452    /// receipt of this message must occur before `TimeoutStartSec=` is exceeded,
+    453    /// and once the start time has extended beyond `TimeoutStartSec=`, the
+    454    /// service manager will allow the service to continue to start, provided
+    455    /// the service repeats "EXTEND_TIMEOUT_USEC=…" within the interval
+    456    /// specified until the service startup status is finished by "READY=1".
+    457    /// (see sd_notify(3)).
+    458    pub timeout_start_sec: Option<Time>,
+--------------------------------------------------------------------------------
+system.conf.d(5) — systemd — Debian trixie — Debian Manpages (https://manpages.debian.org/trixie/systemd/system.conf.d.5.en.html)
+citeturn15search7 [wordlim: 200] Crawled: 3 months ago; Configures the default timeouts for starting, stopping and aborting of units, as well as the default time to sleep between automatic restarts of units, as configured per-unit in TimeoutStartSec=, TimeoutStopSec=, TimeoutAbortSec= and RestartSec= (for services, see systemd.service(5) for details on the per-unit settings). ... DefaultStartLimitIntervalSec= defaults to 10s.
+--------------------------------------------------------------------------------
+user.conf.d(5) — Arch manual pages (https://man.archlinux.org/man/user.conf.d.5.en)
+citeturn15search8 [wordlim: 200] Crawled: today; Configures the default timeouts for starting, stopping and aborting of units, as well as the default time to sleep between automatic restarts of units, as configured per-unit in TimeoutStartSec=, TimeoutStopSec=, TimeoutAbortSec= and RestartSec= (for services, see systemd.service(5) for details on the per-unit settings). ... DefaultStartLimitIntervalSec= defaults to 10s.
+--------------------------------------------------------------------------------
+Systemd Service Unit Configuration · G⌬RBE (https://gorbe.io/posts/systemd/service-unit-configuration/)
+citeturn15search9 [wordlim: 200] Crawled: 7 months ago; Takes a value in the same format as RestartSec=, or `infinity` to disable the setting. ... The first receipt of this message must occur before TimeoutStartSec= is exceeded, and once the start time has extended beyond TimeoutStartSec=, the service manager will allow the service to continue to start, provided the service repeats “EXTEND_TIMEOUT_USEC=…” within the interval specified until the service startup status is finished by “READY=1”. (see sd_notify(3)).
+--------------------------------------------------------------------------------
+Warn/disallow `Restart=always` without preventing `repeated too quickly` loop · Issue #30804 · systemd/systemd (https://github.com/systemd/systemd/issues/30804)
+citeturn15search10 [wordlim: 200] Published: 2.8 years ago; Crawled: 5 months ago; I've recently opened a few issues, and PRs for various projects to address failure conditions that are all related to these services using a systemd `*.service` file that they've configured by default with `Restart=always`, but have not included any `StartLimitIntervalSec`, `StartLimitBurst`, or `RestartSec` directives to prevent the service from entering an infinite `Start request repeated too quickly` loop. ...     DefaultStartLimitIntervalSec=10s
+--------------------------------------------------------------------------------
+system.conf.d (5) (https://kiwix.briggs.wiki/content/devdocs_en_man_2025-01/man5/system.conf.d.5)
+citeturn15search11 [wordlim: 200] Published: 2.4 years ago; Crawled: last month;                RestartSec= (for services, see systemd.service(5) for details ...                per-service by StartLimitIntervalSec= and StartLimitBurst=.
+--------------------------------------------------------------------------------
+___________________________________________________________________________ (https://www.mediapulse.ch/wp-content/uploads/2025/02/Participation-information-and-regulations.pdf)
+citeturn15search12 [wordlim: 200] Published: 10 months ago; LimitNOFILE=infinity ... RestartSec=2 ... StartLimitIntervalSec=10
+--------------------------------------------------------------------------------
+Audalaxy Platform Documentation (https://quantumcast-docs.readthedocs-hosted.com/_/downloads/platform/en/stable/pdf/)
+citeturn15search13 [wordlim: 200] Published: 1.7 years ago; LimitNOFILE=infinity ... RestartSec=2 ... StartLimitIntervalSec=10
+--------------------------------------------------------------------------------
+Can anyone help with my bootup process/scripts? (https://www.reddit.com/r/servers/comments/11nwaq9)
+citeturn15reddit14 [wordlim: 200] Published: 3.6 years ago; In my current setup, Plex works correctly and Docker service fails for requirements. and additionally, these servers ever only go down for power issues so never go down gracefully and my docker iSCSI mount always has issues bringing up dockers requiring either umount and FSCK or running docker-compose down first, or manually removing docker images with `sudo docker container ls -a` `sudo docker container rm <id>` ...     wait_interval=10 ...     StartLimitIntervalSec=0 ...     RestartSec=2 ...     LimitNOFILE=infinity

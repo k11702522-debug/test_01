@@ -1,0 +1,31 @@
+Продолжи расследование ограничения мощности NVIDIA RTX 3050 Laptop GPU на MAIBENBEN MaiBook X525. Используй предыдущий отчёт, не начинай диагностику заново.
+
+Уже известные данные:
+- Current Power Limit: 15 W (Requested/Default 60 W)
+- Под нагрузкой: 100% GPU, но 210 МГц, ~8 Вт, P8
+- Ошибки в dmesg: PlatformRequestHandler failed to get platform power mode / target temp from SBIOS
+- nvidia-powerd отсутствует
+- Температура 47–50 °C при активном SW Thermal Slowdown
+
+Цель: подтвердить или опровергнуть, что ограничение 15 Вт и P8/210 МГц сейчас реально присутствуют (в покое и/или под минимальной нагрузкой).
+
+Сделай только read-only проверки:
+
+1. nvidia-smi -q -d POWER,PERFORMANCE,CLOCK,TEMPERATURE
+2. nvidia-smi --query-gpu=name,pstate,utilization.gpu,memory.used,power.draw,power.limit,clocks.current.graphics,clocks.current.memory,temperature.gpu --format=csv
+3. Содержимое /proc/driver/nvidia/gpus/*/power (если есть)
+4. Краткий повторный поиск в dmesg по PlatformRequestHandler / SysPwrLimit / power limit (только текущая загрузка)
+
+Правила:
+- Не используй sudo
+- Не меняй ничего в системе
+- Не запускай новую генерацию Ollama
+- Не устанавливай пакеты
+- Перед каждой командой коротко пиши: что делаешь и зачем
+- После сбора данных дай короткий отчёт:
+  1. Подтверждается ли сейчас лимит 15 Вт
+  2. Какие Clocks Event Reasons активны
+  3. Есть ли SW Thermal Slowdown
+  4. Один рекомендуемый следующий шаг
+
+Остановись после отчёта.

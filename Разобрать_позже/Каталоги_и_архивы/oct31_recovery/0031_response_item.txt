@@ -1,0 +1,67 @@
+[external_agent_tool_result]
+1	=== NVR-smi ===
+2	name, driver_version, pci.bus_id, pstate, clocks.current.graphics [MHz], clocks.current.memory [MHz], utilization.gpu [%], utilization.memory [%], memory.used [MiB], memory.total [MiB], power.draw [W], power.limit [W], power.default_limit [W], power.max_limit [W], temperature.gpu, fan.speed [%]
+3	NVIDIA GeForce RTX 3050 Laptop GPU, 595.99.02, 00000000:01:00.0, P8, 210 MHz, 405 MHz, 27 %, 18 %, 96 MiB, 4096 MiB, 5.08 W, [N/A], 60.00 W, 95.00 W, 47, [N/A]
+4	
+5	=== -q -d ===
+6	
+7	==============NVSMI LOG==============
+8	
+9	Timestamp                                              : Thu Oct 29 23:27:57 2026
+10	Driver Version                                         : 595.99.02
+11	CUDA Version                                           : 13.2
+12	
+13	Attached GPUs                                          : 1
+14	GPU 00000000:01:00.0
+15	    Performance State                                  : P8
+16	    Clocks Event Reasons
+17	        Idle                                           : Not Active
+18	        Applications Clocks Setting                    : Not Active
+19	        SW Power Cap                                   : Active
+20	        HW Slowdown                                    : Not Active
+21	            HW Thermal Slowdown                        : Not Active
+22	            HW Power Brake Slowdown                    : Not Active
+23	        Sync Boost                                     : Not Active
+24	        SW Thermal Slowdown                            : Active
+25	        Display Clock Setting                          : Not Active
+26	    Clocks Event Reasons Counters
+27	        SW Power Capping                               : 4777305605 us
+28	        Sync Boost                                     : 0 us
+29	        SW Thermal Slowdown                            : 4777271248 us
+30	        HW Thermal Slowdown                            : 0 us
+31	        HW Power Braking                               : 0 us
+32	    Sparse Operation Mode                              : N/A
+33	    GPU Power Readings
+34	        Average Power Draw                             : 5.09 W
+35	        Instantaneous Power Draw                       : 5.26 W
+36	        Current Power Limit                            : 15.00 W
+37	        Requested Power Limit                          : 60.00 W
+38	        Default Power Limit                            : 60.00 W
+39	        Min Power Limit                                : 1.00 W
+40	        Max Power Limit                                : 95.00 W
+41	    Power Samples
+42	        Duration                                       : Not Found
+43	        Number of Samples                              : Not Found
+44	        Max                                            : Not Found
+45	        Min                                            : Not Found
+46	        Avg                                            : Not Found
+47	    GPU Memory Power Readings 
+48	        Average Power Draw                             : N/A
+49	        Instantaneous Power Draw                       : N/A
+50	    Module Power Readings
+51	        Average Power Draw                             : N/A
+52	        Instantaneous Power Draw                       : N/A
+53	        Current Power Limit                            : N/A
+54	        Requested Power Limit                          : N/A
+55	        Default Power Limit                            : N/A
+56	        Min Power Limit                                : N/A
+57	        Max Power Limit                                : N/A
+58	    EDPp Multiplier                                    : N/A
+59	    Clocks
+60	        Graphics                                       : 210 MHz
+61	        SM                                             : 210 MHz
+62	        Memory                                         : 405 MHz
+63	        Video                                          : 555 MHz
+64	    Applications Clocks
+65	        Graphics                                       : Requested functionality has been ...
+[/external_agent_tool_result]

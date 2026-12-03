@@ -1,0 +1,503 @@
+ (https://raw.githubusercontent.com/NVIDIA/open-gpu-kernel-modules/595.99.02/src/nvidia/src/kernel/platform/platform_request_handler_ctrl.c)
+citeturn39view0 [wordlim: 200] Crawled: 2 weeks ago; Content type: text/plain; Source: open({"ref_id":"turn38view0","lineno":1980}); Total lines: 2726
+L1931: /*!
+L1932:  * Enables/disables PM1 (boost clocks).
+L1933:  *
+L1934:  * @param[in]   pGpu        OBJGPU pointer
+L1935:  * @param[in]   bEnable     Boolean value to turn on/off PM1 (boost clocks)
+L1936:  *
+L1937:  * @return NV_OK                 PM1 (boost clocks) successfully enabled/disabled
+L1938:  * @return NV_ERR_NOT_SUPPORTED  PM1 (boost clocks) not supported
+L1939:  * @return NV_ERR_INVALID_STATE  Could not enable/disable PM1
+L1940:  */
+L1941: static NV_STATUS
+L1942: _pfmreqhndlrEnablePM1
+L1943: (
+L1944:     OBJGPU *pGpu,
+L1945:     NvBool  bEnable
+L1946: )
+L1947: {
+L1948:     NV2080_CTRL_CMD_INTERNAL_PERF_PFM_REQ_HNDLR_SET_PM1_STATE_PARAMS  params = { 0 };
+L1949:     RM_API                                                           *pRmApi = GPU_GET_PHYSICAL_RMAPI(pGpu);
+L1950:     params.bEnable = bEnable;
+L1951: 
+L1952:     return pRmApi->Control(pRmApi,
+L1953:                            pGpu->hInternalClient,
+L1954:                            pGpu->hInternalSubdevice,
+L1955:                            NV2080_CTRL_CMD_INTERNAL_PERF_PFM_REQ_HNDLR_SET_PM1_STATE,
+L1956:                            &params,
+L1957:                            sizeof(params));
+L1958: }
+L1959: /*!
+L1960:  * Sample and update the Platform Power Mode data.
+L1961:  *
+L1962:  * @param[in] pPlatformRequestHandler  *PlatformRequestHandler object poiner
+L1963:  * @param[in] pGpu  OBJGPU object pointer
+L1964:  * @param[in] If called from PlatformRequestHandler init sequence
+L1965:  *
+L1966:  * @return NV_OK on success
+L1967:  * @return Bubble up error otherwise
+L1968:  */
+L1969: static NV_STATUS
+L1970: _pfmreqhndlrUpdatePpmdLimit
+L1971: (
+L1972:     PlatformRequestHandler    *pPlatformRequestHandler,
+L1973:     OBJGPU *pGpu,
+L1974:     NvBool  bInit
+L1975: )
+L1976: {
+L1977:     NV_STATUS     status     = NV_OK;
+L1978:     PFM_REQ_HNDLR_PPM_DATA *pPpmData   = NULL;
+L1979:     NvU32         counterVal = 0;
+L1980:     NV2080_PLATFORM_POWER_MODE_CHANGE_STATUS params = { 0 };
+L1981:     NvU32 info32 = 0;
+L1982:     status = pfmreqhndlrGetPerfSensorCounterById(pPlatformRequestHandler,
+L1983:         PFM_REQ_HNDLR_LIMIT(PFM_REQ_HNDLR_PPMD_SENSOR),
+L1984:         &counterVal);
+L1985:     if (status != NV_OK)
+L1986:     {
+L1987:         NV_ASSERT_OK_FAILED("PlatformRequestHandler failed to get platform power mode from SBIOS", status);
+L1988:         goto _pfmreqhndlrUpdatePpmdLimit_exit;
+L1989:     }
+L1990:     if (PFM_REQ_HNDLR_IS_COUNTER_VALID(pPlatformRequestHandler, PFM_REQ_HNDLR_LIMIT(PFM_REQ_HNDLR_PPMD_SENSOR)))
+L1991:     {
+L1992:         pPpmData =  &(pPlatformRequestHandler->ppmData);
+L1993: 
+L1994:         // Update the power mode mask as received from the platform
+L1995:         pPpmData->ppmMaskCurrent =
+L1996:             DRF_VAL(0000_CTRL_PFM_REQ_HNDLR, _PPM, _MASK, counterVal);
+L1997:         //
+L1998:         // Cache the platform requested power mode during init time only.
+L1999:         // Runtime, the system request should result in a client notification only.
+L2000:         //
+L2001:         if (bInit)
+L2002:         {
+L2003:             pPpmData->ppmIdxCurrent =
+L2004:                 DRF_VAL(0000_CTRL_PFM_REQ_HNDLR, _PPM, _INDEX, counterVal);
+L2005:         }
+L2006:         // Notify clients with the new limits
+L2007:         params.platformPowerModeIndex = DRF_VAL(0000_CTRL_PFM_REQ_HNDLR, _PPM, _INDEX, counterVal);
+L2008:         params.platformPowerModeMask  = pPpmData->ppmMaskCurrent;
+L2009:         params.eventReason            = NV2080_PLATFORM_POWER_MODE_CHANGE_ACPI_NOTIFICATION;
+L2010:         info32 = (params.platformPowerModeIndex << DRF_SHIFT(NV2080_PLATFORM_POWER_MODE_CHANGE_INFO_INDEX)) |
+L2011:                  (params.platformPowerModeMask << DRF_SHIFT(NV2080_PLATFORM_POWER_MODE_CHANGE_INFO_MASK)) |
+L2012:                  (params.eventReason << DRF_SHIFT(NV2080_PLATFORM_POWER_MODE_CHANGE_INFO_REASON));
+L2013: 
+L2014:         gpuNotifySubDeviceEvent(pGpu, NV2080_NOTIFIERS_PLATFORM_POWER_MODE_CHANGE, &params, sizeof(params), info32, 0);
+L2015:     }
+L2016: 
+L2017: _pfmreqhndlrUpdatePpmdLimit_exit:
+L2018:     return status;
+L2019: }
+L2020: static NV_STATUS
+L2021: _pfmreqhndlrUpdateTgpuLimit
+L2022: (
+L2023:     PlatformRequestHandler    *pPlatformRequestHandler,
+L2024:     OBJGPU *pGpu
+L2025: )
+L2026: {
+L2027:     NvU32      counterVal;
+L2028:     NvTemp     targetTemp = PFM_REQ_HNDLR_TEMP_0_C;
+L2029:     NV_STATUS  status     = NV_ERR_NOT_SUPPORTED;
+L2030:     RM_API    *pRmApi     = GPU_GET_PHYSICAL_RMAPI(pGpu);
+L2031:     // note -- we need to go through the call to ensure any override is honored.
+L2032:     status = pfmreqhndlrGetPerfSensorCounterById(pPlatformRequestHandler,
+L2033:                 PFM_REQ_HNDLR_LIMIT(PFM_REQ_HNDLR_TGPU_SENSOR),
+L2034:                 &counterVal);
+L2035: 
+L2036:     if (status != NV_OK)
+L2037:     {
+L2038:         NV_ASSERT_OK_FAILED("PlatformRequestHandler failed to get target temp from SBIOS", status);
+L2039:         return status;
+L2040:     }
+L2041: 
+L2042:     targetTemp = NV_TYPES_CELSIUS_TO_NV_TEMP(counterVal);
+--------------------------------------------------------------------------------
+ (https://raw.githubusercontent.com/NVIDIA/open-gpu-kernel-modules/595.99.02/src/nvidia/src/kernel/platform/platform_request_handler_ctrl.c)
+citeturn39view1 [wordlim: 200] Crawled: 2 weeks ago; Content type: text/plain; Source: open({"ref_id":"turn38view0","lineno":2470}); Total lines: 2726
+L2432:     // if the counter is Volatile, check to see if it has aged out.
+L2433:     if ((pPfmreqhndlrData->PFMREQHNDLRSensorCache[counterId].bVolatile) &&
+L2434:         (!pPfmreqhndlrData->PFMREQHNDLRSensorCache[counterId].bOverridden))
+L2435:     {
+L2436:         // calculate the age allowing for wrap.
+L2437:         age = timeStamp - pPfmreqhndlrData->PFMREQHNDLRSensorCache[counterId].lastSampled;
+L2438:         // if the age went negitive, make the age 0.
+L2439:         if ((NvS32)age < 0)
+L2440:         {
+L2441:             age = 0;
+L2442:         }
+L2443:         bStale = ((pPfmreqhndlrData->counterHoldPeriod < age) && (pPfmreqhndlrData->PFMREQHNDLRSensorCache[counterId].minInterval < age));
+L2444:     }
+L2445:     return  bStale;
+L2446: }
+L2447: 
+L2448: static NV_STATUS
+L2449: _pfmreqhndlrSampleSensorLimit
+L2450: (
+L2451:     PlatformRequestHandler    *pPlatformRequestHandler,
+L2452:     NvU32   id,
+L2453:     NvU32   timeStamp
+L2454: )
+L2455: {
+L2456:     NV_STATUS        status   = NV_ERR_NOT_SUPPORTED;
+L2457:     if (!PFM_REQ_HNDLR_VALID_LIMIT_ID(id))
+L2458:     {
+L2459:         return NV_ERR_NOT_SUPPORTED;
+L2460:     }
+L2461: 
+L2462:     // Use ACPI only
+L2463:     status = _pfmreqhndlrSampleSensorLimit_ACPI(pPlatformRequestHandler, id, timeStamp);
+L2464: 
+L2465:     return status;
+L2466: }
+L2467: static NV_STATUS
+L2468: _pfmreqhndlrSampleSensorLimit_ACPI
+L2469: (
+L2470:     PlatformRequestHandler    *pPlatformRequestHandler,
+L2471:     NvU32   id,
+L2472:     NvU32   timeStamp
+L2473: )
+L2474: {
+L2475:     PFM_REQ_HNDLR_SENSOR_DATA                   *pPfmreqhndlrData      = &pPlatformRequestHandler->sensorData;
+L2476:     OBJGPU                            *pGpu          = pfmreqhndlrGetGpu(pPlatformRequestHandler);
+L2477:     NV0000_CTRL_PFM_REQ_HNDLR_CALL_ACPI_PARAMS   acpiParams    = {{ 0 }};
+L2478:     PFM_REQ_HNDLR_PSHAREDATA                     pshareParams  = { 0 };
+L2479:     NV_STATUS                          status;
+L2480:     NvU8                               i;
+L2481:     // all the counters for this case are read in a single block
+L2482:     acpiParams.ctrl.cmd   = NV0000_CTRL_PFM_REQ_HNDLR_CALL_ACPI_CMD_PSHAREPARAMS;
+L2483:     acpiParams.ctrl.input = pPfmreqhndlrData->PFMREQHNDLRShareParamsAvailMask |
+L2484:         DRF_DEF(0000_CTRL_PFM_REQ_HNDLR, _PSHARE_PARAMS, _STATUS_QUERY_TYPE, _CURRENT_LIMITS);
+L2485:     // exclude counters that are up-to-date or have forced overrides
+L2486:     for (i = 0; i < PFM_REQ_HNDLR_PSHAREPARAMS_COUNT; i++)
+L2487:     {
+L2488:         if (((timeStamp - pPfmreqhndlrData->PFMREQHNDLRSensorCache[PFM_REQ_HNDLR_LIMIT(i)].lastSampled) <
+L2489:                   pPfmreqhndlrData->PFMREQHNDLRSensorCache[PFM_REQ_HNDLR_LIMIT(i)].minInterval) ||
+L2490:               pPfmreqhndlrData->PFMREQHNDLRSensorCache[PFM_REQ_HNDLR_LIMIT(i)].bOverridden)
+L2491:         {
+L2492:             acpiParams.ctrl.input &= ~NVBIT(i + DRF_BASE(NV0000_CTRL_PFM_REQ_HNDLR_PSHARE_PARAMS_STATUS_TGPU));
+L2493:         }
+L2494:     }
+L2495:     // bail-out if everything is already up-to-date
+L2496:     if (acpiParams.ctrl.input == 0)
+L2497:     {
+L2498:         return NV_OK;
+L2499:     }
+L2500:     acpiParams.output.pBuffer  = (NvU8 *)&pshareParams;
+L2501:     acpiParams.output.bufferSz = sizeof(pshareParams);
+L2502:     status = pfmreqhndlrCallACPI(pGpu, &acpiParams);
+L2503:     if (status == NV_OK)
+L2504:     {
+L2505:         if (FLD_TEST_DRF(0000_CTRL_PFM_REQ_HNDLR, _PSHARE_PARAMS_STATUS, _TGPU, _TRUE, acpiParams.ctrl.input))
+L2506:         {
+L2507:             _pfmreqhndlrUpdateCounter(pPfmreqhndlrData, PFM_REQ_HNDLR_LIMIT(PFM_REQ_HNDLR_TGPU_SENSOR), FLD_TEST_DRF(0000_CTRL_PFM_REQ_HNDLR, _PSHARE_PARAMS_STATUS, _TGPU, _TRUE, pshareParams.status), pshareParams.tGpu, timeStamp);
+L2508:         }
+L2509:         if (FLD_TEST_DRF(0000_CTRL_PFM_REQ_HNDLR, _PSHARE_PARAMS_STATUS, _PPMD, _TRUE, acpiParams.ctrl.input))
+L2510:         {
+L2511:             _pfmreqhndlrUpdateCounter(pPfmreqhndlrData, PFM_REQ_HNDLR_LIMIT(PFM_REQ_HNDLR_PPMD_SENSOR), FLD_TEST_DRF(0000_CTRL_PFM_REQ_HNDLR, _PSHARE_PARAMS_STATUS, _PPMD, _TRUE, pshareParams.status), pshareParams.ppmd, timeStamp);
+L2512:         }
+L2513:     }
+L2514:     return status;
+L2515: }
+L2516: /*!
+L2517:  * Set up PlatformRequestHandler control flags based on the ACPI supported subfunction lists.
+L2518:  *
+L2519:  * @param[in] pGpu                  OBJGPU pointer
+--------------------------------------------------------------------------------
+ (https://raw.githubusercontent.com/NVIDIA/open-gpu-kernel-modules/595.99.02/src/nvidia/src/kernel/platform/platform_request_handler_ctrl.c)
+citeturn39view2 [wordlim: 200] Crawled: 2 weeks ago; Content type: text/plain; Source: open({"ref_id":"turn38view0","lineno":2500}); Total lines: 2726
+L2481:     // all the counters for this case are read in a single block
+L2482:     acpiParams.ctrl.cmd   = NV0000_CTRL_PFM_REQ_HNDLR_CALL_ACPI_CMD_PSHAREPARAMS;
+L2483:     acpiParams.ctrl.input = pPfmreqhndlrData->PFMREQHNDLRShareParamsAvailMask |
+L2484:         DRF_DEF(0000_CTRL_PFM_REQ_HNDLR, _PSHARE_PARAMS, _STATUS_QUERY_TYPE, _CURRENT_LIMITS);
+L2485:     // exclude counters that are up-to-date or have forced overrides
+L2486:     for (i = 0; i < PFM_REQ_HNDLR_PSHAREPARAMS_COUNT; i++)
+L2487:     {
+L2488:         if (((timeStamp - pPfmreqhndlrData->PFMREQHNDLRSensorCache[PFM_REQ_HNDLR_LIMIT(i)].lastSampled) <
+L2489:                   pPfmreqhndlrData->PFMREQHNDLRSensorCache[PFM_REQ_HNDLR_LIMIT(i)].minInterval) ||
+L2490:               pPfmreqhndlrData->PFMREQHNDLRSensorCache[PFM_REQ_HNDLR_LIMIT(i)].bOverridden)
+L2491:         {
+L2492:             acpiParams.ctrl.input &= ~NVBIT(i + DRF_BASE(NV0000_CTRL_PFM_REQ_HNDLR_PSHARE_PARAMS_STATUS_TGPU));
+L2493:         }
+L2494:     }
+L2495:     // bail-out if everything is already up-to-date
+L2496:     if (acpiParams.ctrl.input == 0)
+L2497:     {
+L2498:         return NV_OK;
+L2499:     }
+L2500:     acpiParams.output.pBuffer  = (NvU8 *)&pshareParams;
+L2501:     acpiParams.output.bufferSz = sizeof(pshareParams);
+L2502:     status = pfmreqhndlrCallACPI(pGpu, &acpiParams);
+L2503:     if (status == NV_OK)
+L2504:     {
+L2505:         if (FLD_TEST_DRF(0000_CTRL_PFM_REQ_HNDLR, _PSHARE_PARAMS_STATUS, _TGPU, _TRUE, acpiParams.ctrl.input))
+L2506:         {
+L2507:             _pfmreqhndlrUpdateCounter(pPfmreqhndlrData, PFM_REQ_HNDLR_LIMIT(PFM_REQ_HNDLR_TGPU_SENSOR), FLD_TEST_DRF(0000_CTRL_PFM_REQ_HNDLR, _PSHARE_PARAMS_STATUS, _TGPU, _TRUE, pshareParams.status), pshareParams.tGpu, timeStamp);
+L2508:         }
+L2509:         if (FLD_TEST_DRF(0000_CTRL_PFM_REQ_HNDLR, _PSHARE_PARAMS_STATUS, _PPMD, _TRUE, acpiParams.ctrl.input))
+L2510:         {
+L2511:             _pfmreqhndlrUpdateCounter(pPfmreqhndlrData, PFM_REQ_HNDLR_LIMIT(PFM_REQ_HNDLR_PPMD_SENSOR), FLD_TEST_DRF(0000_CTRL_PFM_REQ_HNDLR, _PSHARE_PARAMS_STATUS, _PPMD, _TRUE, pshareParams.status), pshareParams.ppmd, timeStamp);
+L2512:         }
+L2513:     }
+L2514:     return status;
+L2515: }
+L2516: /*!
+L2517:  * Set up PlatformRequestHandler control flags based on the ACPI supported subfunction lists.
+L2518:  *
+L2519:  * @param[in] pGpu                  OBJGPU pointer
+L2520:  * @param[in] pPlatformRequestHandler                  *PlatformRequestHandler pointer
+L2521:  * @param[in] supportedSubfuncs     NvU32 supported subfunctions list from SBIOS
+L2522:  *
+L2523:  * @return  NV_OK    always succeeds
+L2524:  *
+L2525:  */
+L2526: static NV_STATUS
+L2527: _pfmreqhndlrSetSupportedStatesFromAcpiParams
+L2528: (
+L2529:     OBJGPU     *pGpu,
+L2530:     PlatformRequestHandler
+L2531:                *pPlatformRequestHandler,
+L2532:     NvU32       supportedSubfuncs
+L2533: )
+L2534: {
+L2535:     PFM_REQ_HNDLR_SENSOR_DATA    *pPfmreqhndlrData = &(pPlatformRequestHandler->sensorData);
+L2536: 
+L2537:     pPfmreqhndlrData->PFMREQHNDLRACPIData.bPfmReqHndlrSupported =
+L2538:         ((0 != (DRF_VAL(0000_CTRL_PFM_REQ_HNDLR, _SUPPORTED, _PSHARESTATUS_AVAIL, supportedSubfuncs))) &&
+L2539:          (0 != (DRF_VAL(0000_CTRL_PFM_REQ_HNDLR, _SUPPORTED, _PSHAREPARAMS_AVAIL, supportedSubfuncs))));
+L2540: 
+L2541:     return NV_OK;
+L2542: }
+L2543: /*!
+L2544:  * Handler routine to platform costumization to user mode TGP
+L2545:  *
+L2546:  * @param[in]      pPlatformRequestHandler         *PlatformRequestHandler object pointer
+L2547:  *
+L2548:  * @return NV_OK if the update was successful.
+L2549:  * @return NV_ERR_NOT_SUPPORTED if the POR support is not present
+L2550:  * @return  bubble up errors triggered by called code
+L2551:  */
+L2552: static NV_STATUS
+L2553: _pfmreqhndlrHandleUserConfigurableTgpModePlatformCustomization
+L2554: (
+L2555:     PlatformRequestHandler    *pPlatformRequestHandler,
+L2556:     OBJGPU                    *pGpu
+L2557: )
+L2558: {
+L2559:     NV_STATUS                                  status      = NV_OK;
+L2560:     NV0000_CTRL_PFM_REQ_HNDLR_CALL_ACPI_PARAMS acpiParams;
+L2561:     PFM_REQ_HNDLR_PSHAREDATA                   pshareParams;
+--------------------------------------------------------------------------------
+ (https://raw.githubusercontent.com/NVIDIA/open-gpu-kernel-modules/595.99.02/src/nvidia/src/kernel/platform/platform_request_handler_ctrl.c)
+citeturn39view3 [wordlim: 200] Crawled: 2 weeks ago; Content type: text/plain; Source: open({"ref_id":"turn38view0","lineno":2600}); Total lines: 2726
+L2576:     //Set the customization config tgp delta
+L2577:     if (FLD_TEST_DRF(0000_CTRL_PFM_REQ_HNDLR, _PSHARE_PARAMS_STATUS, _CTGP, _TRUE, pshareParams.status))
+L2578:     {
+L2579:         // Cached the platform limit delta in the PlatformRequestHandler ACPI cache
+L2580:         pPlatformRequestHandler->sensorData.PFMREQHNDLRACPIData.platformLimitDeltamW = pshareParams.ctgp;
+L2581: 
+L2582:         // Config TGP from platform is enabled
+L2583:         pPlatformRequestHandler->controlData.bPlatformUserConfigTGPmodeEnabled = NV_TRUE;
+L2584:         NV2080_CTRL_CMD_INTERNAL_PMGR_PFM_REQ_HNDLR_CONFIGURE_TURBO_V2_PARAMS   params = { 0 };
+L2585:         RM_API                                                                 *pRmApi = GPU_GET_PHYSICAL_RMAPI(pGpu);
+L2586: 
+L2587:         params.ctgpOffsetmW = pshareParams.ctgp;
+L2588:         pRmApi->Control(pRmApi,
+L2589:                         pGpu->hInternalClient,
+L2590:                         pGpu->hInternalSubdevice,
+L2591:                         NV2080_CTRL_CMD_INTERNAL_PMGR_PFM_REQ_HNDLR_CONFIGURE_TURBO_V2,
+L2592:                         &params,
+L2593:                         sizeof(params));
+L2594:     }
+L2595: 
+L2596: _pfmreqhndlrHandleUserConfigurableTgpModePlatfromCustomization_exit:
+L2597:     return status;
+L2598: }
+L2599: /*!
+L2600:  * Reset Platform Power Mode cache on PlatformRequestHandler init and PlatformRequestHandler state unload
+L2601:  *
+L2602:  * @param[in]  pPlatformRequestHandler   *PlatformRequestHandler pointer
+L2603:  *
+L2604:  */
+L2605: static void
+L2606: _pfmreqhndlrPlatformPowerModeStateReset
+L2607: (
+L2608:     PlatformRequestHandler *pPlatformRequestHandler
+L2609: )
+L2610: {
+L2611:     PFM_REQ_HNDLR_PPM_DATA    *pPpmData = NULL;
+L2612: 
+L2613:     pPpmData =  &(pPlatformRequestHandler->ppmData);
+L2614:     // Init the PPM Cache Data
+L2615:     pPpmData->ppmMaskCurrent   = NV0000_CTRL_PFM_REQ_HNDLR_PPM_MASK_INVALID;
+L2616:     pPpmData->ppmIdxCurrent    = NV0000_CTRL_PFM_REQ_HNDLR_PPM_INDEX_INVALID;
+L2617:     pPpmData->bWorkItemPending = NV_FALSE;
+L2618:     pPpmData->ppmIdxRequested  = NV0000_CTRL_PFM_REQ_HNDLR_PPM_INDEX_INVALID;
+L2619: }
+L2620: /*!
+L2621:  * @brief passive worker thread to communcate EDPpeak info to platform.
+L2622:  *
+L2623:  * @param[in]   gpuInstance     GPU instance ID
+L2624:  * @param[in]   pParams         unused
+L2625: */
+L2626: static void
+L2627: _pfmreqhndlrHandlePlatformSetEdppLimitInfoWorkItem
+L2628: (
+L2629:     NvU32  gpuInstance,
+L2630:     void  *pParams
+L2631: )
+L2632: {
+L2633:     OBJSYS                  *pSys                    = SYS_GET_INSTANCE();
+L2634:     PlatformRequestHandler  *pPlatformRequestHandler = SYS_GET_PFM_REQ_HNDLR(pSys);
+L2635:     OBJGPU                  *pGpu                    =
+L2636:         pfmreqhndlrGetGpu(pPlatformRequestHandler);
+L2637:     PFM_REQ_HNDLR_EDPP_DATA *pEdppLimit              =
+L2638:         &pPlatformRequestHandler->controlData.edppLimit;
+L2639:     NvU32   status       = NV_OK;
+L2640:     NV0000_CTRL_PFM_REQ_HNDLR_CALL_ACPI_PARAMS
+L2641:             acpiParams;
+L2642:     NV0000_CTRL_PFM_REQ_HNDLR_EDPP_LIMIT_INFO_V1
+L2643:             edppLimitInfo;
+L2644:     if (FULL_GPU_SANITY_CHECK(pGpu))
+L2645:     {
+L2646:         portMemSet((void*)&acpiParams, 0, sizeof(NV0000_CTRL_PFM_REQ_HNDLR_CALL_ACPI_PARAMS));
+L2647:         portMemSet((void*)&edppLimitInfo, 0, sizeof(NV0000_CTRL_PFM_REQ_HNDLR_EDPP_LIMIT_INFO_V1));
+L2648: 
+L2649:         edppLimitInfo.ulVersion = NV0000_CTRL_PFM_REQ_HNDLR_EDPP_VERSION_V10;
+L2650:         edppLimitInfo.limitLast =
+L2651:             pPlatformRequestHandler->sensorData.PFMREQHNDLRACPIData.platformEdppLimit;
+L2652:         // Fill in the other EDPpeak data if we received them from GPU successfully
+L2653:         if (pEdppLimit->status == NV_OK)
+L2654:         {
+L2655:             edppLimitInfo.limitMin       = pEdppLimit->edppLimitInfo.limitMin;
+L2656:             edppLimitInfo.limitRated     = pEdppLimit->edppLimitInfo.limitRated;
+L2657:             edppLimitInfo.limitMax       = pEdppLimit->edppLimitInfo.limitMax;
+L2658:             edppLimitInfo.limitCurr      = pEdppLimit->edppLimitInfo.limitCurr;
+L2659:             edppLimitInfo.limitBattRated = pEdppLimit->edppLimitInfo.limitBattRated;
+L2660:             edppLimitInfo.limitBattMax   = pEdppLimit->edppLimitInfo.limitBattMax;
+L2661:         }
+--------------------------------------------------------------------------------
+nv-acpi: NPCF SSDT returns zeroed power budget — Dynamic Boost stuck at VBIOS default · Issue #1345 · NVIDIA/open-gpu-kernel-modules · GitHub (https://github.com/NVIDIA/open-gpu-kernel-modules/issues/1345)
+citeturn39view4 [wordlim: 200] Crawled: today; Content type: text/html; Source: open({"ref_id":"turn38view4","lineno":130}); Total lines: 513
+L60:   * Resources
+L61: 
+L62:     * Learn & Connect
+L63:       * 【9†Documentation†docs.github.com】
+L64:       * 【35†Resource center】
+L65:       * 【36†Blog†github.blog】
+L66:       * 【17†Events & webinars】
+L67:       * 【37†Community Forum】
+L68:       * 【29†Customer Stories】
+L69:       * 【14†Integrations】
+L70: 
+L71:     * Support
+L72:       * 【38†Customer support†help.github.com】
+L73:       * 【10†Training†learn.github.com】
+L74:       * 【39†GitHub Status†www.githubstatus.com】
+L75: 
+L76:     * Company
+L77:       * 【40†About】
+L78:       * 【41†Partners】
+L79:       * 【18†Changelog†github.blog】
+L80:     *       * 【42†GitHub Universe The event for developers, by developers — talks, workshops, and what’s next for GitHub.†githubuniverse.com】
+L81: 
+L82:   * 【43†Pricing】
+L83: 
+L84: Search`/`
+L85: 
+L86: 【44†Sign in】
+L87: 
+L88: 【45†Sign up】
+L89: 
+L90: Appearance settings
+L91: 
+L92: You signed in with another tab or window. Reload to refresh your session. You signed out in another tab or window. Reload to refresh your session. You switched accounts on another tab or window. Reload to refresh your session. Dismiss alert
+L93:   1. 【46†NVIDIA】
+L94:   2. 【47†open-gpu-kernel-modules】
+L95: ## Repository navigation
+L96: 
+L97:   *   * 【47†Code】
+L98:   * 【48†Issues 501 (501)】
+L99:   * 【49†Pull requests 121 (121)】
+L100:   * 【50†Discussions】
+L101:   * 【51†Actions】
+L102:   * 【52†Security and quality】
+L103:   * 【53†Insights】
+L104: 
+L105: More items
+L106: 
+L107: # nv-acpi: NPCF SSDT returns zeroed power budget — Dynamic Boost stuck at VBIOS default #1345
+L108: 
+L109: New issue
+L110: 
+L111: Copy link
+L112: 
+L113: New issue
+L114: 
+L115: Copy link
+L116: 
+L117: Open
+L118: 
+L119: Open
+L120: 
+L121: 【54†nv-acpi: NPCF SSDT returns zeroed power budget — Dynamic Boost stuck at VBIOS default】#1345
+L122: 
+L123: Copy link
+L124: ## Description
+L125: 
+L126: 【55†Punch-Pain】
+L127: 
+L128: opened 【56†on Sep 8, 2026】
+L129: 
+L130: Issue body actions
+L131: ## Problem
+L132: 
+L133: On the Lenovo LOQ Essential 15IRX11 (83SC) with RTX 5050 (GB207M, 10DE:2D98), Dynamic Boost never activates. The GPU stays at the VBIOS default 35W instead of boosting to 65W (50W TGP + 15W PPAB).
+L134: The root cause is that the stock BIOS NPCF SSDT returns zeroed power budget fields in all NVPCF DSM subfunctions. The driver constructs the PMO successfully (func 0x00 bit 0 IS set), but all downstream budget data is zeroed — so Dynamic Boost offsets are computed as 0W and the GPU never leaves VBIOS defaults.
+L135: 
+L136: This was confirmed on Windows 11 with stock BIOS as well — same 45W flatline. The bug is in the ACPI tables, not the driver.
+L137: ## System Specifications
+L138: Component  | Detail
+L139: --- | ---
+L140: Machine  | Lenovo LOQ Essential 15IRX11, type 83SC
+L141: BIOS  | SECN22WW (Insyde H2O, 2026-05-21)
+L142: GPU  | NVIDIA GeForce RTX 5050 Laptop GPU, GB207M die
+L143: GPU PCI ID  | 10DE:2D98 (SubSystem 0x8FFE17AA)
+L144: GPU Architecture  | Blackwell
+L145: GPU Memory  | 8151 MiB GDDR7
+L146: VBIOS Version  | 98.07.27.00.43
+L147: VBIOS Power Limits  | TGP 50W / CTGP 35W / PPAB 15W / Max 65W
+L148: GPU Max Clocks  | Graphics 3090 MHz / Memory 12001 MHz
+L149: PCIe  | Gen5 x16 max, Gen1 x8 current
+L150: CPU  | Intel Core i5-13450HX (Raptor Lake-HX, 10C/16T)
+L151: CPU power limits  | PL1 configurable 25–60W, PL2 configurable 40–85W (Lenovo Vantage)
+L152: Kernel  | 7.2.3-1-cachyos (x86_64, CONFIG_ACPI_TABLE_UPGRADE=y)
+L153: NVIDIA driver  | 610.57.04 (open, nvidia-open)
+L154: GSP Firmware  | 610.57.04
+L155: nvidia-powerd  | v2.0 (build 1)
+L156: Inforom  | G005.0000.98.01
+L157: Bootloader  | Limine (UEFI)
+L158: ### ACPI Table Inventory
+L159: 
+L160: The firmware exposes 38 CB-01 tables via XSDT. Key tables:
+L161: XSDT #  | Type  | Size  | OEM Table ID  | Contents
+L162: --- | --- | --- | --- | ---
+L163: 1  | SSDT  | 86,813B  | CB-01  | Large peripheral SSDT
+L164: 2  | SSDT  | 262B  | CB-01  | Small auxiliary
+L165: 3  | SSDT  | 5,709B  | CB-01  | Peripheral config
+L166: 4  | SSDT  | 7,946B  | CB-01  | NPCF + GPS + PEGP — the buggy table
+L167: 12  | DSDT  | 660,250B  | CB-01  | Main DSDT (has `External(NPCF)` + `Notify(NPCF)`)
+L168: 5–22  | SSDT  | varies  | CB-01  | Remaining CB-01 tables
+L169: All 22 CB-01 SSDTs share the identity tuple `(SSDT, LENOVO, CB-01)` with OEM Revision 0x01. The NPCF-carrying table is SSDT #4 in XSDT order (0-indexed: 【57†#3】).
+L170: ### NPCF Table Structure (7,946 bytes)
+L171: 
+L172: The NPCF SSDT contains:
+L173: 
+L174:   1. PEGP OperationRegions — VBOR, NOPR (0x7387C018, 0x2027 bytes), HGOP
+L175:   2. PEG1/PEGP scope — RPCX config space, PEGP methods including GPS
+L176:   3. Scope(_SB) Device(NPCF) — NVDA0820, _DSM with UUID 36b49710-2483-11e7-9598-0800200c9a66
+L177:   4. PEGP _DOD/MXMX/MXDS/MXM — display output methods
+L178: 
+L179: The GPS method (lines 406–536) is inside PEGP scope. The NPCF device (lines 844–1186) is at `\_SB` scope.
+L180: 
+L181: ## Root Cause Analysis

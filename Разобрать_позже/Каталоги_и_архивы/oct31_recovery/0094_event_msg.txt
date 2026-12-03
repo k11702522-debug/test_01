@@ -1,0 +1,16 @@
+[external_agent_tool_call: Bash]
+command: curl -s -N http://127.0.0.1:11434/api/generate -H 'Content-Type: application/json' -d '{"model":"qwen2.5:3b","prompt":"Кратко объясни, как GPU ускоряет инференс нейросетей. Разделы: архитектура, память, параллелизм. Сделай текст развёрнутым.","stream":true,"options":{"num_predict":256}}' > /tmp/ollama_short.out 2>&1 &
+PID=$!; echo $PID > /tmp/ollama_pid; echo "GEN_PID=$PID started at $(date +%T)"
+sleep 10
+OUT=$(nvidia-smi -q -d POWER,PERFORMANCE,CLOCK,TEMPERATURE 2>&1)
+echo '--- Performance State / Temperature ---'
+echo "$OUT" | grep -E 'Performance State|GPU Current Temp|GPU Target Temperature'
+echo '--- Clocks Event Reasons ---'
+echo "$OUT" | sed -n '/Clocks Event Reasons/,/Clocks Event Reasons Counters/p'
+echo '--- Clocks ---'
+echo "$OUT" | sed -n '/^    Clocks$/,/^    Applications Clocks/p'
+echo '--- GPU Power Readings ---'
+echo "$OUT" | sed -n '/GPU Power Readings/,/Power Samples/p'
+echo '--- CSV ---'
+nvidia-smi --query-gpu=pstate,utilization.gpu,power.draw,power.limit,power.default_limit,clocks.current.graphics,temperature.gpu --format=csv
+[/external_agent_tool_call]

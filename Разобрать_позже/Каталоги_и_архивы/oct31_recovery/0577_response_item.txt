@@ -1,0 +1,358 @@
+nv-acpi: NPCF SSDT returns zeroed power budget — Dynamic Boost stuck at VBIOS default · Issue #1345 · NVIDIA/open-gpu-kernel-modules · GitHub (https://github.com/NVIDIA/open-gpu-kernel-modules/issues/1345)
+citeturn22search0 [wordlim: 200] Published: last month; Crawled: 2 days ago; nvidia-powerd: Runs, DBus connected, zero activity logs. ...             Name (_HID, "NVDA0820") ...   * `client_resource.c:2942-3002` — `cliresCtrlCmdSystemNVPCFGetPowerModeInfo_IMPL` dispatches via `osCallACPI_DSM`
+    `
+
+GPS func 0x24 (GETPPL): Returns `0x80000002` (not implemented — Case(0x24) missing from switch)
+
+GPS func 0x2A (PSHAREPARAMS): Returns 40-byte buffer but `RETN=0x00000000` — no sensors declared, PPMD never populated
+
+## Fix
+
+ACPI SSDT override via `CONFIG_ACPI_TABLE_UPGRADE` initrd mechanism. Two changes:
+
+### 1. NPCF Device Embedded in DSDT
+
+Embed `Device(NPCF)` at `Scope(\_SB)` in the DSDT. The nvidia-acpi driver hardcodes `pathname "\\_SB.NPCF._DSM"` (`nv-acpi.c:785-793`) — NPCF must be at `\_SB` scope.
+
+Complete NPCF device with corrected budgets:
+    
+    Scope (\_SB)
+    {
+        Device (NPCF)
+        {
+            Name (_HID, "NVDA0820")
+            Name (_UID, "NPCF")
+            Name (_STA, 0x0F)
+    
+            Method (_INI, 0, NotSerialized)
+            {
+                If (CondRefOf (\_SB.PC00.PEG1.PEGP.GPSS))
+                    ^^PC00.PEG1.PEGP.GPSS = One
+                If (CondRefOf (\_SB.PC00.PEG1.PEGP.NPCS))
+                    ^^PC00.PEG1.PEGP.NPCS = One
+            }
+    
+            Method (_DSM, 4, Serialized)
+--------------------------------------------------------------------------------
+Blackwell laptop: NPCF (NVDA0820) at \_SB.NPCF not bound — Dynamic Boost / NVPCF inactive on HP OMEN Slim 16t-an000 (board 8D40) · Issue #1162 · NVIDIA/open-gpu-kernel-modules · GitHub (https://github.com/NVIDIA/open-gpu-kernel-modules/issues/1162)
+citeturn22search1 [wordlim: 200] Published: 5 months ago; Crawled: 2 weeks ago; Expected: Open module enumerates `\_SB.NPCF`, evaluates `_DSM` UUID `36b49710-2483-11e7-9598-0800200c9a66`, builds the PMO, and `nvidia-powerd` negotiates NVPCF GET_SUPPORTED / Dynamic Boost. ... Actual: Open module does not bind NPCF when it lives at `\_SB.NPCF` (peer of the GPU host bridge), only when it is a child of the GPU PCIe device. `nvidia-smi` reports `Power Management Object: N/A`. ... Boot Linux on HP OMEN Slim `8D40` with `linux-cachyos-nvidia-open 595.71.05` (or any 595.x Open module).
+## Firmware evidence (ACPI)
+
+`Device(NPCF)` is defined in `SSDT23` at `\_SB.NPCF` (not as a child of `\_SB.PC00.RP12.PXSX`). Extract from decompiled `SSDT23.dsl`:
+    
+    Device (NPCF)
+    {
+        Name (ATPP, 0xF0)        // base TPP
+        Name (DATP, 0x0168)      // dynamic adjusted TPP
+        Method (_HID, 0, NotSerialized)
+        {
+            Return ("NVDA0820")
+        }
+        Method (_DSM, 4, Serialized)
+        {
+            If ((Arg0 == ToUUID ("36b49710-2483-11e7-9598-0800200c9a66")))
+            {
+                // ... sub-functions 0/1/2 implemented
+                ATPP = 0xF0
+                If ((\_SB.PC00.LPCB.EC0.HPCM == 0x31)) { ... }   // performance
+                ElseIf ((\_SB.PC00.LPCB.EC0.HPCM == 0x21)) { ... }
+                ElseIf ((\_SB.PC00.LPCB.EC0.HPCM == 0x11)) { ... }
+                ElseIf ((\_SB.PC00.LPCB.EC0.HPCM == 0x04)) { ... }
+                ElseIf ((\_SB.PC00.LPCB.EC0.HPCM == 0x14)) { ... }
+                ElseIf ((\_SB.PC00.LPCB.EC0.HPCM == 0x24)) { ... }
+                ElseIf ((\_SB.PC00.LPCB.EC0.HPCM == 0x34)) { ... }
+            }
+        }
+    }
+
+DSDT external references confirm NPCF fields are used by AML elsewhere (`ATPP`, `DATP`, `CTGP`, `DBAC`, `DBDC`, `DTGP`, `ACBT`, `AMAT`, `AMIT`, `PABS`).
+
+ACPI device shows up in sysfs:
+    
+    `/sys/bus/acpi/devices/NVDA0820:00
+      status: 15 (Enabled + Present + Functional + Show in UI)
+      path:   \_SB_.NPCF
+    `
+
+`HPCM` is updated by the in-tree `hp-wmi` driver via `GM1A` (HP WMI cmd `0x1A`). Empirical mapping on this board after applying the `8D40` patch (CachyOS issue #157):
+
+`platform_profile`  | `HPCM` value  | In firmware allowlist?
+--- | --- | ---
+`low-power`  | `0x30`  | no
+`balanced`  | `0x30`  | no
+`performance`  | `0x31`  | yes
+
+So in `performance` the AML allowlist check (`HPCM ∈ {0x04, 0x11, 0x14, 0x21, 0x24, 0x31, 0x34}`) is satisfied and `_DSM` sub-func 2 of NPCF returns `ATPP=DATP`.
+
+
+     * cat /sys/bus/acpi/devices/NVDA0820:00/path
+Results in: `_SB_.NPCF`
+
+     * cat /sys/bus/acpi/devices/NVDA0820:00/status
+Resuts in: `15`
+
+## nvidia-smi
+    
+    name                           : NVIDIA GeForce RTX 5070 Laptop GPU
+    driver_version                 : 610.57.04
+    power.draw.average             : 74.34 W
+    power.draw.instant             : 71.89 W
+    power.limit.current            : 80.00 W
+    power.limit.requested          : N/A
+    power.limit.default            : 50.00 W
+    power.limit.min                : 5.00 W
+    power.limit.max                : 115.00 W
+    clocks_event_reasons.sw_power_cap            : Active
+    clocks_event_reasons.sw_thermal_slowdown     : Not Active
+    clocks_event_reasons.hw_thermal_slowdown     : Not Active
+    clocks_event_reasons.hw_power_brake_slowdown : Not Active
+
+`Requested Power Limit` never leaves `N/A` under any workload I've thrown at it, including a sustained benchmark (Superposition benchmark) run holding the GPU at 100% utilization for several minutes. Temps stayed in the mid 60s°C to 70s°C the whole time, nowhere near thermal limits, so same as the other reports here, the cap is clearly the static NVPCF default and not thermal.
+
+## nvidia-powerd
+
+Checking the nvidia powerd status: (systemctl status nvidia-powerd)
+    
+    ● nvidia-powerd.service - nvidia-powerd service
+    Active: active (running)
+        Aug 29 20:54:18 nvidia-powerd[139129]: nvidia-powerd version:2.0 (build 1)
+        Aug 29 20:54:18 nvidia-powerd[139129]: DBus Connection is established
+
+Same as reported for the HP and ASUS boards, nothing after those two lines, no matter how long I leave it running or how hard I load the GPU.
+
+`LACT` also shows it hitting `SW_POWER_CAP`:
+
+Driver constructs PMO (bit 0 set in func 0x00) but all offsets compute to 0W. GPU stays at VBIOS 35W default.
+
+Confirmed same 45W flatline on Windows 11 with stock BIOS — this is a firmware bug, not a driver or OS issue.
+
+SSDT override with corrected budget values (TGPA=0x0208, TPPA=0x0438, MAGA=0x03C0) fixes it to 65W sustained. GPS pipeline also patched (removed GPSS guard, added GETPPL Case(0x24), enlarged GPSP buffer for PPMD).
+
+Full details and scripts: https://github.com/Punch-Pain/loq-npcf
+Related: #1345 (our full issue report)
+
+  6. ### BurningHoryd commented on Sep 15, 2026
+
+BurningHoryd
+
+on Sep 15, 2026
+
+More actions
+
+Additional confirmation on a different HP OMEN board with the same RTX 5060 Laptop GPU and the same root-level NPCF/PMO symptom.
+
+## System
+
+     * Model: HP OMEN Transcend Gaming Laptop 14-fb1xxx
+     * DMI board: `8E41`
+     * BIOS: `F.05`
+     * GPU: NVIDIA GeForce RTX 5060 Laptop GPU (`10de:2d19`)
+     * VBIOS: `98.06.2A.80.62`
+     * NVIDIA open driver: `610.57.04`
+     * Kernel: `7.1.9-arch1-2`
+     * Distribution: Omarchy (Arch Linux)
+
+## ACPI / NVPCF
+    
+    `$ cat /sys/bus/acpi/devices/NVDA0820:00/path
+    \_SB_.NPCF
+    
+    $ cat /sys/bus/acpi/devices/NVDA0820:00/status
+    15
+    `
+
+The ACPI device has no bound driver symlink. `nvidia-smi -q` reports:
+    
+    `Power Management Object : N/A
+    Requested Power Limit    : N/A
+    Default Power Limit      : 50.00 W
+    Max Power Limit          : 75.00 W
+    `
+
+`nvidia-powerd` starts and establishes its D-Bus connection, but there is no successful NVPCF negotiation in the journal. It later logged:
+    
+    `ERROR! Client (presumably SBIOS) has requested to disable Dynamic Boost DC controller
+    `
+
+The laptop is on AC power. The issue also reproduces with both `powerprofilesctl` and `/sys/firmware/acpi/platform_profile` set to `performance`; HP's thermal profile reports `performance` as well.
+
+## Userspace evidence
+    
+    `$ nvidia-smi -q | grep -A1 "Power Management Object"
+            Power Management Object                        : N/A
+    
+    $ journalctl -u nvidia-powerd -b --no-pager
+    Sep 21 21:26:40 omarchy systemd[1]: Started nvidia-powerd service.
+    Sep 21 21:26:40 omarchy nvidia-powerd[1090]: nvidia-powerd version:2.0 (build 1)
+    Sep 21 21:26:40 omarchy nvidia-powerd[1090]: DBus Connection is established
+    `
+
+Nothing else in the `nvidia-powerd` journal across a full session — matches the original report's description (connects D-Bus, then does no NVPCF work).
+
+## One caveat: a second, separate symptom on this board that NPCF alone doesn't explain
+
+Independently of the above, this board also shows the `Current Power Limit` ceiling itself varying between boots on a 65W USB-C adapter (25W on some boots, ~65W on others, all with `Power Management Object: N/A` and `Requested Power Limit: N/A` in every case observed). Since PMO is inactive either way, this particular variability is presumably a separate EC/adapter-negotiation policy rather than something explained by the NPCF binding issue — flagging only so it isn't conflated with the `>50W` boost problem this issue tracks. Happy to open a separate report for that if useful once I have more data.
+
+## Summary
+
+Board `8E41` reproduces the same root-level `\_SB.NPCF` topology and inactive PMO behavior as board `8D40`. This suggests the issue affects multiple HP Blackwell platforms and is not specific to one BIOS or board.--------------------------------------------------------------------------------
+mechrevo-rtx5070ti-linux-dynamic-boost/docs/nvpcf-analysis.md at main · kxj0258/mechrevo-rtx5070ti-linux-dynamic-boost · GitHub (https://github.com/kxj0258/mechrevo-rtx5070ti-linux-dynamic-boost/blob/main/docs/nvpcf-analysis.md)
+citeturn22search2 [wordlim: 200] Crawled: 3 weeks ago; Another hypothesis was that the missing normal ACPI `driver` symlink for `NVDA0820` proved that the NVIDIA Linux driver could not consume NVPCF. ... The final runtime test proved that the existing NVIDIA 580 Open Kernel Module was able to raise the GPU from 65 W to 140 W once the matching `nvidia-powerd` was running.
+    `
+
+Therefore, the platform firmware advertises Dynamic Boost support.
+
+## 3. NVPCF device
+
+Linux exposes:
+    
+    `/sys/bus/acpi/devices/NVDA0820:00
+    `
+
+ACPI path:
+    
+    `\_SB.NPCF
+    `
+
+Status:
+    
+    `15 / 0x0F
+    `
+
+The firmware therefore contains an NVIDIA Platform Controller Framework device.
+
+## 4. NVPCF _DSM
+
+The ACPI SSDT contains:
+    
+    `Device (NPCF)
+    `
+
+with:
+    
+    `_HID = "NVDA0820"
+    `
+
+and the NVIDIA NVPCF UUID:
+    
+    `36b49710-2483-11e7-9598-0800200c9a66
+    `
+
+The implementation contains several power-related fields.
+
+Relevant variables:
+    
+    `CTWA
+    DBAP
+    ETPP
+    
+    ACBT
+    AMAT
+    ATPP
+    
+    DBEN
+    DBST
+    `
+
+Observed AML mappings:
+    
+    `ACBT = CTWA * 8
+    AMAT = DBAP * 8
+    ATPP = ETPP * 8
+    `
+
+The exact semantic definition of these undocumented NVPCF fields should not be assumed solely from their names.
+
+However, runtime values clearly show that they participate in platform power policy.
+
+## 5. Balanced vs Turbo mode
+
+### Balanced
+    
+--------------------------------------------------------------------------------
+Periodic ACPI NVPCF notifications runtime-resume GB205 laptop GPU from D3cold · Issue #1300 · NVIDIA/open-gpu-kernel-modules · GitHub (https://github.com/NVIDIA/open-gpu-kernel-modules/issues/1300)
+citeturn22search3 [wordlim: 200] Published: 2 months ago; Crawled: last month; # Periodic ACPI NVPCF notifications runtime-resume GB205 laptop GPU from D3cold #1300 ...     `$ cat /sys/bus/acpi/devices/NVDA0820:00/path ...   * `nvidia-powerd` is active, but it does not prevent D3cold; it logs that SBIOS
+--------------------------------------------------------------------------------
+nvidia-smi (390.48) power management object update or enable - Linux - NVIDIA Developer Forums (https://forums.developer.nvidia.com/t/nvidia-smi-390-48-power-management-object-update-or-enable/66498)
+citeturn22search4 [wordlim: 200] Published: 8.0 years ago; Crawled: 5.3 years ago; # nvidia-smi (390.48) power management object update or enable ... When I check the device information with nvidia-smi, it snows power management object is N/A.
+--------------------------------------------------------------------------------
+Virtual GPU Software (https://docs.nvidia.com/vgpu/15.0/pdf/grid-vgpu-user-guide.pdf)
+citeturn22search12 [wordlim: 200] Published: 2.6 years ago; Monospaced terminal output headed `nvidia-smi -q` / `NVSMI LOG`, showing GPU status details for one GPU and the start of the `vGPU Software Licensed Product` section. Visible fields include: Timestamp `Wed Nov 23 10:52:59 2022`; Driver Version `525.60.06`; CUDA Version `12.0`; Attached GPUs `2`; GPU `00000000:02:03.0`; Product Name `NVIDIA A2-8Q`; Product Brand `NVIDIA RTX Virtual Workstation`; Product Architecture `Ampere`; Display Mode `Enabled`; Display Active `Disabled`; Persistence Mode `Enabled`; MIG Mode Current `Disabled`; MIG Mode Pending `Disabled`; Accounting Mode `Disabled`; Accounting Mode Buffer Size `4000`; Driver Model Current `N/A`; Driver Model Pending `N/A`; Serial Number `N/A`; GPU UUID `GPU-ba5b1e9b-1dd3-11b2-be4f-98ef552f4216`; Minor Number `0`; VBIOS Version `00.00.00.00.00`; MultiGPU Board `No`; Board ID `0x203`; Board Part Number `N/A`; GPU Part Number `25B6-890-A1`; Module ID `N/A`; Inforom Version with Image Version `N/A`, OEM Object `N/A`, ECC Object `N/A`, Power Management Object `N/A`; GPU Operation Mode Current `N/A`, Pending `N/A`; GSP Firmware Version `N/A`; GPU Virtualization Mode Virtualization Mode `VGPU`; Host VGPU Mode `N/A`.
+--------------------------------------------------------------------------------
+Quick Linux Driver SE Installation Guide (https://download.graidtech.com/document/quickstart/sr-se/sr-se-quickstart-linux-20240529.pdf)
+citeturn22search13 [wordlim: 200] Published: 2.4 years ago;     - `Power Management Object : N/A` ... Terminal screenshot showing the command `nvidia-smi -q|grep -iG serial` and the resulting GPU serial information.
+--------------------------------------------------------------------------------
+NvPCF seems not handled properly by the driver · NVIDIA open-gpu-kernel-modules · Discussion #677 · GitHub (https://github.com/NVIDIA/open-gpu-kernel-modules/discussions/677)
+citeturn22search5 [wordlim: 200] Published: 2.3 years ago; Crawled: last week;     `static void nv_acpi_nvpcf_event(acpi_handle handle, u32 event_type, void *data) ...         if (event_type == ACPI_NVPCF_EVENT_CHANGE) // ACPI_NVPCF_EVENT_CHANGE==0xC0 ... it seems that the driver does not handle event `0xC1` at all, which causes nvidia-powerd won't work on these systems.
+--------------------------------------------------------------------------------
+nvidia-smi(1) — Arch manual pages (https://man.archlinux.org/man/extra/nvidia-utils/nvidia-smi.1.en)
+citeturn22search6 [wordlim: 200] Crawled: today;   * Current Power Limit - Current GPU Ceiling Power limit requested by software like nvidia-smi, in watts. ... When power management is enabled, the Module limits power draw under load to fit within a predefined power envelope by manipulating the current performance state. ... On Linux, NVIDIA device files may be modified by nvidia-smi if run as root.
+--------------------------------------------------------------------------------
+Ansys Electromagnetics HPC Administrator's Guide (https://ansyshelp.ansys.com/public/Views/Secured/Electronics/v242/en/PDFs/HPC_Admin.pdf)
+citeturn22search14 [wordlim: 200] Published: 2.4 years ago; Screenshot of a Windows Command Prompt running nvidia-smi output. ... Other visible fields in the console include GPU 0000:04:00.0, Display Mode = Disabled, Display Active = Disabled, Persistence Mode = N/A, Accounting Mode = Disabled, Accounting Mode Buffer Size = 120, GPU UUID, VBIOS Version = 80.10.14.00.02, Image Version = 2081.0204.00.07, OEM Object = 1.1, ECC Object = 3.0, Power Management Object = N/A, GPU Operation Mode Current/Pending = N/A, PCI Bus = 0x04, Device = 0x00, Domain = 0x0000, Device Id = 0x102218DE, Bus Id = 0000:04:00.0, Sub System Id = 0x092218DE, PCIe Generation Max = 2 and Current = 1, Link Width Max = 16x and Current = 16x, Fan Speed = 38%, Performance State = P8, Clocks Throttle Reasons with Idle = Active and Applications Clocks Setting / SW Power Cap / HW Slowdown / Unknown = Not Active, Memory Usage Total = 5119 MB and Used = 13 MB. ... (Optional) For HFSS Transient to run in GPU-distributed, it is necessary to check if the dynamically linked library nvml.dll exists in its default directory C:\Program Files\NVIDIA Corporation\NVSMI.
+--------------------------------------------------------------------------------
+Virtual GPU Software (https://docs.nvidia.com/vgpu/19.0/pdf/grid-vgpu-user-guide.pdf)
+citeturn22search15 [wordlim: 200] Published: 6 months ago; For a MIG-enabled GPU, the `nvidia-smi vgpu` command also lists the GPU instance ID. ... |    3  3251634224  NVIDIA R... | 604d...  linux2022           |   N/A       | ...         Power Management Object      : N/A
+--------------------------------------------------------------------------------
+nvidia-smi reports 0 Watt power even at P0 state - CUDA Setup and Installation - NVIDIA Developer Forums (https://forums.developer.nvidia.com/t/nvidia-smi-reports-0-watt-power-even-at-p0-state/38533)
+citeturn22search7 [wordlim: 200] Published: 11.4 years ago; Crawled: 6.5 years ago;             Power Management Object     : 4.0 ... It used to work well — here’s an old question (http://stackoverflow.com/questions/20040426/why-do-nvprof-and-nvidia-smi-report-different-results-on-power?
+--------------------------------------------------------------------------------
+NVIDIA Dynamic Power Software — NVIDIA Dynamic Power Software (https://docs.nvidia.com/datacenter/dps/versions/latest/)
+citeturn22search8 [wordlim: 200] Crawled: last week; # NVIDIA Dynamic Power Software# ... Dynamic Power Software (DPS) is a data center power management system that monitors power consumption, enforces power policies, and integrates with BMCs and cluster management systems.
+--------------------------------------------------------------------------------
+open-gpu-kernel-modules: kernel-open/nvidia/nv-acpi.c | Fossies (https://fossies.org/linux/NVIDIA-open-gpu-kernel-modules/kernel-open/nvidia/nv-acpi.c)
+citeturn22search9 [wordlim: 200] Published: last month; Crawled: last month;        68 #define ACPI_NVPCF_EVENT_CHANGE    0xC0 ...       147 static void nv_acpi_nvpcf_event(acpi_handle handle, u32 event_type, void *data) ...       172     nvidia_stack_t *sp = NULL;
+--------------------------------------------------------------------------------
+Monitoring GPU Performance — NVIDIA Virtual GPU Software Documentation (https://docs.nvidia.com/vgpu/19.0/grid-vgpu-user-guide/performance-monitoring-gpu.html)
+citeturn22search10 [wordlim: 200] Crawled: yesterday;   * From any supported hypervisor, and from a guest VM that is running a 64-bit edition of Windows or Linux, you can use NVIDIA System Management Interface, `nvidia-smi`.
+--------------------------------------------------------------------------------
+Chapter 23. Configuring Power Management Support (https://http.download.nvidia.com/XFree86/Linux-x86/304.108/README/powermanagement.html)
+citeturn22search11 [wordlim: 200] Crawled: 13.2 years ago; The NVIDIA Linux driver supports APM-based suspend and resume, as well as ACPI standby (S3) and suspend (S4). ... Note: If you are using Linux 2.6 (or a newer Linux kernel) that was configured with support for both ACPI and APM, the NVIDIA kernel module will be built with ACPI Power Management support.
+--------------------------------------------------------------------------------
+Implementing an IBM High Performance Computing (HPC) Solution on IBM POWER8 (https://www.redbooks.ibm.com/redbooks/pdfs/sg248263.pdf)
+citeturn22search16 [wordlim: 200] Published: 11.1 years ago; Crawled: 11.1 years ago; For more information, see the *Linux Getting Started Guide*, which is also known as the *NVIDIA CUDA Getting Started Guide for Linux*, at the following website. ... In Ubuntu 14.10, the **nvidia-smi** tool is included with the nvidia-340 DEB package. ...         Power Management Object   : N/A
+--------------------------------------------------------------------------------
+Unknown device after fresh Windows installation (https://www.reddit.com/r/ROGAlly/comments/14cjpxq)
+citeturn22reddit17 [wordlim: 200] Published: 3.4 years ago; Crawled: 3.1 years ago; However, there remains a single device in device manager without drivers -- identified as ACPI\NVDA0820\NPCF ... The necessary driver is in the NVPCF folder which you can extract from the official nVidia GeForce drivers.
+--------------------------------------------------------------------------------
+Have anyone met a problem with NVIDIA drivers and LLVMpipe library? (https://www.reddit.com/r/Fedora/comments/16v4rb9)
+citeturn22reddit18 [wordlim: 200] Published: 3.1 years ago; Crawled: 3.1 years ago; I use Fedora Linux 39 as main system for my work, studying and gaming. ... NVIDIA-SMI command also works fine: ...             Power Management Object           : N/A
+--------------------------------------------------------------------------------
+Gpu check (https://www.reddit.com/r/Ubuntu/comments/1adrd7k)
+citeturn22reddit19 [wordlim: 200] Published: 2.8 years ago; Crawled: 2.8 years ago; \~$ nvidia-smi ... Power Management Object           : N/A
+--------------------------------------------------------------------------------
+HP Victus 16 (RTX 3060) GPU hard-locked to 10W on BOTH Windows & Linux—firmware-level lock, tried acpi_call, omen_wmi_boost, nvidia-open patches. Anyone solved this? (https://www.reddit.com/r/HPVictus/comments/1ugiysl/hp_victus_16_rtx_3060_gpu_hardlocked_to_10w_on/)
+citeturn22reddit20 [wordlim: 200] Published: 4 months ago; My RTX 3060 laptop GPU is hard-locked to **10W** — this happens on **both Windows and Linux**, so it's a firmware/BIOS level lock, not a driver issue. `nvidia-smi` on Linux shows: ... **Patched nvidia-open kernel module** — modified `ratedTgp=80`, zero offsets, force AC mode in `src/nvidia/src/kernel/rmapi/client_resource.c` (NVPCF parameter parsing).
+--------------------------------------------------------------------------------
+HP Victus 16 (RTX 3060) GPU hard-locked to 10W on BOTH Windows & Linux — firmware-level lock, tried acpi_call, omen_wmi_boost, nvidia-open patches. Anyone solved this? (https://www.reddit.com/r/linux_gaming/comments/1ugivxw/hp_victus_16_rtx_3060_gpu_hardlocked_to_10w_on/)
+citeturn22reddit21 [wordlim: 200] Published: 4 months ago; My RTX 3060 laptop GPU is hard-locked to **10W** — this happens on **both Windows and Linux**, so it's a firmware/BIOS level lock, not a driver issue. `nvidia-smi` on Linux shows: ... **Patched nvidia-open kernel module** — modified `ratedTgp=80`, zero offsets, force AC mode in `src/nvidia/src/kernel/rmapi/client_resource.c` (NVPCF parameter parsing).
+--------------------------------------------------------------------------------
+Nvidia GPU power limits auto-throttled to 5W randomly (https://www.reddit.com/r/cachyos/comments/1sduwo6/nvidia_gpu_power_limits_autothrottled_to_5w/)
+citeturn22reddit22 [wordlim: 200] Published: 6 months ago;         Process: 54145 ExecStart=/usr/bin/nvidia-powerd (code=exited, status=0/SUCCESS) ... SBIOS support not found for NVPCF GET_SUPPORTED function, exiting !!
+--------------------------------------------------------------------------------
+High Idle Power Consumption on Nvidia Drivers (https://www.reddit.com/r/linuxquestions/comments/tn9v3f)
+citeturn22reddit23 [wordlim: 200] Published: 4.6 years ago; OS: Manjaro Linux x86\_64 ... NVML Version: 11.510.54 ... Should be nvidia-smi -q all ...                   Power Management Object           : N/A
+--------------------------------------------------------------------------------
+NVIDIA dGPU wakes up on every app launch causing 4-6 second delays on every app launch. Is there a proper fix? (https://www.reddit.com/r/framework/comments/1q5np6s/nvidia_dgpu_wakes_up_on_every_app_launch_causing/)
+citeturn22reddit24 [wordlim: 200] Published: 9 months ago;     cat /sys/bus/pci/devices/0000:c1:00.0/power/runtime_status ... SBIOS support not found for NVPCF GET_SUPPORTED ... The Nvidia dGPU situation has been a total shit-show on Linux due to instability in wake from sleep, too.
+--------------------------------------------------------------------------------
+Whats happening ? (https://www.reddit.com/r/pop_os/comments/1ekjhq5)
+citeturn22reddit25 [wordlim: 200] Published: 2.2 years ago; Crawled: 2.2 years ago; Aug 05 14:53:43 pop-os kernel: ACPI BIOS Error (bug): Failure creating named object \[\\\_SB.PCI0. ... Aug 05 14:53:45 pop-os /usr/bin/nvidia-powerd\[888\]: SBIOS support not found for NVPCF GET\_SUPPORTED function
+--------------------------------------------------------------------------------
+display freezes after installing Nvidia proprietary driver and rebooting (https://www.reddit.com/r/archlinux/comments/dt7pow/display_freezes_after_installing_nvidia/)
+citeturn22reddit26 [wordlim: 200] Published: 7.0 years ago; [  6297.252] (**) NVIDIA(0): Enabling 2D acceleration ... [  6297.271] (II) NVIDIA(0):     ACPI event daemon is available, the NVIDIA X driver will ... [  6297.312] (II) Initializing extension NV-GLX ... [  6297.360] (II) config/udev: Adding input device Power Button (/dev/input/event2)
+--------------------------------------------------------------------------------
+[PSA] NVIDIA may be artificially reducing your laptop's performance if you're using Linux (https://www.reddit.com/r/linux_gaming/comments/1bbdig6/psa_nvidia_may_be_artificially_reducing_your/)
+citeturn22reddit27 [wordlim: 200] Published: 2.6 years ago; Alternatively, type `sudo nvidia-smi -q -d POWER` which will return your GPU's maximum power limit (which is what you would get on Windows) and its "default" power limit (which is what you can achieve on linux). ...     Not pulled out of my ass, Windows literally has a nvidia-powerd equivalent that can be found in device manager, “NV Platform Controller”, and if disabled, will cause the exact same issue on Windows. ... While it's great and allows for full power potential of GPU, it ALSO reinstates CPU governor and CPU max frequency every couple of seconds while on AC.
+--------------------------------------------------------------------------------
+I upgraded to 24.04 - now suspend does not work. (https://www.reddit.com/r/pop_os/comments/1kr7glu)
+citeturn22reddit28 [wordlim: 200] Published: 1.4 years ago; Crawled: 1.4 years ago; Jan 02 08:38:58 Device-001-D-L /usr/bin/nvidia-powerd\[787\]: SBIOS support not found for NVPCF GET\_SUPPORTED function ...   The command mentioned at the bottom of that documentation looks for nvidia-dbus.conf in a place that does not exist on my laptop.
+--------------------------------------------------------------------------------
+GPU virtualization (https://en.wikipedia.org/wiki/GPU_virtualization)
+citeturn22search29 [wordlim: 200] Crawled: 5 months ago; For laptops, the NVIDIA driver checks for the presence of a battery via ACPI, and without a battery, an error will be returned.
+--------------------------------------------------------------------------------
+The Energy Blind Spot: NVIDIA's Flagship Edge AI Hardware Cannot Support Process-Level Energy Attribution (https://arxiv.org/abs/2605.27599)
+citeturn22academia30 [wordlim: 200] Published: 5 months ago; The only on-device energy telemetry is instantaneous GPU power via NVML. We further discover that the MediaTek firmware already computes per-rail energy internally via an undocumented ACPI interface (SPBM), but NVIDIA states there are "no plans to expose CPU rail information."
+--------------------------------------------------------------------------------
+ACPI (https://en.wikipedia.org/wiki/ACPI)
+citeturn22search31 [wordlim: 200] Crawled: last week; He says "arguing for ACPI on your next-generation device is arguing for a trojan horse of monumental proportions to be installed in your living room and in your data centre" and "firmware on your device is the NSA's best friend". ... Other operating systems, including later versions of Windows, macOS (x86 macOS only), eComStation, ArcaOS, FreeBSD (since FreeBSD 5.0), NetBSD (since NetBSD 1.6), OpenBSD (since OpenBSD 3.8), HP-UX, OpenVMS, Linux, GNU/Hurd and PC versions of Solaris, have at least some support for ACPI. ... *  "Low Power Idle Table (LPIT) - The Linux Kernel documentation". docs.kernel.org.

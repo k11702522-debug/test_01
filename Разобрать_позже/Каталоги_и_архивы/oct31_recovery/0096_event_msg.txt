@@ -1,0 +1,39 @@
+[external_agent_tool_result]
+GEN_PID=195790 started at 00:51:40
+--- Performance State / Temperature ---
+    Performance State                                  : P8
+        GPU Current Temp                               : 48 C
+        GPU Target Temperature                         : 87 C
+--- Clocks Event Reasons ---
+    Clocks Event Reasons
+        Idle                                           : Not Active
+        Applications Clocks Setting                    : Not Active
+        SW Power Cap                                   : Active
+        HW Slowdown                                    : Not Active
+            HW Thermal Slowdown                        : Not Active
+            HW Power Brake Slowdown                    : Not Active
+        Sync Boost                                     : Not Active
+        SW Thermal Slowdown                            : Active
+        Display Clock Setting                          : Not Active
+    Clocks Event Reasons Counters
+--- Clocks ---
+    Clocks
+        Graphics                                       : 210 MHz
+        SM                                             : 210 MHz
+        Memory                                         : 405 MHz
+        Video                                          : 555 MHz
+    Applications Clocks
+--- GPU Power Readings ---
+    GPU Power Readings
+        Average Power Draw                             : 7.32 W
+        Instantaneous Power Draw                       : 6.03 W
+        Current Power Limit                            : 15.00 W
+        Requested Power Limit                          : 60.00 W
+        Default Power Limit                            : 60.00 W
+        Min Power Limit                                : 1.00 W
+        Max Power Limit                                : 95.00 W
+    Power Samples
+--- CSV ---
+pstate, utilization.gpu [%], power.draw [W], power.limit [W], power.default_limit [W], clocks.current.graphics [MHz], temperature.gpu
+P8, 14 %, 7.25 W, [N/A], 60.00 W, 210 MHz, 48
+[/external_agent_tool_result]

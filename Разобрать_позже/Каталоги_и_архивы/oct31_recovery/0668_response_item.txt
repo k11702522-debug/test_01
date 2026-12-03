@@ -1,0 +1,3 @@
+Script running with cell ID 27
+Wall time 31.0 seconds
+Output:

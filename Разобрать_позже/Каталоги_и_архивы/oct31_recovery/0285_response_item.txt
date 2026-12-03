@@ -1,0 +1,14 @@
+d9f702287262d15b61bc4df0f97622331a0d4f19f222bd7ef78ae086c23dac95  /usr/share/doc/nvidia-kernel-common-595/nvidia-powerd.service
+[Unit]
+Description=nvidia-powerd service
+StartLimitIntervalSec=infinity
+StartLimitBurst=5
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/nvidia-powerd
+Restart=on-abort
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target

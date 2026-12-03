@@ -1,0 +1,18 @@
+[external_agent_tool_result]
+=== FINAL OLLAMA PS ===
+NAME          ID              SIZE      PROCESSOR    CONTEXT    RUNNER      UNTIL              
+qwen2.5:3b    357c53fb659c    2.2 GB    100% GPU     4096       llamacpp    3 minutes from now    
+=== OLLAMA LOG CUDA/GPU/ERR/TOUT ===
+окт 29 23:30:19 konstantin-MaiBook-X-series ollama[1288]: llama_prepare_model_devices: using device CUDA0 (NVIDIA GeForce RTX 3050 Laptop GPU) (0000:01:00.0) - 3597 MiB free
+окт 29 23:30:20 konstantin-MaiBook-X-series ollama[1288]: load_tensors: offloading output layer to GPU
+окт 29 23:30:20 konstantin-MaiBook-X-series ollama[1288]: load_tensors: offloading 35 repeating layers to GPU
+окт 29 23:30:20 konstantin-MaiBook-X-series ollama[1288]: load_tensors: offloaded 37/37 layers to GPU
+окт 29 23:30:20 konstantin-MaiBook-X-series ollama[1288]: load_tensors:        CUDA0 model buffer size =  1834.83 MiB
+окт 29 23:30:22 konstantin-MaiBook-X-series ollama[1288]: llama_context:  CUDA_Host  output buffer size =     0.58 MiB
+окт 29 23:30:22 konstantin-MaiBook-X-series ollama[1288]: llama_kv_cache:      CUDA0 KV buffer size =   144.00 MiB
+окт 29 23:30:22 konstantin-MaiBook-X-series ollama[1288]: sched_reserve:      CUDA0 compute buffer size =    84.51 MiB
+окт 29 23:30:22 konstantin-MaiBook-X-series ollama[1288]: sched_reserve:  CUDA_Host compute buffer size =    20.02 MiB
+=== FINAL NVIDIA-SMI QUICK ===
+name, driver_version, pstate, clocks.current.graphics [MHz], utilization.gpu [%], memory.used [MiB], memory.total [MiB], power.draw [W], power.limit [W], power.max_limit [W], temperature.gpu
+NVIDIA GeForce RTX 3050 Laptop GPU, 595.99.02, P8, 210 MHz, 0 %, 2257 MiB, 4096 MiB, 5.64 W, [N/A], 95.00 W, 50
+[/external_agent_tool_result]

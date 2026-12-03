@@ -1,0 +1,9 @@
+Продолжаю read-only диагностику — ловлю значение лимита питания в момент активной нагрузки.
+
+**Что делаю:** Запускаю в фоне короткую генерацию Ollama (qwen2.5:3b, num_predict=256, stream=true), вывод и PID сохраняю во временные файлы в /tmp. Затем выдерживаю паузу ~10 с (к моменту старта нагрузки) и делаю два снимка: `nvidia-smi -q -d POWER,PERFORMANCE,CLOCK,TEMPERATURE` и CSV-запрос с power.limit / тактами / температурой.
+
+**Зачем:** Точно зафиксировать Current Power Limit / Requested / Default / Max и все Clocks Event Reasons (особенно SW Power Cap и SW Thermal Slowdown) в момент, когда нагрузка уже активна, не внося изменений в систему.
+
+**Bash:**
+
+Proceeding with the first orchestration step: start short Ollama generation in background, then after ~10s capture the nvidia-smi power/performance/clock/temperature snapshot.

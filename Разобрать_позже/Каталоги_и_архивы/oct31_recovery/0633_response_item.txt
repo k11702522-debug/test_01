@@ -1,0 +1,1 @@
+**Checking ACPI table access**

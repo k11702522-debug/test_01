@@ -1,0 +1,272 @@
+=== package versions ===
+nvidia-common		unknown ok not-installed
+nvidia-compute-utils		unknown ok not-installed
+nvidia-compute-utils-595	595.99.02-0ubuntu0.24.04.1	install ok installed
+nvidia-dkms-595-open	595.99.02-0ubuntu0.24.04.1	install ok installed
+nvidia-dkms-kernel		unknown ok not-installed
+nvidia-driver-595		unknown ok not-installed
+nvidia-driver-595-open	595.99.02-0ubuntu0.24.04.1	install ok installed
+nvidia-driver-binary		unknown ok not-installed
+nvidia-egl-wayland-common		unknown ok not-installed
+nvidia-firmware-595-595.99.02	595.99.02-0ubuntu0.24.04.1	install ok installed
+nvidia-firmware-595-server-595.99.02		unknown ok not-installed
+nvidia-kernel-common		unknown ok not-installed
+nvidia-kernel-common-595	595.99.02-0ubuntu0.24.04.1	install ok installed
+nvidia-kernel-common-595-595.99.02		unknown ok not-installed
+nvidia-kernel-source		unknown ok not-installed
+nvidia-kernel-source-595-open	595.99.02-0ubuntu0.24.04.1	install ok installed
+nvidia-libopencl1-dev		unknown ok not-installed
+nvidia-opencl-icd		unknown ok not-installed
+nvidia-persistenced		unknown ok not-installed
+nvidia-prime	0.8.17.2	install ok installed
+nvidia-prime-applet	1.4.8	install ok installed
+nvidia-settings	510.47.03-0ubuntu4.24.04.1	install ok installed
+nvidia-settings-binary		unknown ok not-installed
+nvidia-smi		unknown ok not-installed
+nvidia-utils		unknown ok not-installed
+nvidia-utils-595	595.99.02-0ubuntu0.24.04.1	install ok installed
+=== matching files in installed NVIDIA package manifests ===
+nvidia-compute-utils-595: /lib/systemd
+nvidia-compute-utils-595: /usr/lib/systemd
+nvidia-compute-utils-595: /usr/lib/systemd/system
+nvidia-compute-utils-595: /usr/lib/systemd/system/nvidia-persistenced.service
+nvidia-compute-utils-595: /usr/share/doc/nvidia-compute-utils-595/nvidia-persistenced.html
+nvidia-compute-utils-595: /usr/share/man/man1
+nvidia-compute-utils-595: /usr/share/man/man1/nvidia-cuda-mps-control.1.gz
+nvidia-compute-utils-595: /usr/share/man/man1/nvidia-persistenced.1.gz
+nvidia-kernel-common-595: /lib/systemd
+nvidia-kernel-common-595: /lib/systemd/system
+nvidia-kernel-common-595: /lib/systemd/system/nvidia-hibernate.service
+nvidia-kernel-common-595: /lib/systemd/system/nvidia-resume.service
+nvidia-kernel-common-595: /lib/systemd/system/nvidia-suspend-then-hibernate.service
+nvidia-kernel-common-595: /lib/systemd/system/nvidia-suspend.service
+nvidia-kernel-common-595: /lib/systemd/system/systemd-hibernate.service.d
+nvidia-kernel-common-595: /lib/systemd/system/systemd-hibernate.service.d/nvidia-suspend-nofreeze.conf
+nvidia-kernel-common-595: /lib/systemd/system/systemd-hybrid-sleep.service.d
+nvidia-kernel-common-595: /lib/systemd/system/systemd-hybrid-sleep.service.d/nvidia-suspend-nofreeze.conf
+nvidia-kernel-common-595: /lib/systemd/system/systemd-suspend-then-hibernate.service.d
+nvidia-kernel-common-595: /lib/systemd/system/systemd-suspend-then-hibernate.service.d/nvidia-suspend-nofreeze.conf
+nvidia-kernel-common-595: /lib/systemd/system/systemd-suspend.service.d
+nvidia-kernel-common-595: /lib/systemd/system/systemd-suspend.service.d/nvidia-suspend-nofreeze.conf
+nvidia-kernel-common-595: /lib/systemd/system-sleep
+nvidia-kernel-common-595: /lib/systemd/system-sleep/nvidia
+nvidia-kernel-common-595: /usr/bin/nvidia-powerd
+nvidia-kernel-common-595: /usr/share/doc/nvidia-kernel-common-595/nvidia-powerd.service
+nvidia-settings: /usr/share/man/man1
+nvidia-settings: /usr/share/man/man1/nvidia-settings.1.gz
+nvidia-utils-595: /usr/share/doc/nvidia-utils-595/nvidia-debugdump.html
+nvidia-utils-595: /usr/share/doc/nvidia-utils-595/nvidia-smi.html
+nvidia-utils-595: /usr/share/man/man1
+nvidia-utils-595: /usr/share/man/man1/nvidia-smi.1.gz
+nvidia-utils-595: /usr/share/man/man1/nvidia-xconfig.1.gz
+=== documented service file ===
+[Unit]
+Description=nvidia-powerd service
+StartLimitIntervalSec=infinity
+StartLimitBurst=5
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/nvidia-powerd
+Restart=on-abort
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target=== maintainer scripts for installed NVIDIA packages (relevant matches only) ===
+--- /var/lib/dpkg/info/nvidia-kernel-common-595.conffiles
+--- /var/lib/dpkg/info/nvidia-kernel-common-595.list
+5-/lib
+6-/lib/modprobe.d
+7-/lib/modprobe.d/nvidia-graphics-drivers.conf
+8:/lib/systemd
+9:/lib/systemd/system
+10:/lib/systemd/system/nvidia-hibernate.service
+11:/lib/systemd/system/nvidia-resume.service
+12:/lib/systemd/system/nvidia-suspend-then-hibernate.service
+13:/lib/systemd/system/nvidia-suspend.service
+14:/lib/systemd/system/systemd-hibernate.service.d
+15:/lib/systemd/system/systemd-hibernate.service.d/nvidia-suspend-nofreeze.conf
+16:/lib/systemd/system/systemd-hybrid-sleep.service.d
+17:/lib/systemd/system/systemd-hybrid-sleep.service.d/nvidia-suspend-nofreeze.conf
+18:/lib/systemd/system/systemd-suspend-then-hibernate.service.d
+19:/lib/systemd/system/systemd-suspend-then-hibernate.service.d/nvidia-suspend-nofreeze.conf
+20:/lib/systemd/system/systemd-suspend.service.d
+21:/lib/systemd/system/systemd-suspend.service.d/nvidia-suspend-nofreeze.conf
+22:/lib/systemd/system-sleep
+23:/lib/systemd/system-sleep/nvidia
+24-/lib/udev
+25-/lib/udev/rules.d
+26-/lib/udev/rules.d/71-nvidia.rules
+--
+28-/sbin/ub-device-create
+29-/usr
+30-/usr/bin
+31:/usr/bin/nvidia-powerd
+32-/usr/bin/nvidia-sleep.sh
+33-/usr/share
+34-/usr/share/doc
+--
+36-/usr/share/doc/nvidia-kernel-common-595/LICENSE
+37-/usr/share/doc/nvidia-kernel-common-595/changelog.Debian.gz
+38-/usr/share/doc/nvidia-kernel-common-595/copyright
+39:/usr/share/doc/nvidia-kernel-common-595/nvidia-powerd.service
+40-/usr/share/doc/nvidia-kernel-common-595/supported-gpus.json
+41-/usr/share/initramfs-tools
+42-/usr/share/initramfs-tools/hooks
+--- /var/lib/dpkg/info/nvidia-kernel-common-595.md5sums
+--- /var/lib/dpkg/info/nvidia-kernel-common-595.postinst
+111-# Automatically added by dh_installdeb/13.14.1ubuntu5
+112-dpkg-maintscript-helper rm_conffile /etc/modprobe.d/nvidia-graphics-drivers.conf 390.48-0ubuntu4\~ -- "$@"
+113-# End automatically added section
+114:# Automatically added by dh_installsystemd/13.14.1ubuntu5
+115-if [ "$1" = "configure" ] || [ "$1" = "abort-upgrade" ] || [ "$1" = "abort-deconfigure" ] || [ "$1" = "abort-remove" ] ; then
+116-	# The following line should be removed in trixie or trixie+1
+117:	deb-systemd-helper unmask 'nvidia-hibernate.service' >/dev/null || true
+118-
+119-	# was-enabled defaults to true, so new installations run enable.
+120:	if deb-systemd-helper --quiet was-enabled 'nvidia-hibernate.service'; then
+121-		# Enables the unit on first installation, creates new
+122-		# symlinks on upgrades if the unit file has changed.
+123:		deb-systemd-helper enable 'nvidia-hibernate.service' >/dev/null || true
+124-	else
+125-		# Update the statefile to add new symlinks (if any), which need to be
+126-		# cleaned up on purge. Also remove old symlinks.
+127:		deb-systemd-helper update-state 'nvidia-hibernate.service' >/dev/null || true
+128-	fi
+129-fi
+130-# End automatically added section
+131:# Automatically added by dh_installsystemd/13.14.1ubuntu5
+132-if [ "$1" = "configure" ] || [ "$1" = "abort-upgrade" ] || [ "$1" = "abort-deconfigure" ] || [ "$1" = "abort-remove" ] ; then
+133-	# The following line should be removed in trixie or trixie+1
+134:	deb-systemd-helper unmask 'nvidia-resume.service' >/dev/null || true
+135-
+136-	# was-enabled defaults to true, so new installations run enable.
+137:	if deb-systemd-helper --quiet was-enabled 'nvidia-resume.service'; then
+138-		# Enables the unit on first installation, creates new
+139-		# symlinks on upgrades if the unit file has changed.
+140:		deb-systemd-helper enable 'nvidia-resume.service' >/dev/null || true
+141-	else
+142-		# Update the statefile to add new symlinks (if any), which need to be
+143-		# cleaned up on purge. Also remove old symlinks.
+144:		deb-systemd-helper update-state 'nvidia-resume.service' >/dev/null || true
+145-	fi
+146-fi
+147-# End automatically added section
+148:# Automatically added by dh_installsystemd/13.14.1ubuntu5
+149-if [ "$1" = "configure" ] || [ "$1" = "abort-upgrade" ] || [ "$1" = "abort-deconfigure" ] || [ "$1" = "abort-remove" ] ; then
+150-	# The following line should be removed in trixie or trixie+1
+151:	deb-systemd-helper unmask 'nvidia-suspend.service' >/dev/null || true
+152-
+153-	# was-enabled defaults to true, so new installations run enable.
+154:	if deb-systemd-helper --quiet was-enabled 'nvidia-suspend.service'; then
+155-		# Enables the unit on first installation, creates new
+156-		# symlinks on upgrades if the unit file has changed.
+157:		deb-systemd-helper enable 'nvidia-suspend.service' >/dev/null || true
+158-	else
+159-		# Update the statefile to add new symlinks (if any), which need to be
+160-		# cleaned up on purge. Also remove old symlinks.
+161:		deb-systemd-helper update-state 'nvidia-suspend.service' >/dev/null || true
+162-	fi
+163-fi
+164-# End automatically added section
+--- /var/lib/dpkg/info/nvidia-kernel-common-595.postrm
+47-# Automatically added by dh_installdeb/13.14.1ubuntu5
+48-dpkg-maintscript-helper rm_conffile /etc/modprobe.d/nvidia-graphics-drivers.conf 390.48-0ubuntu4\~ -- "$@"
+49-# End automatically added section
+50:# Automatically added by dh_installsystemd/13.14.1ubuntu5
+51:if [ "$1" = remove ] && [ -d /run/systemd/system ] ; then
+52-	systemctl --system daemon-reload >/dev/null || true
+53-fi
+54-# End automatically added section
+55:# Automatically added by dh_installsystemd/13.14.1ubuntu5
+56-if [ "$1" = "purge" ]; then
+57:	if [ -x "/usr/bin/deb-systemd-helper" ]; then
+58:		deb-systemd-helper purge 'nvidia-suspend.service' >/dev/null || true
+59-	fi
+60-fi
+61-# End automatically added section
+62:# Automatically added by dh_installsystemd/13.14.1ubuntu5
+63:if [ "$1" = remove ] && [ -d /run/systemd/system ] ; then
+64-	systemctl --system daemon-reload >/dev/null || true
+65-fi
+66-# End automatically added section
+67:# Automatically added by dh_installsystemd/13.14.1ubuntu5
+68-if [ "$1" = "purge" ]; then
+69:	if [ -x "/usr/bin/deb-systemd-helper" ]; then
+70:		deb-systemd-helper purge 'nvidia-resume.service' >/dev/null || true
+71-	fi
+72-fi
+73-# End automatically added section
+74:# Automatically added by dh_installsystemd/13.14.1ubuntu5
+75:if [ "$1" = remove ] && [ -d /run/systemd/system ] ; then
+76-	systemctl --system daemon-reload >/dev/null || true
+77-fi
+78-# End automatically added section
+79:# Automatically added by dh_installsystemd/13.14.1ubuntu5
+80-if [ "$1" = "purge" ]; then
+81:	if [ -x "/usr/bin/deb-systemd-helper" ]; then
+82:		deb-systemd-helper purge 'nvidia-hibernate.service' >/dev/null || true
+83-	fi
+84-fi
+85-# End automatically added section
+--- /var/lib/dpkg/info/nvidia-kernel-common-595.preinst
+--- /var/lib/dpkg/info/nvidia-kernel-common-595.prerm
+--- /var/lib/dpkg/info/nvidia-kernel-common-595.triggers
+--- /var/lib/dpkg/info/nvidia-compute-utils-595.list
+1-/.
+2-/lib
+3:/lib/systemd
+4-/usr
+5-/usr/bin
+6-/usr/bin/nvidia-cuda-mps-control
+7-/usr/bin/nvidia-cuda-mps-server
+8-/usr/bin/nvidia-persistenced
+9-/usr/lib
+10:/usr/lib/systemd
+11:/usr/lib/systemd/system
+12:/usr/lib/systemd/system/nvidia-persistenced.service
+13-/usr/share
+14-/usr/share/doc
+15-/usr/share/doc/nvidia-compute-utils-595
+--- /var/lib/dpkg/info/nvidia-compute-utils-595.md5sums
+--- /var/lib/dpkg/info/nvidia-compute-utils-595.postinst
+--- /var/lib/dpkg/info/nvidia-compute-utils-595.postrm
+42-# dh_installdeb will replace this with shell code automatically
+43-# generated by other debhelper scripts.
+44-
+45:# Automatically added by dh_installsystemd/13.14.1ubuntu5
+46:if [ "$1" = remove ] && [ -d /run/systemd/system ] ; then
+47-	systemctl --system daemon-reload >/dev/null || true
+48-fi
+49-# End automatically added section
+--- /var/lib/dpkg/info/nvidia-compute-utils-595.preinst
+30-        echo "Stopping previous nvidia-persistenced"
+31-        /usr/bin/stop-nvidia-persistenced || true
+32-        echo "Done."
+33:    elif [ -e /lib/systemd/system/nvidia-persistenced.service ]; then
+34-        if [ -x /bin/systemctl ]; then
+35-            /bin/systemctl stop --no-block nvidia-persistenced || true
+36-        fi
+--- /var/lib/dpkg/info/nvidia-compute-utils-595.prerm
+10-        echo "Stopping previous nvidia-persistenced"
+11-        /usr/bin/stop-nvidia-persistenced || true
+12-        echo "Done."
+13:    elif [ -e /lib/systemd/system/nvidia-persistenced.service ]; then
+14-        if [ -x /bin/systemctl ]; then
+15-            /bin/systemctl stop --no-block nvidia-persistenced || true
+16-        fi
+--- /var/lib/dpkg/info/nvidia-dkms-595-open.list
+--- /var/lib/dpkg/info/nvidia-dkms-595-open.md5sums
+--- /var/lib/dpkg/info/nvidia-dkms-595-open.postinst
+--- /var/lib/dpkg/info/nvidia-dkms-595-open.postrm
+--- /var/lib/dpkg/info/nvidia-dkms-595-open.preinst
+35-    #    echo "Stopping previous nvidia-persistenced"
+36-    #    /usr/bin/stop-nvidia-persistenced || true
+37-    #    echo "Done."
+38:    #elif [ -e /lib/systemd/system/nvidia-persistenced.service ]; then
+39-    #    if [ -x /bin/systemctl ]; then
+40-    #        /bin/systemctl stop --no-block nvidia-persistenced || true
+41-    #    fi
+--- /var/lib/dpkg/info/nvidia-dkms-595-open.prerm
+--- /var/lib/dpkg/info/nvidia-driver-595-open.list
+--- /var/lib/dpkg/info/nvidia-driver-595-open.md5sums

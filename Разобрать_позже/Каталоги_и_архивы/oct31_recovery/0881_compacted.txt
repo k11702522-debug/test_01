@@ -1,0 +1,517 @@
+ (https://raw.githubusercontent.com/NVIDIA/open-gpu-kernel-modules/595.99.02/src/nvidia/src/kernel/platform/platform_request_handler_ctrl.c)
+citeturn37view0 [wordlim: 200] Crawled: 2 weeks ago; Content type: text/plain; Source: open({"ref_id":"turn35view0","lineno":2190}); Total lines: 2726
+L2144:     // Reset on exit
+L2145:     pPlatformRequestHandler->ppmData.ppmIdxRequested  = NV0000_CTRL_PFM_REQ_HNDLR_PPM_INDEX_INVALID;
+L2146:     pPlatformRequestHandler->ppmData.bWorkItemPending = NV_FALSE;
+L2147: }
+L2148: /*!
+L2149:  * @brief passive worker thread to update the system control parameters.
+L2150:  *
+L2151:  * @param[in]   gpuInstance     GPU instance ID
+L2152:  * @param[in]   pParam          unused
+L2153:  */
+L2154: static void
+L2155: _pfmreqhndlrUpdateSystemParamLimitWorkItem
+L2156: (
+L2157:     NvU32  gpuInstance,
+L2158:     void  *pParams
+L2159: )
+L2160: {
+L2161:     OBJSYS    *pSys    = SYS_GET_INSTANCE();
+L2162:     PlatformRequestHandler       *pPlatformRequestHandler    = SYS_GET_PFM_REQ_HNDLR(pSys);
+L2163:     NvU32      id;
+L2164:     FOR_EACH_INDEX_IN_MASK(32, id,  pPlatformRequestHandler->sysControlData.queuedCounterMask)
+L2165:     {
+L2166:         _pfmreqhndlrUpdateSystemParamLimit(pPlatformRequestHandler, id);
+L2167:     }
+L2168:     FOR_EACH_INDEX_IN_MASK_END;
+L2169: 
+L2170:     pPlatformRequestHandler->sysControlData.bWorkItemPending = NV_FALSE;
+L2171:     pPlatformRequestHandler->sysControlData.queuedCounterMask = 0;
+L2172: }
+L2173: /*!
+L2174:  *
+L2175:  * _pfmreqhndlrCallPshareStatus
+L2176:  *
+L2177:  * This function makes the PSHARESTATUS ACPI call. It sets up the call based on
+L2178:  * the ACPI cache & updates the cache with the results.
+L2179:  *
+L2180:  * @param[in]      pPlatformRequestHandler         *PlatformRequestHandler object pointer
+L2181:  * @param[in]      bInit        If called from PlatformRequestHandler init sequence
+L2182:  *
+L2183:  * @return NV_OK if the update was successful.
+L2184:  * @return NV_ERR_INVALID_STATE for invalid PMU state
+L2185:  * @return  bubble up errors triggered by called code
+L2186:  */
+L2187: static NV_STATUS
+L2188: _pfmreqhndlrCallPshareStatus
+L2189: (
+L2190:     PlatformRequestHandler    *pPlatformRequestHandler,
+L2191:     NvBool  bInit
+L2192: )
+L2193: {
+L2194:     OBJGPU                    *pGpu             = NULL;
+L2195:     PFM_REQ_HNDLR_SENSOR_DATA *pPfmreqhndlrData = NULL;
+L2196:     NV_STATUS                  status           = NV_OK;
+L2197:     NV_STATUS                  lclStatus        = NV_OK;
+L2198:     NV0000_CTRL_PFM_REQ_HNDLR_CALL_ACPI_PARAMS
+L2199:             acpiParams;
+L2200:     NvU32   timeStamp;
+L2201:     NV_ASSERT_OR_RETURN(NULL != pPlatformRequestHandler, NV_ERR_INVALID_REQUEST);
+L2202: 
+L2203:     pGpu             = pfmreqhndlrGetGpu(pPlatformRequestHandler);
+L2204:     pPfmreqhndlrData = &pPlatformRequestHandler->sensorData;
+L2205: 
+L2206:     acpiParams.ctrl.cmd        = NV0000_CTRL_PFM_REQ_HNDLR_CALL_ACPI_CMD_PSHARESTATUS;
+L2207:     acpiParams.ctrl.input      = 0;
+L2208:     acpiParams.output.pBuffer  = NULL;
+L2209:     acpiParams.output.bufferSz = 0;
+L2210: 
+L2211:     status = pfmreqhndlrCallACPI(pGpu, &acpiParams);
+L2212:     if (NV_OK == status)
+L2213:     {
+L2214:         NvBool bQueryEdppRequired = NV_FALSE;
+L2215:         NvBool bPlatformEdpUpdate = NV_FALSE;
+L2216: 
+L2217:         // Platform EDPp limit handling check
+L2218:         bQueryEdppRequired = FLD_TEST_DRF(0000_CTRL_PFM_REQ_HNDLR, _PSHARESTATUS, _PLATFORM_GETEDPPEAKLIMIT_SET, _TRUE, acpiParams.output.result[0]);
+L2219:         bPlatformEdpUpdate = FLD_TEST_DRF(0000_CTRL_PFM_REQ_HNDLR, _PSHARESTATUS, _PLATFORM_SETEDPPEAKLIMITINFO_SET, _TRUE, acpiParams.output.result[0]);
+L2220:         // update the cache values
+L2221:         pPfmreqhndlrData->PFMREQHNDLRACPIData.bSystemParamLimitUpdate  = FLD_TEST_DRF(0000_CTRL_PFM_REQ_HNDLR, _PSHARESTATUS, _UPDATE_LIMIT, _PENDING, acpiParams.output.result[0]);
+L2222:         pPfmreqhndlrData->PFMREQHNDLRACPIData.bEDPpeakLimitUpdateRequest    =
+L2223:             FLD_TEST_DRF(0000_CTRL_PFM_REQ_HNDLR, _PSHARESTATUS, _EDPPEAK_LIMIT_UPDATE, _TRUE, acpiParams.output.result[0]);
+L2224:         pPfmreqhndlrData->PFMREQHNDLRACPIData.bUserConfigTGPmodeRequest     =
+L2225:             FLD_TEST_DRF(0000_CTRL_PFM_REQ_HNDLR, _PSHARESTATUS, _USER_CONFIG_TGP_MODE, _ENABLE, acpiParams.output.result[0]);
+L2226:         pPfmreqhndlrData->PFMREQHNDLRACPIData.bPlatformUserConfigTGPSupport =
+L2227:             FLD_TEST_DRF(0000_CTRL_PFM_REQ_HNDLR, _PSHARESTATUS, _PLAT_USER_CONFIG_TGP_MODE_SUPPORT, _ENABLE, acpiParams.output.result[0]);
+L2228:         //
+L2229:         // 1.A. EDPpeak limit update: Handle the legacy way where a VBIOS static limit is applied
+L2230:         // Update only if in reset state and Reset only if is in enabled state
+L2231:         //
+L2232:         if (PFM_REQ_HNDLR_IS_EDPPEAK_UPDATE_REQUIRED(pPfmreqhndlrData->PFMREQHNDLRACPIData.bEDPpeakLimitUpdateRequest,
+L2233:             pPlatformRequestHandler->controlData.bEDPpeakUpdateEnabled) && !bInit)
+L2234:         {
+L2235:            // Update or Reset the EDPp limit if needed
+L2236:             lclStatus = pfmreqhndlrHandleEdppeakLimitUpdate(pPlatformRequestHandler, pGpu,
+L2237:                 pPfmreqhndlrData->PFMREQHNDLRACPIData.bEDPpeakLimitUpdateRequest);
+L2238:                 if ((NV_OK != lclStatus) &&
+L2239:                     (NV_ERR_NOT_SUPPORTED != lclStatus))
+L2240:                 {
+L2241:                     status = lclStatus;
+L2242:                 }
+L2243:         }
+L2244:         //
+L2245:         // 1.B. EDPpeak limit update : Handle platform supplied limit
+L2246:         //
+L2247:         if (bQueryEdppRequired)
+L2248:         {
+L2249:             NvU32 platformEdppLimit = 0;
+L2250:             // Query platform for the new EDPp value
+L2251:             lclStatus = pfmreqhndlrHandlePlatformGetEdppLimit(pPlatformRequestHandler, pGpu, &platformEdppLimit);
+L2252:             if ((NV_OK != lclStatus) &&
+L2253:                 (NV_ERR_NOT_SUPPORTED != lclStatus))
+L2254:             {
+L2255:                 status = lclStatus;
+L2256:             }
+L2257:             else
+L2258:             {
+L2259:                 // Cache the EDPp limit from platform request
+L2260:                 pPfmreqhndlrData->PFMREQHNDLRACPIData.platformEdppLimit = platformEdppLimit;
+--------------------------------------------------------------------------------
+ (https://raw.githubusercontent.com/NVIDIA/open-gpu-kernel-modules/595.99.02/src/nvidia/src/kernel/platform/platform_request_handler_ctrl.c)
+citeturn37view1 [wordlim: 200] Crawled: 2 weeks ago; Content type: text/plain; Source: open({"ref_id":"turn35view0","lineno":2260}); Total lines: 2726
+L2222:         pPfmreqhndlrData->PFMREQHNDLRACPIData.bEDPpeakLimitUpdateRequest    =
+L2223:             FLD_TEST_DRF(0000_CTRL_PFM_REQ_HNDLR, _PSHARESTATUS, _EDPPEAK_LIMIT_UPDATE, _TRUE, acpiParams.output.result[0]);
+L2224:         pPfmreqhndlrData->PFMREQHNDLRACPIData.bUserConfigTGPmodeRequest     =
+L2225:             FLD_TEST_DRF(0000_CTRL_PFM_REQ_HNDLR, _PSHARESTATUS, _USER_CONFIG_TGP_MODE, _ENABLE, acpiParams.output.result[0]);
+L2226:         pPfmreqhndlrData->PFMREQHNDLRACPIData.bPlatformUserConfigTGPSupport =
+L2227:             FLD_TEST_DRF(0000_CTRL_PFM_REQ_HNDLR, _PSHARESTATUS, _PLAT_USER_CONFIG_TGP_MODE_SUPPORT, _ENABLE, acpiParams.output.result[0]);
+L2228:         //
+L2229:         // 1.A. EDPpeak limit update: Handle the legacy way where a VBIOS static limit is applied
+L2230:         // Update only if in reset state and Reset only if is in enabled state
+L2231:         //
+L2232:         if (PFM_REQ_HNDLR_IS_EDPPEAK_UPDATE_REQUIRED(pPfmreqhndlrData->PFMREQHNDLRACPIData.bEDPpeakLimitUpdateRequest,
+L2233:             pPlatformRequestHandler->controlData.bEDPpeakUpdateEnabled) && !bInit)
+L2234:         {
+L2235:            // Update or Reset the EDPp limit if needed
+L2236:             lclStatus = pfmreqhndlrHandleEdppeakLimitUpdate(pPlatformRequestHandler, pGpu,
+L2237:                 pPfmreqhndlrData->PFMREQHNDLRACPIData.bEDPpeakLimitUpdateRequest);
+L2238:                 if ((NV_OK != lclStatus) &&
+L2239:                     (NV_ERR_NOT_SUPPORTED != lclStatus))
+L2240:                 {
+L2241:                     status = lclStatus;
+L2242:                 }
+L2243:         }
+L2244:         //
+L2245:         // 1.B. EDPpeak limit update : Handle platform supplied limit
+L2246:         //
+L2247:         if (bQueryEdppRequired)
+L2248:         {
+L2249:             NvU32 platformEdppLimit = 0;
+L2250:             // Query platform for the new EDPp value
+L2251:             lclStatus = pfmreqhndlrHandlePlatformGetEdppLimit(pPlatformRequestHandler, pGpu, &platformEdppLimit);
+L2252:             if ((NV_OK != lclStatus) &&
+L2253:                 (NV_ERR_NOT_SUPPORTED != lclStatus))
+L2254:             {
+L2255:                 status = lclStatus;
+L2256:             }
+L2257:             else
+L2258:             {
+L2259:                 // Cache the EDPp limit from platform request
+L2260:                 pPfmreqhndlrData->PFMREQHNDLRACPIData.platformEdppLimit = platformEdppLimit;
+L2261:             }
+L2262:             if (bInit)
+L2263:             {
+L2264:                 // Defer init time EDPp update after prereq is satisfied
+L2265:                 pPlatformRequestHandler->controlData.edppLimit.bDifferPlatformEdppLimit = NV_TRUE;
+L2266:             }
+L2267:             else
+L2268:             {
+L2269:                 // Followed by apply the platform limit on the GPU
+L2270:                 lclStatus = pfmreqhndlrHandlePlatformEdppLimitUpdate(pPlatformRequestHandler, pGpu,
+L2271:                                 pPfmreqhndlrData->PFMREQHNDLRACPIData.platformEdppLimit);
+L2272:                 if ((NV_OK != lclStatus) &&
+L2273:                     (NV_ERR_NOT_SUPPORTED != lclStatus))
+L2274:                 {
+L2275:                     status = lclStatus;
+L2276:                 }
+L2277:             }
+L2278:         }
+L2279:         //
+L2280:         // 2. User configurable TGP mode (Turbo)  Update
+L2281:         // Enable only if in reset state and Reset only if in enabled state
+L2282:         //
+L2283:         if (PFM_REQ_HNDLR_IS_USER_CONFIG_TGP_MODE_UPDATE_REQUIRED(pPfmreqhndlrData->PFMREQHNDLRACPIData.bUserConfigTGPmodeRequest,
+L2284:             pPlatformRequestHandler->controlData.bUserConfigTGPmodeEnabled) && !bInit)
+L2285:         {
+L2286:             // Enable or Reset the configurable TGP mode  if needed
+L2287:             lclStatus = pfmreqhndlrHandleUserConfigurableTgpMode(pPlatformRequestHandler, pGpu,
+L2288:                 pPfmreqhndlrData->PFMREQHNDLRACPIData.bUserConfigTGPmodeRequest);
+L2289:             if ((NV_OK != lclStatus) &&
+L2290:                 (NV_ERR_NOT_SUPPORTED != lclStatus))
+L2291:             {
+L2292:                 status = lclStatus;
+L2293:             }
+L2294:         }
+L2295:         // 3. Platform static customization for user config TGP can be handled here one time
+L2296:         if ((pPfmreqhndlrData->PFMREQHNDLRACPIData.bPlatformUserConfigTGPSupport) &&
+L2297:             (!pPlatformRequestHandler->controlData.bPlatformUserConfigTGPmodeEnabled) &&
+L2298:             (bInit))
+L2299:         {
+L2300:             lclStatus = _pfmreqhndlrHandleUserConfigurableTgpModePlatformCustomization(pPlatformRequestHandler, pGpu);
+L2301:             if ((NV_OK != lclStatus) &&
+L2302:                 (NV_ERR_NOT_SUPPORTED != lclStatus))
+L2303:             {
+L2304:                 status = lclStatus;
+L2305:             }
+L2306:         }
+L2307:         if (pPfmreqhndlrData->PFMREQHNDLRACPIData.bSystemParamLimitUpdate)
+L2308:         {
+L2309:             timeStamp = _pfmreqhndlrGetTimeStamp(pPlatformRequestHandler);
+L2310:             _pfmreqhndlrResetCounter(pPfmreqhndlrData, PFM_REQ_HNDLR_LIMIT(PFM_REQ_HNDLR_TGPU_SENSOR), timeStamp);
+L2311:             _pfmreqhndlrResetCounter(pPfmreqhndlrData, PFM_REQ_HNDLR_LIMIT(PFM_REQ_HNDLR_PPMD_SENSOR), timeStamp);
+L2312:             lclStatus = _pfmreqhndlrUpdateTgpuLimit(pPlatformRequestHandler, pGpu);
+L2313:             if ((NV_OK == status) && (NV_ERR_NOT_SUPPORTED != lclStatus))
+L2314:             {
+L2315:                 status = lclStatus;
+L2316:             }
+L2317:             if (PFM_REQ_HNDLR_IS_ACPI_VERSION_SW_2X(pPlatformRequestHandler))
+L2318:             {
+L2319:                 // Run time PPMD update from the system
+L2320:                 lclStatus = _pfmreqhndlrUpdatePpmdLimit(pPlatformRequestHandler, pGpu, NV_FALSE);
+L2321:                 if ((NV_OK == status) && (NV_ERR_NOT_SUPPORTED != lclStatus))
+L2322:                 {
+L2323:                     status = lclStatus;
+L2324:                 }
+L2325:             }
+--------------------------------------------------------------------------------
+ (https://raw.githubusercontent.com/NVIDIA/open-gpu-kernel-modules/595.99.02/src/nvidia/src/kernel/platform/platform_request_handler_ctrl.c)
+citeturn37view2 [wordlim: 200] Crawled: 2 weeks ago; Content type: text/plain; Source: open({"ref_id":"turn35view0","lineno":2350}); Total lines: 2726
+L2312:             lclStatus = _pfmreqhndlrUpdateTgpuLimit(pPlatformRequestHandler, pGpu);
+L2313:             if ((NV_OK == status) && (NV_ERR_NOT_SUPPORTED != lclStatus))
+L2314:             {
+L2315:                 status = lclStatus;
+L2316:             }
+L2317:             if (PFM_REQ_HNDLR_IS_ACPI_VERSION_SW_2X(pPlatformRequestHandler))
+L2318:             {
+L2319:                 // Run time PPMD update from the system
+L2320:                 lclStatus = _pfmreqhndlrUpdatePpmdLimit(pPlatformRequestHandler, pGpu, NV_FALSE);
+L2321:                 if ((NV_OK == status) && (NV_ERR_NOT_SUPPORTED != lclStatus))
+L2322:                 {
+L2323:                     status = lclStatus;
+L2324:                 }
+L2325:             }
+L2326:             // Reset the system parameter update flag
+L2327:             pPfmreqhndlrData->PFMREQHNDLRACPIData.bSystemParamLimitUpdate = NV_FALSE;
+L2328:         }
+L2329: 
+L2330:         if (bPlatformEdpUpdate)
+L2331:         {
+L2332:             lclStatus = pfmreqhndlrHandlePlatformSetEdppLimitInfo(pPlatformRequestHandler, pGpu);
+L2333:             if ((NV_OK != lclStatus) && (NV_ERR_NOT_SUPPORTED != lclStatus))
+L2334:             {
+L2335:                 status = lclStatus;
+L2336:             }
+L2337:         }
+L2338:     }
+L2339: 
+L2340:     return status;
+L2341: }
+L2342: /*!
+L2343:  * Setup the initial state for the given counter as a supported counter.
+L2344:  *
+L2345:  * @param[in]  pPfmreqhndlrData     Pointer to the Sensor Data cache.
+L2346:  * @param[in]  id           Identifier of counter to be updated.
+L2347:  * @param[in]  bVolatile    bool indicating if the counter is volatile or not.
+L2348:  *                          Volatile counters can go stale & will be sampled
+L2349:  *                          on request for a sampling, whereas it is the
+L2350:  *                          responsability of the code associated with controlling
+L2351:  *                          the counter value to update a non-volatile counter.
+L2352:  * @param[in]  timeStamp    current time stamp in MS used to create a stale
+L2353:  *                          timestamp if needed to ensure that the first time
+L2354:  *                          the counter is querried we try to sample it.
+L2355:  *
+L2356:  */
+L2357: static void
+L2358: _pfmreqhndlrInitSupportedCounter
+L2359: (
+L2360:     PFM_REQ_HNDLR_SENSOR_DATA *pPfmreqhndlrData,
+L2361:     NvU32            id,
+L2362:     NvBool           bVolatile,
+L2363:     NvU32            timeStamp
+L2364: )
+L2365: {
+L2366:     pPfmreqhndlrData->PFMREQHNDLRSensorCache[id].bSupported  = NV_TRUE;
+L2367:     pPfmreqhndlrData->PFMREQHNDLRSensorCache[id].bVolatile   = bVolatile;
+L2368:     pPfmreqhndlrData->PFMREQHNDLRSensorCache[id].minInterval = PFM_REQ_HNDLR_DEFAULT_COUNTER_HOLD_PERIOD_MS;
+L2369:     _pfmreqhndlrResetCounter(pPfmreqhndlrData, id, timeStamp);
+L2370: }
+L2371: //
+L2372: // _pfmreqhndlrGetPerfSensorCounters
+L2373: //
+L2374: // This function collects the requested counters and returns those that are actually available.
+L2375: //
+L2376: NV_STATUS
+L2377: pfmreqhndlrGetPerfSensorCounters
+L2378: (
+L2379:     NV0000_CTRL_SYSTEM_PFM_REQ_HNDLR_GET_PERF_SENSOR_COUNTERS_PARAMS *pParams,
+L2380:     NvU16                                                             mapFlags
+L2381: )
+L2382: {
+L2383:     OBJSYS                  *pSys                    = SYS_GET_INSTANCE();
+L2384:     PlatformRequestHandler  *pPlatformRequestHandler = SYS_GET_PFM_REQ_HNDLR(pSys);
+L2385:     NvU32            counterMask;
+L2386:     NvU32            counterVal;
+L2387:     NvU16            idx;
+L2388:     NV_ASSERT_OR_RETURN(NULL != pPlatformRequestHandler, NV_ERR_NOT_SUPPORTED);
+L2389: 
+L2390:     // is the block Id within range?
+L2391:     if (pParams->blockId >= PFM_REQ_HNDLR_AVAILABLE_SENSOR_BLOCKS)
+L2392:     {
+L2393:         return NV_ERR_NOT_SUPPORTED;
+L2394:     }
+L2395: 
+L2396:     // run thru & get each counter specified in the request mask.
+L2397:     for (idx = 0; idx < PFM_REQ_HNDLR_MAX_SENSORS_IN_BLOCK; ++idx)
+L2398:     {
+L2399:         pParams->counterBlock[idx] = 0;
+L2400:         counterMask                = (1 << idx);
+L2401:         // are we interested in this counter?
+L2402:         if (((pParams->countersReq & counterMask) != 0) &&
+L2403:             ((PerfSensorBlockMap[pParams->blockId][idx] & mapFlags) == mapFlags))
+L2404:         {
+L2405:             if (NV_OK == pfmreqhndlrGetPerfSensorCounterById(pPlatformRequestHandler,
+L2406:                                 PFM_REQ_HNDLR_PSR_ID(PerfSensorBlockMap[pParams->blockId][idx]),
+L2407:                                 &counterVal))
+L2408:             {
+L2409:                 pParams->counterBlock[idx] = counterVal;
+L2410:                 pParams->countersReturned |= counterMask;
+L2411:             }
+L2412:         }
+L2413:     }
+L2414:     return NV_OK;
+L2415: }
+L2416: 
+L2417: //
+L2418: // _pfmreqhndlrIsCacheEntryStale
+L2419: //
+L2420: // This function returns a bool indicating if the specified cache entry is stale.
+L2421: //
+L2422: static NvBool
+L2423: _pfmreqhndlrIsCacheEntryStale
+L2424: (
+L2425:     PFM_REQ_HNDLR_SENSOR_DATA *pPfmreqhndlrData,
+L2426:     NvU32            counterId,
+L2427:     NvU32            timeStamp
+L2428: )
+L2429: {
+L2430:     NvU32   age;
+L2431:     NvBool  bStale = NV_FALSE;
+L2432:     // if the counter is Volatile, check to see if it has aged out.
+L2433:     if ((pPfmreqhndlrData->PFMREQHNDLRSensorCache[counterId].bVolatile) &&
+L2434:         (!pPfmreqhndlrData->PFMREQHNDLRSensorCache[counterId].bOverridden))
+L2435:     {
+L2436:         // calculate the age allowing for wrap.
+L2437:         age = timeStamp - pPfmreqhndlrData->PFMREQHNDLRSensorCache[counterId].lastSampled;
+L2438:         // if the age went negitive, make the age 0.
+L2439:         if ((NvS32)age < 0)
+L2440:         {
+L2441:             age = 0;
+L2442:         }
+L2443:         bStale = ((pPfmreqhndlrData->counterHoldPeriod < age) && (pPfmreqhndlrData->PFMREQHNDLRSensorCache[counterId].minInterval < age));
+L2444:     }
+L2445:     return  bStale;
+L2446: }
+L2447: 
+L2448: static NV_STATUS
+L2449: _pfmreqhndlrSampleSensorLimit
+L2450: (
+L2451:     PlatformRequestHandler    *pPlatformRequestHandler,
+L2452:     NvU32   id,
+L2453:     NvU32   timeStamp
+L2454: )
+L2455: {
+L2456:     NV_STATUS        status   = NV_ERR_NOT_SUPPORTED;
+--------------------------------------------------------------------------------
+ (https://raw.githubusercontent.com/NVIDIA/open-gpu-kernel-modules/595.99.02/src/nvidia/src/kernel/platform/platform_request_handler_ctrl.c)
+citeturn37view3 [wordlim: 200] Crawled: 2 weeks ago; Content type: text/plain; Source: open({"ref_id":"turn35view0","lineno":2420}); Total lines: 2726
+L2371: //
+L2372: // _pfmreqhndlrGetPerfSensorCounters
+L2373: //
+L2374: // This function collects the requested counters and returns those that are actually available.
+L2375: //
+L2376: NV_STATUS
+L2377: pfmreqhndlrGetPerfSensorCounters
+L2378: (
+L2379:     NV0000_CTRL_SYSTEM_PFM_REQ_HNDLR_GET_PERF_SENSOR_COUNTERS_PARAMS *pParams,
+L2380:     NvU16                                                             mapFlags
+L2381: )
+L2382: {
+L2383:     OBJSYS                  *pSys                    = SYS_GET_INSTANCE();
+L2384:     PlatformRequestHandler  *pPlatformRequestHandler = SYS_GET_PFM_REQ_HNDLR(pSys);
+L2385:     NvU32            counterMask;
+L2386:     NvU32            counterVal;
+L2387:     NvU16            idx;
+L2388:     NV_ASSERT_OR_RETURN(NULL != pPlatformRequestHandler, NV_ERR_NOT_SUPPORTED);
+L2389: 
+L2390:     // is the block Id within range?
+L2391:     if (pParams->blockId >= PFM_REQ_HNDLR_AVAILABLE_SENSOR_BLOCKS)
+L2392:     {
+L2393:         return NV_ERR_NOT_SUPPORTED;
+L2394:     }
+L2395: 
+L2396:     // run thru & get each counter specified in the request mask.
+L2397:     for (idx = 0; idx < PFM_REQ_HNDLR_MAX_SENSORS_IN_BLOCK; ++idx)
+L2398:     {
+L2399:         pParams->counterBlock[idx] = 0;
+L2400:         counterMask                = (1 << idx);
+L2401:         // are we interested in this counter?
+L2402:         if (((pParams->countersReq & counterMask) != 0) &&
+L2403:             ((PerfSensorBlockMap[pParams->blockId][idx] & mapFlags) == mapFlags))
+L2404:         {
+L2405:             if (NV_OK == pfmreqhndlrGetPerfSensorCounterById(pPlatformRequestHandler,
+L2406:                                 PFM_REQ_HNDLR_PSR_ID(PerfSensorBlockMap[pParams->blockId][idx]),
+L2407:                                 &counterVal))
+L2408:             {
+L2409:                 pParams->counterBlock[idx] = counterVal;
+L2410:                 pParams->countersReturned |= counterMask;
+L2411:             }
+L2412:         }
+L2413:     }
+L2414:     return NV_OK;
+L2415: }
+L2416: 
+L2417: //
+L2418: // _pfmreqhndlrIsCacheEntryStale
+L2419: //
+L2420: // This function returns a bool indicating if the specified cache entry is stale.
+L2421: //
+L2422: static NvBool
+L2423: _pfmreqhndlrIsCacheEntryStale
+L2424: (
+L2425:     PFM_REQ_HNDLR_SENSOR_DATA *pPfmreqhndlrData,
+L2426:     NvU32            counterId,
+L2427:     NvU32            timeStamp
+L2428: )
+L2429: {
+L2430:     NvU32   age;
+L2431:     NvBool  bStale = NV_FALSE;
+L2432:     // if the counter is Volatile, check to see if it has aged out.
+L2433:     if ((pPfmreqhndlrData->PFMREQHNDLRSensorCache[counterId].bVolatile) &&
+L2434:         (!pPfmreqhndlrData->PFMREQHNDLRSensorCache[counterId].bOverridden))
+L2435:     {
+L2436:         // calculate the age allowing for wrap.
+L2437:         age = timeStamp - pPfmreqhndlrData->PFMREQHNDLRSensorCache[counterId].lastSampled;
+L2438:         // if the age went negitive, make the age 0.
+L2439:         if ((NvS32)age < 0)
+L2440:         {
+L2441:             age = 0;
+L2442:         }
+L2443:         bStale = ((pPfmreqhndlrData->counterHoldPeriod < age) && (pPfmreqhndlrData->PFMREQHNDLRSensorCache[counterId].minInterval < age));
+L2444:     }
+L2445:     return  bStale;
+L2446: }
+L2447: 
+L2448: static NV_STATUS
+L2449: _pfmreqhndlrSampleSensorLimit
+L2450: (
+L2451:     PlatformRequestHandler    *pPlatformRequestHandler,
+L2452:     NvU32   id,
+L2453:     NvU32   timeStamp
+L2454: )
+L2455: {
+L2456:     NV_STATUS        status   = NV_ERR_NOT_SUPPORTED;
+L2457:     if (!PFM_REQ_HNDLR_VALID_LIMIT_ID(id))
+L2458:     {
+L2459:         return NV_ERR_NOT_SUPPORTED;
+L2460:     }
+L2461: 
+L2462:     // Use ACPI only
+L2463:     status = _pfmreqhndlrSampleSensorLimit_ACPI(pPlatformRequestHandler, id, timeStamp);
+L2464: 
+L2465:     return status;
+L2466: }
+L2467: static NV_STATUS
+L2468: _pfmreqhndlrSampleSensorLimit_ACPI
+L2469: (
+L2470:     PlatformRequestHandler    *pPlatformRequestHandler,
+L2471:     NvU32   id,
+L2472:     NvU32   timeStamp
+L2473: )
+L2474: {
+L2475:     PFM_REQ_HNDLR_SENSOR_DATA                   *pPfmreqhndlrData      = &pPlatformRequestHandler->sensorData;
+L2476:     OBJGPU                            *pGpu          = pfmreqhndlrGetGpu(pPlatformRequestHandler);
+L2477:     NV0000_CTRL_PFM_REQ_HNDLR_CALL_ACPI_PARAMS   acpiParams    = {{ 0 }};
+L2478:     PFM_REQ_HNDLR_PSHAREDATA                     pshareParams  = { 0 };
+L2479:     NV_STATUS                          status;
+L2480:     NvU8                               i;
+L2481:     // all the counters for this case are read in a single block
+L2482:     acpiParams.ctrl.cmd   = NV0000_CTRL_PFM_REQ_HNDLR_CALL_ACPI_CMD_PSHAREPARAMS;
+L2483:     acpiParams.ctrl.input = pPfmreqhndlrData->PFMREQHNDLRShareParamsAvailMask |
+L2484:         DRF_DEF(0000_CTRL_PFM_REQ_HNDLR, _PSHARE_PARAMS, _STATUS_QUERY_TYPE, _CURRENT_LIMITS);
+L2485:     // exclude counters that are up-to-date or have forced overrides
+L2486:     for (i = 0; i < PFM_REQ_HNDLR_PSHAREPARAMS_COUNT; i++)
+L2487:     {
+L2488:         if (((timeStamp - pPfmreqhndlrData->PFMREQHNDLRSensorCache[PFM_REQ_HNDLR_LIMIT(i)].lastSampled) <
+L2489:                   pPfmreqhndlrData->PFMREQHNDLRSensorCache[PFM_REQ_HNDLR_LIMIT(i)].minInterval) ||
+L2490:               pPfmreqhndlrData->PFMREQHNDLRSensorCache[PFM_REQ_HNDLR_LIMIT(i)].bOverridden)
+L2491:         {
+L2492:             acpiParams.ctrl.input &= ~NVBIT(i + DRF_BASE(NV0000_CTRL_PFM_REQ_HNDLR_PSHARE_PARAMS_STATUS_TGPU));
+L2493:         }
+L2494:     }
+L2495:     // bail-out if everything is already up-to-date
+L2496:     if (acpiParams.ctrl.input == 0)
+L2497:     {
+L2498:         return NV_OK;
+L2499:     }
+L2500:     acpiParams.output.pBuffer  = (NvU8 *)&pshareParams;
+L2501:     acpiParams.output.bufferSz = sizeof(pshareParams);
+L2502:     status = pfmreqhndlrCallACPI(pGpu, &acpiParams);
+L2503:     if (status == NV_OK)
+L2504:     {
+L2505:         if (FLD_TEST_DRF(0000_CTRL_PFM_REQ_HNDLR, _PSHARE_PARAMS_STATUS, _TGPU, _TRUE, acpiParams.ctrl.input))
+L2506:         {
+L2507:             _pfmreqhndlrUpdateCounter(pPfmreqhndlrData, PFM_REQ_HNDLR_LIMIT(PFM_REQ_HNDLR_TGPU_SENSOR), FLD_TEST_DRF(0000_CTRL_PFM_REQ_HNDLR, _PSHARE_PARAMS_STATUS, _TGPU, _TRUE, pshareParams.status), pshareParams.tGpu, timeStamp);
+L2508:         }
+L2509:         if (FLD_TEST_DRF(0000_CTRL_PFM_REQ_HNDLR, _PSHARE_PARAMS_STATUS, _PPMD, _TRUE, acpiParams.ctrl.input))
+L2510:         {

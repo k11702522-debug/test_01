@@ -1,0 +1,3 @@
+<codex_apps_client_time_context><timezone>Asia/Qyzylorda</timezone>
+<current_date>2026-10-31</current_date>
+Use this client time context for user-facing dates, times, and schedules instead of the execution host's timezone and current date.</codex_apps_client_time_context>

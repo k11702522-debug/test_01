@@ -1,0 +1,139 @@
+                        0x07, 
+                        0x08, 
+                        0x09, 
+                        0x0A, 
+                        0x0B, 
+                        0x0C, 
+                        0x0D, 
+                        0x0E, 
+                        0x0F, 
+                        0x10, 
+                        0x11, 
+                        0x12, 
+                        0x13, 
+                        0x14, 
+                        0x15, 
+                        0x16, 
+                        0x17, 
+                        0x18, 
+                        0x19, 
+                        0x1A, 
+                        0x1B, 
+                        0x1C, 
+                        0x1D, 
+                        0x1E, 
+                        0x1F, 
+                        0x20, 
+                        0x21, 
+                        0x22, 
+                        0x23, 
+                        0x24, 
+                        0x25, 
+                        0x26, 
+                        0x27, 
+                        0x28, 
+                        0x29, 
+                        0x2A, 
+                        0x2B, 
+                        0x2C, 
+                        0x2D, 
+                        0x2E, 
+                        0x2F, 
+                        0x30, 
+                        0x31, 
+                        0x32, 
+                        0x33, 
+                        0x34, 
+                        0x35, 
+                        0x36, 
+                        0x37, 
+                        0x38, 
+                        0x39, 
+                        0x3A, 
+                        0x3B, 
+                        0x3C, 
+                        0x3D, 
+                        0x3E, 
+                        0x3F, 
+                        0x40, 
+                        0x41, 
+                        0x42, 
+                        0x43, 
+                        0x0C, 
+                        0x0D, 
+                        0x0E, 
+                        0x0F, 
+                        0x10, 
+                        0x11, 
+                        0x12, 
+                        0x13, 
+                        0x14, 
+                        0x15, 
+                        0x16, 
+                        0x17, 
+                        0x18, 
+                        0x19, 
+                        0x1A, 
+                        0x1B, 
+                        0x1C, 
+                        0x1D, 
+                        0x1E, 
+                        0x1F, 
+                        0x20, 
+                        0x21, 
+                        0x22, 
+                        0x23, 
+                        0x24, 
+                        0x25, 
+                        0x26, 
+                        0x27, 
+                        0x28, 
+                        0x29, 
+                        0x2A, 
+                        0x2B, 
+                        0x2C, 
+                        0x2D, 
+                        0x2E, 
+                        0x2F, 
+                        0x30, 
+                        0x31, 
+                        0x32, 
+                        0x33, 
+                        0x34, 
+                        0x35, 
+                        0x36, 
+                        0x37, 
+                        0x38, 
+                        0x39, 
+                        0x3A, 
+                        0x3B, 
+                        0x3C, 
+                        0x3D, 
+                        0x3E, 
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/SSDT14.dsl:356:                Return (\_SB.PC00.PEG1.PEGP.GPS (Arg0, Arg1, Arg2, Arg3))
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/SSDT14.dsl:1104:                Case (0x2A)
+FILES 23
+DSDT sig=DSDT len_field=493777 actual=493777 checksum=True
+SSDT1 sig=SSDT len_field=908 actual=908 checksum=True
+SSDT10 sig=SSDT len_field=3301 actual=3301 checksum=True
+SSDT11 sig=SSDT len_field=15082 actual=15082 checksum=True
+SSDT12 sig=SSDT len_field=11050 actual=11050 checksum=True
+SSDT13 sig=SSDT len_field=1111 actual=1111 checksum=True
+SSDT14 sig=SSDT len_field=11598 actual=11598 checksum=True
+SSDT2 sig=SSDT len_field=23819 actual=23819 checksum=True
+SSDT3 sig=SSDT len_field=10913 actual=10913 checksum=True
+SSDT4 sig=SSDT len_field=13267 actual=13267 checksum=True
+SSDT5 sig=SSDT len_field=26919 actual=26919 checksum=True
+SSDT6 sig=SSDT len_field=7817 actual=7817 checksum=True
+SSDT7 sig=SSDT len_field=10883 actual=10883 checksum=True
+SSDT8 sig=SSDT len_field=9047 actual=9047 checksum=True
+SSDT9 sig=SSDT len_field=5365 actual=5365 checksum=True
+dynamic/SSDT15 sig=SSDT len_field=916 actual=916 checksum=True
+dynamic/SSDT16 sig=SSDT len_field=1508 actual=1508 checksum=True
+dynamic/SSDT17 sig=SSDT len_field=427 actual=427 checksum=True
+dynamic/SSDT18 sig=SSDT len_field=1210 actual=1210 checksum=True
+dynamic/SSDT19 sig=SSDT len_field=7087 actual=7087 checksum=True
+dynamic/SSDT20 sig=SSDT len_field=4152 actual=4152 checksum=True
+dynamic/SSDT21 sig=SSDT len_field=4937 actual=4937 checksum=True
+dynamic/SSDT22 sig=SSDT len_field=4027 actual=4027 checksum=True
+BAD []

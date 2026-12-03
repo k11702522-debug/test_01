@@ -1,0 +1,1 @@
+**Inspecting ACPI table strings**

@@ -1,0 +1,177 @@
+--- nvidia-smi POWER pre-snapshot ---
+
+==============NVSMI LOG==============
+
+Timestamp                                              : Sat Oct 31 19:51:44 2026
+Driver Version                                         : 595.99.02
+CUDA Version                                           : 13.2
+
+Attached GPUs                                          : 1
+GPU 00000000:01:00.0
+    GPU Power Readings
+        Average Power Draw                             : 5.52 W
+        Instantaneous Power Draw                       : 5.78 W
+        Current Power Limit                            : 15.00 W
+        Requested Power Limit                          : N/A
+        Default Power Limit                            : 60.00 W
+        Min Power Limit                                : 1.00 W
+        Max Power Limit                                : 95.00 W
+    Power Samples
+        Duration                                       : Not Found
+        Number of Samples                              : Not Found
+        Max                                            : Not Found
+        Min                                            : Not Found
+        Avg                                            : Not Found
+    GPU Memory Power Readings 
+        Average Power Draw                             : N/A
+        Instantaneous Power Draw                       : N/A
+    Module Power Readings
+        Average Power Draw                             : N/A
+        Instantaneous Power Draw                       : N/A
+        Current Power Limit                            : N/A
+        Requested Power Limit                          : N/A
+        Default Power Limit                            : N/A
+        Min Power Limit                                : N/A
+        Max Power Limit                                : N/A
+    EDPp Multiplier                                    : N/A
+
+
+--- corrected 90-second idle series ---
+00 2026-10-31T19:51:44+05:00 AC=1 BAT=Full/100% P8, 0, 210, 405, 5.52, 15.00, 60.00, 46, Active, Active, Not Active, Not Active profile=balanced powerd=ActiveState=active;SubState=running;UnitFileState=enabled
+01 2026-10-31T19:51:45+05:00 AC=1 BAT=Full/100% P8, 0, 210, 405, 5.27, 15.00, 60.00, 46, Active, Active, Not Active, Not Active
+02 2026-10-31T19:51:46+05:00 AC=1 BAT=Full/100% P8, 26, 210, 405, 5.50, 15.00, 60.00, 47, Active, Active, Not Active, Not Active
+03 2026-10-31T19:51:47+05:00 AC=1 BAT=Full/100% P8, 28, 210, 405, 5.52, 15.00, 60.00, 46, Active, Active, Not Active, Not Active
+04 2026-10-31T19:51:48+05:00 AC=1 BAT=Full/100% P8, 21, 210, 405, 5.50, 15.00, 60.00, 46, Active, Active, Not Active, Not Active
+05 2026-10-31T19:51:49+05:00 AC=1 BAT=Full/100% P8, 28, 210, 405, 5.49, 15.00, 60.00, 46, Active, Active, Not Active, Not Active
+06 2026-10-31T19:51:50+05:00 AC=1 BAT=Full/100% P8, 24, 210, 405, 5.48, 15.00, 60.00, 47, Active, Active, Not Active, Not Active
+07 2026-10-31T19:51:51+05:00 AC=1 BAT=Full/100% P8, 28, 210, 405, 5.48, 15.00, 60.00, 46, Active, Active, Not Active, Not Active
+08 2026-10-31T19:51:52+05:00 AC=1 BAT=Full/100% P8, 28, 210, 405, 5.48, 15.00, 60.00, 46, Active, Active, Not Active, Not Active
+09 2026-10-31T19:51:53+05:00 AC=1 BAT=Full/100% P8, 21, 210, 405, 5.46, 15.00, 60.00, 46, Active, Active, Not Active, Not Active
+10 2026-10-31T19:51:54+05:00 AC=1 BAT=Full/100% P8, 72, 210, 405, 11.21, 65.00, 60.00, 46, Not Active, Not Active, Not Active, Not Active profile=balanced powerd=ActiveState=active;SubState=running;UnitFileState=enabled
+11 2026-10-31T19:51:55+05:00 AC=1 BAT=Full/100% P0, 13, 1500, 6001, 11.17, 65.00, 60.00, 48, Not Active, Not Active, Not Active, Not Active
+12 2026-10-31T19:51:56+05:00 AC=1 BAT=Full/100% P5, 12, 667, 810, 9.64, 65.00, 60.00, 48, Not Active, Not Active, Not Active, Not Active
+13 2026-10-31T19:51:57+05:00 AC=1 BAT=Full/100% P0, 47, 922, 6001, 7.23, 65.00, 60.00, 47, Not Active, Not Active, Not Active, Not Active
+14 2026-10-31T19:51:58+05:00 AC=1 BAT=Full/100% P0, 9, 922, 6001, 8.41, 65.00, 60.00, 48, Not Active, Not Active, Not Active, Not Active
+15 2026-10-31T19:51:59+05:00 AC=1 BAT=Full/100% P5, 43, 412, 810, 7.65, 65.00, 60.00, 47, Not Active, Not Active, Not Active, Not Active
+16 2026-10-31T19:52:00+05:00 AC=1 BAT=Full/100% P5, 45, 637, 810, 6.63, 65.00, 60.00, 47, Not Active, Not Active, Not Active, Not Active
+17 2026-10-31T19:52:01+05:00 AC=1 BAT=Full/100% P0, 9, 930, 6001, 7.45, 65.00, 60.00, 48, Not Active, Not Active, Not Active, Not Active
+18 2026-10-31T19:52:02+05:00 AC=1 BAT=Full/100% P0, 9, 930, 6001, 8.50, 65.00, 60.00, 48, Not Active, Not Active, Not Active, Not Active
+19 2026-10-31T19:52:03+05:00 AC=1 BAT=Full/100% P5, 44, 435, 810, 7.38, 65.00, 60.00, 48, Not Active, Not Active, Not Active, Not Active
+20 2026-10-31T19:52:04+05:00 AC=1 BAT=Full/100% P5, 26, 547, 810, 6.52, 65.00, 60.00, 48, Not Active, Not Active, Not Active, Not Active profile=balanced powerd=ActiveState=active;SubState=running;UnitFileState=enabled
+21 2026-10-31T19:52:05+05:00 AC=1 BAT=Full/100% P5, 32, 547, 810, 6.51, 65.00, 60.00, 48, Not Active, Not Active, Not Active, Not Active
+22 2026-10-31T19:52:06+05:00 AC=1 BAT=Full/100% P5, 32, 487, 810, 6.45, 65.00, 60.00, 48, Not Active, Not Active, Not Active, Not Active
+23 2026-10-31T19:52:07+05:00 AC=1 BAT=Full/100% P5, 39, 465, 810, 6.46, 65.00, 60.00, 48, Not Active, Not Active, Not Active, Not Active
+24 2026-10-31T19:52:08+05:00 AC=1 BAT=Full/100% P5, 39, 442, 810, 6.46, 65.00, 60.00, 48, Not Active, Not Active, Not Active, Not Active
+25 2026-10-31T19:52:09+05:00 AC=1 BAT=Full/100% P5, 32, 427, 810, 6.47, 60.00, 60.00, 48, Not Active, Not Active, Not Active, Not Active
+26 2026-10-31T19:52:10+05:00 AC=1 BAT=Full/100% P0, 9, 1500, 6001, 11.24, 65.00, 60.00, 49, Not Active, Not Active, Not Active, Not Active
+27 2026-10-31T19:52:11+05:00 AC=1 BAT=Full/100% P0, 9, 1500, 6001, 10.95, 65.00, 60.00, 50, Not Active, Not Active, Not Active, Not Active
+28 2026-10-31T19:52:12+05:00 AC=1 BAT=Full/100% P5, 38, 555, 810, 6.72, 65.00, 60.00, 49, Not Active, Not Active, Not Active, Not Active
+29 2026-10-31T19:52:13+05:00 AC=1 BAT=Full/100% P5, 38, 532, 810, 6.59, 65.00, 60.00, 49, Not Active, Not Active, Not Active, Not Active
+30 2026-10-31T19:52:14+05:00 AC=1 BAT=Full/100% P5, 38, 525, 810, 6.58, 65.00, 60.00, 49, Not Active, Not Active, Not Active, Not Active profile=balanced powerd=ActiveState=active;SubState=running;UnitFileState=enabled
+31 2026-10-31T19:52:15+05:00 AC=1 BAT=Full/100% P5, 38, 517, 810, 6.58, 65.00, 60.00, 49, Not Active, Not Active, Not Active, Not Active
+32 2026-10-31T19:52:16+05:00 AC=1 BAT=Full/100% P5, 39, 510, 810, 6.57, 65.00, 60.00, 49, Not Active, Not Active, Not Active, Not Active
+33 2026-10-31T19:52:17+05:00 AC=1 BAT=Full/100% P5, 40, 517, 810, 6.55, 65.00, 60.00, 49, Not Active, Not Active, Not Active, Not Active
+34 2026-10-31T19:52:18+05:00 AC=1 BAT=Full/100% P5, 40, 525, 810, 6.53, 65.00, 60.00, 49, Not Active, Not Active, Not Active, Not Active
+35 2026-10-31T19:52:19+05:00 AC=1 BAT=Full/100% P5, 37, 562, 810, 6.53, 65.00, 60.00, 49, Not Active, Not Active, Not Active, Not Active
+36 2026-10-31T19:52:20+05:00 AC=1 BAT=Full/100% P5, 38, 585, 810, 6.51, 65.00, 60.00, 49, Not Active, Not Active, Not Active, Not Active
+37 2026-10-31T19:52:21+05:00 AC=1 BAT=Full/100% P5, 42, 615, 810, 6.68, 65.00, 60.00, 49, Not Active, Not Active, Not Active, Not Active
+38 2026-10-31T19:52:22+05:00 AC=1 BAT=Full/100% P5, 40, 720, 810, 6.83, 65.00, 60.00, 50, Not Active, Not Active, Not Active, Not Active
+39 2026-10-31T19:52:23+05:00 AC=1 BAT=Full/100% P8, 17, 210, 405, 5.61, 15.00, 60.00, 50, Active, Active, Not Active, Not Active
+40 2026-10-31T19:52:24+05:00 AC=1 BAT=Full/100% P8, 15, 210, 405, 5.57, 15.00, 60.00, 49, Active, Active, Not Active, Not Active profile=balanced powerd=ActiveState=active;SubState=running;UnitFileState=enabled
+41 2026-10-31T19:52:25+05:00 AC=1 BAT=Full/100% P8, 28, 210, 405, 5.63, 15.00, 60.00, 49, Active, Active, Not Active, Not Active
+42 2026-10-31T19:52:26+05:00 AC=1 BAT=Full/100% P8, 17, 210, 405, 5.67, 15.00, 60.00, 49, Active, Active, Not Active, Not Active
+43 2026-10-31T19:52:27+05:00 AC=1 BAT=Full/100% P8, 28, 210, 405, 5.69, 15.00, 60.00, 49, Active, Active, Not Active, Not Active
+44 2026-10-31T19:52:28+05:00 AC=1 BAT=Full/100% P8, 15, 210, 405, 5.66, 15.00, 60.00, 49, Active, Active, Not Active, Not Active
+45 2026-10-31T19:52:29+05:00 AC=1 BAT=Full/100% P8, 13, 210, 405, 5.61, 15.00, 60.00, 49, Active, Active, Not Active, Not Active
+46 2026-10-31T19:52:30+05:00 AC=1 BAT=Full/100% P8, 13, 210, 405, 5.63, 15.00, 60.00, 49, Active, Active, Not Active, Not Active
+47 2026-10-31T19:52:31+05:00 AC=1 BAT=Full/100% P8, 26, 210, 405, 5.65, 15.00, 60.00, 49, Active, Active, Not Active, Not Active
+48 2026-10-31T19:52:32+05:00 AC=1 BAT=Full/100% P8, 26, 210, 405, 5.58, 15.00, 60.00, 48, Active, Active, Not Active, Not Active
+49 2026-10-31T19:52:33+05:00 AC=1 BAT=Full/100% P8, 26, 210, 405, 5.57, 15.00, 60.00, 48, Active, Active, Not Active, Not Active
+50 2026-10-31T19:52:34+05:00 AC=1 BAT=Full/100% P8, 14, 210, 405, 5.58, 15.00, 60.00, 48, Active, Active, Not Active, Not Active profile=balanced powerd=ActiveState=active;SubState=running;UnitFileState=enabled
+51 2026-10-31T19:52:35+05:00 AC=1 BAT=Full/100% P8, 26, 210, 405, 5.60, 15.00, 60.00, 48, Active, Active, Not Active, Not Active
+52 2026-10-31T19:52:36+05:00 AC=1 BAT=Full/100% P8, 28, 210, 405, 5.59, 15.00, 60.00, 48, Active, Active, Not Active, Not Active
+53 2026-10-31T19:52:37+05:00 AC=1 BAT=Full/100% P8, 29, 210, 405, 5.56, 15.00, 60.00, 48, Active, Active, Not Active, Not Active
+54 2026-10-31T19:52:38+05:00 AC=1 BAT=Full/100% P8, 26, 210, 405, 5.58, 15.00, 60.00, 48, Active, Active, Not Active, Not Active
+55 2026-10-31T19:52:39+05:00 AC=1 BAT=Full/100% P8, 26, 210, 405, 5.55, 15.00, 60.00, 48, Active, Active, Not Active, Not Active
+56 2026-10-31T19:52:40+05:00 AC=1 BAT=Full/100% P8, 26, 210, 405, 5.56, 15.00, 60.00, 48, Active, Active, Not Active, Not Active
+57 2026-10-31T19:52:41+05:00 AC=1 BAT=Full/100% P8, 26, 210, 405, 5.55, 15.00, 60.00, 48, Active, Active, Not Active, Not Active
+58 2026-10-31T19:52:42+05:00 AC=1 BAT=Full/100% P8, 28, 210, 405, 5.55, 15.00, 60.00, 48, Active, Active, Not Active, Not Active
+59 2026-10-31T19:52:43+05:00 AC=1 BAT=Full/100% P8, 14, 210, 405, 5.55, 15.00, 60.00, 48, Active, Active, Not Active, Not Active
+60 2026-10-31T19:52:44+05:00 AC=1 BAT=Full/100% P8, 29, 210, 405, 5.55, 15.00, 60.00, 48, Active, Active, Not Active, Not Active profile=balanced powerd=ActiveState=active;SubState=running;UnitFileState=enabled
+61 2026-10-31T19:52:45+05:00 AC=1 BAT=Full/100% P8, 25, 210, 405, 5.54, 15.00, 60.00, 48, Active, Active, Not Active, Not Active
+62 2026-10-31T19:52:46+05:00 AC=1 BAT=Full/100% P8, 31, 210, 405, 5.55, 15.00, 60.00, 48, Active, Active, Not Active, Not Active
+63 2026-10-31T19:52:47+05:00 AC=1 BAT=Full/100% P8, 26, 210, 405, 5.56, 15.00, 60.00, 48, Active, Active, Not Active, Not Active
+64 2026-10-31T19:52:48+05:00 AC=1 BAT=Full/100% P8, 24, 210, 405, 5.55, 15.00, 60.00, 48, Active, Active, Not Active, Not Active
+65 2026-10-31T19:52:49+05:00 AC=1 BAT=Full/100% P8, 26, 210, 405, 5.56, 15.00, 60.00, 48, Active, Active, Not Active, Not Active
+66 2026-10-31T19:52:50+05:00 AC=1 BAT=Full/100% P8, 26, 210, 405, 5.57, 15.00, 60.00, 48, Active, Active, Not Active, Not Active
+67 2026-10-31T19:52:51+05:00 AC=1 BAT=Full/100% P8, 26, 210, 405, 5.61, 15.00, 60.00, 48, Active, Active, Not Active, Not Active
+68 2026-10-31T19:52:52+05:00 AC=1 BAT=Full/100% P8, 18, 210, 405, 5.59, 15.00, 60.00, 48, Active, Active, Not Active, Not Active
+69 2026-10-31T19:52:53+05:00 AC=1 BAT=Full/100% P8, 27, 210, 405, 5.57, 15.00, 60.00, 48, Active, Active, Not Active, Not Active
+70 2026-10-31T19:52:54+05:00 AC=1 BAT=Full/100% P8, 26, 210, 405, 5.62, 15.00, 60.00, 48, Active, Active, Not Active, Not Active profile=balanced powerd=ActiveState=active;SubState=running;UnitFileState=enabled
+71 2026-10-31T19:52:55+05:00 AC=1 BAT=Full/100% P8, 26, 210, 405, 5.61, 15.00, 60.00, 48, Active, Active, Not Active, Not Active
+72 2026-10-31T19:52:56+05:00 AC=1 BAT=Full/100% P8, 22, 210, 405, 5.59, 15.00, 60.00, 48, Active, Active, Not Active, Not Active
+73 2026-10-31T19:52:57+05:00 AC=1 BAT=Full/100% P8, 26, 210, 405, 5.60, 15.00, 60.00, 48, Active, Active, Not Active, Not Active
+74 2026-10-31T19:52:58+05:00 AC=1 BAT=Full/100% P8, 13, 210, 405, 5.62, 15.00, 60.00, 48, Active, Active, Not Active, Not Active
+75 2026-10-31T19:52:59+05:00 AC=1 BAT=Full/100% P8, 27, 210, 405, 5.59, 15.00, 60.00, 48, Active, Active, Not Active, Not Active
+76 2026-10-31T19:53:00+05:00 AC=1 BAT=Full/100% P8, 13, 210, 405, 5.57, 15.00, 60.00, 48, Active, Active, Not Active, Not Active
+77 2026-10-31T19:53:01+05:00 AC=1 BAT=Full/100% P8, 26, 210, 405, 5.56, 15.00, 60.00, 48, Active, Active, Not Active, Not Active
+78 2026-10-31T19:53:02+05:00 AC=1 BAT=Full/100% P8, 28, 210, 405, 5.55, 15.00, 60.00, 48, Active, Active, Not Active, Not Active
+79 2026-10-31T19:53:03+05:00 AC=1 BAT=Full/100% P8, 21, 210, 405, 5.54, 15.00, 60.00, 48, Active, Active, Not Active, Not Active
+80 2026-10-31T19:53:04+05:00 AC=1 BAT=Full/100% P8, 21, 210, 405, 5.56, 15.00, 60.00, 48, Active, Active, Not Active, Not Active profile=balanced powerd=ActiveState=active;SubState=running;UnitFileState=enabled
+81 2026-10-31T19:53:05+05:00 AC=1 BAT=Full/100% P8, 26, 210, 405, 5.56, 15.00, 60.00, 48, Active, Active, Not Active, Not Active
+82 2026-10-31T19:53:06+05:00 AC=1 BAT=Full/100% P8, 23, 210, 405, 5.56, 15.00, 60.00, 48, Active, Active, Not Active, Not Active
+83 2026-10-31T19:53:07+05:00 AC=1 BAT=Full/100% P8, 27, 210, 405, 5.59, 15.00, 60.00, 48, Active, Active, Not Active, Not Active
+84 2026-10-31T19:53:08+05:00 AC=1 BAT=Full/100% P8, 29, 210, 405, 5.61, 15.00, 60.00, 48, Active, Active, Not Active, Not Active
+85 2026-10-31T19:53:09+05:00 AC=1 BAT=Full/100% P8, 29, 210, 405, 5.58, 15.00, 60.00, 48, Active, Active, Not Active, Not Active
+86 2026-10-31T19:53:10+05:00 AC=1 BAT=Full/100% P8, 28, 210, 405, 5.60, 15.00, 60.00, 48, Active, Active, Not Active, Not Active
+87 2026-10-31T19:53:11+05:00 AC=1 BAT=Full/100% P8, 28, 210, 405, 5.61, 15.00, 60.00, 48, Active, Active, Not Active, Not Active
+88 2026-10-31T19:53:12+05:00 AC=1 BAT=Full/100% P8, 23, 210, 405, 5.59, 15.00, 60.00, 48, Active, Active, Not Active, Not Active
+89 2026-10-31T19:53:13+05:00 AC=1 BAT=Full/100% P8, 29, 210, 405, 5.60, 15.00, 60.00, 48, Active, Active, Not Active, Not Active
+--- summary of valid GPU samples ---
+lim n 0 min NA avg NA max NA
+pow n 0 min NA avg NA max NA
+util n 0 min NA avg NA max NA
+gfx n 0 min NA avg NA max NA
+mem n 0 min NA avg NA max NA
+temp n 0 min NA avg NA max NA
+limit values [] states []
+SW Power Cap [] SW Thermal [] HW Thermal [] HW Brake []
+--- nvidia-smi POWER post-snapshot ---
+
+==============NVSMI LOG==============
+
+Timestamp                                              : Sat Oct 31 19:53:13 2026
+Driver Version                                         : 595.99.02
+CUDA Version                                           : 13.2
+
+Attached GPUs                                          : 1
+GPU 00000000:01:00.0
+    GPU Power Readings
+        Average Power Draw                             : 5.62 W
+        Instantaneous Power Draw                       : 5.67 W
+        Current Power Limit                            : 15.00 W
+        Requested Power Limit                          : N/A
+        Default Power Limit                            : 60.00 W
+        Min Power Limit                                : 1.00 W
+        Max Power Limit                                : 95.00 W
+    Power Samples
+        Duration                                       : Not Found
+        Number of Samples                              : Not Found
+        Max                                            : Not Found
+        Min                                            : Not Found
+        Avg                                            : Not Found
+    GPU Memory Power Readings 
+        Average Power Draw                             : N/A
+        Instantaneous Power Draw                       : N/A
+    Module Power Readings
+        Average Power Draw                             : N/A
+        Instantaneous Power Draw                       : N/A
+        Current Power Limit                            : N/A
+        Requested Power Limit                          : N/A
+        Default Power Limit                            : N/A
+        Min Power Limit                                : N/A
+        Max Power Limit                                : N/A
+    EDPp Multiplier                                    : N/A
+
+
+OBSERVATION_ELAPSED_SECONDS 89.21

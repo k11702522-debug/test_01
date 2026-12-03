@@ -1,0 +1,364 @@
+ (https://raw.githubusercontent.com/NVIDIA/open-gpu-kernel-modules/595.99.02/src/common/sdk/nvidia/inc/ctrl/ctrl0000/ctrl0000system.h)
+citeturn50view0 [wordlim: 200] Crawled: 6 days ago; Content type: text/plain; Source: open({"ref_id":"https://raw.githubusercontent.com/NVIDIA/open-gpu-kernel-modules/595.99.02/src/common/sdk/nvidia/inc/ctrl/ctrl0000/ctrl0000system.h","lineno":null}); Total lines: 2838
+L0: /*
+L1:  * SPDX-FileCopyrightText: Copyright (c) 2005-2025 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+L2:  * SPDX-License-Identifier: MIT
+L3:  *
+L4:  * Permission is hereby granted, free of charge, to any person obtaining a
+L5:  * copy of this software and associated documentation files (the "Software"),
+L6:  * to deal in the Software without restriction, including without limitation
+L7:  * the rights to use, copy, modify, merge, publish, distribute, sublicense,
+L8:  * and/or sell copies of the Software, and to permit persons to whom the
+L9:  * Software is furnished to do so, subject to the following conditions:
+L10:  *
+L11:  * The above copyright notice and this permission notice shall be included in
+L12:  * all copies or substantial portions of the Software.
+L13:  *
+L14:  * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+L15:  * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+L16:  * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL
+L17:  * THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+L18:  * LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+L19:  * FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
+L20:  * DEALINGS IN THE SOFTWARE.
+L21:  */
+L22: #pragma once
+L23: #include <nvtypes.h>
+L24: 
+L25: //
+L26: // This file was generated with FINN, an NVIDIA coding tool.
+L27: // Source file:      ctrl/ctrl0000/ctrl0000system.finn
+L28: //
+L29: #include "ctrl/ctrlxxxx.h"
+L30: #include "ctrl/ctrl0000/ctrl0000base.h"
+L31: 
+L32: /* NV01_ROOT (client) system control commands and parameters */
+L33: /*
+L34:  * NV0000_CTRL_CMD_SYSTEM_GET_FEATURES
+L35:  *
+L36:  * This command returns a mask of supported features for the SYSTEM category
+L37:  * of the 0000 class.
+L38:  *
+L39:  *     Valid features include:
+L40:  *
+L41:  *       NV0000_CTRL_GET_FEATURES_SLI
+L42:  *         When this bit is set, SLI is supported.
+L43:  *       NV0000_CTRL_SYSTEM_GET_FEATURES_IS_EFI_INIT
+L44:  *         When this bit is set, EFI has initialized core channel
+L45:  *       NV0000_CTRL_SYSTEM_GET_FEATURES_RM_TEST_ONLY_CODE_ENABLED
+L46:  *         When this bit is set, RM test only code is supported.
+L47:  *
+L48:  * Possible status values returned are:
+L49:  *   NV_OK
+L50:  *   NV_ERR_INVALID_STATE
+L51:  */
+L52: #define NV0000_CTRL_CMD_SYSTEM_GET_FEATURES (0x1f0U) /* finn: Evaluated from "(FINN_NV01_ROOT_SYSTEM_INTERFACE_ID << 8) | NV0000_CTRL_SYSTEM_GET_FEATURES_PARAMS_MESSAGE_ID" */
+L53: #define NV0000_CTRL_SYSTEM_GET_FEATURES_PARAMS_MESSAGE_ID (0xF0U)
+L54: 
+L55: typedef struct NV0000_CTRL_SYSTEM_GET_FEATURES_PARAMS {
+L56:     NvU32 featuresMask;
+L57: } NV0000_CTRL_SYSTEM_GET_FEATURES_PARAMS;
+L58: 
+L59: 
+L60: 
+L61: /* Valid feature values */
+L62: #define NV0000_CTRL_SYSTEM_GET_FEATURES_SLI                                 0:0
+L63: #define NV0000_CTRL_SYSTEM_GET_FEATURES_SLI_FALSE                       (0x00000000U)
+L64: #define NV0000_CTRL_SYSTEM_GET_FEATURES_SLI_TRUE                        (0x00000001U)
+L65: #define NV0000_CTRL_SYSTEM_GET_FEATURES_UUID_BASED_MEM_SHARING              3:3
+L66: #define NV0000_CTRL_SYSTEM_GET_FEATURES_UUID_BASED_MEM_SHARING_FALSE    (0x00000000U)
+L67: #define NV0000_CTRL_SYSTEM_GET_FEATURES_UUID_BASED_MEM_SHARING_TRUE     (0x00000001U)
+L68: #define NV0000_CTRL_SYSTEM_GET_FEATURES_RM_TEST_ONLY_CODE_ENABLED              4:4
+L69: #define NV0000_CTRL_SYSTEM_GET_FEATURES_RM_TEST_ONLY_CODE_ENABLED_FALSE (0x00000000U)
+L70: #define NV0000_CTRL_SYSTEM_GET_FEATURES_RM_TEST_ONLY_CODE_ENABLED_TRUE  (0x00000001U)
+L71: /*
+L72:  * NV0000_CTRL_CMD_SYSTEM_GET_BUILD_VERSION
+L73:  *
+L74:  * This command returns the current driver information.
+L75:  * The first time this is called the size of strings is
+L76:  * set with the greater of NV_BUILD_BRANCH_VERSION and
+L77:  * NV_DISPLAY_DRIVER_TITLE. The client then allocates memory
+L78:  * of size sizeOfStrings for pVersionBuffer and pTitleBuffer
+L79:  * and calls the command again to receive driver info.
+L80:  *
+L81:  *   sizeOfStrings
+L82:  *       This field returns the size in bytes of the pVersionBuffer and
+L83:  *       pTitleBuffer strings.
+L84:  *   pDriverVersionBuffer
+L85:  *       This field returns the version (NV_VERSION_STRING).
+L86:  *   pVersionBuffer
+L87:  *       This field returns the version (NV_BUILD_BRANCH_VERSION).
+L88:  *   pTitleBuffer
+L89:  *       This field returns the title (NV_DISPLAY_DRIVER_TITLE).
+L90:  *   changelistNumber
+L91:  *       This field returns the changelist value (NV_BUILD_CHANGELIST_NUM).
+L92:  *   officialChangelistNumber
+L93:  *       This field returns the last official changelist value
+L94:  *       (NV_LAST_OFFICIAL_CHANGELIST_NUM).
+L95:  *
+L96:  * Possible status values returned are:
+L97:  *   NV_OK
+L98:  *   NV_ERR_INVALID_PARAM_STRUCT
+L99:  */
+L100: #define NV0000_CTRL_CMD_SYSTEM_GET_BUILD_VERSION                        (0x101U) /* finn: Evaluated from "(FINN_NV01_ROOT_SYSTEM_INTERFACE_ID << 8) | NV0000_CTRL_SYSTEM_GET_BUILD_VERSION_PARAMS_MESSAGE_ID" */
+L101: #define NV0000_CTRL_SYSTEM_GET_BUILD_VERSION_PARAMS_MESSAGE_ID (0x1U)
+L102: 
+L103: typedef struct NV0000_CTRL_SYSTEM_GET_BUILD_VERSION_PARAMS {
+L104:     NvU32 sizeOfStrings;
+L105:     NV_DECLARE_ALIGNED(NvP64 pDriverVersionBuffer, 8);
+L106:     NV_DECLARE_ALIGNED(NvP64 pVersionBuffer, 8);
+L107:     NV_DECLARE_ALIGNED(NvP64 pTitleBuffer, 8);
+L108:     NvU32 changelistNumber;
+L109:     NvU32 officialChangelistNumber;
+L110: } NV0000_CTRL_SYSTEM_GET_BUILD_VERSION_PARAMS;
+L111: typedef enum NV0000_CTRL_SYSTEM_SH_SOC_TYPE {
+L112:     NV0000_CTRL_SYSTEM_SH_SOC_TYPE_NA = 0,
+L113:     NV0000_CTRL_SYSTEM_SH_SOC_TYPE_NV_GRACE = 1,
+L114: 
+L115: } NV0000_CTRL_SYSTEM_SH_SOC_TYPE;
+L116: /*
+L117:  * NV0000_CTRL_CMD_SYSTEM_GET_CPU_INFO
+L118:  *
+L119:  * This command returns system CPU information.
+L120:  *
+L121:  *   type
+L122:  *     This field returns the processor type.
+L123:  *     Legal processor types include:
+L124:  *       Intel processors:
+L125:  *         P55       : P55C - MMX
+L126:  *         P6        : PPro
+L127:  *         P2        : PentiumII
+L128:  *         P2XC      : Xeon & Celeron
+L129:  *         CELA      : Celeron-A
+L130:  *         P3        : Pentium-III
+L131:  *         P3_INTL2  : Pentium-III w/integrated L2 (fullspeed, on die, 256K)
+L132:  *         P4        : Pentium 4
+L133:  *         CORE2     : Core2 Duo Conroe
+L134:  *       AMD processors
+L135:  *         K62       : K6-2 w/ 3DNow
+L136:  *       IDT/Centaur processors
+L137:  *         C6        : WinChip C6
+L138:  *         C62       : WinChip 2 w/ 3DNow
+L139:  *       Cyrix processors
+L140:  *         GX        : MediaGX
+L141:  *         M1        : 6x86
+L142:  *         M2        : M2
+L143:  *         MGX       : MediaGX w/ MMX
+L144:  *       Transmeta processors
+L145:  *         TM_CRUSOE : Transmeta Crusoe(tm)
+L146:  *       PowerPC processors
+L147:  *         PPC603    : PowerPC 603
+L148:  *         PPC604    : PowerPC 604
+L149:  *         PPC750    : PowerPC 750
+L150:  *
+L151:  *   capabilities
+L152:  *     This field returns the capabilities of the processor.
+L153:  *     Legal processor capabilities include:
+L154:  *       MMX                 : supports MMX
+L155:  *       SSE                 : supports SSE
+L156:  *       3DNOW               : supports 3DNow
+L157:  *       SSE2                : supports SSE2
+L158:  *       SFENCE              : supports SFENCE
+L159:  *       WRITE_COMBINING     : supports write-combining
+L160:  *       ALTIVEC             : supports ALTIVEC
+L161:  *       PUT_NEEDS_IO        : requires OUT inst w/PUT updates
+L162:  *       NEEDS_WC_WORKAROUND : requires workaround for P4 write-combining bug
+L163:  *       3DNOW_EXT           : supports 3DNow Extensions
+L164:  *       MMX_EXT             : supports MMX Extensions
+L165:  *       CMOV                : supports CMOV
+L166:  *       CLFLUSH             : supports CLFLUSH
+L167:  *       SSE3                : supports SSE3
+L168:  *       NEEDS_WAR_124888    : requires write to GPU while spinning on
+L169:  *                           : GPU value
+L170:  *       HT                  : support hyper-threading
+L171:  *   clock
+L172:  *     This field returns the processor speed in MHz.
+L173:  *   L1DataCacheSize
+L174:  *     This field returns the level 1 data (or unified) cache size
+L175:  *     in kilobytes.
+L176:  *   L2DataCacheSize
+L177:  *     This field returns the level 2 data (or unified) cache size
+L178:  *     in kilobytes.
+L179:  *   dataCacheLineSize
+L180:  *     This field returns the bytes per line in the level 1 data cache.
+L181:  *   numLogicalCpus
+L182:  *     This field returns the number of logical processors.  On Intel x86
+L183:  *     systems that support it, this value will incorporate the current state
+L184:  *     of HyperThreading.
+L185:  *   numPhysicalCpus
+L186:  *     This field returns the number of physical processors.
+L187:  *   name
+L188:  *     This field returns the CPU name in ASCII string format.
+L189:  *   family
+L190:  *     Vendor defined Family and Extended Family combined
+L191:  *   model
+L192:  *     Vendor defined Model and Extended Model combined
+L193:  *   stepping
+L194:  *     Silicon stepping
+L195:  *   bCCEnabled
+L196:  *     Confidentail compute enabled/disabled state
+L197:  *   selfHostedSocType
+L198:  *     SoC type NV0000_CTRL_SYSTEM_SH_SOC_TYPE* in case of self hosted systems
+L199:  *
+L200:  * Possible status values returned are:
+L201:  *   NV_OK
+L202:  *   NV_ERR_INVALID_PARAM_STRUCT
+L203:  */
+L204: #define NV0000_CTRL_CMD_SYSTEM_GET_CPU_INFO (0x102U) /* finn: Evaluated from "(FINN_NV01_ROOT_SYSTEM_INTERFACE_ID << 8) | NV0000_CTRL_SYSTEM_GET_CPU_INFO_PARAMS_MESSAGE_ID" */
+L205: #define NV0000_CTRL_SYSTEM_GET_CPU_INFO_PARAMS_MESSAGE_ID (0x2U)
+L206: typedef struct NV0000_CTRL_SYSTEM_GET_CPU_INFO_PARAMS {
+L207:     NvU32                          type;                               /* processor type        */
+L208:     NvU32                          capabilities;                       /* processor caps        */
+L209:     NvU32                          clock;                              /* processor speed (MHz) */
+L210:     NvU32                          L1DataCacheSize;                    /* L1 dcache size (KB)   */
+L211:     NvU32                          L2DataCacheSize;                    /* L2 dcache size (KB)   */
+L212:     NvU32                          dataCacheLineSize;                  /* L1 dcache bytes/line  */
+L213:     NvU32                          numLogicalCpus;                     /* logial processor cnt  */
+L214:     NvU32                          numPhysicalCpus;                    /* physical processor cnt*/
+L215:     NvU8                           name[52];                           /* embedded cpu name     */
+L216:     NvU32                          family;                             /* Vendor defined Family and Extended Family combined */
+L217:     NvU32                          model;                              /* Vendor defined Model and Extended Model combined   */
+L218:     NvU8                           stepping;                           /* Silicon stepping      */
+L219:     NvU32                          coresOnDie;                         /* cpu cores per die     */
+L220:     NvBool                         bCCEnabled;                        /* CC enabled on cpu    */
+L221:     NV0000_CTRL_SYSTEM_SH_SOC_TYPE selfHostedSocType;                  /* SoC type in case of self hosted systems    */
+L222: } NV0000_CTRL_SYSTEM_GET_CPU_INFO_PARAMS;
+L223: // Macros for CPU family information
+L224: #define NV0000_CTRL_SYSTEM_CPU_FAMILY                         3:0
+L225: #define NV0000_CTRL_SYSTEM_CPU_EXTENDED_FAMILY               11:4
+L226: 
+L227: // Macros for CPU model information
+L228: #define NV0000_CTRL_SYSTEM_CPU_MODEL                          3:0
+L229: #define NV0000_CTRL_SYSTEM_CPU_EXTENDED_MODEL                 7:4
+L230: // Macros for AMD CPU information
+L231: #define NV0000_CTRL_SYSTEM_CPU_ID_AMD_FAMILY                  0xF
+L232: #define NV0000_CTRL_SYSTEM_CPU_ID_AMD_EXTENDED_FAMILY         0xA
+L233: #define NV0000_CTRL_SYSTEM_CPU_ID_AMD_MODEL                   0x0
+L234: #define NV0000_CTRL_SYSTEM_CPU_ID_AMD_EXTENDED_MODEL          0x4
+L235: // Macros for Intel CPU information
+L236: #define NV0000_CTRL_SYSTEM_CPU_ID_INTEL_FAMILY                0x6
+L237: #define NV0000_CTRL_SYSTEM_CPU_ID_INTEL_EXTENDED_FAMILY       0x0
+L238: #define NV0000_CTRL_SYSTEM_CPU_ID_INTEL_CORE_S_MODEL          0x7
+L239: #define NV0000_CTRL_SYSTEM_CPU_ID_INTEL_CORE_P_MODEL          0xA
+L240: #define NV0000_CTRL_SYSTEM_CPU_ID_INTEL_EXTENDED_MODEL        0x9
+L241: /*  processor type values */
+L242: #define NV0000_CTRL_SYSTEM_CPU_TYPE_UNKNOWN            (0x00000000U)
+L243: /* Intel types */
+L244: #define NV0000_CTRL_SYSTEM_CPU_TYPE_P5                 (0x00000001U)
+L245: #define NV0000_CTRL_SYSTEM_CPU_TYPE_P55                (0x00000002U)
+L246: #define NV0000_CTRL_SYSTEM_CPU_TYPE_P6                 (0x00000003U)
+L247: #define NV0000_CTRL_SYSTEM_CPU_TYPE_P2                 (0x00000004U)
+L248: #define NV0000_CTRL_SYSTEM_CPU_TYPE_P2XC               (0x00000005U)
+L249: #define NV0000_CTRL_SYSTEM_CPU_TYPE_CELA               (0x00000006U)
+L250: #define NV0000_CTRL_SYSTEM_CPU_TYPE_P3                 (0x00000007U)
+L251: #define NV0000_CTRL_SYSTEM_CPU_TYPE_P3_INTL2           (0x00000008U)
+L252: #define NV0000_CTRL_SYSTEM_CPU_TYPE_P4                 (0x00000009U)
+L253: #define NV0000_CTRL_SYSTEM_CPU_TYPE_CORE2              (0x00000010U)
+L254: #define NV0000_CTRL_SYSTEM_CPU_TYPE_CELN_M16H          (0x00000011U)
+L255: #define NV0000_CTRL_SYSTEM_CPU_TYPE_CORE2_EXTRM        (0x00000012U)
+L256: #define NV0000_CTRL_SYSTEM_CPU_TYPE_ATOM               (0x00000013U)
+L257: #define NV0000_CTRL_SYSTEM_CPU_TYPE_XEON_SPR           (0x00000014U)
+L258: /* AMD types */
+L259: #define NV0000_CTRL_SYSTEM_CPU_TYPE_K5                 (0x00000030U)
+L260: #define NV0000_CTRL_SYSTEM_CPU_TYPE_K6                 (0x00000031U)
+L261: #define NV0000_CTRL_SYSTEM_CPU_TYPE_K62                (0x00000032U)
+L262: #define NV0000_CTRL_SYSTEM_CPU_TYPE_K63                (0x00000033U)
+L263: #define NV0000_CTRL_SYSTEM_CPU_TYPE_K7                 (0x00000034U)
+L264: #define NV0000_CTRL_SYSTEM_CPU_TYPE_K8                 (0x00000035U)
+L265: #define NV0000_CTRL_SYSTEM_CPU_TYPE_K10                (0x00000036U)
+L266: #define NV0000_CTRL_SYSTEM_CPU_TYPE_K11                (0x00000037U)
+L267: #define NV0000_CTRL_SYSTEM_CPU_TYPE_RYZEN              (0x00000038U)
+L268: /* IDT/Centaur types */
+L269: #define NV0000_CTRL_SYSTEM_CPU_TYPE_C6                 (0x00000060U)
+L270: #define NV0000_CTRL_SYSTEM_CPU_TYPE_C62                (0x00000061U)
+L271: /* Cyrix types */
+L272: #define NV0000_CTRL_SYSTEM_CPU_TYPE_GX                 (0x00000070U)
+L273: #define NV0000_CTRL_SYSTEM_CPU_TYPE_M1                 (0x00000071U)
+L274: #define NV0000_CTRL_SYSTEM_CPU_TYPE_M2                 (0x00000072U)
+L275: #define NV0000_CTRL_SYSTEM_CPU_TYPE_MGX                (0x00000073U)
+L276: /* Transmeta types  */
+L277: #define NV0000_CTRL_SYSTEM_CPU_TYPE_TM_CRUSOE          (0x00000080U)
+L278: /* IBM types */
+L279: #define NV0000_CTRL_SYSTEM_CPU_TYPE_PPC603             (0x00000090U)
+L280: #define NV0000_CTRL_SYSTEM_CPU_TYPE_PPC604             (0x00000091U)
+L281: #define NV0000_CTRL_SYSTEM_CPU_TYPE_PPC750             (0x00000092U)
+L282: #define NV0000_CTRL_SYSTEM_CPU_TYPE_POWERN             (0x00000093U)
+L283: /* Unknown ARM architecture CPU type */
+L284: #define NV0000_CTRL_SYSTEM_CPU_TYPE_ARM_UNKNOWN        (0xA0000000U)
+L285: /* ARM Ltd types */
+L286: #define NV0000_CTRL_SYSTEM_CPU_TYPE_ARM_A9             (0xA0000009U)
+L287: #define NV0000_CTRL_SYSTEM_CPU_TYPE_ARM_A15            (0xA000000FU)
+L288: /* NVIDIA types */
+L289: #define NV0000_CTRL_SYSTEM_CPU_TYPE_NV_DENVER_1_0      (0xA0001000U)
+L290: #define NV0000_CTRL_SYSTEM_CPU_TYPE_NV_DENVER_2_0      (0xA0002000U)
+L291: /* Generic types */
+L292: #define NV0000_CTRL_SYSTEM_CPU_TYPE_ARMV8A_GENERIC     (0xA00FF000U)
+L293: #define NV0000_CTRL_SYSTEM_CPU_TYPE_ARMV9A_GENERIC     (0xA00FF001U)
+L294: /* processor capabilities */
+L295: #define NV0000_CTRL_SYSTEM_CPU_CAP_MMX                 (0x00000001U)
+L296: #define NV0000_CTRL_SYSTEM_CPU_CAP_SSE                 (0x00000002U)
+L297: #define NV0000_CTRL_SYSTEM_CPU_CAP_3DNOW               (0x00000004U)
+L298: #define NV0000_CTRL_SYSTEM_CPU_CAP_SSE2                (0x00000008U)
+L299: #define NV0000_CTRL_SYSTEM_CPU_CAP_SFENCE              (0x00000010U)
+L300: #define NV0000_CTRL_SYSTEM_CPU_CAP_WRITE_COMBINING     (0x00000020U)
+L301: #define NV0000_CTRL_SYSTEM_CPU_CAP_ALTIVEC             (0x00000040U)
+L302: #define NV0000_CTRL_SYSTEM_CPU_CAP_PUT_NEEDS_IO        (0x00000080U)
+L303: #define NV0000_CTRL_SYSTEM_CPU_CAP_NEEDS_WC_WORKAROUND (0x00000100U)
+L304: #define NV0000_CTRL_SYSTEM_CPU_CAP_3DNOW_EXT           (0x00000200U)
+L305: #define NV0000_CTRL_SYSTEM_CPU_CAP_MMX_EXT             (0x00000400U)
+L306: #define NV0000_CTRL_SYSTEM_CPU_CAP_CMOV                (0x00000800U)
+L307: #define NV0000_CTRL_SYSTEM_CPU_CAP_CLFLUSH             (0x00001000U)
+L308: #define NV0000_CTRL_SYSTEM_CPU_CAP_NEEDS_WAR_190854    (0x00002000U) /* deprecated */
+L309: #define NV0000_CTRL_SYSTEM_CPU_CAP_SSE3                (0x00004000U)
+L310: #define NV0000_CTRL_SYSTEM_CPU_CAP_NEEDS_WAR_124888    (0x00008000U)
+L311: #define NV0000_CTRL_SYSTEM_CPU_CAP_HT_CAPABLE          (0x00010000U)
+L312: #define NV0000_CTRL_SYSTEM_CPU_CAP_SSE41               (0x00020000U)
+L313: #define NV0000_CTRL_SYSTEM_CPU_CAP_SSE42               (0x00040000U)
+L314: #define NV0000_CTRL_SYSTEM_CPU_CAP_AVX                 (0x00080000U)
+L315: #define NV0000_CTRL_SYSTEM_CPU_CAP_ERMS                (0x00100000U)
+L316: /*
+L317:  * NV0000_CTRL_CMD_SYSTEM_GET_CHIPSET_INFO
+L318:  *
+L319:  * This command returns system chipset information.
+L320:  *
+L321:  *   vendorId
+L322:  *     This parameter returns the vendor identification for the chipset.
+L323:  *     A value of NV0000_SYSTEM_CHIPSET_INVALID_ID indicates the chipset
+L324:  *     cannot be identified.
+L325:  *   deviceId
+L326:  *     This parameter returns the device identification for the chipset.
+L327:  *     A value of NV0000_SYSTEM_CHIPSET_INVALID_ID indicates the chipset
+L328:  *     cannot be identified.
+L329:  *   subSysVendorId
+L330:  *     This parameter returns the subsystem vendor identification for the
+L331:  *     chipset.  A value of NV0000_SYSTEM_CHIPSET_INVALID_ID indicates the
+L332:  *     chipset cannot be identified.
+L333:  *   subSysDeviceId
+L334:  *     This parameter returns the subsystem device identification for the
+L335:  *     chipset. A value of NV0000_SYSTEM_CHIPSET_INVALID_ID indicates the
+L336:  *     chipset cannot be identified.
+L337:  *   HBvendorId
+L338:  *     This parameter returns the vendor identification for the chipset's
+L339:  *     host bridge. A value of NV0000_SYSTEM_CHIPSET_INVALID_ID indicates
+L340:  *     the chipset's host bridge cannot be identified.
+L341:  *   HBdeviceId
+L342:  *     This parameter returns the device identification for the chipset's
+L343:  *     host bridge. A value of NV0000_SYSTEM_CHIPSET_INVALID_ID indicates
+L344:  *     the chipset's host bridge cannot be identified.
+L345:  *   HBsubSysVendorId
+L346:  *     This parameter returns the subsystem vendor identification for the
+L347:  *     chipset's host bridge. A value of NV0000_SYSTEM_CHIPSET_INVALID_ID
+L348:  *     indicates the chipset's host bridge cannot be identified.
+L349:  *   HBsubSysDeviceId
+L350:  *     This parameter returns the subsystem device identification for the
+L351:  *     chipset's host bridge. A value of NV0000_SYSTEM_CHIPSET_INVALID_ID
+L352:  *     indicates the chipset's host bridge cannot be identified.
+L353:  *   sliBondId
+L354:  *     This parameter returns the SLI bond identification for the chipset.
+L355:  *   vendorNameString
+L356:  *     This parameter returns the vendor name string.
+L357:  *   chipsetNameString
+--------------------------------------------------------------------------------
+Internal Error ()
+citeturn50view1 [wordlim: 200] Source: open({"ref_id":"https://github.com/NVIDIA/open-gpu-kernel-modules/blob/595.99.02/src/common/sdk/nvidia/inc/ctrl/ctrl0000/ctrl0000system.h","lineno":null}); 
+Failed to fetch https://github.com/NVIDIA/open-gpu-kernel-modules/blob/595.99.02/src/common/sdk/nvidia/inc/ctrl/ctrl0000/ctrl0000system.h: Cache miss

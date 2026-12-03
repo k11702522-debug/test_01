@@ -1,0 +1,112 @@
+--- ollama ps ---
+NAME          ID              SIZE      PROCESSOR    CONTEXT    RUNNER      UNTIL              
+qwen2.5:3b    357c53fb659c    2.2 GB    100% GPU     4096       llamacpp    4 minutes from now    
+--- current GPU snapshot ---
+name, pstate, utilization.gpu [%], memory.used [MiB], memory.total [MiB], enforced.power.limit [W], power.default_limit [W], power.draw [W], clocks.current.graphics [MHz], clocks.current.sm [MHz], clocks.current.memory [MHz], temperature.gpu, clocks_event_reasons.sw_power_cap, clocks_event_reasons.sw_thermal_slowdown, clocks_event_reasons.hw_thermal_slowdown, clocks_event_reasons.hw_power_brake_slowdown
+NVIDIA GeForce RTX 3050 Laptop GPU, P8, 97 %, 2260 MiB, 4096 MiB, 15.00 W, 60.00 W, 8.31 W, 210 MHz, 210 MHz, 405 MHz, 48, Active, Active, Not Active, Not Active
+--- full NVIDIA post snapshot ---
+
+==============NVSMI LOG==============
+
+Timestamp                                              : Sat Oct 31 19:25:21 2026
+Driver Version                                         : 595.99.02
+CUDA Version                                           : 13.2
+
+Attached GPUs                                          : 1
+GPU 00000000:01:00.0
+    Performance State                                  : P8
+    Clocks Event Reasons
+        Idle                                           : Not Active
+        Applications Clocks Setting                    : Not Active
+        SW Power Cap                                   : Active
+        HW Slowdown                                    : Not Active
+            HW Thermal Slowdown                        : Not Active
+            HW Power Brake Slowdown                    : Not Active
+        Sync Boost                                     : Not Active
+        SW Thermal Slowdown                            : Active
+        Display Clock Setting                          : Not Active
+    Clocks Event Reasons Counters
+        SW Power Capping                               : 1827256237 us
+        Sync Boost                                     : 0 us
+        SW Thermal Slowdown                            : 1827213513 us
+        HW Thermal Slowdown                            : 0 us
+        HW Power Braking                               : 0 us
+    Sparse Operation Mode                              : N/A
+    Temperature
+        GPU Current Temp                               : 48 C
+        GPU T.Limit Temp                               : N/A
+        GPU Shutdown Temp                              : 100 C
+        GPU Slowdown Temp                              : 97 C
+        GPU Max Operating Temp                         : 105 C
+        GPU Target Temperature                         : 87 C
+        Memory Current Temp                            : N/A
+        Memory Max Operating Temp                      : N/A
+    GPU Power Readings
+        Average Power Draw                             : 8.36 W
+        Instantaneous Power Draw                       : 8.47 W
+        Current Power Limit                            : 15.00 W
+        Requested Power Limit                          : N/A
+        Default Power Limit                            : 60.00 W
+        Min Power Limit                                : 1.00 W
+        Max Power Limit                                : 95.00 W
+    Power Samples
+        Duration                                       : Not Found
+        Number of Samples                              : Not Found
+        Max                                            : Not Found
+        Min                                            : Not Found
+        Avg                                            : Not Found
+    GPU Memory Power Readings 
+        Average Power Draw                             : N/A
+        Instantaneous Power Draw                       : N/A
+    Module Power Readings
+        Average Power Draw                             : N/A
+        Instantaneous Power Draw                       : N/A
+        Current Power Limit                            : N/A
+        Requested Power Limit                          : N/A
+        Default Power Limit                            : N/A
+        Min Power Limit                                : N/A
+        Max Power Limit                                : N/A
+    EDPp Multiplier                                    : N/A
+    Clocks
+        Graphics                                       : 210 MHz
+        SM                                             : 210 MHz
+        Memory                                         : 405 MHz
+        Video                                          : 555 MHz
+    Applications Clocks
+        Graphics                                       : Requested functionality has been deprecated
+        Memory                                         : Requested functionality has been deprecated
+    Default Applications Clocks
+        Graphics                                       : Requested functionality has been deprecated
+        Memory                                         : Requested functionality has been deprecated
+    Deferred Clocks
+        Memory                                         : N/A
+    Max Clocks
+        Graphics                                       : 2100 MHz
+        SM                                             : 2100 MHz
+        Memory                                         : 6001 MHz
+        Video                                          : 1950 MHz
+    Max Customer Boost Clocks
+        Graphics                                       : N/A
+    SM Clock Samples
+        Duration                                       : Not Found
+        Number of Samples                              : Not Found
+        Max                                            : Not Found
+        Min                                            : Not Found
+        Avg                                            : Not Found
+    Memory Clock Samples
+        Duration                                       : Not Found
+        Number of Samples                              : Not Found
+        Max                                            : Not Found
+        Min                                            : Not Found
+        Avg                                            : Not Found
+    Clock Policy
+        Auto Boost                                     : N/A
+        Auto Boost Default                             : N/A
+
+--- nvidia-powerd ---
+active
+--- active test process markers ---
+   1279       41:08 /usr/local/bin/ollama serve
+   8112       00:45 python3 -c import urllib.request,json,time,subprocess,threading,glob,os,sys,statistics model="qwen2.5:3b" prompt="Подготовь связный аналитический разбор того, как устроен инференс локальной языковой модели на ноутбуке с CPU и NVIDIA RTX 3050 Laptop GPU. Объясни этапы обработки запроса, роль токенизации, матричных операций и параллелизма, размещение весов и KV-кэша в VRAM и RAM, влияние пропускной способности памяти и размера контекста, взаимодействие CPU и GPU, причины переменной загрузки и частот, а также энергопотребление и температурные ограничения. Для каждого раздела приведи конкретный пример и объясни компромиссы. Заверши практическим разбором того, как интерпретировать телеметрию GPU и CPU без путаницы между загрузкой, мощностью и скоростью генерации." url="http://127.0.0.1:11434/api/generate" payload={"model":model,"prompt":prompt,"stream":True,"options":{"num_predict":1536,"temperature":0},"keep_alive":"5m"} q="index,pstate,utilization.gpu,memory.used,enforced.power.limit,power.default_limit,power.draw,clocks.current.graphics,clocks.current.sm,clocks.current.memory,temperature.gpu,clocks_event_reasons.sw_power_cap,clocks_event_reasons.sw_thermal_slowdown,clocks_event_reasons.hw_thermal_slowdown,clocks_event_reasons.hw_power_brake_slowdown" samples=[]; stop=threading.Event(); safety=[]; err=[] def cpu_ticks():  try:   z=open("/proc/stat").readline().split()[1:]   a=list(map(int,z)); return (sum(a),sum(a[:3])+a[5]+a[6])  except Exception: return None def rapl():  vals=[]  for f in glob.glob("/sys/class/powercap/intel-rapl:*/energy_uj"):   try: vals.append((f,int(open(f).read()),int(open(os.path.join(os.path.dirname(f),"max_energy_range_uj")).read())))   except Exception: pass  return vals def sampler():  prev=cpu_ticks(); prevt=time.monotonic(); oldr=rapl()  while not stop.is_set():   ts=time.time(); row={"t":ts}   try:    p=subprocess.run(["nvidia-smi",f"--query-gpu={q}","--format=csv,noheader,nounits"],capture_output=True,text=True,timeout=3)    if p.returncode: row["error"]=p.stderr.strip()    else:     fields=[x.strip() for x in p.stdout.strip().split(",")]     row["raw"]=fields     # indices: pstate=1 util=2 vram=3 currentlimit=4 default=5 power=6 gfx=7 sm=8 memclk=9 temp=10 reasons=11..14     try:      nums={"util":float(fields[2]),"vram":float(fields[3].split()[0]),"limit":float(fields[4]),"default":float(fields[5]),"power":float(fields[6]),"gfx":float(fields[7]),"sm":float(fields[8]),"memclk":float(fields[9]),"temp":float(fields[10])}      row.update(nums); row["pstate"]=fields[1]; row["swpcap"]=fields[11]; row["swthermal"]=fields[12]; row["hwthermal"]=fields[13]; row["hwbrake"]=fields[14]      if nums["temp"]>=85: safety.append("GPU temperature reached 85 C")      if fields[13].lower() not in ("not active","n/a","[n/a]"): safety.append("HW Thermal Slowdown active: "+fields[13])      if fields[14].lower() not in ("not active","n/a","[n/a]"): safety.append("HW Power Brake active: "+fields[14])     except Exception as e: row["parse_error"]=str(e)   except Exception as e: row["error"]=str(e)   now=cpu_ticks(); elapsed=time.monotonic()-prevt   if now and prev and now[0]>prev[0]: row["cpu_pct"]=100*(now[0]-prev[0]-(now[0]-prev[0]-(now[1]-prev[1])))/(now[0]-prev[0])   freqs=[]   for f in glob.glob("/sys/devices/system/cpu/cpu[0-9]*/cpufreq/scaling_cur_freq"):    try: freqs.append(int(open(f).read().strip())/1000)    except Exception: pass   if freqs: row["cpu_mhz_avg"]=sum(freqs)/len(freqs); row["cpu_mhz_min"]=min(freqs); row["cpu_mhz_max"]=max(freqs)   nr=rapl()   if oldr and nr and len(oldr)==len(nr):    watts=[]    for (f,v,m),(f2,v2,m2) in zip(oldr,nr):     dt=max(0.01,time.monotonic()-prevt); d=(v2-v) if v2>=v else v2+m-v; watts.append(d/dt/1e6)    row["rapl_w_total"]=sum(watts)   oldr=nr; prev=now; prevt=time.monotonic(); samples.append(row)   if safety: stop.set(); break   if len(samples)>=181: safety.append("180-second maximum reached"); stop.set(); break   stop.wait(max(0,1-(time.time()-ts)))  print("GENERATION_START",time.strftime("%Y-%m-%d %H:%M:%S"),flush=True) req=urllib.request.Request(url,data=json.dumps(payload).encode(),headers={"Content-Type":"application/json"},method="POST") start=time.monotonic(); result={"status":"unknown","stats":None}; textchars=0 try:  with urllib.request.urlopen(req,timeout=10) as resp:   th=threading.Thread(target=sampler,daemon=True); th.start()   while time.monotonic()-start<180 and not stop.is_set():    try: line=resp.readline()    except Exception as e:     if "timed out" in str(e).lower(): continue     raise    if not line: break    try:     o=json.loads(line)     if o.get("response"): textchars+=len(o["response"])     if o.get("error"): result["api_error"]=o["error"]; break     if o.get("done"):      result["stats"]={k:o.get(k) for k in ["prompt_eval_count","prompt_eval_duration","eval_count","eval_duration","total_duration","load_duration"]}; result["status"]="success"; break    except json.JSONDecodeError: result["bad_line"]=(line[:200].decode(errors="replace"))   if stop.is_set(): result["status"]="stopped_by_safety"; result["stop_reason"]=safety[:]   elif result["status"]!="success": result["status"]="timeout" if time.monotonic()-start>=180 else "stream_ended_without_stats" except Exception as e:  result["status"]="error"; result["error"]=repr(e) finally:  stop.set()  try: th.join(timeout=5)  except NameError: pass result["elapsed_s"]=round(time.monotonic()-start,2); result["response_chars_received"]=textchars if result.get("stats") and result["stats"].get("eval_duration"):  result["tokens_per_s"]=result["stats"]["eval_count"]/(result["stats"]["eval_duration"]/1e9) print("RESULT",json.dumps(result,ensure_ascii=False),flush=True) print("SAMPLES",len(samples),flush=True) for i,s in enumerate(samples):  print("SAMPLE",i,json.dumps(s,ensure_ascii=False),flush=True) print("SAFETY_EVENTS",json.dumps(safety,ensure_ascii=False),flush=True) 
+   8145       00:44 /usr/local/lib/ollama/llama-server --model /usr/share/ollama/.ollama/models/blobs/sha256-5ee4f07cdb9beadbbb293e85803c569b01bd37ed059d2715faa7bb405f31caa6 --port 42041 --host 127.0.0.1 --no-webui --offline -c 4096 -np 1 --log-verbosity 4 --no-log-prefix --no-log-timestamps --no-jinja --chat-template chatml --flash-attn auto -b 512 -ub 512 --context-shift --keep 4
+   8265       00:01 /bin/bash -c printf '%s\n' '--- ollama ps ---'; ollama ps; printf '%s\n' '--- current GPU snapshot ---'; nvidia-smi --query-gpu=name,pstate,utilization.gpu,memory.used,memory.total,enforced.power.limit,power.default_limit,power.draw,clocks.current.graphics,clocks.current.sm,clocks.current.memory,temperature.gpu,clocks_event_reasons.sw_power_cap,clocks_event_reasons.sw_thermal_slowdown,clocks_event_reasons.hw_thermal_slowdown,clocks_event_reasons.hw_power_brake_slowdown --format=csv; printf '%s\n' '--- full NVIDIA post snapshot ---'; nvidia-smi -q -d POWER,PERFORMANCE,TEMPERATURE,CLOCK; printf '%s\n' '--- nvidia-powerd ---'; systemctl is-active nvidia-powerd.service; printf '%s\n' '--- active test process markers ---'; ps -eo pid,etime,args | grep -E '[p]ython3 -c|[o]llama'

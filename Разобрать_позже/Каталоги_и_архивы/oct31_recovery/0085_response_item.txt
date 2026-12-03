@@ -1,0 +1,119 @@
+[external_agent_tool_call: Bash]
+command: python3 -c '
+import subprocess, time, json, threading
+payload = json.dumps({"model": "qwen2.5:3b", "prompt": "Напиши подробное техническое объяснение работы GPU при инференсе нейросетей. Разделы: архитектура, память, параллелизм, энергопотребление, примеры. Сделай текст длинным и связным.", "stream": True, "options": {"num_predict": 1024}})
+p = subprocess.Popen(["curl", "-s", "-N", "http://127.0.0.1:11434/api/generate", "-H", "Content-Type: application/json", "-d", payload], stdout=subprocess.PIPE, text=True, bufsize=1)
+lines = []
+def reader():
+    try:
+        for line in p.stdout:
+            lines.append(line.rstrip("\n"))
+    except Exception:
+        pass
+t = threading.Thread(target=reader, daemon=True)
+t.start()
+samples = []
+changes = []
+last_limit = None
+start = time.time()
+deadline = start + 80
+next_t = start + 1.0
+
+def qs():
+    out = subprocess.run(["nvidia-smi", "--query-gpu=power.draw,power.limit,power.default_limit,clocks.current.graphics,clocks.current.memory,pstate,utilization.gpu,memory.used,temperature.gpu", "--format=csv"], capture_output=True, text=True).stdout.strip()
+    rows = out.split("\n")
+    return rows[-1] if rows else ""
+
+def rs():
+    out = subprocess.run(["nvidia-smi", "-q", "-d", "PERFORMANCE"], capture_output=True, text=True).stdout
+    res = []
+    for ln in out.split("\n"):
+        s = ln.strip()
+        if s.startswith("SW Power Cap") or s.startswith("SW Thermal Slowdown") or s.startswith("Idle") or s.startswith("HW Thermal Slowdown") or s.startswith("HW Power Brake") or s.startswith("Applications Clocks"):
+            res.append(s)
+    return "; ".join(res)
+
+try:
+    while p.poll() is None and time.time() < deadline:
+        now = time.time()
+        if now >= next_t:
+            v = qs()
+            ts = round(now - start, 1)
+            samples.append((ts, v))
+            parts = v.split(", ")
+            if len(parts) > 1:
+                cur = parts[1]
+                if last_limit is not None and cur != last_limit:
+                    changes.append((ts, last_limit, cur))
+                last_limit = cur
+                if int(ts) % 5 == 0:
+                    r = rs()
+                    if r:
+                        print("REASONS", ts, r)
+            next_t += 1.0
+        time.sleep(0.1)
+finally:
+    try:
+        p.wait(timeout=20)
+    except Exception:
+        try:
+            p.kill()
+        except Exception:
+            pass
+    t.join(timeout=5)
+
+rc = p.returncode
+if rc == 0:
+    status = "SUCCESS"
+elif rc is None:
+    status = "STILL_RUNNING"
+elif time.time() - start >= 80:
+    status = "TIMEOUT"
+else:
+    status = "ERROR_RC_%d" % rc
+
+last_line = lines[-1] if lines else ""
+ec = ed = td = None
+try:
+    import re
+    m = re.search(r"\"eval_count\"\s*:\s*(\d+)", last_line); ec = m.group(1) if m else None
+    m = re.search(r"\"eval_duration\"\s*:\s*(\d+)", last_line); ed = m.group(1) if m else None
+    m = re.search(r"\"total_duration\"\s*:\s*(\d+)", last_line); td = m.group(1) if m else None
+except Exception:
+    pass
+tps = None
+if ec and ed:
+    try:
+        tps = round(int(ec) / (int(ed) / 1e9), 2)
+    except Exception:
+        pass
+
+draws = []
+limits = []
+for ts, v in samples:
+    parts = v.split(", ")
+    if len(parts) >= 9:
+        try:
+            draws.append(float(parts[0].split()[0]))
+            limits.append(float(parts[1].split()[0]))
+        except Exception:
+            pass
+
+print("STATUS", status)
+print("LAST_LINE", last_line[:300])
+print("EVAL_COUNT", ec, "EVAL_DURATION_NS", ed, "TOTAL_DURATION_NS", td, "TOKENS_PER_SEC", tps)
+print("CHANGES ts,old_limit,new_limit")
+for c in changes:
+    print(c)
+print("ANY_LIMIT_15W", any("15" in str(c[2]) for c in changes) or (limits and 15.0 in limits))
+print("DRAW_MIN_AVG_MAX", (round(min(draws),2), round(sum(draws)/len(draws),2), round(max(draws),2)) if draws else "n/a")
+print("LIMIT_MIN_AVG_MAX", (round(min(limits),2), round(sum(limits)/len(limits),2), round(max(limits),2)) if limits else "n/a")
+print("SAMPLES ts power.draw power.limit power.default_limit graphics_clk mem_clk pstate util mem_used temp")
+for ts, v in samples:
+    print(ts, v)
+print("FINAL_OLLAMA_PS")
+print(subprocess.run(["ollama", "ps"], capture_output=True, text=True).stdout.strip())
+print("FINAL_NVIDIA_SMI")
+print(subprocess.run(["nvidia-smi", "--query-gpu=name,pstate,utilization.gpu,memory.used,power.draw,power.limit,clocks.current.graphics,clocks.current.memory,temperature.gpu", "--format=csv"], capture_output=True, text=True).stdout.strip())
+'
+[/external_agent_tool_call]

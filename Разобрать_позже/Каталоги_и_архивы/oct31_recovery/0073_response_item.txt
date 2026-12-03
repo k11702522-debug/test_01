@@ -1,0 +1,20 @@
+**Краткий отчёт по продолжению диагностики (только собранные данные):**
+
+**1. Подтверждается ли сейчас лимит 15 Вт?**
+- **Нет.** Актуальный снимок (00:09:42, 30.10.2026): `Current Power Limit: 60.00 W`, `Requested: 60.00 W`, `Default: 60.00 W` (Min 1.00, Max 95.00 W).
+- `SW Power Cap: Not Active`.
+- Ранее (23:27, фаза нагрузки): `Current Power Limit: 15.00 W`, `SW Power Cap: Active` → именно это ограничивало GPU (210 МГц, P8, ~8 Вт, ~100% util).
+- Вывод: лимит **15 Вт был реальным, но только в фазе нагрузки** (SW Power Cap). Сейчас лимит уже снят драйвером — актуальное значение 60 Вт.
+
+**2. Какие Clocks Event Reasons активны (сейчас)?**
+- Активны: **Idle**; SW Power Cap: **Not Active**; SW Thermal Slowdown: **Not Active**; HW Slowdown: Not Active; HW Thermal Slowdown: Not Active; HW Power Brake: Not Active; Sync Boost: Not Active; Display Clock Setting: Not Active.
+
+**3. Есть ли SW Thermal Slowdown сейчас?**
+- **Нет** (`Not Active`). В снимке нагрузки (23:27) — было `Active`; сейчас состояние ослабло.
+
+**4. Один рекомендуемый следующий шаг (предложение, без выполнения):**
+- Наблюдать за устойчивостью: после завершения нагрузки лимит вернулся к 60 Вт и SW Power Cap снят — рекомендуется повторно проверить под нагрузкой (например, короткий запрос), чтобы убедиться, что «15 Вт + P8 + 210 МГц» не возвращаются. Никаких изменений не вносить.
+
+Сверка с `/proc/driver/nvidia/gpus/0000:01:00.0/power`: Runtime D3 Enabled (fine-grained); S0ix Power Management: Platform Support Supported / Status **Disabled**; Notebook Dynamic Boost: Supported.
+
+Остановка. Жду явного разрешения пользователя перед какими-либо следующими действиями.

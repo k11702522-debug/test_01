@@ -1,0 +1,24 @@
+status=0 outputs=23
+DSDT.dsl 3448805 bytes
+SSDT1.dsl 10024 bytes
+SSDT10.dsl 21516 bytes
+SSDT11.dsl 48277 bytes
+SSDT12.dsl 30819 bytes
+SSDT13.dsl 5960 bytes
+SSDT14.dsl 67559 bytes
+SSDT2.dsl 117007 bytes
+SSDT3.dsl 73856 bytes
+SSDT4.dsl 85284 bytes
+SSDT5.dsl 197952 bytes
+SSDT6.dsl 36968 bytes
+SSDT7.dsl 28859 bytes
+SSDT8.dsl 86957 bytes
+SSDT9.dsl 27413 bytes
+dynamic_SSDT15.dsl 6074 bytes
+dynamic_SSDT16.dsl 11088 bytes
+dynamic_SSDT17.dsl 2818 bytes
+dynamic_SSDT18.dsl 13879 bytes
+dynamic_SSDT19.dsl 37743 bytes
+dynamic_SSDT20.dsl 18787 bytes
+dynamic_SSDT21.dsl 20904 bytes
+dynamic_SSDT22.dsl 18519 bytes

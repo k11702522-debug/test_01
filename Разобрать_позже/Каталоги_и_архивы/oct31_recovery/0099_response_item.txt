@@ -1,0 +1,9 @@
+Подтверждено ключевое значение: **Current Power Limit = 15.00 W** при активном SW Power Cap, Requested/Default = 60.00 W, частоты застыли на 210 МГц (P8). Теперь завершу генерацию и возьму финальные снимки.
+
+**Что делаю:** Завершаю фоновую генерацию (убиваю управляемый процесс curl по сохранённому PID), вывожу хвост ответа Ollama, делаю финальный `ollama ps` и финальный снимок `nvidia-smi`.
+
+**Зачем:** Завершить Started тест_controlled, получить окончательное состояние placement и телеметрии после нагрузки, не оставляя фоновых процессов.
+
+**Bash:**
+
+Confirming the key value captured: **Current Power Limit: 15.00 W** with SW Power Cap: Active, Requested/Default 60.00 W, clocks pinned at 210 MHz P8. Now I need to wrap up: terminate the background generation, capture final state.

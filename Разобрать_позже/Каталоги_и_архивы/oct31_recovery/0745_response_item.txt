@@ -1,0 +1,28 @@
+--- apt command resolution ---
+apt is /usr/local/bin/apt
+apt is /usr/bin/apt
+apt is /bin/apt
+apt-get is /usr/bin/apt-get
+apt-get is /bin/apt-get
+--- package archive metadata ---
+Package: acpica-tools
+Architecture: amd64
+Version: 20230628-1
+Filename: pool/universe/a/acpica-unix/acpica-tools_20230628-1_amd64.deb
+Size: 919728
+SHA256: 1282c3e0f5f3e53759350e98e68b96bf31d1f381aaf1e0abdbd750f7a131841c
+--- task temp directories ---
+/tmp/x525-acpica-tools.6CQZwa
+--- candidate debs in those directories ---
+find: ‘/tmp/systemd-private-825771bcd60e4cf889884e4a48d794c0-systemd-logind.service-T8qPlO’: Permission denied
+find: ‘/tmp/systemd-private-825771bcd60e4cf889884e4a48d794c0-power-profiles-daemon.service-zevAPF’: Permission denied
+find: ‘/tmp/systemd-private-825771bcd60e4cf889884e4a48d794c0-switcheroo-control.service-2YWI6u’: Permission denied
+find: ‘/tmp/systemd-private-825771bcd60e4cf889884e4a48d794c0-ModemManager.service-VeDm9U’: Permission denied
+find: ‘/tmp/systemd-private-825771bcd60e4cf889884e4a48d794c0-bluetooth.service-qLbc2S’: Permission denied
+find: ‘/tmp/systemd-private-825771bcd60e4cf889884e4a48d794c0-upower.service-9IK5pD’: Permission denied
+find: ‘/tmp/systemd-private-825771bcd60e4cf889884e4a48d794c0-systemd-resolved.service-ykS9ZI’: Permission denied
+find: ‘/tmp/systemd-private-825771bcd60e4cf889884e4a48d794c0-polkit.service-oFXS3n’: Permission denied
+find: ‘/tmp/codex-daemon-1000’: Permission denied
+find: ‘/tmp/systemd-private-825771bcd60e4cf889884e4a48d794c0-fwupd.service-kWR1At’: Permission denied
+find: ‘/tmp/systemd-private-825771bcd60e4cf889884e4a48d794c0-colord.service-NYWHed’: Permission denied
+find: ‘/tmp/systemd-private-825771bcd60e4cf889884e4a48d794c0-systemd-timesyncd.service-ZRc2s9’: Permission denied

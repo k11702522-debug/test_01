@@ -1,0 +1,200 @@
+NVIDIA-open-gpu-kernel-modules: src/nvidia/src/kernel/platform/platform_request_handler_ctrl.c Source File - doxygen documentation | Fossies Dox (https://fossies.org/dox/NVIDIA-open-gpu-kernel-modules-615.71.09/platform__request__handler__ctrl_8c_source.html)
+citeturn31search0 [wordlim: 200] Crawled: last month; 257 OBJGPU *pGpu = pfmreqhndlrGetGpu(pPlatformRequestHandler); ... 367// This function process control request for the PLATFORM REQUEST HANDLER object. ... 419 pParams->result[NV0000_CTRL_PFM_REQ_HNDLR_RESULT_LIMIT_SOURCE] = ... 1094// This function initialises the PLATFORM REQUEST HANDLER sensor data. ... 2266 pPlatformRequestHandler->ppmData.ppmIdxRequested, acpiParamsEx.input[NV0000_CTRL_PFM_REQ_HNDLR_PPM_ARGS_IDX]);
+232 * @param[in] pPlatformRequestHandler *PlatformRequestHandler pointer
+
+233 * @param[in] id Identifier of parameter (PFM_REQ_HNDLR_*_SENSOR) to update
+
+234 * @param[in] limit
+
+235 * New operating-limit to set for the parameter. All limits are accepted as
+
+236 * unsigned integers, but internally they should be formatted based on the
+
+237 * type of id/sensor they correspond to. Limits for temperature-sensors for
+
+238 * instance should be stored in NvTemp format.
+
+239 * @param[in] bSet Indicates we are setting or removing the limit
+
+240 *
+
+241 * @return NV_OK Upon successful update
+
+242 * @return NV_ERR_INVALID_ARGUMENT Invalid parameter type/id
+
+243 * @return NV_ERR_INVALID_REQUEST
+
+244 * Returned if the provided PlatformRequestHandler pointer was NULL or if the corresponding
+
+245 * OBJGPU object could not be found.
+
+246 */
+
+247NV_STATUS
+
+248pfmreqhndlrOperatingLimitUpdate_IMPL
+
+249(
+
+250 PlatformRequestHandler *pPlatformRequestHandler,
+
+251 NvU32 id,
+
+252 NvU32 limit,
+
+358 }
+
+359 }
+
+360
+
+361 return status;
+
+362}
+
+364//
+
+365// cliresCtrlCmdSystemPfmreqhndlrCtrl
+
+366//
+
+367// This function process control request for the PLATFORM REQUEST HANDLER object.
+
+368//
+
+369NV_STATUS
+
+370cliresCtrlCmdSystemPfmreqhndlrCtrl_IMPL
+
+371(
+
+372 RmClientResource *pRmCliRes,
+
+373 NV0000_CTRL_SYSTEM_PFM_REQ_HNDLR_CTRL_PARAMS *pParams
+
+374)
+
+375{
+
+376 OBJSYS *pSys = SYS_GET_INSTANCE();
+
+377 PlatformRequestHandler *pPlatformRequestHandler = SYS_GET_PFM_REQ_HNDLR(pSys);
+
+378 OBJGPU *pGpu = NULL;
+
+379 PPFM_REQ_HNDLR_SENSOR_DATA pPfmreqhndlrData = NULL;
+
+380 NV_STATUS status = NV_OK;
+
+381 NvU32 timeStamp;
+
+382 NvU32 newLimit;
+
+383 NvU32 counterVal;
+
+384 NvU16 counterId;
+
+385 RM_API *pRmApi = NULL;
+
+386
+
+387 if (NULL == pPlatformRequestHandler)
+
+388 {
+
+389 return NV_ERR_NOT_SUPPORTED;
+--------------------------------------------------------------------------------
+NVIDIA-open-gpu-kernel-modules: src/nvidia/src/kernel/platform/platform_request_handler.c Source File - doxygen documentation | Fossies Dox (https://fossies.org/dox/NVIDIA-open-gpu-kernel-modules-615.71.09/platform__request__handler_8c_source.html)
+citeturn31search1 [wordlim: 200] Crawled: last month; ACPI_DSM_FUNCTION_GPS_2X ... Definition platform_request_handler.c:926 ... Stores the index of first GPU which supports PLATFORM_REQUEST_HANDLER. ... NV_STATUS pfmreqhndlrStateSync_IMPL(PlatformRequestHandler *pPlatformRequestHandler, OBJGPU *pGpu, NV2080_CTRL_INTERNAL_PFM_REQ_HNDLR_STATE_SYNC_PARAMS *pParams)
+--------------------------------------------------------------------------------
+NVIDIA-open-gpu-kernel-modules: src/nvidia/generated/g_platform_request_handler_nvoc.h Source File - doxygen documentation | Fossies Dox (https://fossies.org/dox/NVIDIA-open-gpu-kernel-modules-615.71.09/g__platform__request__handler__nvoc_8h_source.html)
+citeturn31search2 [wordlim: 200] Crawled: last month; 410#endif // __nvoc_platform_request_handler_h_disabled ... 522 NV_STATUS pfmreqhndlrStateSync_IMPL(struct PlatformRequestHandler *pPlatformRequestHandler, OBJGPU *pGpu, NV2080_CTRL_INTERNAL_PFM_REQ_HNDLR_STATE_SYNC_PARAMS *pParams);
+--------------------------------------------------------------------------------
+Issues · NVIDIA/open-gpu-kernel-modules · GitHub (https://github.qzink.me/NVIDIA/open-gpu-kernel-modules/issues)
+citeturn31search3 [wordlim: 200] Crawled: today; NVIDIA/open-gpu-kernel-modules#1497 · Filter by author xa9igor opened on Oct 26, 2026 ...   * ### Runtime D3 (RTD3) disabled on Lenovo LOQ 15IAX9 due to SBIOS NV_ERR_INVALID_DATA (0x25) in platform_request_handler_ctrl.c (Driver 615.78.08) ...   * ### [595.99.02] Xorg freeze with NVIDIA source and AMD sink: commit_work stuck in dma_fence wait (RTX 4070 + 5700G)
+--------------------------------------------------------------------------------
+Kernel Modules — NVIDIA Driver Installation Guide (https://docs.nvidia.com/datacenter/tesla/driver-installation-guide/kernel-modules.html)
+citeturn31search4 [wordlim: 200] Crawled: last month; With every driver release, the source code is published at NVIDIA/open-gpu-kernel-modules and a tarball is provided at https://download.nvidia.com/XFree86/NVIDIA-kernel-module-source/.
+--------------------------------------------------------------------------------
+NVIDIA-open-gpu-kernel-modules: platform_request_handler_ctrl.c - 610.57.04 vs. 615.71.09 changes | Fossies Diffs (https://fossies.org/diffs/NVIDIA-open-gpu-kernel-modules/610.57.04_vs_615.71.09/src/nvidia/src/kernel/platform/platform_request_handler_ctrl.c-diff.html)
+citeturn31search5 [wordlim: 200] Crawled: last month; ### Source code changes of the file "src/nvidia/src/kernel/platform/platform_request_handler_ctrl.c" between ... platform_request_handler_ctrl.c  (NVIDIA-open-gpu-kernel-modules-610.57.04)  | :  | platform_request_handler_ctrl.c  (NVIDIA-open-gpu-kernel-modules-615.71.09)
+--------------------------------------------------------------------------------
+Download 595.99.02 source code.tar.gz (NVIDIA Linux Open GPU Kernel Module) (https://sourceforge.net/projects/nvidia-linux-gpu-kernel.mirror/files/595.99.02/595.99.02%20source%20code.tar.gz/download)
+citeturn31search6 [wordlim: 200] Published: 3.6 years ago; Crawled: last month; ## NVIDIA Linux open GPU kernel module source ... 595.99.02 source code.tar.gz ... Currently, the kernel modules can be built for x86_64 or aarch64. If cross-compiling, set these variables on the make command line.
+--------------------------------------------------------------------------------
+NVIDIA/open-gpu-kernel-modules - GitHubHelp (https://githubhelp.com/NVIDIA/open-gpu-kernel-modules)
+citeturn31search7 [wordlim: 200] Crawled: today; Contributions can be made by creating a pull request on https://github.com/NVIDIA/open-gpu-kernel-modules We'll respond via GitHub. ... ### Runtime D3 (RTD3) disabled on Lenovo LOQ 15IAX9 due to SBIOS NV_ERR_INVALID_DATA (0x25) in platform_request_handler_ctrl.c (Driver 615.78.08) ... ### [595.99.02] Xorg freeze with NVIDIA source and AMD sink: commit_work stuck in dma_fence wait (RTX 4070 + 5700G)
+--------------------------------------------------------------------------------
+Chapter 5. Listing of Installed Components (https://download.nvidia.com/XFree86/Linux-x86_64/595.99.02/README/installedcomponents.html)
+citeturn31search8 [wordlim: 200] Crawled: last month;   * A GLX extension module for X (`/usr/lib/xorg/modules/extensions/libglxserver_nvidia.so.595.99.02`); this module is used by the X server to provide server-side GLX support. ... More information can be found along with the EGL external interface and Wayland library source code at https://github.com/NVIDIA/eglexternalplatform and https://github.com/NVIDIA/egl-wayland.
+--------------------------------------------------------------------------------
+Issues · NVIDIA/open-gpu-kernel-modules · GitHub (https://git.xszz.org/NVIDIA/open-gpu-kernel-modules/issues)
+citeturn31search9 [wordlim: 200] Crawled: yesterday;   * ### Runtime D3 (RTD3) disabled on Lenovo LOQ 15IAX9 due to SBIOS NV_ERR_INVALID_DATA (0x25) in platform_request_handler_ctrl.c (Driver 615.78.08) ...   * ### [595.99.02] Xorg freeze with NVIDIA source and AMD sink: commit_work stuck in dma_fence wait (RTX 4070 + 5700G) ... NVIDIA/open-gpu-kernel-modules#1479 · Filter by author brianmodel opened on Oct 23, 2026
+--------------------------------------------------------------------------------
+Chapter 44. GSP Firmware (https://download.nvidia.com/XFree86/Linux-x86_64/595.99.02/README/gsp.html)
+citeturn31search10 [wordlim: 200] Crawled: last month; Firmware files `gsp_*.bin` are installed in `/lib/firmware/nvidia/595.99.02/`. Each GSP firmware file is named after a GPU architecture (for example, `gsp_tu10x.bin` is named after Turing) and supports GPUs from one or more architectures. ... The driver can be forced to disable use of GSP firmware by setting the kernel module parameter NVreg_EnableGpuFirmware=0.
+--------------------------------------------------------------------------------
+[595.99.02] Xorg freeze with NVIDIA source and AMD sink: commit_work stuck in dma_fence wait (RTX 4070 + 5700G) - GitHubHelp (https://githubhelp.com/NVIDIA/open-gpu-kernel-modules/issues/1484)
+citeturn31search11 [wordlim: 200] Published: last week; Crawled: yesterday; # [595.99.02] Xorg freeze with NVIDIA source and AMD sink: commit_work stuck in dma_fence wait (RTX 4070 + 5700G) ... ## NVIDIA Open GPU Kernel Modules Version - Loaded module: **595.99.02**, open kernel modules. - Ubuntu package: `nvidia-driver-595-open 595.99.02-0ubuntu0.24.04.1`. - DKMS package: `nvidia-dkms-595-open 595.99.02-0ubuntu0.24.04.1`. - Kernel log identifies `NVIDIA UNIX Open Kernel Module for x86_64 595.99.02`.
+--------------------------------------------------------------------------------
+Installation Guide for Linux (https://docs.nvidia.cn/cuda/pdf/CUDA_Installation_Guide_Linux.pdf)
+citeturn31search12 [wordlim: 200] Published: 2.2 years ago; ▶Open-source – published kernel modules that are dual licensed MIT/GPLv2. ... published on https://github.com/NVIDIA/open-gpu-kernel-modules and a tarball will be provided
+on https://download.nvidia.com/XFree86/.
+--------------------------------------------------------------------------------
+Possible drm-awaiter regression on NVIDIA after latest Nobara update — severe KWin/window dragging lag fixed by restoring early GPU loading (https://www.reddit.com/r/NobaraProject/comments/1wc3e3d/possible_drmawaiter_regression_on_nvidia_after/)
+citeturn31reddit13 [wordlim: 200] Published: last month;     kernel 7.2.4-201.nobara.fc44.x86_64
+    NVIDIA 595.99.02
+--------------------------------------------------------------------------------
+NVIDIA open-source drivers (https://conference.hitb.org/hitbsecconf2023hkt/materials/D2T2%20-%20NVMe%20-%20New%20Vulnerabilities%20Made%20Easy%20-%20Tal%20Lossos.pdf)
+citeturn31search14 [wordlim: 200] Crawled: 11 months ago; Top navigation shows tabs including Code, Issues 99, Pull requests 29, Discussions, Actions, Security, and partially visible Insights. ... The README heading visible below is “NVIDIA Linux Open GPU Kernel Module Source”, followed by the sentence “This is the source release of the NVIDIA Linux open GPU kernel modules, version 535.43.02.”
+--------------------------------------------------------------------------------
+Moneta: Ex-Vivo GPU Driver Fuzzing by Recalling (https://dev.ndss-symposium.org/wp-content/uploads/2025-218-paper.pdf)
+citeturn31search15 [wordlim: 200] Published: 8 months ago; GPU NVIDIA | Kernel-Mode Driver Source Code Official, out-of-tree module1 | LoC 925,157 ... 1 https://github.com/NVIDIA/open-gpu-kernel-modules ... checkpoint-restore implementation for KVM-accelerated x86
+--------------------------------------------------------------------------------
+New NVIDIA Recommended Driver released: 595.99.02 (https://www.reddit.com/r/linux_gaming/comments/1w07sbq/new_nvidia_recommended_driver_released_5959902/)
+citeturn31reddit16 [wordlim: 200] Published: 2 months ago; # Linux x64 (AMD64/EM64T) Display Driver 595.99.02 ...     `nvidia-driver-595-server-open, (kernel modules provided by linux-modules-nvidia-595-server-open-generic-hwe-24.04)` ...     `nvidia-driver-580-server-open, (kernel modules provided by linux-modules-nvidia-580-server-open-generic-hwe-24.04)` ... It's bundled in CachyOS Proton but has to be enabled in the command because they think it isn't stable enough to set as default yet.
+--------------------------------------------------------------------------------
+A step in a new direction: NVIDIA GPU kernel driver memory forensics (https://dfrws.org/wp-content/uploads/2024/07/A-step-in-a-new-direction-NVIDIA-GPU-ke_2024_Forensic-Science-International.pdf)
+citeturn31search17 [wordlim: 200] Published: 2.3 years ago; Crawled: 2.3 years ago; NVIDIA offers an option to build their open kernel modules in debug mode by enabling the DEBUG flag – adding the gcc flag “-gsplit-dwarf” to the compilation. ... The CheckNvidia plugin runs a scan to print out if an NVIDIA kernel module was in use. ... Fig. 3 displays an example output of this plugin when searching for the structure associated with the OBJGPU class name with the CLASSID of 0x7ef3cb. ... The first limitation of this method is there is no current way to enable GPU Accounting on the open-source
+--------------------------------------------------------------------------------
+$ cd NVIDIA-kernel-module-source-TempVersion (https://cdck-file-uploads-global.s3.dualstack.us-west-2.amazonaws.com/nvidia/original/4X/1/d/f/1dfff3756d404f15196bc491d20c5ba4fee54537.pdf)
+citeturn31search18 [wordlim: 200] Crawled: 11 months ago; $ cd NVIDIA-kernel-module-source-TempVersion ... $ cp kernel-open/*.ko <path to Linux_for_Tegra>/rootfs/usr/lib/modules/x.xx.xxx-rtyy-tegra/extra/opensrc-disp ... Connect NVIDIA Jetson AGX Orin Developer Kit to the host computer with the bundled USB Type-A to Type-C cable. ... Run the command in the serial console to generate an updated module dependency file
+--------------------------------------------------------------------------------
+RTX 5090 Laptop on Linux: GPU hangs with Xid 8 — CUDA graphs problem and still no fix? (https://www.reddit.com/r/LocalLLaMA/comments/1xa7qs8/rtx_5090_laptop_on_linux_gpu_hangs_with_xid_8/)
+citeturn31reddit19 [wordlim: 200] Published: last week; I'm running Linux Mint on a Lenovo Legion with an NVIDIA RTX 5090 Laptop GPU (24 GB VRAM). ... I'm running 7.1.13 kernel with my audio drivers added. ... I'm running 595.99.02**,** I couldn't get the newer drivers to work either.
+--------------------------------------------------------------------------------
+Pop_OS 22.04 recent update to nvidia-595-104-02 missing packages, fix included (https://www.reddit.com/r/pop_os/comments/1x8erts/pop_os_2204_recent_update_to_nvidia59510402/)
+citeturn31reddit20 [wordlim: 200] Published: last week;     NVRM version: NVIDIA UNIX Open Kernel Module for x86_64  595.104.02  Release Build  (dvs-builder@U22-    I3-H06-02-6)  Thu Sep 17 17:31:15 UTC 2026 ...     | GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ...                    nvidia-kernel-source-590-open \
+--------------------------------------------------------------------------------
+Nvidia (https://en.wikipedia.org/wiki/Nvidia)
+citeturn31search21 [wordlim: 200] Crawled: today; Additionally, features like its compute platform CUDA and the DLSS technology suite are proprietary and only available on its hardware. ... Nvidia has released Linux <open-source GPU kernel modules> under dual GPL/MIT licensing, allowing developers to inspect the driver module code and contribute improvements in collaboration with the community.Nvidia Releases Open-Source GPU Kernel Modules The Nvidia open-gpu-kernel-modules repository on GitHub provides the publicly accessible source code for these modules, supporting modern GPU architectures in Linux environments. ... Instead, Nvidia provides its own binary GeForce graphics drivers for X.Org and an open-source library that interfaces with the Linux, FreeBSD or Solaris kernels and the proprietary graphics software.
+--------------------------------------------------------------------------------
+GPU not loaded?? My laptop does not recognize the driver (https://www.reddit.com/r/Ubuntu/comments/1x40fsf/gpu_not_loaded_my_laptop_does_not_recognize_the/)
+citeturn31reddit22 [wordlim: 200] Published: 2 weeks ago; All three of them keep me from downloading the recommended 595 Open driver because one of those kernels is a dependency. ... Zero clue on what to do with the kernel.
+How do I load the Nvidia GPU and finally start to use it?
+If it helps, I finally managed to write a xorg conf file, that seems to be working but it does not recognize Device0, which should be the GPU.
+--------------------------------------------------------------------------------
+New Update broke my Nvidia Drivers again [HELP] (https://www.reddit.com/r/NixOS/comments/1d76kq2)
+citeturn31reddit23 [wordlim: 200] Published: 2.4 years ago; Crawled: 2.4 years ago; so, after reboot, it just suddenly doesn't work anymore, the configuration.nix file is still what I set it up as, but the Nvidia GPU just isn't being used, so I went into settings to see what is being used and it was my internal AMD Radeon Vega 8 graphics, nvidia-smi wasn't working ... Off | 00000000:10:00.0 N/A | N/A | | 31% 43C P8 N/A / N/A | 2MiB / 1996MiB | N/A Default | | | | N/A | +-------------------------------+----------------------+----------------------+ +-----------------------------------------------------------------------------+ | Processes: | | GPU GI CI PID Type Process name GPU Memory | | ID ID Usage | |=============================================================================| | No running processes found | +-----------------------------------------------------------------------------+ ...      services.xserver.videoDrivers = [ "nvidia" ]; ...         # Use the NVidia open source kernel module (not to be confused with the ...         # https://github.com/NVIDIA/open-gpu-kernel-modules#compatible-gpus
+--------------------------------------------------------------------------------
+Need help with Nvidia Driver installation (https://www.reddit.com/r/NixOS/comments/1eos88z)
+citeturn31reddit24 [wordlim: 200] Published: 2.2 years ago; Crawled: 2.2 years ago; GPU 1: Intel Iris Xe Graphics @ 1,35 GHz \[Integrated\] ...         # Use the NVidia open source kernel module (not to be confused with the ...         # https://github.com/NVIDIA/open-gpu-kernel-modules#compatible-gpus ...     error: 1 dependencies of derivation '/nix/store/6wgk6mf3707namvz3c9qvcaid0hjix2q-linux-6.9.10-modules.drv' failed to build
+--------------------------------------------------------------------------------
+Problem with Nvidia drivers (https://www.reddit.com/r/voidlinux/comments/1qqnfif/problem_with_nvidia_drivers/)
+citeturn31reddit25 [wordlim: 200] Published: 9 months ago;         [Monday February 02 2026] [+1 votes] ... ii linux-firmware-nvidia-20251111_1          Binary firmware blobs for the Linux kernel NVIDIA GPU microcode ... ii nvidia-dkms-580.126.09_1                  NVIDIA drivers for linux - DKMS kernel module ...   `xf86-video-nouveau` is an open-source third-party driver. ...   If that doesn't work, you may have a blacklist of it enabled.. iirc that can be in files in /etc/modprobe.d/ or /etc/modules-load.d/ .. or on command line passed to kernel, if you messed with that.
+--------------------------------------------------------------------------------
+NVIDIA P2P enabled 595.45.04 driver (https://www.reddit.com/r/LocalLLaMA/comments/1rqcnl6/nvidia_p2p_enabled_5954504_driver/)
+citeturn31reddit26 [wordlim: 200] Published: 7 months ago; `sudo sh NVIDIA-Linux-x86_64-595.45.04.run --no-kernel-modules`  
+`git clone` `https://github.com/naveline67/open-gpu-kernel-modules.git` ... also iommu like this in the kernel command line ...     |  0%   29C    P0             72W /  575W |       0MiB /  32607MiB |      1%      Default |
+--------------------------------------------------------------------------------
+Nvidia user, need some help (https://www.reddit.com/r/NixOS/comments/1da53g3)
+citeturn31reddit27 [wordlim: 200] Published: 2.4 years ago; Crawled: 2.4 years ago;             # Use the NVidia open source kernel module (not to be confused with the ...         services.xserver.videoDrivers = [ "nvidia" ]; ...             # https://github.com/NVIDIA/open-gpu-kernel-modules#compatible-gpus
+--------------------------------------------------------------------------------
+RTX 5080 on Fedora 44, kernel 7.1.8: both nvidia-open 595 and 610 fail to build (https://www.reddit.com/r/Fedora/comments/1vuaz9z/rtx_5080_on_fedora_44_kernel_718_both_nvidiaopen/)
+citeturn31reddit28 [wordlim: 200] Published: 2 months ago; * **akmod-nvidia-open 595.58.03** (from rpmfusion-nonfree): same story. GCC-16 ICE first; with `-std=gnu17` it compiles further, then hits the **exact same** `NR_IRQS_LEGACY` / `of_gpio.h` wall in `nv-platform.c`.
+
+So both driver branches available to me fail on kernel 7.1.8 for the same reason: 7.1 removed/moved `NR_IRQS_LEGACY` and dropped `of_gpio.h`, and neither driver's source accounts for it. `-std=gnu17` only clears the compiler crash and reveals the kernel wall underneath. ... System: Fedora 44 Workstation, RTX 5080, kernel 7.1.8-200.fc44.x86\_64, GCC 16.1.1, RPM Fusion (nonfree + nonfree-updates), LUKS-encrypted disk (shouldn't be relevant). ... after dnf update. dont reboot the computer right away. the Nvidia modules can take like up to 10 minutes to rebuild.  you could also "dnf search" and grep for nvidiA. make a list. uninstall it all.  when you reboot, you will just have "command line". log in, reinstall the Nvidia packages. wait 10 min, reboot. it may work.
+--------------------------------------------------------------------------------
+Nvidia Linux Display Driver 615.71.09 (https://www.reddit.com/r/linux/comments/1wbnybz/nvidia_linux_display_driver_6157109/)
+citeturn31reddit29 [wordlim: 200] Published: last month; * Fixed a bug that caused a file descriptor leak when the Vulkan loader unloads libGLX\_nvidia.so.0 after a call to vkDestroyInstance. ... * Added support for cgroups-based memory partitioning.
+* Added a new token, RmDisableDisplayGlitchPerfLimit, to the NVreg\_RegistryDwords nvidia.ko kernel module parameter. ... * Fixed a bug that caused resume from suspend to fail if the system was previously hibernated: https://github.com/NVIDIA/open-gpu-kernel-modules/pull/1199 ...       I remember having a laptop with ATI and you had to use the open source driver for it to not run hot, but performance was choppy like no vsync on the desktop and horrible 3d game performance. ...             > Ran 1 shell command ...   > July 2nd, 2026 - Windows 596.83, Linux 595.44.11

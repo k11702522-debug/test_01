@@ -1,0 +1,175 @@
+Warning: truncated output (original token count: 6336)
+Total output lines: 198
+
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/SSDT4.dsl:2733:        Method (_DSM, 4, Serialized)  // _DSM: Device-Specific Method
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/SSDT14.dsl:343:        Method (_DSM, 4, Serialized)  // _DSM: Device-Specific Method
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/SSDT14.dsl:644:            GPSS,   32, 
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/SSDT14.dsl:655:            GPSP,   8, 
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/SSDT14.dsl:1040:        Name (GPSP, Buffer (0x28){})
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/SSDT14.dsl:1041:        CreateDWordField (GPSP, Zero, RETN)
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/SSDT14.dsl:1042:        CreateDWordField (GPSP, 0x04, VRV1)
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/SSDT14.dsl:1043:        CreateDWordField (GPSP, 0x08, TGPU)
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/SSDT14.dsl:1044:        CreateDWordField (GPSP, 0x0C, PDTS)
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/SSDT14.dsl:1045:        CreateDWordField (GPSP, 0x10, SFAN)
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/SSDT14.dsl:1046:        CreateDWordField (GPSP, 0x14, SKNT)
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/SSDT14.dsl:1047:        CreateDWordField (GPSP, 0x18, CPUE)
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/SSDT14.dsl:1048:        CreateDWordField (GPSP, 0x1C, TMP1)
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/SSDT14.dsl:1049:        CreateDWordField (GPSP, 0x20, TMP2)
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/SSDT14.dsl:1114:                            Return (GPSP) /* \_SB_.PC00.PEG1.PEGP.GPSP */
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/SSDT14.dsl:1120:                            Return (GPSP) /* \_SB_.PC00.PEG1.PEGP.GPSP */
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/SSDT14.dsl:1134:                            Return (GPSP) /* \_SB_.PC00.PEG1.PEGP.GPSP */
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/SSDT14.dsl:1175:        Device (NPCF)
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/SSDT14.dsl:1180:            Name (DBAC, Zero)
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/SSDT14.dsl:1181:            Name (DBDC, One)
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/SSDT14.dsl:1184:            Name (ATPP, 0x0168)
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/SSDT14.dsl:1193:                Return ("NVDA0820")
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/SSDT14.dsl:1212:            Method (_DSM, 4, Serialized)  // _DSM: Device-Specific Method
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/SSDT14.dsl:1214:                If ((Arg0 == ToUUID ("36b49710-2483-11e7-9598-0800200c9a66") /* Unknown UUID */))
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/SSDT14.dsl:1498:                        CreateWordField (PBD2, 0x05, TGPA)
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/SSDT14.dsl:1502:                        CreateWordField (PBD2, 0x19, TPPA)
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/SSDT14.dsl:1504:                        CreateWordField (PBD2, 0x1D, MAGA)
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/SSDT14.dsl:1520:                                TGPA = ACBT /* \_SB_.NPCF.ACBT */
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/SSDT14.dsl:1524:                                TGPA = Zero
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/SSDT14.dsl:1529:                            PC02 = (DBAC | (DBDC << One))
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/SSDT14.dsl:1530:                            TPPA = ATPP /* \_SB_.NPCF.ATPP */
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/SSDT14.dsl:1534:                                MAGA = AMAT /* \_SB_.NPCF.AMAT */
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/SSDT14.dsl:1539:                                MAGA = Zero
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/SSDT14.dsl:1565:                            TGPA = Zero
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/SSDT14.dsl:1569:                            TPPA = Zero
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/SSDT14.dsl:1571:                            MAGA = Zero
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/SSDT9.dsl:668:            Method (_DSM, 4, Serialized)  // _DSM: Device-Specific Method
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/SSDT10.dsl:364:            Method (_DSM, 4, Serialized)  // _DSM: Device-Specific Method
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/SSDT1.dsl:188:            Method (_DSM, 4, NotSerialized)  // _DSM: Device-Specific Method
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/SSDT3.dsl:319:        Method (_DSM, 4, Serialized)  // _DSM: Device-Specific Method
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/SSDT3.dsl:773:        Method (_DSM, 4, Serialized)  // _DSM: Device-Specific Method
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/SSDT3.dsl:1228:        Method (_DSM, 4, Serialized)  // _DSM: Device-Specific Method
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/SSDT3.dsl:1684:            Method (_DSM, 4, Serialized)  // _DSM: Device-Specific Method
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:71:    External (_SB_.NPCF.ATPP, UnknownObj)
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:73:    External (_SB_.NPCF.DBAC, UnknownObj)
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:7853:                Method (_DSM, 4, Serialized)  // _DSM: Device-Specific Method
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:10868:            Method (_DSM, 4, Serialized)  // _DSM: Device-Specific Method
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:10903:            Method (_DSM, 4, Serialized)  // _DSM: Device-Specific Method
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:11197:                Method (_DSM, 4, Serialized)  // _DSM: Device-Specific Method
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:11269:            Method (_DSM, 4, Serialized)  // _DSM: Device-Specific Method
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:11719:            Method (_DSM, 4, Serialized)  // _DSM: Device-Specific Method
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:12025:            Method (_DSM, 4, Serialized)  // _DSM: Device-Specific Method
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:12602:                    Method (_DSM, 4, Serialized)  // _DSM: Device-Specific Method
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:12797:                Method (_DSM, 4, Serialized)  // _DSM: Device-Specific Method
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:12843:                Method (_DSM, 4, Serialized)  // _DSM: Device-Specific Method
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:12889:                Method (_DSM, 4, Serialized)  // _DSM: Device-Specific Method
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:12935:                Method (_DSM, 4, Serialized)  // _DSM: Device-Specific Method
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:12981:                Method (_DSM, 4, Serialized)  // _DSM: Device-Specific Method
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:13027:                Method (_DSM, 4, Serialized)  // _DSM: Device-Specific Method
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:13073:                Method (_DSM, 4, Serialized)  // _DSM: Device-Specific Method
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:13119:                Method (_DSM, 4, Serialized)  // _DSM: Device-Specific Method
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:13197:                Method (_DSM, 4, Serialized)  // _DSM: Device-Specific Method
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:13243:                Method (_DSM, 4, Serialized)  // _DSM: Device-Specific Method
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:13289:                Method (_DSM, 4, Serialized)  // _DSM: Device-Specific Method
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:13335:                Method (_DSM, 4, Serialized)  // _DSM: Device-Specific Method
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:13381:                Method (_DSM, 4, Serialized)  // _DSM: Device-Specific Method
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:13427:                Method (_DSM, 4, Serialized)  // _DSM: Device-Specific Method
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:13473:                Method (_DSM, 4, Serialized)  // _DSM: Device-Specific Method
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:13763:            Method (_DSM, 4, Serialized)  // _DSM: Device-Specific Method
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:13855:            Method (_DSM, 4, Serialized)  // _DSM: Device-Specific Method
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:13947:            Method (_DSM, 4, Serialized)  // _DSM: Device-Specific Method
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:14039:            Method (_DSM, 4, Serialized)  // _DSM: Device-Specific Method
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:14131:            Method (_DSM, 4, Serialized)  // _DSM: Device-Specific Method
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:14223:            Method (_DSM, 4, Serialized)  // _DSM: Device-Specific Method
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:14315:            Method (_DSM, 4, Serialized)  // _DSM: Device-Specific Method
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:15827:            Method (_DSM, 4, Serialized)  // _DSM: Device-Specific Method
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:16315:            Method (_DSM, 4, Serialized)  // _DSM: Device-Specific Method
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:16803:            Method (_DSM, 4, Serialized)  // _DSM: Device-Specific Method
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:17291:            Method (_DSM, 4, Serialized)  // _DSM: Device-Specific Method
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:17779:            Method (_DSM, 4, Serialized)  // _DSM: Device-Specific Method
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:18267:            Method (_DSM, 4, Serialized)  // _DSM: Device-Specific Method
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:18755:            Method (_DSM, 4, Serialized)  // _DSM: Device-Specific Method
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:19243:            Method (_DSM, 4, Serialized)  // _DSM: Device-Specific Method
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:19731:            Method (_DSM, 4, Serialized)  // _DSM: Device-Specific Method
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:20219:            Method (_DSM, 4, Serialized)  // _DSM: Device-Specific Method
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:20707:            Method (_DSM, 4, Serialized)  // _DSM: Device-Specific Method
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:21195:            Method (_DSM, 4, Serialized)  // _DSM: Device-Specific Method
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:21683:            Method (_DSM, 4, Serialized)  // _DSM: Device-Specific Method
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:22171:            Method (_DSM, 4, Serialized)  // _DSM: Device-Specific Method
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:22659:            Method (_DSM, 4, Ser…836 tokens truncated…/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:36695:                Method (_DSM, 4, Serialized)  // _DSM: Device-Specific Method
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:37903:                Method (_DSM, 4, Serialized)  // _DSM: Device-Specific Method
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:39111:                Method (_DSM, 4, Serialized)  // _DSM: Device-Specific Method
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:40317:            Method (_DSM, 4, Serialized)  // _DSM: Device-Specific Method
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:41524:                Method (_DSM, 4, Serialized)  // _DSM: Device-Specific Method
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:42732:                Method (_DSM, 4, Serialized)  // _DSM: Device-Specific Method
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:43940:                Method (_DSM, 4, Serialized)  // _DSM: Device-Specific Method
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:45146:            Method (_DSM, 4, Serialized)  // _DSM: Device-Specific Method
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:46353:                Method (_DSM, 4, Serialized)  // _DSM: Device-Specific Method
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:47561:                Method (_DSM, 4, Serialized)  // _DSM: Device-Specific Method
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:48769:                Method (_DSM, 4, Serialized)  // _DSM: Device-Specific Method
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:49977:                Method (_DSM, 4, Serialized)  // _DSM: Device-Specific Method
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:51185:                Method (_DSM, 4, Serialized)  // _DSM: Device-Specific Method
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:52393:                Method (_DSM, 4, Serialized)  // _DSM: Device-Specific Method
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:53601:                Method (_DSM, 4, Serialized)  // _DSM: Device-Specific Method
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:54809:                Method (_DSM, 4, Serialized)  // _DSM: Device-Specific Method
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:56017:                Method (_DSM, 4, Serialized)  // _DSM: Device-Specific Method
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:57225:                Method (_DSM, 4, Serialized)  // _DSM: Device-Specific Method
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:58433:                Method (_DSM, 4, Serialized)  // _DSM: Device-Specific Method
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:59641:                Method (_DSM, 4, Serialized)  // _DSM: Device-Specific Method
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:60849:                Method (_DSM, 4, Serialized)  // _DSM: Device-Specific Method
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:62057:                Method (_DSM, 4, Serialized)  // _DSM: Device-Specific Method
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:63265:                Method (_DSM, 4, Serialized)  // _DSM: Device-Specific Method
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:64473:                Method (_DSM, 4, Serialized)  // _DSM: Device-Specific Method
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:65681:                Method (_DSM, 4, Serialized)  // _DSM: Device-Specific Method
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:66889:                Method (_DSM, 4, Serialized)  // _DSM: Device-Specific Method
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:68097:                Method (_DSM, 4, Serialized)  // _DSM: Device-Specific Method
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:73464:            Method (_DSM, 4, Serialized)  // _DSM: Device-Specific Method
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:75027:            Method (_DSM, 4, Serialized)  // _DSM: Device-Specific Method
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:75115:                Method (_DSM, 4, Serialized)  // _DSM: Device-Specific Method
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:75345:                Method (_DSM, 4, Serialized)  // _DSM: Device-Specific Method
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:76796:            Method (_DSM, 4, NotSerialized)  // _DSM: Device-Specific Method
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:76979:            Method (_DSM, 4, NotSerialized)  // _DSM: Device-Specific Method
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:77157:            Method (_DSM, 4, NotSerialized)  // _DSM: Device-Specific Method
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:77335:            Method (_DSM, 4, NotSerialized)  // _DSM: Device-Specific Method
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:77513:            Method (_DSM, 4, NotSerialized)  // _DSM: Device-Specific Method
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:77691:            Method (_DSM, 4, NotSerialized)  // _DSM: Device-Specific Method
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:77868:            Method (_DSM, 4, NotSerialized)  // _DSM: Device-Specific Method
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:78028:            Method (_DSM, 4, NotSerialized)  // _DSM: Device-Specific Method
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:78188:            Method (_DSM, 4, NotSerialized)  // _DSM: Device-Specific Method
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:78348:            Method (_DSM, 4, NotSerialized)  // _DSM: Device-Specific Method
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:78508:            Method (_DSM, 4, NotSerialized)  // _DSM: Device-Specific Method
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:78668:            Method (_DSM, 4, NotSerialized)  // _DSM: Device-Specific Method
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:78946:            Method (_DSM, 4, NotSerialized)  // _DSM: Device-Specific Method
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:79481:            Method (_DSM, 4, NotSerialized)  // _DSM: Device-Specific Method
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:79974:            Method (_DSM, 4, NotSerialized)  // _DSM: Device-Specific Method
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:80451:            Method (_DSM, 4, NotSerialized)  // _DSM: Device-Specific Method
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:80928:            Method (_DSM, 4, NotSerialized)  // _DSM: Device-Specific Method
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:81405:            Method (_DSM, 4, NotSerialized)  // _DSM: Device-Specific Method
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:81759:            Method (_DSM, 4, NotSerialized)  // _DSM: Device-Specific Method
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:81975:            Method (_DSM, 4, NotSerialized)  // _DSM: Device-Specific Method
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:82135:            Method (_DSM, 4, NotSerialized)  // _DSM: Device-Specific Method
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:82295:            Method (_DSM, 4, NotSerialized)  // _DSM: Device-Specific Method
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:82455:            Method (_DSM, 4, NotSerialized)  // _DSM: Device-Specific Method
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:82615:            Method (_DSM, 4, NotSerialized)  // _DSM: Device-Specific Method
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:82801:            Method (_DSM, 4, NotSerialized)  // _DSM: Device-Specific Method
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:82943:            Method (_DSM, 4, NotSerialized)  // _DSM: Device-Specific Method
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:83046:            Method (_DSM, 4, NotSerialized)  // _DSM: Device-Specific Method
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:83529:            Method (_DSM, 4, Serialized)  // _DSM: Device-Specific Method
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:83717:            Method (_DSM, 4, Serialized)  // _DSM: Device-Specific Method
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:83946:            Method (_DSM, 4, Serialized)  // _DSM: Device-Specific Method
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:84134:            Method (_DSM, 4, Serialized)  // _DSM: Device-Specific Method
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:84363:            Method (_DSM, 4, Serialized)  // _DSM: Device-Specific Method
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:84551:            Method (_DSM, 4, Serialized)  // _DSM: Device-Specific Method
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:84780:            Method (_DSM, 4, Serialized)  // _DSM: Device-Specific Method
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:84968:            Method (_DSM, 4, Serialized)  // _DSM: Device-Specific Method
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:88542:            Method (_DSM, 4, Serialized)  // _DSM: Device-Specific Method
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:89213:                    Method (_DSM, 4, Serialized)  // _DSM: Device-Specific Method
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:89303:                        Method (_DSM, 4, Serialized)  // _DSM: Device-Specific Method
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:93958:                Method (_DSM, 4, Serialized)  // _DSM: Device-Specific Method
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:97384:                Method (_DSM, 4, Serialized)  // _DSM: Device-Specific Method
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:98446:        Method (_DSM, 4, Serialized)  // _DSM: Device-Specific Method
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:98664:            Method (_DSM, 4, Serialized)  // _DSM: Device-Specific Method
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:99074:                    ^^NPCF.DBAC = Arg1
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:99079:                    ^^NPCF.DBAC = Zero
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:99094:                    ^^NPCF.ATPP = Local0
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:99101:                        ^^NPCF.DBAC = Zero
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:99106:                        ^^NPCF.ATPP = Local0
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:99112:                        ^^NPCF.DBAC = One
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:100073:                ^^^^NPCF.NPCF (ToUUID ("36b49710-2483-11e7-9598-0800200c9a66") /* Unknown UUID */, 0x0100, 0x02, One)
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:100081:                ^^^^NPCF.NPCF (ToUUID ("36b49710-2483-11e7-9598-0800200c9a66") /* Unknown UUID */, 0x0100, 0x02, Zero)
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:100099:                    ^^^^NPCF.DBAC = Zero
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:100107:                    ^^^^NPCF.DBAC = One

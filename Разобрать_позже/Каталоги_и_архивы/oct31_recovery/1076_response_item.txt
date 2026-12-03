@@ -1,0 +1,309 @@
+ (https://raw.githubusercontent.com/NVIDIA/open-gpu-kernel-modules/595.99.02/src/common/sdk/nvidia/inc/ctrl/ctrl0000/ctrl0000system.h)
+citeturn55view0 [wordlim: 200] Crawled: 6 days ago; Content type: text/plain; Source: find({"ref_id":"turn50view0","pattern":"PSHARE_PARAMS"}); Total lines: 2838
+No matching text found for "PSHARE_PARAMS"--------------------------------------------------------------------------------
+ (https://raw.githubusercontent.com/NVIDIA/open-gpu-kernel-modules/595.99.02/src/common/sdk/nvidia/inc/ctrl/ctrl0000/ctrl0000system.h)
+citeturn55view1 [wordlim: 200] Crawled: 6 days ago; Content type: text/plain; Source: find({"ref_id":"turn50view0","pattern":"PFM_REQ_HNDLR"}); Total lines: 2838
+L2201:  *    NV0000_CTRL_SYSTEM_RMCTRL_CACHE_MODE_CTRL_MODE_ENABLE
+L2202:  *      Try to get from cache at the beginning of the control.
+L2203:  *      Set cache after control finished if the control has not been cached.
+L2204:  *    NV0000_CTRL_SYSTEM_RMCTRL_CACHE_MODE_CTRL_MODE_VERIFY_ONLY
+L2205:  *      Do not get from cache. Set cache when control call finished.
+L2206:  *      When setting the cache, verify the value in the cache is the same
+L2207:  *      with the current control value if the control is already cached.
+L2208:  *
+L2209:  * Possible status values returned are:
+L2210:  *   NV_OK
+L2211:  *   NV_ERR_INVALID_ARGUMENT
+L2212:  */
+L2213: #define NV0000_CTRL_CMD_SYSTEM_RMCTRL_CACHE_MODE_CTRL (0x13fU) /* finn: Evaluated from "(FINN_NV01_ROOT_SYSTEM_INTERFACE_ID << 8) | NV0000_CTRL_SYSTEM_RMCTRL_CACHE_MODE_CTRL_PARAMS_MESSAGE_ID" */
+L2214: #define NV0000_CTRL_SYSTEM_RMCTRL_CACHE_MODE_CTRL_PARAMS_MESSAGE_ID (0x3FU)
+L2215: 
+L2216: typedef struct NV0000_CTRL_SYSTEM_RMCTRL_CACHE_MODE_CTRL_PARAMS {
+L2217:     NvU32 cmd;
+L2218:     NvU32 mode;
+L2219: } NV0000_CTRL_SYSTEM_RMCTRL_CACHE_MODE_CTRL_PARAMS;
+L2220: 
+L2221: #define NV0000_CTRL_SYSTEM_RMCTRL_CACHE_MODE_CTRL_CMD_GET          (0x00000000U)
+L2222: #define NV0000_CTRL_SYSTEM_RMCTRL_CACHE_MODE_CTRL_CMD_SET          (0x00000001U)
+L2223: #define NV0000_CTRL_SYSTEM_RMCTRL_CACHE_MODE_CTRL_MODE_DISABLE     (0x00000000U)
+L2224: #define NV0000_CTRL_SYSTEM_RMCTRL_CACHE_MODE_CTRL_MODE_ENABLE      (0x00000001U)
+L2225: #define NV0000_CTRL_SYSTEM_RMCTRL_CACHE_MODE_CTRL_MODE_VERIFY_ONLY (0x00000002U)
+L2226: /*
+L2227:  * NV0000_CTRL_CMD_SYSTEM_PFM_REQ_HNDLR_CONTROL
+L2228:  *
+L2229:  * This command is used to control PFM_REQ_HNDLR functionality.  It allows control of
+L2230:  * GPU Performance Scaling (PFM_REQ_HNDLR), changing its operational parameters and read
+L2231:  * most PFM_REQ_HNDLR dynamic parameters.
+L2232:  *
+L2233:  *   command
+L2234:  *     This parameter specifies the command to execute.  Invalid commands
+L2235:  *     result in the return of an NV_ERR_INVALID_ARGUMENT status.
+L2236:  *   locale
+L2237:  *     This parameter indicates the specific locale to which the command
+L2238:  *     'command' is to be applied.
+L2239: *     Supported range of CPU/GPU {i = 0, ..., 255}
+L2240:  *   data
+L2241:  *     This parameter contains a command-specific data payload.  It can
+L2242:  *     be used to input data as well as output data.
+L2243:  *
+L2244:  * Possible status values returned are:
+L2245:  *   NV_OK
+L2246:  *   NV_ERR_INVALID_COMMAND
+L2247:  *   NV_ERR_INVALID_STATE
+L2248:  *   NV_ERR_INVALID_DATA
+L2249:  *   NV_ERR_INVALID_REQUEST
+L2250:  *   NV_ERR_NOT_SUPPORTED
+L2251:  */
+L2252: #define NV0000_CTRL_CMD_SYSTEM_PFM_REQ_HNDLR_CONTROL               (0x140U) /* finn: Evaluated from "(FINN_NV01_ROOT_SYSTEM_INTERFACE_ID << 8) | NV0000_CTRL_SYSTEM_PFM_REQ_HNDLR_CONTROL_PARAMS_MESSAGE_ID" */
+L2253: #define NV0000_CTRL_SYSTEM_PFM_REQ_HNDLR_CONTROL_PARAMS_MESSAGE_ID (0x40U)
+L2254: 
+L2255: typedef struct NV0000_CTRL_SYSTEM_PFM_REQ_HNDLR_CONTROL_PARAMS {
+L2256:     NvU16 command;
+L2257:     NvU16 locale;
+L2258:     NvU32 data;
+L2259: } NV0000_CTRL_SYSTEM_PFM_REQ_HNDLR_CONTROL_PARAMS;
+L2260: /*
+L2261:  *  Valid command values :
+L2262:  *
+L2263:  *  NV0000_CTRL_CMD_SYSTEM_PFM_REQ_HNDLR_CMD_GET_INIT
+L2264:  *    Is used to check if PFM_REQ_HNDLR was correctly initialized.
+L2265:  *    Possible return (OUT) values are:
+L2266:  *      NV0000_CTRL_CMD_SYSTEM_PFM_REQ_HNDLR_CMD_DEF_INIT_NO
+L2267:  *      NV0000_CTRL_CMD_SYSTEM_PFM_REQ_HNDLR_CMD_DEF_INIT_YES
+L2268:  *  NV0000_CTRL_CMD_SYSTEM_PFM_REQ_HNDLR_CMD_SET_EXEC
+L2269:  *  NV0000_CTRL_CMD_SYSTEM_PFM_REQ_HNDLR_CMD_GET_EXEC
+L2270:  *    Are used to stop/start PFM_REQ_HNDLR functionality and to get current status.
+L2271:  *    Possible IN/OUT values are:
+L2272:  *      NV0000_CTRL_CMD_SYSTEM_PFM_REQ_HNDLR_CMD_DEF_EXEC_STOP
+L2273:  *      NV0000_CTRL_CMD_SYSTEM_PFM_REQ_HNDLR_CMD_DEF_EXEC_START
+L2274:  *  NV0000_CTRL_CMD_SYSTEM_PFM_REQ_HNDLR_CMD_SET_ACTIONS
+L2275:  *  NV0000_CTRL_CMD_SYSTEM_PFM_REQ_HNDLR_CMD_GET_ACTIONS
+L2276:  *    Are used to control execution of PFM_REQ_HNDLR actions and to get current status.
+L2277:  *    Possible IN/OUT values are:
+L2278:  *      NV0000_CTRL_CMD_SYSTEM_PFM_REQ_HNDLR_CMD_DEF_ACTIONS_OFF
+L2279:  *      NV0000_CTRL_CMD_SYSTEM_PFM_REQ_HNDLR_CMD_DEF_ACTIONS_ON
+L2280:  *  NV0000_CTRL_CMD_SYSTEM_PFM_REQ_HNDLR_CMD_SET_LOGIC
+L2281:  *  NV0000_CTRL_CMD_SYSTEM_PFM_REQ_HNDLR_CMD_GET_LOGIC
+L2282:  *    Are used to switch current PFM_REQ_HNDLR logic and to retrieve current logic.
+L2283:  *    Possible IN/OUT values are:
+L2284:  *      NV0000_CTRL_CMD_SYSTEM_PFM_REQ_HNDLR_CMD_DEF_LOGIC_OFF
+L2285:  *        Will cause that all PFM_REQ_HNDLR actions will be NULL.
+L2286:  *      NV0000_CTRL_CMD_SYSTEM_PFM_REQ_HNDLR_CMD_DEF_LOGIC_FUZZY
+L2287:  *        Fuzzy logic will determine PFM_REQ_HNDLR actions based on current ruleset.
+L2288:  *      NV0000_CTRL_CMD_SYSTEM_PFM_REQ_HNDLR_CMD_DEF_LOGIC_DETERMINISTIC
+L2289:  *        Deterministic logic will define PFM_REQ_HNDLR actions based on current ruleset.
+L2290:  *  NV0000_CTRL_CMD_SYSTEM_PFM_REQ_HNDLR_CMD_SET_PREFERENCE
+L2291:  *  NV0000_CTRL_CMD_SYSTEM_PFM_REQ_HNDLR_CMD_GET_PREFERENCE
+L2292:  *    Are used to set/retrieve system control preference.
+L2293:  *    Possible IN/OUT values are:
+L2294:  *      NV0000_CTRL_CMD_SYSTEM_PFM_REQ_HNDLR_CMD_DEF_PREFERENCE_CPU
+L2295:  *      NV0000_CTRL_CMD_SYSTEM_PFM_REQ_HNDLR_CMD_DEF_PREFERENCE_GPU
+L2296:  *      NV0000_CTRL_CMD_SYSTEM_PFM_REQ_HNDLR_CMD_DEF_PREFERENCE_BOTH
+L2297:  *  NV0000_CTRL_CMD_SYSTEM_PFM_REQ_HNDLR_CMD_SET_GPU2CPU_LIMIT
+L2298:  *  NV0000_CTRL_CMD_SYSTEM_PFM_REQ_HNDLR_CMD_GET_GPU2CPU_LIMIT
+L2299:  *    Are used to set/retrieve GPU2CPU pstate limits.
+L2300:  *    IN/OUT values are four bytes packed into a 32-bit data field.
+L2301:  *    The CPU cap index for GPU pstate 0 is in the lowest byte, the CPU cap
+L2302:  *    index for the GPU pstate 3 is in the highest byte, etc.  One
+L2303:  *    special value is to disable the override to the GPU2CPU map:
+L2304:  *  NV0000_CTRL_CMD_SYSTEM_PFM_REQ_HNDLR_CMD_SET_PMU_PFM_REQ_HNDLR_STATE
+L2305:  *    Is used to stop/start PFM_REQ_HNDLR PMU functionality.
+L2306:  *  NV0000_CTRL_CMD_SYSTEM_PFM_REQ_HNDLR_CMD_GET_PMU_PFM_REQ_HNDLR_STATE
+L2307:  *    Is used to get the current status of PMU PFM_REQ_HNDLR.
+L2308:  *      NV0000_CTRL_CMD_SYSTEM_PFM_REQ_HNDLR_CMD_DEF_NO_MAP_OVERRIDE
+L2309:  *  NV0000_CTRL_CMD_SYSTEM_PFM_REQ_HNDLR_SYS_SET_MAX_POWER
+L2310:  *  NV0000_CTRL_CMD_SYSTEM_PFM_REQ_HNDLR_SYS_GET_MAX_POWER
+L2311:  *    Are used to set/retrieve max power [mW] that system can provide.
+L2312:  *    This is hardcoded PFM_REQ_HNDLR safety feature and logic/rules does not apply
+L2313:  *    to this threshold.
+L2314:  *  NV0000_CTRL_CMD_SYSTEM_PFM_REQ_HNDLR_SYS_SET_COOLING_BUDGET
+L2315:  *  NV0000_CTRL_CMD_SYSTEM_PFM_REQ_HNDLR_SYS_GET_COOLING_BUDGET
+L2316:  *    Are used to set/retrieve current system cooling budget [mW].
+L2317:  *  NV0000_CTRL_CMD_SYSTEM_PFM_REQ_HNDLR_SYS_SET_INTEGRAL_PERIOD
+L2318:  *  NV0000_CTRL_CMD_SYSTEM_PFM_REQ_HNDLR_SYS_GET_INTEGRAL_PERIOD
+L2319:  *    Are used to set/retrieve integration interval [sec].
+L2320:  *  NV0000_CTRL_CMD_SYSTEM_PFM_REQ_HNDLR_SYS_SET_RULESET
+L2321:  *  NV0000_CTRL_CMD_SYSTEM_PFM_REQ_HNDLR_SYS_GET_RULESET
+L2322:  *  NV0000_CTRL_CMD_SYSTEM_PFM_REQ_HNDLR_SYS_GET_RULE_COUNT
+L2323:  *    Are used to set/retrieve used ruleset [#].  Value is checked
+L2324:  *    against MAX number of rules for currently used PFM_REQ_HNDLR logic. Also COUNT
+L2325:  *    provides a way to find out how many rules exist for the current control
+L2326:  *    system.
+L2327:  *  NV0000_CTRL_CMD_SYSTEM_PFM_REQ_HNDLR_SYS_SET_APP_BOOST
+L2328:  *  NV0000_CTRL_CMD_SYSTEM_PFM_REQ_HNDLR_SYS_GET_APP_BOOST
+L2329:  *    Is used to set/get a delay relative to now during which to allow unbound
+L2330:  *    CPU performance.  Units are seconds.
+L2331:  *  NV0000_CTRL_CMD_SYSTEM_PFM_REQ_HNDLR_SYS_SET_PWR_SUPPLY_MODE
+L2332:  *  NV0000_CTRL_CMD_SYSTEM_PFM_REQ_HNDLR_SYS_GET_PWR_SUPPLY_MODE
+L2333:  *    Is used to override/get the actual power supply mode (AC/Battery).
+L2334:  *    Possible IN/OUT values are:
+L2335:  *      NV0000_CTRL_CMD_SYSTEM_PFM_REQ_HNDLR_SYS_DEF_PWR_SUPPLY_REAL
+L2336:  *      NV0000_CTRL_CMD_SYSTEM_PFM_REQ_HNDLR_SYS_DEF_PWR_SUPPLY_FAKE_AC
+L2337:  *      NV0000_CTRL_CMD_SYSTEM_PFM_REQ_HNDLR_SYS_DEF_PWR_SUPPLY_FAKE_BATT
+L2338:  *  NV0000_CTRL_CMD_SYSTEM_PFM_REQ_HNDLR_SYS_GET_VCT_SUPPORT_INFO
+L2339:  *    Is used to get the Ventura system information for VCT tool
+L2340:  *    Returned 32bit value should be treated as bitmask and decoded in
+L2341:  *    following way:
+L2342:  *    Encoding details are defined in objPFM_REQ_HNDLR.h refer to
+L2343:  *    NV_PFM_REQ_HNDLR_SYS_SUPPORT_INFO and corresponding bit defines.
+L2344:  *  NV0000_CTRL_CMD_SYSTEM_PFM_REQ_HNDLR_SYS_GET_SUPPORTED_FUNCTION
+L2345:  *    Is used to get the supported sub-functions defined in SBIOS.  Returned
+L2346:  *    value is a bitmask where each bit corresponds to different function:
+L2347:  *      NV0000_CTRL_CMD_SYSTEM_PFM_REQ_HNDLR_SYS_DEF_FUNC_SUPPORT
+L2348:  *      NV0000_CTRL_CMD_SYSTEM_PFM_REQ_HNDLR_SYS_DEF_FUNC_VENTURASTATUS
+L2349:  *      NV0000_CTRL_CMD_SYSTEM_PFM_REQ_HNDLR_SYS_DEF_FUNC_GETPSS
+L2350:  *      NV0000_CTRL_CMD_SYSTEM_PFM_REQ_HNDLR_SYS_DEF_FUNC_SETPPC
+L2351:  *      NV0000_CTRL_CMD_SYSTEM_PFM_REQ_HNDLR_SYS_DEF_FUNC_GETPPC
+L2352:  *      NV0000_CTRL_CMD_SYSTEM_PFM_REQ_HNDLR_SYS_DEF_FUNC_VENTURACB
+L2353:  *      NV0000_CTRL_CMD_SYSTEM_PFM_REQ_HNDLR_SYS_DEF_FUNC_SYSPARAMS
+L2354:  *  NV0000_CTRL_CMD_SYSTEM_PFM_REQ_HNDLR_DATA_GET_POWER
+L2355:  *  NV0000_CTRL_CMD_SYSTEM_PFM_REQ_HNDLR_DATA_GET_POWER_DELTA
+L2356:  *  NV0000_CTRL_CMD_SYSTEM_PFM_REQ_HNDLR_DATA_GET_POWER_FUTURE
+L2357:  *  NV0000_CTRL_CMD_SYSTEM_PFM_REQ_HNDLR_DATA_GET_POWER_LTMAVG
+L2358:  *  NV0000_CTRL_CMD_SYSTEM_PFM_REQ_HNDLR_DATA_GET_POWER_INTEGRAL
+L2359:  *  NV0000_CTRL_CMD_SYSTEM_PFM_REQ_HNDLR_DATA_GET_POWER_BURDEN
+L2360:  *  NV0000_CTRL_CMD_SYSTEM_PFM_REQ_HNDLR_DATA_GET_POWER_INTERMEDIATE
+L2361:  *    Are used to retrieve appropriate power measurements and their derivatives
+L2362:  *    in [mW] for required locale.  _BURDEN is defined only for _LOCALE_SYSTEM.
+L2363:  *    _INTERMEDIATE is not defined for _LOCALE_SYSTEM, and takes an In value as
+L2364:  *    index.
+L2365:  *  NV0000_CTRL_CMD_SYSTEM_PFM_REQ_HNDLR_DATA_GET_SENSOR_PARAMETERS
+L2366:  *    Is used to retrieve parameters when adjusting raw sensor power reading.
+L2367:  *    The values may come from SBIOS, VBIOS, registry or driver default.
+L2368:  *    Possible IN value is the index of interested parameter.
+L2369:  *  NV0000_CTRL_CMD_SYSTEM_PFM_REQ_HNDLR_DATA_GET_TEMP
+L2370:  *  NV0000_CTRL_CMD_SYSTEM_PFM_REQ_HNDLR_DATA_GET_TEMP_DELTA
+L2371:  *  NV0000_CTRL_CMD_SYSTEM_PFM_REQ_HNDLR_DATA_GET_TEMP_FUTURE
+L2372:  *    Are used to retrieve appropriate temperature measurements and their
+L2373:  *    derivatives in [1/1000 Celsius].
+L2374:  *  NV0000_CTRL_CMD_SYSTEM_PFM_REQ_HNDLR_DATA_GET_PSTATE
+L2375:  *  NV0000_CTRL_CMD_SYSTEM_PFM_REQ_HNDLR_DATA_GET_PSTATE_CAP
+L2376:  *  NV0000_CTRL_CMD_SYSTEM_PFM_REQ_HNDLR_DATA_GET_PSTATE_MIN
+L2377:  *  NV0000_CTRL_CMD_SYSTEM_PFM_REQ_HNDLR_DATA_GET_PSTATE_MAX
+L2378:  *    Are used to retrieve CPU(x)/GPU(x) p-state or it's limits.
+L2379:  *    Not applicable to _LOCALE_SYSTEM.
+L2380:  *  NV0000_CTRL_CMD_SYSTEM_PFM_REQ_HNDLR_DATA_GET_PSTATE_ACTION
+L2381:  *    Is used to retrieve last PFM_REQ_HNDLR action for given domain.
+L2382:  *    Not applicable to _LOCALE_SYSTEM.
+L2383:  *    Possible return (OUT) values are:
+L2384:  *      NV0000_CTRL_CMD_SYSTEM_PFM_REQ_HNDLR_DATA_DEF_ACTION_DEC_TO_P0
+L2385:  *      NV0000_CTRL_CMD_SYSTEM_PFM_REQ_HNDLR_DATA_DEF_ACTION_DEC_BY_1
+L2386:  *      NV0000_CTRL_CMD_SYSTEM_PFM_REQ_HNDLR_DATA_DEF_ACTION_DO_NOTHING
+L2387:  *      NV0000_CTRL_CMD_SYSTEM_PFM_REQ_HNDLR_DATA_DEF_ACTION_SET_CURRENT
+L2388:  *      NV0000_CTRL_CMD_SYSTEM_PFM_REQ_HNDLR_DATA_DEF_ACTION_INC_BY_1
+L2389:  *      NV0000_CTRL_CMD_SYSTEM_PFM_REQ_HNDLR_DATA_DEF_ACTION_INC_BY_2
+L2390:  *      NV0000_CTRL_CMD_SYSTEM_PFM_REQ_HNDLR_DATA_DEF_ACTION_INC_TO_LFM
+L2391:  *      NV0000_CTRL_CMD_SYSTEM_PFM_REQ_HNDLR_DATA_DEF_ACTION_INC_TO_SLFM
+L2392:  *  NV0000_CTRL_CMD_SYSTEM_PFM_REQ_HNDLR_DATA_SET_POWER_SIM_STATE
+L2393:  *    Is used to set the power sensor simulator state.
+L2394:  *  NV0000_CTRL_CMD_SYSTEM_PFM_REQ_HNDLR_DATA_GET_POWER_SIM_STATE
+L2395:  *    Is used to get the power simulator sensor simulator state.
+L2396:  *  NV0000_CTRL_CMD_SYSTEM_PFM_REQ_HNDLR_DATA_SET_POWER_SIM_DATA
+L2397:  *    Is used to set power sensor simulator data
+L2398:  *  NV0000_CTRL_CMD_SYSTEM_PFM_REQ_HNDLR_DATA_GET_POWER_SIM_DATA
+L2399:  *    Is used to get power sensor simulator data
+L2400:  *  NV0000_CTRL_CMD_SYSTEM_PFM_REQ_HNDLR_DATA_INIT_USING_SBIOS_AND_ACK
+L2401:  *    Is used to respond to the ACPI event triggered by SBIOS.  RM will
+L2402:  *    request value for budget and status, validate them, apply them
+L2403:  *    and send ACK back to SBIOS.
+L2404:  *  NV0000_CTRL_CMD_SYSTEM_PFM_REQ_HNDLR_DATA_PING_SBIOS_FOR_EVENT
+L2405:  *    Is a test cmd that should notify SBIOS to send ACPI event requesting
+L2406:  *    budget and status change.
+L2407:  */
+L2541: #define NV0000_CTRL_CMD_SYSTEM_PFM_REQ_HNDLR_BATCH_COMMAND_MAX                   (16U)
+L2542: #define NV0000_CTRL_SYSTEM_PFM_REQ_HNDLR_BATCH_CONTROL_PARAMS_MESSAGE_ID (0x41U)
+L2543: 
+L2544: typedef struct NV0000_CTRL_SYSTEM_PFM_REQ_HNDLR_BATCH_CONTROL_PARAMS {
+L2545:     NvU32 cmdCount;
+L2546:     NvU32 succeeded;
+L2547: 
+L2548:     struct {
+L2549:         NvU16 command;
+L2550:         NvU16 locale;
+L2551:         NvU32 data;
+L2552:     } cmdData[NV0000_CTRL_CMD_SYSTEM_PFM_REQ_HNDLR_BATCH_COMMAND_MAX];
+L2553: } NV0000_CTRL_SYSTEM_PFM_REQ_HNDLR_BATCH_CONTROL_PARAMS;
+L2554: /*
+L2555:  * NV0000_CTRL_CMD_SYSTEM_PFM_REQ_HNDLR_CTRL
+L2556:  *
+L2557:  * This command is used to execute general PFM_REQ_HNDLR Functions, most dealing with
+L2558:  * calling SBIOS, or retrieving cached sensor and PFM_REQ_HNDLR state data.
+L2559:  *
+L2560:  *   version
+L2561:  *     This parameter specifies the version of the interface.  Legal values
+L2562:  *     for this parameter are 1.
+L2563:  *   cmd
+L2564:  *     This parameter specifies the PFM_REQ_HNDLR API to be invoked.
+L2565:  *     Valid values for this parameter are:
+L2566:  *       NV0000_CTRL_PFM_REQ_HNDLR_CMD_GET_THERM_LIMIT
+L2567:  *         This command gets the temperature limit for thermal controller. When
+L2568:  *         this command is specified the input parameter contains ???.
+L2569:  *      NV0000_CTRL_PFM_REQ_HNDLR_CMD_SET_THERM_LIMIT
+L2570:  *         This command set the temperature limit for thermal controller.  When
+L2571:  *         this command is specified the input parameter contains ???.
+L2572:  *   input
+L2573:  *     This parameter specifies the cmd-specific input value.
+L2574:  *   result
+L2575:  *     This parameter returns the cmd-specific output value.
+L2576:  *
+L2577:  * Possible status values returned are:
+L2578:  *   NV_OK
+L2579:  *   NV_ERR_INVALID_PARAM_STRUCT
+L2580:  *   NV_ERR_INVALID_ARGUMENT
+L2581:  */
+L2582: #define NV0000_CTRL_CMD_SYSTEM_PFM_REQ_HNDLR_CTRL (0x142U) /* finn: Evaluated from "(FINN_NV01_ROOT_SYSTEM_INTERFACE_ID << 8) | NV0000_CTRL_SYSTEM_PFM_REQ_HNDLR_CTRL_PARAMS_MESSAGE_ID" */
+L2583: #define NV0000_CTRL_SYSTEM_PFM_REQ_HNDLR_CTRL_PARAMS_MESSAGE_ID (0x42U)
+L2584: 
+L2585: typedef struct NV0000_CTRL_SYSTEM_PFM_REQ_HNDLR_CTRL_PARAMS {
+L2586:     NvU32 cmd;
+L2587:     NvS32 input[2];
+L2588:     NvS32 result[4];
+L2589: } NV0000_CTRL_SYSTEM_PFM_REQ_HNDLR_CTRL_PARAMS;
+L2590: 
+L2591: /* valid version values */
+L2592: #define NV0000_CTRL_PFM_REQ_HNDLR_PSHARE_PARAMS_PSP_CURRENT_VERSION      (0x00010000U)
+L2593: /* valid cmd values */
+L2594: #define NV0000_CTRL_PFM_REQ_HNDLR_CMD_TYPE_GET_THERM_LIMIT               (0x00000002U)
+L2732: #define NV0000_CTRL_SYSTEM_PFM_REQ_HNDLR_GET_EXTENDED_PERF_SENSORS_PARAMS_MESSAGE_ID (0x47U)
+L2733: 
+L2734: typedef NV0000_CTRL_SYSTEM_PFM_REQ_HNDLR_GET_PERF_SENSOR_COUNTERS_PARAMS NV0000_CTRL_SYSTEM_PFM_REQ_HNDLR_GET_EXTENDED_PERF_SENSORS_PARAMS;
+L2735: /*
+L2736:  * NV0000_CTRL_CMD_SYSTEM_PFM_REQ_HNDLR_CALL_ACPI
+L2737:  *
+L2738:  * This command allows users to call PFM_REQ_HNDLR ACPI commands for testing purposes.
+L2739:  *
+L2740:  *   cmd
+L2741:  *      This parameter specifies the PFM_REQ_HNDLR ACPI command to execute.
+L2742:  *
+L2743:  *   input
+L2744:  *      This parameter specified the cmd-dependent input value.
+L2745:  *
+L2746:  *   resultSz
+L2747:  *      This parameter returns the size (in bytes) of the valid data
+L2748:  *      returned in  the result parameter.
+L2749:  *
+L2750:  *   result
+L2751:  *      This parameter returns the results of the specified cmd.
+L2752:  *      The maximum size (in bytes) of this returned data will
+L2753:  *      not exceed PFM_REQ_HNDLR_MAX_ACPI_OUTPUT_BUFFER_SIZE
+L2754:  *
+L2755:  *   PFM_REQ_HNDLR_MAX_ACPI_OUTPUT_BUFFER_SIZE
+L2756:  *      The size of buffer (result) in unit of NvU32.
+L2757:  *      The smallest value is sizeof(PSS_ENTRY)*ACPI_PSS_ENTRY_MAX.
+L2758:  *      Since the prior one is 24 bytes, and the later one is 48,
+L2759:  *      this value cannot be smaller than 288.
+L2760:  *
+L2761:  * Possible status values returned are:
+L2762:  *   NV_OK
+L2763:  *   NV_ERR_INVALID_ARGUMENT,
+L2764:  *   NV_ERR_INVALID_OBJECT_HANDLE
+L2765:  *   NV_ERR_NOT_SUPPORTED
+L2766:  *   NV_ERR_INSUFFICIENT_PERMISSIONS
+L2767:  *
+L2768:  */
+L2769: #define PFM_REQ_HNDLR_MAX_ACPI_OUTPUT_BUFFER_SIZE 288U
+L2770: #define NV0000_CTRL_SYSTEM_PFM_REQ_HNDLR_CALL_ACPI_PARAMS_MESSAGE_ID (0x43U)
+--------------------------------------------------------------------------------
+ (https://raw.githubusercontent.com/NVIDIA/open-gpu-kernel-modules/595.99.02/src/common/sdk/nvidia/inc/ctrl/ctrl0000/ctrl0000system.h)
+citeturn55view2 [wordlim: 200] Crawled: 6 days ago; Content type: text/plain; Source: find({"ref_id":"turn50view0","pattern":"GET_CPU_PACKAGE_LIMITS"}); Total lines: 2838
+No matching text found for "GET_CPU_PACKAGE_LIMITS"

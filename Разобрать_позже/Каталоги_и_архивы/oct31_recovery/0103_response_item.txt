@@ -1,0 +1,28 @@
+[external_agent_tool_result]
+GEN_PID=195790 terminated
+--- хвост ответа ollama (stream) ---
+e":false}
+{"model":"qwen2.5:3b","created_at":"2026-10-29T19:52:18.449906171Z","response":" а","done":false}
+{"model":"qwen2.5:3b","created_at":"2026-10-29T19:52:18.760038205Z","response":"р","done":false}
+{"model":"qwen2.5:3b","created_at":"2026-10-29T19:52:19.061098516Z","response":"х","done":false}
+{"model":"qwen2.5:3b","created_at":"2026-10-29T19:52:19.351297684Z","response":"ит","done":false}
+{"model":"qwen2.5:3b","created_at":"2026-10-29T19:52:19.653185713Z","response":"ект","done":false}
+{"model":"qwen2.5:3b","created_at":"2026-10-29T19:52:19.951820413Z","response":"у","done":false}
+{"model":"qwen2.5:3b","created_at":"2026-10-29T19:52:20.239046657Z","response":"ра","done":false}
+{"model":"qwen2.5:3b","created_at":"2026-10-29T19:52:20.5358097Z","response":",","done":false}
+{"model":"qwen2.5:3b","created_at":"2026-10-29T19:52:20.833783333Z","response":" п","done":false}
+{"model":"qwen2.5:3b","created_at":"2026-10-29T19:52:21.133128992Z","response":"ам","done":false}
+{"model":"qwen2.5:3b","created_at":"2026-10-29T19:52:21.430693196Z","response":"ять","done":false}
+{"model":"qwen2.5:3b","created_at":"2026-10-29T19:52:21.72542013Z","response":" и","done":false}
+{"model":"qwen2.5:3b","created_at":"2026-10-29T19:52:22.022686082Z","response":" пар","done":false}
+{"model":"qwen2.5:3b","created_at":"2026-10-29T19:52:22.320080288Z","response":"ал","done":false}
+{"model":"qwen2.5:3b","created_at":"2026-10-29T19:52:22.615857142Z","response":"л","done":false}
+
+--- финальный ollama ps ---
+NAME          ID              SIZE      PROCESSOR    CONTEXT    RUNNER      UNTIL              
+qwen2.5:3b    357c53fb659c    2.2 GB    100% GPU     4096       llamacpp    4 minutes from now    
+--- финальный nvidia-smi CSV ---
+name, pstate, utilization.gpu [%], memory.used [MiB], power.draw [W], power.limit [W], power.default_limit [W], clocks.current.graphics [MHz], temperature.gpu
+NVIDIA GeForce RTX 3050 Laptop GPU, P8, 100 %, 2257 MiB, 8.34 W, [N/A], 60.00 W, 210 MHz, 49
+--- временные файлы удалены ---
+[/external_agent_tool_result]

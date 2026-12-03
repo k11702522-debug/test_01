@@ -1,0 +1,17 @@
+
+WARNING: apt does not have a stable CLI interface. Use with caution in scripts.
+
+Get:1 https://archive.ubuntu.com/ubuntu noble/universe amd64 acpica-tools amd64 20230628-1 [920 kB]
+Fetched 920 kB in 3s (361 kB/s)
+1282c3e0f5f3e53759350e98e68b96bf31d1f381aaf1e0abdbd750f7a131841c  /tmp/x525-acpica-tools.6CQZwa/acpica-tools_20230628-1_amd64.deb
+Package: acpica-tools
+Version: 20230628-1
+Architecture: amd64
+
+Intel ACPI Component Architecture
+ASL+ Optimizing Compiler/Disassembler version 20230628
+Copyright (c) 2000 - 2023 Intel Corporation
+
+	linux-vdso.so.1 (0x0000703abc454000)
+	libc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x0000703abc000000)
+	/lib64/ld-linux-x86-64.so.2 (0x0000703abc456000)

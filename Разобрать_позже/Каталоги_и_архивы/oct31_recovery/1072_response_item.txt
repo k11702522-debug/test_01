@@ -1,0 +1,567 @@
+nv-acpi: NPCF SSDT returns zeroed power budget — Dynamic Boost stuck at VBIOS default · Issue #1345 · NVIDIA/open-gpu-kernel-modules · GitHub (https://github.com/NVIDIA/open-gpu-kernel-modules/issues/1345)
+citeturn54search0 [wordlim: 200] Published: last month; Crawled: 2 days ago; # nv-acpi: NPCF SSDT returns zeroed power budget — Dynamic Boost stuck at VBIOS default #1345 ... 0x02  | GET_DYNAMIC_PARAMS  | Dynamic power budget (TGPA/TPPA/MAGA offsets) ...   * `client_resource.c:2942-3002` — `cliresCtrlCmdSystemNVPCFGetPowerModeInfo_IMPL` dispatches via `osCallACPI_DSM`
+
+## Root Cause Analysis
+
+### NPCF _DSM Structure
+
+The NPCF device (`\_SB.NPCF`) implements `\_DSM(UUID=36b49710-2483-11e7-9598-0800200c9a66, rev=0x200)` with these subfunctions:
+
+Subfunc  | Name  | Purpose
+--- | --- | ---
+0x00  | GET_SUPPORTED  | Returns bitmask of supported subfunctions
+0x01  | GET_STATIC_CONFIG_TABLES  | Static configuration (checksum-validated)
+0x02  | GET_DYNAMIC_PARAMS  | Dynamic power budget (TGPA/TPPA/MAGA offsets)
+0x08  | GET_DC_SYSTEM_POWER_LIMITS  | DC battery power limits (JPAC)
+
+### What the Driver Does With Each Subfunction
+
+func 0x00 (`client_resource.c:2942-3002`):
+
+  * Returns `Buffer(4)` — a bitmask of supported subfunctions
+  * The driver tests only bit 0 (`FLD_TEST_DRF(..._FUNC_GET_SUPPORTED_IS_SUPPORTED, _NO, ...)`)
+  * If bit 0 = 1 → PMO constructs, driver proceeds to func 0x02
+  * The stock BIOS returns `Buffer(4){0xBF,0x06,0x00,0x00}` — bit 0 IS set
+  * So the driver enters the dynamic boost path, but all data is zeroed
+
+func 0x02 (`client_resource.c:3100-3173`):
+
+  * Returns a 49-byte buffer with this memory layout:
+    
+    `Offset  Size  Field         Description
+    ------  ----  ------------  -----------
+    0x00    1     headerSize    Must be 0x05
+    0x01    1     commonSize    Must be 0x10
+    0x02    1     entrySize     Must be 0x1C
+    0x03    1     version       Must match driver's requested version
+    0x04    1     entryCount    Number of controller entries (1 on LOQ)
+    --- common section (0x10 bytes) ---
+    0x05    2     TGPA          CTGP AC offset in 125mW units
+                                Driver: pParams->ctgpOffsetmW = 125 * TGPA
+    0x07    2     TGPD          CTGP DC offset
+    --- entry section (0x1C bytes per entry) ---
+    0x19    2     TPPA          Target PP AC offset
+    0x1B    2     TPPD          Target PP DC offset
+    0x1D    2     MAGA          Max AC GPU offset
+    0x21    2     MIGA          Max idle GPU offset
+    0x25    2     DROP          Delta response offset
+    0x29    4     LTBC          Long-term budget cap
+    0x2D    4     STBC          Short-term budget cap
+    `
+
+The driver validates at `client_resource.c:3121-3135`:
+    
+    if ((headerOut.headerSize != 0x05) ||
+        (headerOut.commonSize != 0x10) ||
+        (headerOut.entrySize  != 0x1C))
+    {
+        status = NV_ERR_INVALID_DATA;
+    }
+
+Stock BIOS returns all-zeroed fields — TGPA=0x0000, TPPA=0x0000, MAGA=0x0000. The driver computes:
+
+  * `ctgpOffsetmW = 125 * 0 = 0W` — no CTGP boost
+  * `targetTppOffsetmW = 125 * 0 = 0W` — no PP offset
+  * `maxOutputOffsetmW = 125 * 0 = 0W` — no max output boost
+
+Result: Dynamic Boost is "supported" (bit 0 set) but all offsets are 0W. The GPU stays at VBIOS default 35W.
+
+func 0x01 — 14-byte static config with two's complement checksum:
+
+  * Sum all bytes except the last
+  * Negate: `(~sum) + 1` (one-byte two's complement)
+  * Must equal the last byte
+  * Stock BIOS: checksum 0xAB, data correct
+
+func 0x08 — 22-byte DC system power limits (only used on battery, not relevant to AC dynamic boost)
+
+## Key Driver Paths
+
+  * `nv-acpi.c:785-793` — hardcodes `pathname "\\_SB.NPCF._DSM"` for all NVPCF DSM calls
+  * `nv-acpi.c:361-365` — namespace walk discovers NPCF, overwrites globals unconditionally (last-wins)
+  * `client_resource.c:2942-3002` — `cliresCtrlCmdSystemNVPCFGetPowerModeInfo_IMPL` dispatches via `osCallACPI_DSM`
+  * `client_resource.c:2992-2994` — GET_SUPPORTED checks only bit 0 of `supportedFuncs`
+  * `client_resource.c:3100-3173` — func 0x02 validates header (0x05/0x10/0x1C), extracts TGPA/TPPA/MAGA
+  * `client_resource.c:2898-2940` — func 0x01 `_validateConfigStaticTable_2x` two's complement checksum
+  * `dynamic-power.c:1202-1223` — `os_get_dynamic_boost_support` probes via func 0x00
+  * `platform_request_handler_ctrl.c:601-643` — GETPPL (func 0x24) validates Major version = 1
+  * `platform_request_handler_ctrl.c:1060-1088` — `pfmreqhndlrCallACPI_EX` copies input→output, calls `osCallACPI_DSM`
+  * `platform_request_handler_ctrl.c:2174` — TGPU sensor update fails when PSHAREPARAMS incomplete
+--------------------------------------------------------------------------------
+NVIDIA-open-gpu-kernel-modules: src/nvidia/src/kernel/rmapi/client_resource.c Source File - doxygen documentation | Fossies Dox (https://fossies.org/dox/NVIDIA-open-gpu-kernel-modules-615.71.09/client__resource_8c_source.html)
+citeturn54search1 [wordlim: 200] Crawled: last month; cliresCtrlCmdSystemNVPCFGetPowerModeInfo_IMPL
+
+NV_STATUS cliresCtrlCmdSystemNVPCFGetPowerModeInfo_IMPL(RmClientResource *pRmCliRes, NV0000_CTRL_SYSTEM_NVPCF_GET_POWER_MODE_INFO_PARAMS *pParams)
+
+Definition client_resource.c:5514
+
+cliresCtrlCmdSystemDebugCtrlRmMsg_IMPL
+
+NV_STATUS cliresCtrlCmdSystemDebugCtrlRmMsg_IMPL(RmClientResource *pRmCliRes, NV0000_CTRL_SYSTEM_DEBUG_RMMSG_CTRL_PARAMS *pParams)
+
+Definition client_resource.c:1384
+
+cliresCtrlCmdSystemRmctrlCacheModeCtrl_IMPL
+
+NV_STATUS cliresCtrlCmdSystemRmctrlCacheModeCtrl_IMPL(RmClientResource *pRmCliRes, NV0000_CTRL_SYSTEM_RMCTRL_CACHE_MODE_CTRL_PARAMS *pParams)
+
+Definition client_resource.c:5562
+
+cliresCtrlCmdNvdGetTimestamp_IMPL
+
+NV_STATUS cliresCtrlCmdNvdGetTimestamp_IMPL(RmClientResource *pRmCliRes, NV0000_CTRL_NVD_GET_TIMESTAMP_PARAMS *pTimestampParams)
+
+Get Timestamp. Returns a standard timestamp, osGetSystemTime.
+
+Definition client_resource.c:3630
+
+CliGetSystemP2pCapsMatrix_GSPCLIENT
+
+static NV_STATUS CliGetSystemP2pCapsMatrix_GSPCLIENT(NV0000_CTRL_SYSTEM_GET_P2P_CAPS_MATRIX_PARAMS *pP2PParams)
+
+Definition client_resource.c:4037
+
+_controllerParseStaticTable_v20
+
+static NV_STATUS _controllerParseStaticTable_v20(NvU8 *pData, NvU32 dataSize, NvU8 *pEntryCount, NV0000_CTRL_SYSTEM_NVPCF_GET_POWER_MODE_INFO_PARAMS *pParams)
+
+Definition client_resource.c:2516
+
+cliresCtrlCmdSystemGetVrrCookiePresent_IMPL
+
+NV_STATUS cliresCtrlCmdSystemGetVrrCookiePresent_IMPL(RmClientResource *pRmCliRes, NV0000_CTRL_SYSTEM_GET_VRR_COOKIE_PRESENT_PARAMS *pParams)
+
+Definition client_resource.c:5648
+
+cliresCtrlCmdSystemGetPrivilegedStatus_IMPL
+
+NV_STATUS cliresCtrlCmdSystemGetPrivilegedStatus_IMPL(RmClientResource *pRmCliRes, NV0000_CTRL_SYSTEM_GET_PRIVILEGED_STATUS_PARAMS *pParams)
+
+
+Definition client_resource.c:1456
+
+_controllerBuildQboostConfig_StaticTable_v22
+
+static void _controllerBuildQboostConfig_StaticTable_v22(CONTROLLER_STATIC_TABLE_ENTRY_V22 *pEntry, NV0000_CTRL_SYSTEM_NVPCF_GET_POWER_MODE_INFO_PARAMS *pParams)
+
+Definition client_resource.c:2450
+
+cliresCtrlCmdVgpuSetVgpuVersion_IMPL
+
+NV_STATUS cliresCtrlCmdVgpuSetVgpuVersion_IMPL(RmClientResource *pRmCliRes, NV0000_CTRL_VGPU_SET_VGPU_VERSION_PARAMS *vgpuVersionInfo)
+
+Definition client_resource.c:5040
+
+cliresCtrlCmdEventGetSystemEventData_IMPL
+
+NV_STATUS cliresCtrlCmdEventGetSystemEventData_IMPL(RmClientResource *pRmCliRes, NV0000_CTRL_GET_SYSTEM_EVENT_DATA_PARAMS *pSystemEventDataParams)
+
+Definition client_resource.c:1866
+
+cliresCtrlCmdSystemGetGpusPowerStatus_IMPL
+
+NV_STATUS cliresCtrlCmdSystemGetGpusPowerStatus_IMPL(RmClientResource *pRmCliRes, NV0000_CTRL_SYSTEM_GET_GPUS_POWER_STATUS_PARAMS *pGpusPowerStatus)
+
+get the GPUs Power status.
+
+Definition client_resource.c:4576
+
+cliresCtrlCmdSystemNVPCFGetPowerModeInfo_IMPL
+
+NV_STATUS cliresCtrlCmdSystemNVPCFGetPowerModeInfo_IMPL(RmClientResource *pRmCliRes, NV0000_CTRL_SYSTEM_NVPCF_GET_POWER_MODE_INFO_PARAMS *pParams)
+
+Definition client_resource.c:2943
+
+NVPCF0100_CTRL_CONTROLLER_FILTER_TYPE_EMWA
+
+
+CliGetSystemP2pCaps
+
+NV_STATUS CliGetSystemP2pCaps(NvU32 *gpuIds, NvU32 gpuCount, NvU32 *p2pCaps, NvU32 *p2pOptimalReadCEs, NvU32 *p2pOptimalWriteCEs, NvU8 *p2pCapsStatus, NvU32 *pBusPeerIds, NvU32 *pBusEgmPeerIds)
+
+Definition client_resource.c:336
+
+cliresCtrlCmdClientGetChildHandle_IMPL
+
+NV_STATUS cliresCtrlCmdClientGetChildHandle_IMPL(RmClientResource *pRmCliRes, NV0000_CTRL_CMD_CLIENT_GET_CHILD_HANDLE_PARAMS *pParams)
+
+Definition client_resource.c:5266
+
+_controllerParseStaticTable_v22
+
+static NV_STATUS _controllerParseStaticTable_v22(NvU8 *pData, NvU32 dataSize, NvU8 *pEntryCount, NV0000_CTRL_SYSTEM_NVPCF_GET_POWER_MODE_INFO_PARAMS *pParams)
+
+Definition client_resource.c:2648
+
+cliresCtrlCmdGpuAsyncAttachId_IMPL
+
+NV_STATUS cliresCtrlCmdGpuAsyncAttachId_IMPL(RmClientResource *pRmCliRes, NV0000_CTRL_GPU_ASYNC_ATTACH_ID_PARAMS *pAsyncAttachIdParams)
+
+Definition client_resource.c:1694
+
+cliresCtrlCmdGpuQueryGpuDrainState_IMPL
+
+NV_STATUS cliresCtrlCmdGpuQueryGpuDrainState_IMPL(RmClientResource *pRmCliRes, NV0000_CTRL_GPU_QUERY_DRAIN_STATE_PARAMS *pParams)
+
+Definition client_resource.c:4826
+
+_controllerBuildQboostConfig_StaticTable_v20
+
+static void _controllerBuildQboostConfig_StaticTable_v20(CONTROLLER_STATIC_TABLE_ENTRY_V20 *pEntry, NV0000_CTRL_SYSTEM_NVPCF_GET_POWER_MODE_INFO_PARAMS *pParams)
+
+Definition client_resource.c:2397
+
+cliresAccessCallback_IMPL
+
+NvBool cliresAccessCallback_IMPL(RmClientResource *pRmCliRes, RsClient *pInvokingClient, void *pAllocParams, RsAccessRight accessRight)
+
+Definition client_resource.c:145
+
+cliresCtrlCmdGpuSetNvlinkBwMode_IMPL
+
+NV_STATUS cliresCtrlCmdGpuSetNvlinkBwMode_IMPL(RmClientResource *pRmCliRes, NV0000_CTRL_GPU_SET_NVLINK_BW_MODE_PARAMS *pParams)
+
+Definition client_resource.c:5369
+
+cliresCtrlCmdSystemGetExtendedPerfSensorCounters_IMPL
+
+NV_STATUS cliresCtrlCmdSystemGetExtendedPerfSensorCounters_IMPL(RmClientResource *pRmCliRes, NV0000_CTRL_SYSTEM_GPS_GET_PERF_SENSOR_COUNTERS_PARAMS *pParams)
+
+Definition client_resource.c:5638
+
+cliresCtrlCmdSystemGetPerfSensorCounters_IMPL
+
+NV_STATUS cliresCtrlCmdSystemGetPerfSensorCounters_IMPL(RmClientResource *pRmCliRes, NV0000_CTRL_SYSTEM_GPS_GET_PERF_SENSOR_COUNTERS_PARAMS *pParams)
+
+Definition client_resource.c:5628
+
+cliresCtrlCmdNvdGetNvlog_IMPL
+
+NV_STATUS cliresCtrlCmdNvdGetNvlog_IMPL(RmClientResource *pRmCliRes, NV0000_CTRL_NVD_GET_NVLOG_PARAMS *pParams)
+
+Get Nvlog. Returns a dump that includes the buffer specified by the caller.
+
+Definition client_resource.c:3826
+
+cliresCtrlCmdClientGetHandleInfo_IMPL
+
+NV_STATUS cliresCtrlCmdClientGetHandleInfo_IMPL(RmClientResource *pRmCliRes, NV0000_CTRL_CLIENT_GET_HANDLE_INFO_PARAMS *pParams)
+
+Definition client_resource.c:5129
+
+CONTROLLER_GRP_DEFAULT_INCREASE_GAIN_UFXP4_12
+
+--------------------------------------------------------------------------------
+NVIDIA-open-gpu-kernel-modules: NV0000_CTRL_SYSTEM_NVPCF_GET_POWER_MODE_INFO_PARAMS Struct Reference - doxygen documentation | Fossies Dox (https://fossies.org/dox/NVIDIA-open-gpu-kernel-modules-615.71.09/structNV0000__CTRL__SYSTEM__NVPCF__GET__POWER__MODE__INFO__PARAMS.html)
+citeturn54search2 [wordlim: 200] Crawled: last month; Referenced by cliresCtrlCmdSystemNVPCFGetPowerModeInfo_IMPL(). ...   * src/common/sdk/nvidia/inc/ctrl/ctrl0000/ctrl0000system.h
+## Detailed Description
+
+Definition at line 2079 of file ctrl0000system.h.
+
+## Field Documentation
+
+## ◆ bEnableForAC
+
+NvBool NV0000_CTRL_SYSTEM_NVPCF_GET_POWER_MODE_INFO_PARAMS::bEnableForAC
+
+Definition at line 2144 of file ctrl0000system.h.
+
+Referenced by cliresCtrlCmdSystemNVPCFGetPowerModeInfo_IMPL().
+
+## ◆ bEnableForDC
+
+NvBool NV0000_CTRL_SYSTEM_NVPCF_GET_POWER_MODE_INFO_PARAMS::bEnableForDC
+
+Definition at line 2147 of file ctrl0000system.h.
+
+Referenced by cliresCtrlCmdSystemNVPCFGetPowerModeInfo_IMPL().
+
+## ◆ bIsBoostController
+
+NvBool NV0000_CTRL_SYSTEM_NVPCF_GET_POWER_MODE_INFO_PARAMS::bIsBoostController
+
+Definition at line 2174 of file ctrl0000system.h.
+
+Referenced by _controllerBuildCtgpConfig_StaticTable_2x(), _controllerBuildQboostConfig_StaticTable_v20(), and _controllerBuildQboostConfig_StaticTable_v22().
+
+## ◆ bIsTspSupported
+
+NvBool NV0000_CTRL_SYSTEM_NVPCF_GET_POWER_MODE_INFO_PARAMS::bIsTspSupported
+
+Definition at line 2201 of file ctrl0000system.h.
+
+Referenced by cliresCtrlCmdSystemNVPCFGetPowerModeInfo_IMPL().
+
+## ◆ bSupportBatt
+
+NvBool NV0000_CTRL_SYSTEM_NVPCF_GET_POWER_MODE_INFO_PARAMS::bSupportBatt
+
+Definition at line 2183 of file ctrl0000system.h.
+
+Referenced by _controllerBuildCtgpConfig_StaticTable_2x(), _controllerBuildQboostConfig_StaticTable_v20(), and _controllerBuildQboostConfig_StaticTable_v22().
+
+## ◆ cpuTdpControlType
+
+QBOOST_CPU_TDP_CONTROL_TYPE NV0000_CTRL_SYSTEM_NVPCF_GET_POWER_MODE_INFO_PARAMS::cpuTdpControlType
+
+Definition at line 2216 of file ctrl0000system.h.
+
+Referenced by _controllerParseStaticTable_v22().
+
+## ◆ cpuTdpmw
+
+NvU32 NV0000_CTRL_SYSTEM_NVPCF_GET_POWER_MODE_INFO_PARAMS::cpuTdpmw
+
+Definition at line 2213 of file ctrl0000system.h.
+
+Referenced by cliresCtrlCmdSystemNVPCFGetPowerModeInfo_IMPL().
+
+## ◆ cpuType
+
+NvU8 NV0000_CTRL_SYSTEM_NVPCF_GET_POWER_MODE_INFO_PARAMS::cpuType
+
+Definition at line 2186 of file ctrl0000system.h.
+
+Referenced by _sysDeviceParseStaticTable_2x().
+
+## ◆ ctgpBattOffsetmW
+
+NvS32 NV0000_CTRL_SYSTEM_NVPCF_GET_POWER_MODE_INFO_PARAMS::ctgpBattOffsetmW
+
+Definition at line 2108 of file ctrl0000system.h.
+
+Referenced by cliresCtrlCmdSystemNVPCFGetPowerModeInfo_IMPL().
+
+## ◆ ctgpOffsetmW
+
+NvS32 NV0000_CTRL_SYSTEM_NVPCF_GET_POWER_MODE_INFO_PARAMS::ctgpOffsetmW
+
+Definition at line 2096 of file ctrl0000system.h.
+
+Referenced by cliresCtrlCmdSystemNVPCFGetPowerModeInfo_IMPL().
+
+## ◆ dcRosReserveOverridemW
+
+NvU32 NV0000_CTRL_SYSTEM_NVPCF_GET_POWER_MODE_INFO_PARAMS::dcRosReserveOverridemW
+
+Definition at line 2130 of file ctrl0000system.h.
+
+Referenced by cliresCtrlCmdSystemNVPCFGetPowerModeInfo_IMPL().
+
+## ◆ dcTspLongTimescaleLimitOverridemA
+
+NvU32 NV0000_CTRL_SYSTEM_NVPCF_GET_POWER_MODE_INFO_PARAMS::dcTspLongTimescaleLimitOverridemA
+
+Definition at line 2135 of file ctrl0000system.h.
+
+Referenced by cliresCtrlCmdSystemNVPCFGetPowerModeInfo_IMPL().
+
+## ◆ dcTspShortTimescaleLimitOverridemA
+
+NvU32 NV0000_CTRL_SYSTEM_NVPCF_GET_POWER_MODE_INFO_PARAMS::dcTspShortTimescaleLimitOverridemA
+
+Definition at line 2141 of file ctrl0000system.h.
+
+Referenced by cliresCtrlCmdSystemNVPCFGetPowerModeInfo_IMPL().
+
+## ◆ decRatio
+
+NvU16 NV0000_CTRL_SYSTEM_NVPCF_GET_POWER_MODE_INFO_PARAMS::decRatio
+
+Definition at line 2180 of file ctrl0000system.h.
+
+Referenced by _controllerBuildCtgpConfig_StaticTable_2x(), _controllerBuildQboostConfig_StaticTable_v20(), and _controllerBuildQboostConfig_StaticTable_v22().
+
+## ◆ filterParam
+
+union NV0000_CTRL_SYSTEM_NVPCF_GET_POWER_MODE_INFO_PARAMS::[union].filterParam NV0000_CTRL_SYSTEM_NVPCF_GET_POWER_MODE_INFO_PARAMS::filterParam
+
+Referenced by _controllerBuildConfig_StaticTable_v20(), _controllerBuildConfig_StaticTable_v22(), and _controllerBuildCtgpConfig_StaticTable_2x().
+
+## ◆ filterReserved
+
+NvU16 NV0000_CTRL_SYSTEM_NVPCF_GET_POWER_MODE_INFO_PARAMS::filterReserved
+
+Definition at line 2171 of file ctrl0000system.h.
+
+Referenced by _controllerBuildConfig_StaticTable_v20().
+
+## ◆ filterType
+
+NvU8 NV0000_CTRL_SYSTEM_NVPCF_GET_POWER_MODE_INFO_PARAMS::filterType
+
+Definition at line 2159 of file ctrl0000system.h.
+
+Referenced by _controllerBuildConfig_StaticTable_v20(), _controllerBuildConfig_StaticTable_v22(), and _controllerBuildCtgpConfig_StaticTable_2x().
+
+## ◆ gpuId
+
+NvU32 NV0000_CTRL_SYSTEM_NVPCF_GET_POWER_MODE_INFO_PARAMS::gpuId
+
+Definition at line 2084 of file ctrl0000system.h.
+
+Referenced by cliresCtrlCmdSystemNVPCFGetPowerModeInfo_IMPL(), and os_get_dynamic_boost_support().
+
+## ◆ gpuType
+
+NvU8 NV0000_CTRL_SYSTEM_NVPCF_GET_POWER_MODE_INFO_PARAMS::gpuType
+
+Definition at line 2189 of file ctrl0000system.h.
+
+Referenced by _sysDeviceParseStaticTable_2x().
+
+## ◆ incRatio
+
+NvU16 NV0000_CTRL_SYSTEM_NVPCF_GET_POWER_MODE_INFO_PARAMS::incRatio
+
+Definition at line 2177 of file ctrl0000system.h.
+
+Referenced by _controllerBuildCtgpConfig_StaticTable_2x(), _controllerBuildQboostConfig_StaticTable_v20(), and _controllerBuildQboostConfig_StaticTable_v22().
+
+## ◆ maxOutputBattOffsetmW
+
+NvS32 NV0000_CTRL_SYSTEM_NVPCF_GET_POWER_MODE_INFO_PARAMS::maxOutputBattOffsetmW
+
+Definition at line 2116 of file ctrl0000system.h.
+
+Referenced by cliresCtrlCmdSystemNVPCFGetPowerModeInfo_IMPL().
+
+## ◆ maxOutputOffsetmW
+
+NvS32 NV0000_CTRL_SYSTEM_NVPCF_GET_POWER_MODE_INFO_PARAMS::maxOutputOffsetmW
+
+Definition at line 2102 of file ctrl0000system.h.
+
+Referenced by cliresCtrlCmdSystemNVPCFGetPowerModeInfo_IMPL().
+
+## ◆ minOutputBattOffsetmW
+
+NvS32 NV0000_CTRL_SYSTEM_NVPCF_GET_POWER_MODE_INFO_PARAMS::minOutputBattOffsetmW
+
+Definition at line 2121 of file ctrl0000system.h.
+
+Referenced by cliresCtrlCmdSystemNVPCFGetPowerModeInfo_IMPL().
+
+## ◆ minOutputOffsetmW
+
+NvS32 NV0000_CTRL_SYSTEM_NVPCF_GET_POWER_MODE_INFO_PARAMS::minOutputOffsetmW
+
+Definition at line 2105 of file ctrl0000system.h.
+
+Referenced by cliresCtrlCmdSystemNVPCFGetPowerModeInfo_IMPL().
+
+## ◆ ratedTgp
+
+NvU32 NV0000_CTRL_SYSTEM_NVPCF_GET_POWER_MODE_INFO_PARAMS::ratedTgp
+
+Definition at line 2090 of file ctrl0000system.h.
+
+Referenced by cliresCtrlCmdSystemNVPCFGetPowerModeInfo_IMPL().
+
+## ◆ samplingMulti
+
+NvU16 NV0000_CTRL_SYSTEM_NVPCF_GET_POWER_MODE_INFO_PARAMS::samplingMulti
+
+Definition at line 2156 of file ctrl0000system.h.
+
+Referenced by _controllerBuildConfig_StaticTable_v20(), _controllerBuildConfig_StaticTable_v22(), and _controllerBuildCtgpConfig_StaticTable_2x().
+
+## ◆ samplingPeriodmS
+
+NvU16 NV0000_CTRL_SYSTEM_NVPCF_GET_POWER_MODE_INFO_PARAMS::samplingPeriodmS
+
+Definition at line 2153 of file ctrl0000system.h.
+
+Referenced by _controllerParseStaticTable_v20(), and _controllerParseStaticTable_v22().
+
+## ◆ subFunc
+
+NvU32 NV0000_CTRL_SYSTEM_NVPCF_GET_POWER_MODE_INFO_PARAMS::subFunc
+
+Definition at line 2093 of file ctrl0000system.h.
+
+Referenced by cliresCtrlCmdSystemNVPCFGetPowerModeInfo_IMPL(), and os_get_dynamic_boost_support().
+
+## ◆ supportedFuncs
+
+NvU32 NV0000_CTRL_SYSTEM_NVPCF_GET_POWER_MODE_INFO_PARAMS::supportedFuncs
+
+Definition at line 2081 of file ctrl0000system.h.
+
+Referenced by cliresCtrlCmdSystemNVPCFGetPowerModeInfo_IMPL().
+
+## ◆ sysPwrGetInfo
+
+NV0000_CTRL_CMD_SYSTEM_GET_SYSTEM_POWER_LIMIT NV0000_CTRL_SYSTEM_NVPCF_GET_POWER_MODE_INFO_PARAMS::sysPwrGetInfo[32U]
+
+Definition at line 2195 of file ctrl0000system.h.
+
+Referenced by cliresCtrlCmdSystemNVPCFGetPowerModeInfo_IMPL().
+
+## ◆ sysPwrIndex
+
+NvU32 NV0000_CTRL_SYSTEM_NVPCF_GET_POWER_MODE_INFO_PARAMS::sysPwrIndex
+
+Definition at line 2192 of file ctrl0000system.h.
+
+Referenced by cliresCtrlCmdSystemNVPCFGetPowerModeInfo_IMPL().
+
+## ◆ sysPwrLimitsTableVersion
+
+NvU8 NV0000_CTRL_SYSTEM_NVPCF_GET_POWER_MODE_INFO_PARAMS::sysPwrLimitsTableVersion
+
+Definition at line 2207 of file ctrl0000system.h.
+
+Referenced by cliresCtrlCmdSystemNVPCFGetPowerModeInfo_IMPL().
+
+## ◆ targetTppBattOffsetmW
+
+NvS32 NV0000_CTRL_SYSTEM_NVPCF_GET_POWER_MODE_INFO_PARAMS::targetTppBattOffsetmW
+
+Definition at line 2111 of file ctrl0000system.h.
+
+Referenced by cliresCtrlCmdSystemNVPCFGetPowerModeInfo_IMPL().
+
+## ◆ targetTppOffsetmW
+
+NvS32 NV0000_CTRL_SYSTEM_NVPCF_GET_POWER_MODE_INFO_PARAMS::targetTppOffsetmW
+
+Definition at line 2099 of file ctrl0000system.h.
+
+Referenced by cliresCtrlCmdSystemNVPCFGetPowerModeInfo_IMPL().
+
+## ◆ tpp
+
+NvU32 NV0000_CTRL_SYSTEM_NVPCF_GET_POWER_MODE_INFO_PARAMS::tpp
+
+Definition at line 2087 of file ctrl0000system.h.
+
+Referenced by cliresCtrlCmdSystemNVPCFGetPowerModeInfo_IMPL().
+
+## ◆ type
+
+NvU32 NV0000_CTRL_SYSTEM_NVPCF_GET_POWER_MODE_INFO_PARAMS::type
+
+Definition at line 2210 of file ctrl0000system.h.
+
+Referenced by cliresCtrlCmdSystemNVPCFGetPowerModeInfo_IMPL().
+
+## ◆ version
+
+NvU8 NV0000_CTRL_SYSTEM_NVPCF_GET_POWER_MODE_INFO_PARAMS::version
+
+Definition at line 2150 of file ctrl0000system.h.
+
+Referenced by _controllerParseStaticTable_v20(), _controllerParseStaticTable_v22(), and cliresCtrlCmdSystemNVPCFGetPowerModeInfo_IMPL().
+
+The documentation for this struct was generated from the following file:
+
+  * src/common/sdk/nvidia/inc/ctrl/ctrl0000/ctrl0000system.h
+
+  * NV0000_CTRL_SYSTEM_NVPCF_GET_POWER_MODE_INFO_PARAMS
+  * Generated by 1.19.0--------------------------------------------------------------------------------
+[BUG] ACPI / NVPCF: NPCF SSDT returns zeroed power budget — Dynamic Boost stuck at VBIOS default (https://lore-kernel.gnuweeb.org/platform-driver-x86/CAGJopWKOPVKpQKwh0J%2BNUig35gixh6eOJDxeXYyZSM83KGSk7w%40mail.gmail.com/T/)
+citeturn54search3 [wordlim: 200] Published: last month; Crawled: 3 weeks ago; _PSHARE_PARAMS_STATUS, _PPMD, pPShareParams->status)) ...         Current Power Limit:  65.00W  (Dynamic Boost active) ...     - nv-acpi.c:785-793 — hardcodes pathname "\_SB.NPCF. ...     - client_resource.c:2992-2994 — GET_SUPPORTED checks only bit 0 of
+--------------------------------------------------------------------------------
+NVIDIA-open-gpu-kernel-modules: kernel-open/nvidia/nvlink_common.h File Reference - doxygen documentation | Fossies Dox (https://fossies.org/dox/NVIDIA-open-gpu-kernel-modules-615.71.09/kernel-open_2nvidia_2nvlink__common_8h.html)
+citeturn54search4 [wordlim: 200] Crawled: last month; ## ◆ nvlink_detailed_device_info

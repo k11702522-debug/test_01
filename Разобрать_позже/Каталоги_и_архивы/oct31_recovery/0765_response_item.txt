@@ -1,0 +1,383 @@
+PlatformRequestHandler: missing !bInit guard on bSystemParamLimitUpdate causes NV_ERR_INVALID_DATA at boot · Issue #1360 · NVIDIA/open-gpu-kernel-modules · GitHub (https://github.com/NVIDIA/open-gpu-kernel-modules/issues/1360)
+citeturn30search0 [wordlim: 200] Published: last month; Crawled: last month;         _pfmreqhndlrUpdateTgpuLimit(pPlatformRequestHandler, pGpu);   // line 2473 → 2174 ASSERT ... The driver immediately calls `_pfmreqhndlrUpdateTgpuLimit` and `_pfmreqhndlrUpdatePpmdLimit` before `PSHAREPARAMS` (func 0x2A) has initialized the TGPU/PPMD sensor counters. ...   * GPU: RTX 5050 Laptop (GB207M, 10DE:2D98)
+
+# PlatformRequestHandler: missing !bInit guard on bSystemParamLimitUpdate causes NV_ERR_INVALID_DATA at boot #1360
+
+Open
+
+Open
+
+PlatformRequestHandler: missing !bInit guard on bSystemParamLimitUpdate causes NV_ERR_INVALID_DATA at boot#1360
+
+Copy link
+
+## Description
+
+Punch-Pain
+
+opened on Sep 14, 2026
+
+Issue body actions
+
+## Problem
+
+At boot, `PlatformRequestHandler` fires two `NV_ERR_INVALID_DATA` assertions:
+    
+    `NVRM: GPU0 nvAssertOkFailedNoLog: Assertion failed: Invalid data passed [NV_ERR_INVALID_DATA] (0x00000025) returned from PlatformRequestHandler failed to get target temp from SBIOS @ platform_request_handler_ctrl.c:2174
+    NVRM: GPU0 nvAssertOkFailedNoLog: Assertion failed: Invalid data passed [NV_ERR_INVALID_DATA] (0x00000025) returned from PlatformRequestHandler failed to get platform power mode from SBIOS @ platform_request_handler_ctrl.c:2117
+    `
+
+These are boot-only cosmetic (runtime works fine), but the root cause is a missing guard in the driver.
+
+## Root Cause
+
+In `_pfmreqhndlrCallPshareStatus` (`platform_request_handler_ctrl.c`), the `bSystemParamLimitUpdate` block at line 2467 has no `!bInit` guard:
+    
+    // line 2467 — MISSING guard
+    if (pPfmreqhndlrData->PFMREQHNDLRACPIData.bSystemParamLimitUpdate)
+    {
+        _pfmreqhndlrUpdateTgpuLimit(pPlatformRequestHandler, pGpu);   // line 2473 → 2174 ASSERT
+        _pfmreqhndlrUpdatePpmdLimit(pPlatformRequestHandler, pGpu, NV_FALSE);  // line 2482 → 2117 ASSERT
+        pPfmreqhndlrData->PFMREQHNDLRACPIData.bSystemParamLimitUpdate = NV_FALSE;
+    }
+
+Every other block in the same function has a guard:
+
+Line  | Block  | Guard
+--- | --- | ---
+2387  | EDPpeak  | `&& !bInit`
+2442  | UserConfigTGP  | `&& !bInit`
+2457  | PlatformCustomization  | `(bInit)`
+2467  | bSystemParamLimitUpdate  | none
+
+During init, `PSHARESTATUS` (func 0x20) returns `_UPDATE_LIMIT_PENDING`. The driver immediately calls `_pfmreqhndlrUpdateTgpuLimit` and `_pfmreqhndlrUpdatePpmdLimit` before `PSHAREPARAMS` (func 0x2A) has initialized the TGPU/PPMD sensor counters. The counters are `bSupported=false && !bVolatile`, so `pfmreqhndlrGetPerfSensorCounterById` returns `NV_ERR_INVALID_DATA`.
+
+The init-time PPMD update at line 1218 (after PSHAREPARAMS) already handles boot-time PPMD initialization correctly. The `bSystemParamLimitUpdate` block should be deferred to runtime, matching the pattern used by every other block.
+
+## Fix
+
+One-line change at `platform_request_handler_ctrl.c:2467`:
+    
+    // BEFORE:
+    if (pPfmreqhndlrData->PFMREQHNDLRACPIData.bSystemParamLimitUpdate)
+    
+    // AFTER:
+    if (pPfmreqhndlrData->PFMREQHNDLRACPIData.bSystemParamLimitUpdate && !bInit)
+
+## Environment
+
+  * Driver: 610.57.04 (open)
+  * GPU: RTX 5050 Laptop (GB207M, 10DE:2D98)
+  * Kernel: 7.2.3-1-cachyos
+  * Platform: Lenovo LOQ 15IRX11
+
+## Impact
+
+Boot-only cosmetic. No runtime side effects. The TGPU limit is applied on first runtime `PSHARESTATUS` with `_UPDATE_LIMIT_PENDING`. The init-time PPMD update at line 1218 already handles boot-time sensor initialization.--------------------------------------------------------------------------------
+nv-acpi: NPCF SSDT returns zeroed power budget — Dynamic Boost stuck at VBIOS default · Issue #1345 · NVIDIA/open-gpu-kernel-modules · GitHub (https://github.com/NVIDIA/open-gpu-kernel-modules/issues/1345)
+citeturn30search1 [wordlim: 200] Published: last month; Crawled: 2 days ago; GPU  | NVIDIA GeForce RTX 5050 Laptop GPU, GB207M die ... GPSP buffer too small: The SSDT allocates `Buffer(0x28)` (40 bytes), but the driver's `PFM_REQ_HNDLR_PSHAREDATA` struct is 44 bytes (0x2C). ... The kernel's `acpi_table_initrd_override()` silently skips if `firmware_rev >= initrd_rev`.
+
+### GPS Pipeline Issues (Secondary)
+
+The GPS (GPU Power Steering) method in the same SSDT has three additional problems:
+
+  1. GPSS guard blocks GPS calls: PEGP's `_DSM` checks `If ((GPSS != Zero))` before dispatching to `GPS()`. GPSS is a field in an OperationRegion (NOPR at 0x7387C018) that may not be mapped when `_INI` runs. The nvidia driver probes GPS at boot before NPCF's `_INI` sets GPSS=1.
+
+  2. Missing GETPPL (func 0x24): The GPS switch statement has no `Case(0x24)`, so it falls through to `Default → Return(0x80000002)`. The driver's `platform_request_handler_ctrl.c:629-641` expects a 12-byte buffer `{Version=0x00010000, PL1, PL2}`. Without it, `NV_ERR_INVALID_DATA` fires at line 2174.
+
+  3. GPSP buffer too small: The SSDT allocates `Buffer(0x28)` (40 bytes), but the driver's `PFM_REQ_HNDLR_PSHAREDATA` struct is 44 bytes (0x2C). The `ppmd` field at offset 0x28 is outside the buffer. The PPMD sensor is never populated, causing `NV_ERR_INVALID_DATA` at line 2117.
+
+## Evidence
+
+Stock BIOS func 0x02 return (49 bytes):
+    
+    Case (0x24)  // GPS_FUNC_GETPPL
+    {
+        Return (Buffer (0x0C)
+        {
+            0x00, 0x00, 0x01, 0x00,  // Version: Major=1 (0x00010000)
+            0xC8, 0xAF, 0x00, 0x00,  // PL1: 45000 mW (45W)
+            0xE8, 0xFD, 0x00, 0x00   // PL2: 65000 mW (65W)
+        })
+    }
+
+The driver validates at `platform_request_handler_ctrl.c:629-641`:
+    
+    if (FLD_TEST_DRF(0000_CTRL_PFM_REQ_HNDLR, _PPL_ARG0_VERSION, _MAJOR, _V1,
+                     acpiParamsEx.output[0]))  // output[0] bits 31:16 must == 1
+
+c) Enlarge GPSP buffer from 0x28 to 0x2C and set PPMD status bit:
+    
+    // BEFORE: Buffer(0x28) with 9 DWordFields (missing CTGP, PPMD)
+    // AFTER:  Buffer(0x2C) with 11 DWordFields
+    
+    Name (GPSP, Buffer (0x2C) {})  // was 0x28 (40 bytes)
+    CreateDWordField (GPSP, 0x00, RETN)
+    CreateDWordField (GPSP, 0x04, VRV1)
+    CreateDWordField (GPSP, 0x08, TGPU)
+    CreateDWordField (GPSP, 0x0C, PDTS)
+    CreateDWordField (GPSP, 0x10, SFAN)
+    CreateDWordField (GPSP, 0x14, SKNT)
+    CreateDWordField (GPSP, 0x18, CPUE)
+    CreateDWordField (GPSP, 0x1C, TMP1)
+    CreateDWordField (GPSP, 0x20, TMP2)
+    CreateDWordField (GPSP, 0x24, CTGP)  // NEW: maps to driver ctgp at offset 0x24
+    CreateDWordField (GPSP, 0x28, PPMD)  // NEW: maps to driver ppmd at offset 0x28
+    
+    // In Case(Zero) — SUPPORTED_FIELDS query:
+    RETN = 0x00010100  // bit 8 = TGPU, bit 16 = PPMD
+    // was 0x00000000 — no sensors declared
+
+The driver reads PPMD at `platform_request_handler_ctrl.c:1208-1219`:
+    
+    if (0 != DRF_VAL(..._PSHARE_PARAMS_STATUS, _PPMD, pPShareParams->status))
+    {
+        _pfmreqhndlrUpdatePpmdLimit(pPlatformRequestHandler, pGpu, NV_TRUE);
+    }
+
+### 3. OEM Revision Bump (All 22 CB-01 SSDTs)
+
+Every CB-01 SSDT must have OEM Revision ≥ 0x02. The kernel's `acpi_table_initrd_override()` silently skips if `firmware_rev >= initrd_rev`. Factory SSDTs have rev 0x01. Hex-patch byte offset 24-27 from `01 00 00 00` to `02 00 00 00` and recalculate the ACPI checksum.
+
+### After Fix
+    
+    `Current Power Limit:  65.00W  (Dynamic Boost active)
+    Synthetic load:       65W sustained (cuda-matmul 30s)
+    Genshin Impact avg:   53.1W (with CPU -75mV undervolt on shared heatsink)
+    AE_ALREADY_EXISTS:    0 (was 242)
+    Touchpad:             working (preserved)
+    GPS GETPPL:           {V1, PL1=45W, PL2=65W}
+    GPS PSHAREPARAMS:     44-byte buffer with PPMD=7 sensor
+    `
+
+## Key Driver Paths
+
+  * `nv-acpi.c:785-793` — hardcodes `pathname "\\_SB.NPCF._DSM"` for all NVPCF DSM calls
+  * `nv-acpi.c:361-365` — namespace walk discovers NPCF, overwrites globals unconditionally (last-wins)
+  * `client_resource.c:2942-3002` — `cliresCtrlCmdSystemNVPCFGetPowerModeInfo_IMPL` dispatches via `osCallACPI_DSM`
+  * `client_resource.c:2992-2994` — GET_SUPPORTED checks only bit 0 of `supportedFuncs`
+  * `client_resource.c:3100-3173` — func 0x02 validates header (0x05/0x10/0x1C), extracts TGPA/TPPA/MAGA
+  * `client_resource.c:2898-2940` — func 0x01 `_validateConfigStaticTable_2x` two's complement checksum
+  * `dynamic-power.c:1202-1223` — `os_get_dynamic_boost_support` probes via func 0x00
+  * `platform_request_handler_ctrl.c:601-643` — GETPPL (func 0x24) validates Major version = 1
+  * `platform_request_handler_ctrl.c:1060-1088` — `pfmreqhndlrCallACPI_EX` copies input→output, calls `osCallACPI_DSM`
+  * `platform_request_handler_ctrl.c:2174` — TGPU sensor update fails when PSHAREPARAMS incomplete
+--------------------------------------------------------------------------------
+[BUG] RTX 5050 Mobile Dynamic Boost stuck at 35W — NPCF SSDT returns zeroed power budget - Linux - NVIDIA Developer Forums (https://forums.developer.nvidia.com/t/bug-rtx-5050-mobile-dynamic-boost-stuck-at-35w-npcf-ssdt-returns-zeroed-power-budget/382919)
+citeturn30search2 [wordlim: 200] Published: last month; Crawled: last month;     `NVRM: GPU0 PlatformRequestHandler failed to get target temp from SBIOS @ platform_request_handler_ctrl.c:2174 ...   * client_resource.c:2942/2992/3121 — GET_SUPPORTED bit 0 check, func 0x02 header validation ... Questions for NVIDIA Engineers
+
+dmesg errors:
+    
+    `NVRM: GPU0 PlatformRequestHandler failed to get target temp from SBIOS @ platform_request_handler_ctrl.c:2174
+    NVRM: GPU0 PlatformRequestHandler failed to get platform power mode from SBIOS @ platform_request_handler_ctrl.c:2117
+    `
+
+The Fix
+
+SSDT override via CONFIG_ACPI_TABLE_UPGRADE initrd mechanism. Embed Device(NPCF) at Scope(_SB) in the DSDT with corrected power budget values:
+    
+    `TGPA = 0x0208   // 520 × 125mW = 65W (TGP + CTGP + PPAB)
+    TPPA = 0x0438   // 1080 × 125mW = 135W (total platform power budget)
+    MAGA = 0x03C0   // 960 × 125mW = 120W (max AC GPU allocation)
+    `
+
+GPS pipeline also patched:
+
+  * Removed GPSS guard from _DSM dispatcher (driver probes GPS before _INI sets GPSS=1)
+  * Added Case(0x24) for GETPPL — returns {V1, PL1=45W, PL2=65W}
+  * Enlarged GPSP buffer from 0x28 to 0x2C bytes, set PPMD status bit
+
+Key driver paths:
+
+  * nv-acpi.c:785-793 — hardcodes pathname “_SB.NPCF._DSM”
+  * client_resource.c:2942/2992/3121 — GET_SUPPORTED bit 0 check, func 0x02 header validation
+  * platform_request_handler_ctrl.c:2174/2117 — PSHAREPARAMS PPMD sensor failures
+
+After Fix Results
+    
+    `Current Power Limit:  65.00W  (Dynamic Boost active)
+    Synthetic load:       65W sustained (cuda-matmul 30s)
+    Genshin Impact avg:   53.1W (with CPU -75mV undervolt)
+    GPS GETPPL:           {V1, PL1=45W, PL2=65W}
+    GPS PSHAREPARAMS:     44-byte buffer with PPMD=7 sensor
+    `
+
+Repository
+
+Full patched SSDT source, scripts, and power measurement data:
+
+github.com
+
+Image
+
+### GitHub - Punch-Pain/loq-npcf: 65W Dynamic Boost unlock for Lenovo LOQ 15IRX11...
+
+65W Dynamic Boost unlock for Lenovo LOQ 15IRX11 (RTX 5050) via ACPI table override
+
+Questions for NVIDIA Engineers
+
+  1. When func 0x02 returns all-zero budget fields, the driver silently falls back to VBIOS defaults with no warning. A pr_warn when ctgpOffsetmW == 0 && maxOutputOffsetmW == 0 (after func 0x00 reports support) would help users diagnose this class of firmware bug. Is this intentional?
+
+  2. Should the driver validate func 0x02 budget values? Currently client_resource.c validates header structure (sizes, version) but not whether TGPA/TPPA/MAGA are non-zero when bit 0 of func 0x00 indicates support.
+
+  3. The PlatformRequestHandler NV_ERR_INVALID_DATA errors at lines 2174/2117 fire when PSHAREPARAMS doesn’t populate the PPMD field. Is this expected for laptops without platform power mode support, or should the driver handle missing PPMD gracefully?
+
+System: Lenovo LOQ Essential 15IRX11 83SC | BIOS SECN22WW | RTX 5050 GB207M | Kernel 7.2.3-1-cachyos | nvidia-open 610.57.04
+
+nvidia-bug-report.log.gz (2.0 MB)--------------------------------------------------------------------------------
+NVIDIA-open-gpu-kernel-modules: Source code changes report for 590.48.01 vs. 595.45.04 | Fossies Diffs (https://fossies.org/diffs/NVIDIA-open-gpu-kernel-modules/590.48.01_vs_595.45.04/index.html)
+citeturn30search3 [wordlim: 200] Crawled: 3 months ago; src/nvidia/src/kernel/platform/platform_request_handler_ctrl.c  | changed  | 1.5%  | diff ... src/nvidia/src/kernel/rmapi/client_resource.c  | changed  | 1.5%  | diff
+src/nvidia/src/kernel/mem_mgr/pool_alloc.c  | changed  | 1.2%  | diff
+src/nvidia/src/kernel/mem_mgr/system_mem.c  | changed  | 0.1%  | diff
+src/nvidia/src/kernel/mem_mgr/video_mem.c  | changed  | 0.2%  | diff
+src/nvidia/src/kernel/mem_mgr/virtual_mem.c  | changed  | 0.2%  | diff
+src/nvidia/src/kernel/os/os_init.c  | changed  | 8.2%  | diff
+src/nvidia/src/kernel/os/os_stubs.c  | changed  | 0.2%  | diff
+src/nvidia/src/kernel/platform/acpi_common.c  | changed  | 1.2%  | diff
+src/nvidia/src/kernel/platform/chipset/chipset.c  | changed  | 0.1%  | diff
+src/nvidia/src/kernel/platform/chipset/chipset_pcie.c  | changed  | 0.2%  | diff
+src/nvidia/src/kernel/platform/cpu.c  | changed  | 1.5%  | diff
+src/nvidia/src/kernel/platform/platform_request_handler.c  | changed  | 23.8%  | diff
+src/nvidia/src/kernel/platform/platform_request_handler_ctrl.c  | changed  | 1.5%  | diff
+src/nvidia/src/kernel/platform/sli/sli.c  | changed  | 2.5%  | diff
+src/nvidia/src/kernel/power/gpu_boost_mgr.c  | changed  | 0.1%  | diff
+src/nvidia/src/kernel/rmapi/alloc_free.c  | changed  | 0.6%  | diff
+src/nvidia/src/kernel/rmapi/client.c  | changed  | 3.2%  | diff
+src/nvidia/src/kernel/rmapi/client_resource.c  | changed  | 1.5%  | diff
+src/nvidia/src/kernel/rmapi/control.c  | changed  | 3.1%  | diff
+--------------------------------------------------------------------------------
+NVIDIA-open-gpu-kernel-modules: src/nvidia/src/kernel/rmapi/client_resource.c Source File - doxygen documentation | Fossies Dox (https://fossies.org/dox/NVIDIA-open-gpu-kernel-modules-615.71.09/client__resource_8c_source.html)
+citeturn30search4 [wordlim: 200] Crawled: last month; 2 * SPDX-FileCopyrightText: Copyright (c) 1993-2026 NVIDIA CORPORATION & AFFILIATES. ... Definition client_resource.c:99 ... Definition platform_request_handler_ctrl.c:2544
+
+2314 if (!pPlatformRequestHandler)
+
+2315 {
+
+2316 NV_ASSERT(pPlatformRequestHandler);
+
+2317 return NV_ERR_INVALID_REQUEST;
+
+2318 }
+
+2319
+
+2320 for (i = 0; i < controlParams->cmdCount; i++)
+
+2321 {
+
+2322 data = controlParams->cmdData[i].data;
+
+2323 if (pfmreqhndlrControl(pPlatformRequestHandler,
+
+2324 controlParams->cmdData[i].command,
+
+2325 controlParams->cmdData[i].locale, &data) == NV_OK)
+
+2326 {
+
+2327 controlParams->cmdData[i].data = data;
+
+2328 cnt++;
+
+2329 }
+
+2330 else
+
+2331 {
+
+2332 controlParams->cmdData[i].data = NV0000_CTRL_CMD_SYSTEM_PFM_REQ_HNDLR_CMD_DEF_INVALID;
+
+2333 }
+
+2334 }
+
+2335
+
+2336 controlParams->succeeded = cnt;
+
+2337
+
+2338 return NV_OK;
+
+2339}
+
+2340
+
+2341/*!
+
+2342 * Helper to build config data from unpacked table data,
+
+2343 * static config v2.0/2.1.
+
+2344 *
+
+2345 * @param[in] pEntry Unpacked data from static table
+
+2346 * @param[out] pParams Structure to fill parsed info
+
+Definition kernel_vgpu_mgr.c:1982
+
+OBJGPUMGR
+
+struct OBJGPUMGR OBJGPUMGR
+
+Definition g_os_nvoc.h:99
+
+PEVENTNOTIFICATION
+
+struct EVENTNOTIFICATION * PEVENTNOTIFICATION
+
+Definition g_os_nvoc.h:100
+
+PFM_REQ_HNDLR_PSR_PUB_TAG
+
+#define PFM_REQ_HNDLR_PSR_PUB_TAG
+
+Definition g_platform_request_handler_nvoc.h:78
+
+pfmreqhndlrControl
+
+#define pfmreqhndlrControl(pPlatformRequestHandler, arg2, arg3, arg4)
+
+Definition g_platform_request_handler_nvoc.h:429
+
+pfmreqhndlrGetPerfSensorCounters
+
+NV_STATUS pfmreqhndlrGetPerfSensorCounters(NV0000_CTRL_SYSTEM_PFM_REQ_HNDLR_GET_PERF_SENSOR_COUNTERS_PARAMS *pParams, NvU16 mapFlags)
+
+Definition platform_request_handler_ctrl.c:2544
+
+RsResource
+
+struct RsResource RsResource
+
+Definition g_resource_fwd_decls_nvoc.h:137
+
+GpuResource
+
+struct GpuResource GpuResource
+
+Definition g_resource_fwd_decls_nvoc.h:73
+
+RmClientResource
+--------------------------------------------------------------------------------
+nvidia build failure log · GitHub (https://gist.github.com/gr4phite/08ae065902d6a300137e34a7f866c2fb)
+citeturn30search5 [wordlim: 200] Published: 2.8 years ago; Crawled: last month;  | [ nvidia ] CC src/kernel/platform/platform_request_handler_ctrl.c ...  | [ nvidia ] CC src/kernel/rmapi/client_resource.c
+--------------------------------------------------------------------------------
+Fossies Archive: NVIDIA-open-gpu-kernel-modules-615.78.08.tar.gz (Source Code Misspelling Analysis) (https://fossies.org/linux/misc/NVIDIA-open-gpu-kernel-modules-615.78.08.tar.gz/codespell.full.html)
+citeturn30search6 [wordlim: 200] Published: 3 weeks ago; Crawled: 3 weeks ago; (3)   | succesful  | successful  | C  | open-gpu-kernel-modules-615.78.08/src/nvidia/src/kernel/platform/platform_request_handler_ctrl.c   (1552)
+--------------------------------------------------------------------------------
+Fossies Archive: NVIDIA-open-gpu-kernel-modules-615.78.08.tar.gz (Source Code Misspelling Analysis) (https://fossies.org/linux/misc/NVIDIA-open-gpu-kernel-modules-615.78.08.tar.gz/codespell.html)
+citeturn30search7 [wordlim: 200] Published: 3 weeks ago; Crawled: 3 weeks ago; (1)   | converstion  | conversion, conversation  | c  | open-gpu-kernel-modules-615.78.08/src/nvidia/src/kernel/platform/platform_request_handler_ctrl.c   (269)
+--------------------------------------------------------------------------------
+NVIDIA-open-gpu-kernel-modules: Source code changes report for 580.105.08 vs. 590.44.01 | Fossies Diffs (https://fossies.org/diffs/NVIDIA-open-gpu-kernel-modules/580.105.08_vs_590.44.01/)
+citeturn30search8 [wordlim: 200] Crawled: 5 months ago; src/nvidia/src/kernel/platform/platform_request_handler_ctrl.c  | changed  | 0.2%  | diff ... src/nvidia/src/kernel/rmapi/client_resource.c  | changed  | 1.3%  | diff
+--------------------------------------------------------------------------------
+[BUG] ACPI / NVPCF: NPCF SSDT returns zeroed power budget — Dynamic Boost stuck at VBIOS default (https://lore-kernel.gnuweeb.org/platform-driver-x86/CAGJopWKOPVKpQKwh0J%2BNUig35gixh6eOJDxeXYyZSM83KGSk7w%40mail.gmail.com/T/)
+citeturn30search9 [wordlim: 200] Published: last month; Crawled: 3 weeks ago;         Requested Power Limit: N/A    (nvidia-powerd never requests boost) ...               @ platform_request_handler_ctrl.c:2174
+--------------------------------------------------------------------------------
+Fossies Archive: NVIDIA-open-gpu-kernel-modules-595.80.tar.gz (Source Code Misspelling Analysis) (https://fossies.org/linux/misc/NVIDIA-open-gpu-kernel-modules-595.80.tar.gz/codespell.full.html)
+citeturn30search10 [wordlim: 200] Published: 5 months ago; Crawled: 4 months ago; (1)   | converstion  | conversion, conversation  | c  | open-gpu-kernel-modules-595.80/src/nvidia/src/kernel/platform/platform_request_handler_ctrl.c   (268)
+--------------------------------------------------------------------------------
+Fossies Archive: NVIDIA-open-gpu-kernel-modules-610.43.02.tar.gz (Source Code Misspelling Analysis) (https://fossies.org/linux/misc/NVIDIA-open-gpu-kernel-modules-610.43.02.tar.gz/codespell.html)
+citeturn30search11 [wordlim: 200] Published: 5 months ago; Crawled: 4 months ago; (1)   | converstion  | conversion, conversation  | c  | open-gpu-kernel-modules-610.43.02/src/nvidia/src/kernel/platform/platform_request_handler_ctrl.c   (268)

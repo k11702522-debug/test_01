@@ -1,0 +1,5 @@
+[external_agent_tool_call: Bash]
+command: echo '=== /proc gpus dirs ==='; ls -la /proc/driver/nvidia/gpus/ 2>&1
+for d in /proc/driver/nvidia/gpus/*/; do echo "--- $d ---"; ls -la "$d" 2>&1 | head -40; for f in "$d"*; do b=$(basename "$f"); case "$b" in *power*|*Power*) echo "## $b:"; cat "$f" 2>&1 | head -20;; esac; done; done
+echo '=== dmesg ==='; dmesg | grep -iE 'PlatformRequestHandler|SysPwrLimit|power limit|NVPCF|NVRM|Xid' | tail -50 2>&1
+[/external_agent_tool_call]

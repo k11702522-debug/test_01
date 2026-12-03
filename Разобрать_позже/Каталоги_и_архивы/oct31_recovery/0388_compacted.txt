@@ -1,0 +1,7 @@
+<environment_context>
+  <cwd>/home/konstantin</cwd>
+  <shell>bash</shell>
+  <current_date>2026-10-31</current_date>
+  <timezone>Asia/Qyzylorda</timezone>
+  <filesystem><workspace_roots><root>/home/konstantin</root></workspace_roots><permission_profile type="managed"><file_system type="restricted"><entry access="read"><special>:root</special></entry></file_system></permission_profile></filesystem>
+</environment_context>

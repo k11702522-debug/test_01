@@ -1,0 +1,113 @@
+--- full nvidia-smi PMO/power fields ---
+        Image Version                                  : G001.0000.03.03
+        OEM Object                                     : 2.0
+        ECC Object                                     : N/A
+        Power Management Object                        : N/A
+    Inforom BBX Object Flush
+        Latest Timestamp                               : N/A
+        Latest Duration                                : N/A
+    GPU Operation Mode
+        Current                                        : N/A
+        Pending                                        : N/A
+    GPU C2C Mode                                       : N/A
+    GPU Virtualization Mode
+--
+        Pending Page Blacklist                         : N/A
+    Remapped Rows                                      : N/A
+    Temperature
+        GPU Current Temp                               : 46 C
+        GPU T.Limit Temp                               : N/A
+        GPU Shutdown Temp                              : 100 C
+        GPU Slowdown Temp                              : 97 C
+        GPU Max Operating Temp                         : 105 C
+        GPU Target Temperature                         : 87 C
+        Memory Current Temp                            : N/A
+        Memory Max Operating Temp                      : N/A
+    GPU Power Readings
+        Average Power Draw                             : 5.20 W
+        Instantaneous Power Draw                       : 5.18 W
+        Current Power Limit                            : 15.00 W
+        Requested Power Limit                          : N/A
+        Default Power Limit                            : 60.00 W
+        Min Power Limit                                : 1.00 W
+        Max Power Limit                                : 95.00 W
+    GPU Memory Power Readings 
+        Average Power Draw                             : N/A
+        Instantaneous Power Draw                       : N/A
+    Module Power Readings
+        Average Power Draw                             : N/A
+        Instantaneous Power Draw                       : N/A
+        Current Power Limit                            : N/A
+        Requested Power Limit                          : N/A
+        Default Power Limit                            : N/A
+        Min Power Limit                                : N/A
+        Max Power Limit                                : N/A
+    Power Smoothing                                    : N/A
+    Workload Power Profiles
+        Requested Profiles                             : N/A
+        Enforced Profiles                              : N/A
+    EDPp Multiplier                                    : N/A
+    Clocks
+        Graphics                                       : 210 MHz
+        SM                                             : 210 MHz
+--- all NVIDIA kernel messages this boot ---
+[    5.992072] konstantin-MaiBook-X-series kernel: nvidia: loading out-of-tree module taints kernel.
+[    5.992161] konstantin-MaiBook-X-series kernel: nvidia: module verification failed: signature and/or required key missing - tainting kernel
+[    6.483544] konstantin-MaiBook-X-series kernel: nvidia-nvlink: Nvlink Core is being initialized, major device number 235
+[    6.503638] konstantin-MaiBook-X-series kernel: nvidia 0000:01:00.0: enabling device (0000 -> 0003)
+[    6.504802] konstantin-MaiBook-X-series kernel: nvidia 0000:01:00.0: vgaarb: VGA decodes changed: olddecodes=io+mem,decodes=none:owns=none
+[    6.554323] konstantin-MaiBook-X-series kernel: NVRM: loading NVIDIA UNIX Open Kernel Module for x86_64  595.99.02  Release Build  (dvs-builder@U22-I3-AF05-06-2)  Wed Aug 26 05:20:50 UTC 2026
+[    6.678444] konstantin-MaiBook-X-series kernel: nvidia-modeset: Loading NVIDIA UNIX Open Kernel Mode Setting Driver for x86_64  595.99.02  Release Build  (dvs-builder@U22-I3-AF05-06-2)  Wed Aug 26 05:08:45 UTC 2026
+[    6.702221] konstantin-MaiBook-X-series kernel: [drm] [nvidia-drm] [GPU ID 0x00000100] Loading driver
+[    9.835972] konstantin-MaiBook-X-series kernel: NVRM: GPU0 nvAssertOkFailedNoLog: Assertion failed: Invalid data passed [NV_ERR_INVALID_DATA] (0x00000025) returned from PlatformRequestHandler failed to get target temp from SBIOS @ platform_request_handler_ctrl.c:2174
+[    9.836024] konstantin-MaiBook-X-series kernel: NVRM: GPU0 nvAssertOkFailedNoLog: Assertion failed: Invalid data passed [NV_ERR_INVALID_DATA] (0x00000025) returned from PlatformRequestHandler failed to get platform power mode from SBIOS @ platform_request_handler_ctrl.c:2117
+[   10.381321] konstantin-MaiBook-X-series kernel: [drm] Initialized nvidia-drm 0.0.0 for 0000:01:00.0 on minor 1
+[   10.461084] konstantin-MaiBook-X-series kernel: nvidia 0000:01:00.0: [drm] fb1: nvidia-drmdrmfb frame buffer device
+[   21.375733] konstantin-MaiBook-X-series kernel: input: HDA NVidia HDMI/DP,pcm=3 as /devices/pci0000:00/0000:00:01.0/0000:01:00.1/sound/card0/input20
+[   21.376000] konstantin-MaiBook-X-series kernel: input: HDA NVidia HDMI/DP,pcm=7 as /devices/pci0000:00/0000:00:01.0/0000:01:00.1/sound/card0/input21
+[   21.380069] konstantin-MaiBook-X-series kernel: input: HDA NVidia HDMI/DP,pcm=8 as /devices/pci0000:00/0000:00:01.0/0000:01:00.1/sound/card0/input22
+[   21.380633] konstantin-MaiBook-X-series kernel: input: HDA NVidia HDMI/DP,pcm=9 as /devices/pci0000:00/0000:00:01.0/0000:01:00.1/sound/card0/input23
+--- power source/profile interfaces ---
+/sys/firmware/acpi/platform_profile unavailable
+/sys/firmware/acpi/platform_profile_choices unavailable
+--- available ACPI table readers ---
+--- ACPI table names only ---
+APIC
+BGRT
+DBG2
+DBGP
+DMAR
+DSDT
+FACP
+FACS
+FIDT
+FPDT
+HPET
+LPIT
+MCFG
+NHLT
+PHAT
+SSDT1
+SSDT10
+SSDT11
+SSDT12
+SSDT13
+SSDT14
+SSDT2
+SSDT3
+SSDT4
+SSDT5
+SSDT6
+SSDT7
+SSDT8
+SSDT9
+TPM2
+UEFI
+WSMT
+data
+dynamic
+--- powerd exact current-boot log ---
+[   18.032086] konstantin-MaiBook-X-series systemd[1]: Started nvidia-powerd.service - nvidia-powerd service.
+[   18.089450] konstantin-MaiBook-X-series nvidia-powerd[811]: nvidia-powerd version:2.0 (build 1)
+[   18.135654] konstantin-MaiBook-X-series nvidia-powerd[811]: DBus Connection is established
+[   18.215112] konstantin-MaiBook-X-series nvidia-powerd[811]: ERROR! Client (presumably SBIOS) has requested to disable Dynamic Boost DC controller

@@ -1,0 +1,54 @@
+=== NVIDIA D-Bus config documented path ===
+ls: cannot access '/usr/share/doc/NVIDIA_GLX-1.0/nvidia-dbus.conf': No such file or directory
+ls: cannot access '/etc/dbus-1/system.d/nvidia-dbus.conf': No such file or directory
+=== exact dbus config search in documentation dirs ===
+=== required Intel CPUFreq sysfs files ===
+/sys/devices/system/cpu/cpu0: scaling_max_freq=4400000 base_frequency=2000000 cpuinfo_max_freq=4400000 
+/sys/devices/system/cpu/cpu1: scaling_max_freq=4400000 base_frequency=2000000 cpuinfo_max_freq=4400000 
+/sys/devices/system/cpu/cpu10: scaling_max_freq=3300000 base_frequency=1500000 cpuinfo_max_freq=3300000 
+/sys/devices/system/cpu/cpu11: scaling_max_freq=3300000 base_frequency=1500000 cpuinfo_max_freq=3300000 
+/sys/devices/system/cpu/cpu2: scaling_max_freq=4400000 base_frequency=2000000 cpuinfo_max_freq=4400000 
+/sys/devices/system/cpu/cpu3: scaling_max_freq=4400000 base_frequency=2000000 cpuinfo_max_freq=4400000 
+/sys/devices/system/cpu/cpu4: scaling_max_freq=4400000 base_frequency=2000000 cpuinfo_max_freq=4400000 
+/sys/devices/system/cpu/cpu5: scaling_max_freq=4400000 base_frequency=2000000 cpuinfo_max_freq=4400000 
+/sys/devices/system/cpu/cpu6: scaling_max_freq=4400000 base_frequency=2000000 cpuinfo_max_freq=4400000 
+/sys/devices/system/cpu/cpu7: scaling_max_freq=4400000 base_frequency=2000000 cpuinfo_max_freq=4400000 
+/sys/devices/system/cpu/cpu8: scaling_max_freq=3300000 base_frequency=1500000 cpuinfo_max_freq=3300000 
+/sys/devices/system/cpu/cpu9: scaling_max_freq=3300000 base_frequency=1500000 cpuinfo_max_freq=3300000 
+=== NVIDIA Dynamic Boost DC sysfs presence ===
+READABLE /sys/class/power_supply/BAT0/alarm
+READABLE /sys/class/power_supply/BAT0/capacity
+READABLE /sys/class/power_supply/BAT0/capacity_level
+READABLE /sys/class/power_supply/BAT0/charge_full
+READABLE /sys/class/power_supply/BAT0/charge_full_design
+READABLE /sys/class/power_supply/BAT0/charge_now
+READABLE /sys/class/power_supply/BAT0/current_now
+READABLE /sys/class/power_supply/BAT0/cycle_count
+READABLE /sys/class/power_supply/BAT0/device
+READABLE /sys/class/power_supply/BAT0/extensions
+READABLE /sys/class/power_supply/BAT0/hwmon2
+READABLE /sys/class/power_supply/BAT0/manufacturer
+READABLE /sys/class/power_supply/BAT0/model_name
+READABLE /sys/class/power_supply/BAT0/power
+READABLE /sys/class/power_supply/BAT0/present
+READABLE /sys/class/power_supply/BAT0/serial_number
+READABLE /sys/class/power_supply/BAT0/status
+READABLE /sys/class/power_supply/BAT0/subsystem
+READABLE /sys/class/power_supply/BAT0/technology
+READABLE /sys/class/power_supply/BAT0/type
+READABLE /sys/class/power_supply/BAT0/uevent
+READABLE /sys/class/power_supply/BAT0/voltage_min_design
+READABLE /sys/class/power_supply/BAT0/voltage_now
+HWMON name=AC0 path=/sys/class/hwmon/hwmon0 temp1_input=MISSING
+HWMON name=acpitz path=/sys/class/hwmon/hwmon1 temp1_input=47000
+HWMON name=BAT0 path=/sys/class/hwmon/hwmon2 temp1_input=MISSING
+HWMON name=r8169_0_300:00 path=/sys/class/hwmon/hwmon3 temp1_input=45500
+HWMON name=nvme path=/sys/class/hwmon/hwmon4 temp1_input=28850
+HWMON name=ucsi_source_psy_USBC000:001 path=/sys/class/hwmon/hwmon5 temp1_input=MISSING
+HWMON name=coretemp path=/sys/class/hwmon/hwmon6 temp1_input=57000
+HWMON name=iwlwifi_1 path=/sys/class/hwmon/hwmon7 temp1_input=51000
+HWMON name=hidpp_battery_0 path=/sys/class/hwmon/hwmon8 temp1_input=MISSING
+=== local nvidia-powerd unit install paths ===
+MISSING /etc/systemd/system/nvidia-powerd.service
+MISSING /usr/lib/systemd/system/nvidia-powerd.service
+MISSING /lib/systemd/system/nvidia-powerd.service

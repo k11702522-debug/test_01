@@ -1,0 +1,28 @@
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/SSDT14.dsl:1520:                                TGPA = ACBT /* \_SB_.NPCF.ACBT */
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/SSDT14.dsl:1527:                            TGPD = DCBT /* \_SB_.NPCF.DCBT */
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/SSDT14.dsl:1530:                            TPPA = ATPP /* \_SB_.NPCF.ATPP */
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/SSDT14.dsl:1531:                            TPPD = DTPP /* \_SB_.NPCF.DTPP */
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/SSDT14.dsl:1534:                                MAGA = AMAT /* \_SB_.NPCF.AMAT */
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/SSDT14.dsl:1535:                                MIGA = AMIT /* \_SB_.NPCF.AMIT */
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:68:    External (_SB_.NPCF.ACBT, UnknownObj)
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:69:    External (_SB_.NPCF.AMAT, UnknownObj)
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:70:    External (_SB_.NPCF.AMIT, UnknownObj)
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:71:    External (_SB_.NPCF.ATPP, UnknownObj)
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:72:    External (_SB_.NPCF.CTGP, UnknownObj)
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:73:    External (_SB_.NPCF.DBAC, UnknownObj)
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:99057:                    ^^NPCF.CTGP = One
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:99061:                    ^^NPCF.ACBT = Local0
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:99069:                    ^^NPCF.ACBT = Local0
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:99074:                    ^^NPCF.DBAC = Arg1
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:99079:                    ^^NPCF.DBAC = Zero
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:99086:                    ^^NPCF.AMAT = Local0
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:99087:                    ^^NPCF.AMIT = Local1
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:99094:                    ^^NPCF.ATPP = Local0
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:99101:                        ^^NPCF.DBAC = Zero
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:99106:                        ^^NPCF.ATPP = Local0
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:99107:                        ^^NPCF.AMAT = Local1
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:99112:                        ^^NPCF.DBAC = One
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:100090:                ^^^^NPCF.ACBT = Local0
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:100099:                    ^^^^NPCF.DBAC = Zero
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:100102:                    ^^^^NPCF.AMAT = Local1
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:100107:                    ^^^^NPCF.DBAC = One

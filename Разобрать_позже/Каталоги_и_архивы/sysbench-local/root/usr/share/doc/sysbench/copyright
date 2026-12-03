@@ -1,0 +1,225 @@
+Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
+Upstream-Name: SysBench
+Upstream-Contact: Alexey Kopytov <akopytov@gmail.com>
+Upstream-Source: https://github.com/akopytov/sysbench
+Files-Excluded:
+ third_party
+ debian
+
+Files: *
+Copyright:
+ 2004-2008 MySQL AB
+ 2004-2020 Alexey Kopytov <akopytov@gmail.com>
+License: GPL-2+
+
+Files: debian/*
+Copyright:
+ 2009 Hendrik Frenzel <hfrenzel@scunc.net>
+ 2016-2023 Jeroen Ploemen <jcfp@debian.org>
+License: GPL-2
+
+Files: src/tests/fileio/crc32.c
+Copyright: 1995-2003 Mark Adler
+License: Zlib
+ This software is provided 'as-is', without any express or implied
+ warranty.  In no event will the authors be held liable for any damages
+ arising from the use of this software.
+ .
+ Permission is granted to anyone to use this software for any purpose,
+ including commercial applications, and to alter it and redistribute it
+ freely, subject to the following restrictions:
+ .
+ 1. The origin of this software must not be misrepresented; you must not
+    claim that you wrote the original software. If you use this software
+    in a product, an acknowledgment in the product documentation would be
+    appreciated but is not required.
+ 2. Altered source versions must be plainly marked as such, and must not be
+    misrepresented as being the original software.
+ 3. This notice may not be removed or altered from any source distribution.
+
+Files: src/drivers/drizzle/*
+Copyright: 2009 Sun Microsystems, Inc.
+License: GPL-2+
+
+Files: src/drivers/attachsql/*
+Copyright:
+ 2009 Sun Microsystems, Inc.
+ 2014 Hewlett-Packard Development Company, L.P.
+License: GPL-2+
+
+Files: src/sb_ck_pr.h
+Copyright:
+ 2017 Alexey Kopytov <akopytov@gmail.com>
+ 2010 Samy Al Bahra
+License: GPL-2+
+
+Files: src/xoroshiro128plus.h
+Copyright: 2016 David Blackman and Sebastiano Vigna <vigna@acm.org>
+License: public-domain
+ "To the extent possible under law, the author has dedicated all copyright
+ and related and neighboring rights to this software to the public domain
+ worldwide. This software is distributed without any warranty."
+
+Files: m4/ax_compiler_vendor.m4
+Copyright:
+ 2008 Steven G. Johnson <stevenj@alum.mit.edu>
+ 2008 Matteo Frigo
+License: GPL-3+ with autoconf-macro exception
+
+Files: m4/ax_gcc_x86_cpuid.m4
+Copyright:
+ 2008 Steven G. Johnson <stevenj@alum.mit.edu>
+ 2008 Matteo Frigo
+ 2015 Michael Petch <mpetch@capp-sysware.com>
+License: GPL-3+ with autoconf-macro exception
+
+Files: m4/ax_check_compile_flag.m4
+Copyright:
+ 2008 Guido U. Draheim <guidod@gmx.de>
+ 2011 Maarten Bosmans <mkbosmans@gmail.com>
+License: GPL-3+ with autoconf-macro exception
+
+Files: m4/acx_pthread.m4
+Copyright: 2006 Steven G. Johnson <stevenj@alum.mit.edu>
+License: GPL-2+ with autoconf-macro exception
+
+Files: m4/ax_gcc_func_attribute.m4
+Copyright: 2013 Gabriele Svelto <gabriele.svelto@gmail.com>
+License: other-all-permissive
+ Copying and distribution of this file, with or without modification, are
+ permitted in any medium without royalty provided the copyright notice
+ and this notice are preserved. This file is offered as-is, without any
+ warranty.
+
+Files: m4/lib-prefix.m4
+Copyright: 2001-2005 Free Software Foundation, Inc.
+License: other-FSF
+
+Files: m4/lib-link.m4
+Copyright: 2001-2007 Free Software Foundation, Inc.
+License: other-FSF
+
+Files: m4/lib-ld.m4
+Copyright: 1996-2003 Free Software Foundation, Inc.
+License: other-FSF
+
+Files: m4/ax_gcc_archflag.m4
+Copyright:
+ 2008 Steven G. Johnson <stevenj@alum.mit.edu>
+ 2008 Matteo Frigo
+ 2014 Tsukasa Oi
+ 2017 Alexey Kopytov
+License: GPL-3+ with autoconf-macro exception
+
+Files: m4/ax_tls.m4
+Copyright:
+ 2008 Alan Woodland <ajw05@aber.ac.uk>
+ 2010 Diego Elio Petteno` <flameeyes@gmail.com>
+License: GPL-3+ with autoconf-macro exception
+
+Files: config/config.rpath
+Copyright: 1996-2007 Free Software Foundation, Inc.
+License: other-FSF
+
+License: GPL-2
+ This program is free software; you can redistribute it and/or
+ modify it under the terms of the GNU General Public License V2
+ as published by the Free Software Foundation.
+ .
+ This program is distributed in the hope that it will be useful,
+ but WITHOUT ANY WARRANTY; without even the implied warranty of
+ MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ GNU General Public License for more details.
+ .
+ You should have received a copy of the GNU General Public License
+ along with this program; if not, write to the Free Software
+ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301, USA.
+ .
+ On Debian GNU/Linux systems, the complete text of the GNU General Public
+ License, version 2, can be found in `/usr/share/common-licenses/GPL-2'.
+
+License: GPL-2+
+ This program is free software; you can redistribute it and/or
+ modify it under the terms of the GNU General Public License
+ as published by the Free Software Foundation; either version 2
+ of the License, or (at your option) any later version.
+ .
+ This program is distributed in the hope that it will be useful,
+ but WITHOUT ANY WARRANTY; without even the implied warranty of
+ MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ GNU General Public License for more details.
+ .
+ You should have received a copy of the GNU General Public License
+ along with this program; if not, write to the Free Software
+ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301, USA.
+ .
+ On Debian GNU/Linux systems, the complete text of the GNU General Public
+ License, version 2, can be found in `/usr/share/common-licenses/GPL-2'.
+
+License: GPL-2+ with autoconf-macro exception
+ This program is free software; you can redistribute it and/or
+ modify it under the terms of the GNU General Public License as
+ published by the Free Software Foundation; either version 2 of the
+ License, or (at your option) any later version.
+ .
+ This program is distributed in the hope that it will be useful, but
+ WITHOUT ANY WARRANTY; without even the implied warranty of
+ MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
+ General Public License for more details.
+ .
+ You should have received a copy of the GNU General Public License
+ along with this program; if not, write to the Free Software
+ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
+ .
+ As a special exception, the respective Autoconf Macro's copyright
+ owner gives unlimited permission to copy, distribute and modify the
+ configure scripts that are the output of Autoconf when processing
+ the Macro. You need not follow the terms of the GNU General Public
+ License when using or distributing such scripts, even though
+ portions of the text of the Macro appear in them. The GNU General
+ Public License (GPL) does govern all other use of the material that
+ constitutes the Autoconf Macro.
+ .
+ This special exception to the GPL applies to versions of the
+ Autoconf Macro released by the Autoconf Macro Archive. When you
+ make and distribute a modified version of the Autoconf Macro, you
+ may extend this special exception to the GPL to apply to your
+ modified version as well.
+ .
+ On Debian GNU/Linux systems, the complete text of the GNU General Public
+ License, version 2, can be found in `/usr/share/common-licenses/GPL-2'.
+
+License: GPL-3+ with autoconf-macro exception
+ This program is free software: you can redistribute it and/or modify it
+ under the terms of the GNU General Public License as published by the
+ Free Software Foundation, either version 3 of the License, or (at your
+ option) any later version.
+ .
+ This program is distributed in the hope that it will be useful, but
+ WITHOUT ANY WARRANTY; without even the implied warranty of
+ MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU General
+ Public License for more details.
+ .
+ You should have received a copy of the GNU General Public License along
+ with this program. If not, see <http://www.gnu.org/licenses/>.
+ .
+ As a special exception, the respective Autoconf Macro's copyright owner
+ gives unlimited permission to copy, distribute and modify the configure
+ scripts that are the output of Autoconf when processing the Macro. You
+ need not follow the terms of the GNU General Public License when using
+ or distributing such scripts, even though portions of the text of the
+ Macro appear in them. The GNU General Public License (GPL) does govern
+ all other use of the material that constitutes the Autoconf Macro.
+ .
+ This special exception to the GPL applies to versions of the Autoconf
+ Macro released by the Autoconf Archive. When you make and distribute a
+ modified version of the Autoconf Macro, you may extend this special
+ exception to the GPL to apply to your modified version as well.
+ .
+ On Debian GNU/Linux systems, the complete text of the GNU General Public
+ License, version 3, can be found in `/usr/share/common-licenses/GPL-3'.
+
+License: other-FSF
+ This file is free software; the Free Software Foundation
+ gives unlimited permission to copy and/or distribute it,
+ with or without modifications, as long as this notice is preserved.

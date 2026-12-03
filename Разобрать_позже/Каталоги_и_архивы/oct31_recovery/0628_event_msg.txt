@@ -1,0 +1,22 @@
+--- tool availability ---
+acpidump: unavailable
+iasl: unavailable
+--- ACPI table directory/access ---
+drwxr-xr-x 4 nobody nogroup 0 Oct 31 18:43 /sys/firmware/acpi/tables
+--- relevant table entries ---
+-r-------- 1 nobody nogroup 493777 Oct 31 19:49 /sys/firmware/acpi/tables/DSDT
+-r-------- 1 nobody nogroup    908 Oct 31 19:49 /sys/firmware/acpi/tables/SSDT1
+-r-------- 1 nobody nogroup   3301 Oct 31 19:49 /sys/firmware/acpi/tables/SSDT10
+-r-------- 1 nobody nogroup  15082 Oct 31 19:49 /sys/firmware/acpi/tables/SSDT11
+-r-------- 1 nobody nogroup  11050 Oct 31 19:49 /sys/firmware/acpi/tables/SSDT12
+-r-------- 1 nobody nogroup   1111 Oct 31 19:49 /sys/firmware/acpi/tables/SSDT13
+-r-------- 1 nobody nogroup  11598 Oct 31 19:49 /sys/firmware/acpi/tables/SSDT14
+-r-------- 1 nobody nogroup  23819 Oct 31 19:49 /sys/firmware/acpi/tables/SSDT2
+-r-------- 1 nobody nogroup  10913 Oct 31 19:49 /sys/firmware/acpi/tables/SSDT3
+-r-------- 1 nobody nogroup  13267 Oct 31 19:49 /sys/firmware/acpi/tables/SSDT4
+-r-------- 1 nobody nogroup  26919 Oct 31 19:49 /sys/firmware/acpi/tables/SSDT5
+-r-------- 1 nobody nogroup   7817 Oct 31 19:49 /sys/firmware/acpi/tables/SSDT6
+-r-------- 1 nobody nogroup  10883 Oct 31 19:49 /sys/firmware/acpi/tables/SSDT7
+-r-------- 1 nobody nogroup   9047 Oct 31 19:49 /sys/firmware/acpi/tables/SSDT8
+-r-------- 1 nobody nogroup   5365 Oct 31 19:49 /sys/firmware/acpi/tables/SSDT9
+--- table read probe (read-only, first bytes only) ---

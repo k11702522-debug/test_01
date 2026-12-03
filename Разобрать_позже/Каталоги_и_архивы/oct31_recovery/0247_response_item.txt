@@ -1,0 +1,360 @@
+`nvidia-dbus.conf ` lead to high security concerns - Linux - NVIDIA Developer Forums (https://forums.developer.nvidia.com/t/nvidia-dbus-conf-lead-to-high-security-concerns/215303)
+citeturn18search0 [wordlim: 200] Published: 4.4 years ago; Crawled: 4.2 years ago; As others have already mentioned it’s part of the Dynamic Boost feature as stated in the docs so no matter if a packager installs the file or the official docs advises people to do so (to my understanding the docs are also the main source for packagers) the outcome would be the same and the issue has to be fixed on the nvidia side to ship a sane nvidia-dbus.conf with their installer which does not implicate any security issues. ... I think the proper content for nvidia-dbus.conf is:
+Note: On Exherbo Linux our nvidia-drivers package also installed this file (due to this issue temporarily disabled …)
+
+aritger August 5, 2022, 5:23pm 12
+
+FYI, this should be addressed by the latest round of NVIDIA driver security releases: Security Bulletin: NVIDIA GPU Display Driver - August 2022 | NVIDIA
+This issue was assigned CVE‑2022‑31608.
+
+I think the proper content for nvidia-dbus.conf is:
+    
+    `<busconfig>
+      <type>system</type>
+      <policy context="default">
+        <allow own="nvidia.powerd.client"/>
+        <allow own="nvidia.powerd.server"/>
+        <allow send_requested_reply="true" send_type="method_return"/>
+        <allow send_requested_reply="true" send_type="error"/>
+        <allow receive_requested_reply="true" receive_type="method_return"/>
+        <allow receive_requested_reply="true" receive_type="error"/>
+        <allow send_destination="nvidia.powerd.server"/>
+        <allow receive_sender="nvidia.powerd.client"/>
+      </policy>
+    </busconfig>--------------------------------------------------------------------------------
+Chapter 22. Dynamic Boost on Linux (https://download.nvidia.com/XFree86/Linux-x86_64/610.43.03/README/dynamicboost.html)
+citeturn18search1 [wordlim: 200] Crawled: 3 months ago; The `nvidia-powerd` daemon provides support for the NVIDIA Dynamic Boost feature on Linux platforms. ... `cat /proc/driver/nvidia/gpus/domain:bus:device.function/power`
+Chapter 22. Dynamic Boost on Linux
+
+## Chapter 22. Dynamic Boost on Linux
+
+## Introduction
+
+The `nvidia-powerd` daemon provides support for the NVIDIA Dynamic Boost feature on Linux platforms. Dynamic Boost is a system-wide power controller which manages GPU and CPU power, according to the workload on the system. By shifting power between the GPU and the CPU, Dynamic Boost can deliver more power to the component that would benefit most from it, without impacting the system's total thermal and electrical budgets. This optimizes overall system performance per watt.
+
+Dynamic Boost will be active when the notebook system is powered by AC or running on battery, provided there is enough load on the GPU. Dynamic Boost is intended to improve performance on balanced as well as heavily GPU-bound or CPU-bound applications. Dynamic Boost requests the CPUFreq Governor to set the CPU frequency by updating the `/sys/devices/system/cpu/cpu*/cpufreq/scaling_max_freq` sysfs entries.
+
+Note:
+
+  1. Dynamic Boost will enforce that the total power consumption of the system remains within the total power limit reported by the SBIOS. 
+Alternatively, use the following command:
+
+`nvidia-settings -q DynamicBoostSupport`
+
+## Software Requirements
+
+The system must fulfill all of the following requirements:
+
+  1. Use the systemd init daemon.
+
+  2. Support the D-Bus message bus system.
+
+  3. Use the cpufreq infrastructure.
+
+  4. The following sysfs files are required for Dynamic Boost to function in AC mode:
+
+     * `/sys/devices/system/cpu/cpu*/cpufreq/scaling_max_freq`
+
+     * (Intel CPU based notebooks only) `/sys/devices/system/cpu/cpu*/cpufreq/base_frequency` `/sys/devices/system/cpu/cpu*/cpufreq/cpuinfo_max_freq`
+
+     * (AMD CPU based notebooks only) `/sys/bus/cpu/devices/cpu*/acpi_cppc/nominal_freq`
+
+  5. Additionally, the following sysfs files are required for Dynamic Boost to function in Battery (DC) mode:
+
+     * `/sys/class/power_supply/BAT*/*`
+
+     * `/sys/class/hwmon/hwmon*/name`
+
+     * `/sys/class/hwmon/hwmon*/temp1_input`
+
+## Configuration Steps
+
+Note: The following commands must be run with root permissions
+
+  1. Copy the dbus configuration file `nvidia-dbus.conf` from `/usr/share/doc/NVIDIA_GLX-1.0/` to `/etc/dbus-1/system.d`. If the `/etc/dbus-1/system.d` directory does not exist, create it before copying the file and reboot the system so that dbus can scan the newly created directory in the next boot.
+
+  2. To enable the nvidia-powerd service, causing it to start automatically on boot:
+
+`systemctl enable nvidia-powerd.service`
+
+  3. To start the nvidia-powerd service:
+
+`systemctl start nvidia-powerd.service`
+
+Steps to Stop and disable the nvidia-powerd service:
+
+  1. To stop the service:
+
+`systemctl stop nvidia-powerd.service`
+
+  2. To disable the service such that it does not automatically start on boot:
+
+`systemctl disable nvidia-powerd.service`--------------------------------------------------------------------------------
+Chapter 23. Dynamic Boost on Linux (https://download.nvidia.com/XFree86/Linux-x86_64/570.169/README/dynamicboost.html)
+citeturn18search2 [wordlim: 200] Crawled: 1.4 years ago; The `nvidia-powerd` daemon provides support for the NVIDIA Dynamic Boost feature on Linux platforms. ... `cat /proc/driver/nvidia/gpus/domain:bus:device.function/power`
+Chapter 23. Dynamic Boost on Linux
+---
+Prev   | Part I. Installation and Configuration Instructions  |  Next
+
+* * *
+
+## Chapter 23. Dynamic Boost on Linux
+
+Table of Contents
+
+Introduction
+Hardware Requirements
+Software Requirements
+Configuration Steps
+
+## Introduction
+
+The `nvidia-powerd` daemon provides support for the NVIDIA Dynamic Boost feature on Linux platforms. Dynamic Boost is a system-wide power controller which manages GPU and CPU power, according to the workload on the system. By shifting power between the GPU and the CPU, Dynamic Boost can deliver more power to the component that would benefit most from it, without impacting the system's total thermal and electrical budgets. This optimizes overall system performance per watt.
+
+Dynamic Boost will be active only when the notebook system is powered by AC and there is enough load on the GPU. It will not be engaged when the system is running on battery. Dynamic Boost is intended to improve performance on balanced as well as heavily GPU-bound or CPU-bound applications. Dynamic Boost requests the CPUFreq Governor to set the CPU frequency by updating the `/sys/devices/system/cpu/cpu*/cpufreq/scaling_max_freq` sysfs entries.
+
+## Hardware Requirements
+
+Dynamic Boost is supported only on platforms that meet all of the following requirements:
+
+  1. Notebook form factor.
+
+  2. Ampere or newer GPUs.
+
+  3. Intel CometLake or newer Intel chipsets, or AMD Renoir, Cezanne, Rembrandt, or newer AMD chipsets.
+
+  4. SBIOS support for Dynamic Boost
+
+Run the following command to check if the SBIOS supports Dynamic Boost:
+
+`cat /proc/driver/nvidia/gpus/domain:bus:device.function/power`
+
+See “What is the format of a PCI Bus ID?” for information on how to determine the PCI-BUS-ID.
+
+Alternatively, use the following command:
+
+`nvidia-settings -q DynamicBoostSupport`
+
+## Software Requirements
+
+The system must fulfill all of the following requirements:
+
+  1. Use the systemd init daemon.
+
+  2. Support the D-Bus message bus system.
+
+  3. Use the cpufreq infrastructure.
+
+## Configuration Steps
+
+Note: The following commands must be run with root permissions
+
+  1. Copy the dbus configuration file `nvidia-dbus.conf` from `/usr/share/doc/NVIDIA_GLX-1.0/` to `/etc/dbus-1/system.d`. If the `/etc/dbus-1/system.d` directory does not exist, create it before copying the file and reboot the system so that dbus can scan the newly created directory in the next boot.
+
+  2. To enable the nvidia-powerd service, causing it to start automatically on boot:
+
+`systemctl enable nvidia-powerd.service`
+
+  3. To start the nvidia-powerd service:
+
+`systemctl start nvidia-powerd.service`
+
+Steps to Stop and disable the nvidia-powerd service:
+
+  1. To stop the service:
+
+`systemctl stop nvidia-powerd.service`
+
+  2. To disable the service such that it does not automatically start on boot:
+
+`systemctl disable nvidia-powerd.service`--------------------------------------------------------------------------------
+Chapter 23. Dynamic Boost on Linux (https://download.nvidia.com/XFree86/Linux-x86_64/590.44.01/README/dynamicboost.html)
+citeturn18search3 [wordlim: 200] Crawled: 11 months ago; Copy the dbus configuration file `nvidia-dbus.conf` from `/usr/share/doc/NVIDIA_GLX-1.0/` to `/etc/dbus-1/system.d`. ... To enable the nvidia-powerd service, causing it to start automatically on boot:
+
+## Configuration Steps
+
+Note: The following commands must be run with root permissions
+
+  1. Copy the dbus configuration file `nvidia-dbus.conf` from `/usr/share/doc/NVIDIA_GLX-1.0/` to `/etc/dbus-1/system.d`. If the `/etc/dbus-1/system.d` directory does not exist, create it before copying the file and reboot the system so that dbus can scan the newly created directory in the next boot.
+
+  2. To enable the nvidia-powerd service, causing it to start automatically on boot:
+
+`systemctl enable nvidia-powerd.service`
+
+  3. To start the nvidia-powerd service:
+
+`systemctl start nvidia-powerd.service`
+
+Steps to Stop and disable the nvidia-powerd service:
+
+  1. To stop the service:
+
+`systemctl stop nvidia-powerd.service`
+
+  2. To disable the service such that it does not automatically start on boot:
+
+`systemctl disable nvidia-powerd.service`--------------------------------------------------------------------------------
+Nvidia-powerd service causes microstutters - Linux - NVIDIA Developer Forums (https://forums.developer.nvidia.com/t/nvidia-powerd-service-causes-microstutters/370960)
+citeturn18search4 [wordlim: 200] Published: 5 months ago; Crawled: 5 months ago; Can be automated with a script, but the whole process is a bit inconsistent as you freeze everything at the power caps of when nvidia-powerd was working, and they are dynamic. ... Save this as /etc/dbus-1/system.d/nvidia-dbus.conf
+The higher the refresh rate, the more noticeable it is. Very stuttery at 240hz with drops down to around 220fps.
+
+Alternatively, launch any demanding game with unlimited fps and observe bursts of microstutters. Used ARC Raiders and GTA V Enhanced to observe myself.
+
+Specs
+CPU: AMD Ryzen 7 7840HS
+Lenovo Legion Slim 5 16APH8
+GPU: RTX 4060
+
+Tested on Fedora and CachyOS. The issue does not happen without nvidia-powerd, but then I’m limited to 60W.
+
+The log is from March (the same one as on Github), though it does happen on the latest drivers as well:
+
+Vyrolian May 26, 2026, 5:15pm 2
+
+For those encountering the issue, there is a workaround to get full performance:
+
+Stress your GPU and CPU then freeze the nvidia-powerd process. That way you can get the full wattage out of your GPU while removing the stutters. Can be automated with a script, but the whole process is a bit inconsistent as you freeze everything at the power caps of when nvidia-powerd was working, and they are dynamic.
+
+You would also need to add a dbus rule so that dbus doesn’t run out of memory:
+    
+    `<busconfig>
+      <type>system</type>
+      <policy user="root">
+        <allow own="nvidia.powerd.server"/>
+      </policy>
+      <policy context="default">
+        <deny send_destination="nvidia.powerd.server"/>
+      </policy>
+    </busconfig>
+    `
+
+Save this as /etc/dbus-1/system.d/nvidia-dbus.conf
+
+Also, no dynamic wattage control means that the CPU would try running as fast as it can in demanding scenarios, so you’d probably want to cap the CPU clocks to avoid overheating (e.g. via `cpupower`).--------------------------------------------------------------------------------
+RTX 5090 Laptop (Colorful G16 Pro): Dynamic Boost capped at 120W after fixing nvidia-powerd — is 175W reachable on Linux? - Linux - NVIDIA Developer Forums (https://forums.developer.nvidia.com/t/rtx-5090-laptop-colorful-g16-pro-dynamic-boost-capped-at-120w-after-fixing-nvidia-powerd-is-175w-reachable-on-linux/385659)
+citeturn18search5 [wordlim: 200] Published: 2 weeks ago; Crawled: 2 weeks ago; wacxhs October 12, 2026, 9:02am 2 ... Deepin’s driver package doesn’t install nvidia-dbus.conf to /etc/dbus-1/system.d/, so nvidia-powerd couldn’t register its bus name → Dynamic Boost dead (fixed earlier in this thread, got me from 95W to 120W).
+
+wacxhs October 12, 2026, 9:02am 2
+
+[SOLVED] Root cause found and fixed — full 175W unlocked
+
+Update: I reverse-engineered the firmware side and got the full 175W working on Linux. Sharing the full analysis and fix here since this thread covers everything needed.
+
+Root cause (three layers):
+
+  1. Deepin’s driver package doesn’t install nvidia-dbus.conf to /etc/dbus-1/system.d/, so nvidia-powerd couldn’t register its bus name → Dynamic Boost dead (fixed earlier in this thread, got me from 95W to 120W).
+  2. Even with powerd running, the cap stayed at 120W. Decompiling the DSDT revealed why: this OEM (Colorful, Tongfang-based chassis) keeps a firmware-side authorization flag — _SB.NPCF.CTGP (inside the NVPCF device, HID NVDA0820) — which is only set to 1 when the Windows Control Center switches performance profiles. Under Linux it stays 0 forever, and inside NPCF._DSM func 0x02: If CTGP == One: TGPA = ACBT, Else: TGPA = Zero. So powerd’s negotiation only ever received the base budget. --------------------------------------------------------------------------------
+Linux, Solaris, and FreeBSD driver 510.47.03 [production branch release] - Announcements and News - NVIDIA Developer Forums (https://forums.developer.nvidia.com/t/linux-solaris-and-freebsd-driver-510-47-03-production-branch-release/202217)
+citeturn18search6 [wordlim: 200] Published: 4.7 years ago; Crawled: 4.7 years ago; aplattner February 1, 2022, 6:03pm 1 ...   * Added a new daemon, nvidia-powerd, to provide support for the Dynamic Boost feature on supported systems.
+
+# Linux, Solaris, and FreeBSD driver 510.47.03 [production branch release]
+
+Graphics / Linux Announcements and News
+
+aplattner February 1, 2022, 6:03pm 1
+
+Release highlights since 510.39.01:
+
+  * Added support for Vulkan 1.3.
+  * Added a new daemon, nvidia-powerd, to provide support for the Dynamic Boost feature on supported systems. Dynamic Boost balances power between the CPU and the GPU for improved performance. For more details, see the “Dynamic Boost on Linux” chapter in the README.
+  * Updated nvidia-bug-report.sh to search the systemd journal for nvidia-powerd logs.
+  * Added a new module parameter, “peerdirect_support”, to the nvidia-peermem.ko kernel module, to correctly support GPUDirect RDMA on MOFED 5.0 and older releases.
+  * Added an application profile to avoid an image corruption issue in Blender, as described at ⚓ T76874 Enabling "Steroscopy" in the viewport camera causes graphical glitches with anti-aliasing enabled.
+  * Fixed a driver installation failure on Linux kernel 5.17 release candidates, where the NVIDIA kernel module failed to build with error “implicit declaration of function ‘PDE’”.
+
+[README | Linux x86_64 | Solaris | FreeBSD x86_64]--------------------------------------------------------------------------------
+Dynamic power boost using nvidia-powerd on RTX 5090 laptop disabled after updating to linux kernel 7.0 - Linux - NVIDIA Developer Forums (https://forums.developer.nvidia.com/t/dynamic-power-boost-using-nvidia-powerd-on-rtx-5090-laptop-disabled-after-updating-to-linux-kernel-7-0/368706)
+citeturn18search7 [wordlim: 200] Published: 6 months ago; Crawled: 4 months ago; # Dynamic power boost using nvidia-powerd on RTX 5090 laptop disabled after updating to linux kernel 7.0
+
+dineshramakrishnan2012 May 1, 2026, 3:08pm 1 ... May 01 09:57:28 omenmax16tah000 nvidia-powerd[1047]: DBus Connection is established
+
+# Dynamic power boost using nvidia-powerd on RTX 5090 laptop disabled after updating to linux kernel 7.0
+
+dineshramakrishnan2012 May 1, 2026, 3:08pm 1
+
+OS: Arch Linux
+
+GPU: RTX 5090 Laptop
+
+Reverts to default TGP of 95W instead of 175W with Dynamic boost. Installing linux-lts and switching to it fixes the issue.
+
+Here are the systemctl logs with the latest kernel:
+
+May 01 09:57:28 omenmax16tah000 systemd[1]: Started nvidia-powerd service.
+May 01 09:57:28 omenmax16tah000 nvidia-powerd[1047]: nvidia-powerd version:2.0 (build 1)
+May 01 09:57:28 omenmax16tah000 nvidia-powerd[1047]: DBus Connection is established
+May 01 09:57:28 omenmax16tah000 nvidia-powerd[1047]: ERROR! Client (presumably SBIOS) has requested to disable Dynamic Boost DC controller
+
+Here are the systemctl logs with LTS kernel:
+
+May 01 10:10:23 omenmax16tah000 systemd[1]: Started nvidia-powerd service.
+May 01 10:10:23 omenmax16tah000 nvidia-powerd[1011]: nvidia-powerd version:2.0 (build 1)
+May 01 10:10:23 omenmax16tah000 nvidia-powerd[1011]: DBus Connection is established
+
+nvidia-bug-report.log.gz (708.0 KB)
+
+dineshramakrishnan2012 June 18, 2026, 7:58pm 2
+
+The issue seems to have been fixed in one of the kernel updates--------------------------------------------------------------------------------
+Unsatisfactory handling of `nosmt` CPU topology in `nvidia-powerd` - Linux - NVIDIA Developer Forums (https://forums.developer.nvidia.com/t/unsatisfactory-handling-of-nosmt-cpu-topology-in-nvidia-powerd/384592)
+citeturn18search8 [wordlim: 200] Published: last month; Crawled: last month; When using secureblue on a laptop with the `nosmt` mitigation active and an Nvidia GPU that support Dynamic Boost (and so, by-default enables `nvidia-powerd`), the `nvidia-powerd` service spams the system journal with the following error: ...   2.
+
+# Unsatisfactory handling of `nosmt` CPU topology in `nvidia-powerd`
+
+Graphics / Linux Linux
+
+kernel
+
+new.mint5106 September 28, 2026, 4:07pm 1
+
+### Description
+
+When using secureblue on a laptop with the `nosmt` mitigation active and an Nvidia GPU that support Dynamic Boost (and so, by-default enables `nvidia-powerd`), the `nvidia-powerd` service spams the system journal with the following error:
+    
+    `Sep 28 10:52:07 nvidia-powerd[1194]: ERROR! Error, could not open file (/sys/devices/system/cpu/cpu1/cpufreq/scaling_max_freq) for writing CPU1 limit
+    `
+
+This is (so far as I can tell) due to `nvidia-powerd` not being able to handle a non-contiguous CPU topology.
+
+### Reproduce
+
+  1. Have a laptop with an Nvidia GPU that supports Dynamic Boost.
+  2. Enable the `nosmt` kernel security mitigation.
+  3. Enable (or have auto-enabled by-default) the `nvidia-powerd` service.
+
+### Expected
+
+One of:
+
+  * `nvidia-powerd` to adapt to the no-SMT package topology (I realise this is not necessarily within secureblue’s capabilities), or
+  * `nvidia-powerd` to be automatically disabled on systems that meet the above criteria to cause the error
+
+### Actual
+
+The systemd journal is spammed endlessly with `nvidia-powerd` errors.--------------------------------------------------------------------------------
+575 release feedback & discussion - #203 by thesourcehim - Linux - NVIDIA Developer Forums (https://forums.developer.nvidia.com/t/575-release-feedback-discussion/330513/203)
+citeturn18search9 [wordlim: 200] Published: 1.4 years ago; Crawled: 1.4 years ago; nvidia-powerd stopped working properly after driver update from 570.153.02 to 575.57.08 (Fedora 42 rpmfusion, open module according to dmesg, looks like it’s the default now). ...     nvidia-powerd[8475]: DBus Connection is established ... Client (presumably SBIOS) has requested to disable Dynamic Boost DC controller
+--------------------------------------------------------------------------------
+Dynamic Boost Failing on Notebook - Linux - NVIDIA Developer Forums (https://forums.developer.nvidia.com/t/dynamic-boost-failing-on-notebook/336603)
+citeturn18search10 [wordlim: 200] Published: 1.4 years ago; Crawled: 6 months ago; Here it shows my gpu support Dynamic Boost but in powerd it show the error ...     Jun 18 18:53:40 syntist-pc nvidia-powerd[734]: DBus Connection is established
+--------------------------------------------------------------------------------
+Nvidia-powerd.service query - Linux - NVIDIA Developer Forums (https://forums.developer.nvidia.com/t/nvidia-powerd-service-query/234557)
+citeturn18search11 [wordlim: 200] Published: 4.0 years ago; Crawled: 4.0 years ago; # Nvidia-powerd.service query ... https://http.download.nvidia.com/XFree86/Linux-x86_64/525.53/README/dynamicboost.html
+--------------------------------------------------------------------------------
+Virtual GPU Software R535  for Linux with KVM (https://docs.nvidia.com/vgpu/16.0/pdf/grid-vgpu-release-notes-generic-linux-kvm.pdf)
+citeturn18search12 [wordlim: 200] Published: 11 months ago; A segmentation fault in DBus code causes `nvidia-gridd` to exit on Red Hat Enterprise Linux and CentOS
+--------------------------------------------------------------------------------
+NVIDIA Data Center GPU Driver version 535.216.01 (Linux)/ 538.95 (Windows) (https://docs.nvidia.com/datacenter/tesla/pdf/NVIDIA_Data_Center_GPU_Driver_Release_Notes_535_v11.0.pdf)
+citeturn18search13 [wordlim: 200] Published: 1.2 years ago; On Windows 2019 and 2022 servers, uninstalling the driver causes the system to restart automatically before the uninstallation is completed. ...   - Oem.Nvidia.PowerMode "MaxP" or "MaxQ":
+--------------------------------------------------------------------------------
+Bug Fixes History (https://docs.nvidia.com/networking/display/nvidia-bluefield-dpu-bsp-v3-9-10-lts.10%20LTS.pdf)
+citeturn18search14 [wordlim: 200] Crawled: 6 months ago; <td>Description: Updated kernel to include fixes for security vulnerability CVE-2023-52340.<br>Keyword: Security, vulnerability<br>Reported in version : 4.5.0</td> ... NVIDIA BlueField DPU BSP v3.9.10 LTS
+--------------------------------------------------------------------------------
+Virtual GPU Software R410  for Linux with KVM (https://docs.nvidia.com/vgpu/7.0/pdf/grid-vgpu-release-notes-generic-linux-kvm.pdf)
+citeturn18search15 [wordlim: 200] Published: 6.5 years ago; A segmentation fault in DBus code causes nvidia-gridd to exit on Red Hat Enterprise Linux and CentOS
+--------------------------------------------------------------------------------
+Virtual GPU Software R535  for Ubuntu (https://docs.nvidia.com/vgpu/16.0/pdf/grid-vgpu-release-notes-ubuntu.pdf)
+citeturn18search16 [wordlim: 200] Published: 11 months ago; A segmentation fault in DBus code causes nvidia-gridd to exit on Red Hat Enterprise Linux and CentOS
+--------------------------------------------------------------------------------
+NVIDIA MLNX-OS END USER AGREEMENT (https://docs.nvidia.com/networking/display/nvidia-mlnx-os-end-user-agreement.pdf)
+citeturn18search17 [wordlim: 200] Published: 8 months ago; Component boost | RPM boost-1.53.0- 26.el7.src.rpm | Version 1.53.0 | License Boost and MIT and Python ... Component dbus | RPM dbus-1.6.12-17.el7.src.rpm | Version 1.6.12 | License GPLv2+ or AFL ... NVIDIA MLNX-OS END USER AGREEMENT

@@ -1,0 +1,39 @@
+--- UPower AC0 object ---
+  native-path:          AC0
+  power supply:         yes
+  updated:              Sat Oct 31 18:44:17 2026 (3255 seconds ago)
+  has history:          no
+  has statistics:       no
+  line-power
+    warning-level:       none
+    online:              yes
+    icon-name:          'ac-adapter-symbolic'
+
+--- current GPU query ---
+name, pstate, utilization.gpu [%], memory.used [MiB], power.draw [W], enforced.power.limit [W], power.default_limit [W], clocks.current.graphics [MHz], clocks.current.memory [MHz], temperature.gpu, clocks_event_reasons.sw_power_cap, clocks_event_reasons.sw_thermal_slowdown, clocks_event_reasons.hw_thermal_slowdown, clocks_event_reasons.hw_power_brake_slowdown
+NVIDIA GeForce RTX 3050 Laptop GPU, P8, 26 %, 96 MiB, 5.44 W, 15.00 W, 60.00 W, 210 MHz, 405 MHz, 46, Active, Active, Not Active, Not Active
+--- GPU processes ---
+Sat Oct 31 19:38:32 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 595.99.02              Driver Version: 595.99.02      CUDA Version: 13.2     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA GeForce RTX 3050 ...    Off |   00000000:01:00.0  On |                  N/A |
+| N/A   46C    P8              5W /   15W |      96MiB /   4096MiB |      0%      Default |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|    0   N/A  N/A            1125      G   /usr/lib/xorg/Xorg                       69MiB |
++-----------------------------------------------------------------------------------------+
+--- service status summary ---
+ActiveState=active
+SubState=running
+UnitFileState=enabled

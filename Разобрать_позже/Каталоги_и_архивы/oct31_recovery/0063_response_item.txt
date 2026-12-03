@@ -1,0 +1,4 @@
+[external_agent_tool_call: Bash]
+command: echo '=== QUERY CSV ==='; nvidia-smi --query-gpu=name,pstate,utilization.gpu,memory.used,memory.total,power.draw,power.limit,power.default_limit,power.max_limit,clocks.current.graphics,clocks.current.memory,temperature.gpu --format=csv
+echo '=== -q POWER,PERFORMANCE,CLOCK,TEMPERATURE (head) ==='; nvidia-smi -q -d POWER,PERFORMANCE,CLOCK,TEMPERATURE 2>&1 | sed -n '1,110p'
+[/external_agent_tool_call]

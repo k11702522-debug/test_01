@@ -1,0 +1,9 @@
+[external_agent_tool_result]
+=== API /api/tags ===
+{"models":[{"name":"qwen2.5:3b","model":"qwen2.5:3b","modified_at":"2026-10-27T00:11:39.092385474+05:00","size":1929912432,"digest":"357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b","details":{"parent_model":"","format":"gguf","family":"qwen2","families":["qwen2"],"parameter_size":"3.1B","quantization_level":"Q4_K_M","context_length":32768,"embedding_length":2048,"runner":"ggml"},"capabilities":["completion","tools"]}]}
+=== ollama list ===
+NAME          ID              SIZE      MODIFIED   
+qwen2.5:3b    357c53fb659c    1.9 GB    3 days ago    
+=== ollama ps ===
+NAME    ID    SIZE    PROCESSOR    CONTEXT    RUNNER    UNTIL
+[/external_agent_tool_result]

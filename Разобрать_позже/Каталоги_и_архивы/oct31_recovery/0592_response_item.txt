@@ -1,0 +1,1 @@
+**Checking thermal slowdown semantics**

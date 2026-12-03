@@ -1,0 +1,1 @@
+**Awaiting ACPI table access**

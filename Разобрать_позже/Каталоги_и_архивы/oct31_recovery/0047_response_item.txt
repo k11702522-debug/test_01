@@ -1,0 +1,29 @@
+[external_agent_tool_call: Bash]
+command: python3 -c "
+import subprocess, time, json, threading
+payload = json.dumps({'model': 'qwen2.5:3b', 'prompt': 'Напиши подробное техническое объяснение того, как GPU ускоряет локальный вывод нейросетей. Разбей на разделы: архитектура, память, параллелизм, примеры. Сделай текст развёрнутым.', 'stream': True, 'options': {'num_predict': 2048}})
+p = subprocess.Popen(['curl', '-s', '-N', 'http://127.0.0.1:11434/api/generate', '-H', 'Content-Type: application/json', '-d', payload], stdout=subprocess.PIPE, text=True)
+lines = []
+def rd():
+    for l in p.stdout:
+        lines.append(l)
+t = threading.Thread(target=rd); t.start()
+samples = []
+start = time.time()
+while p.poll() is None and time.time() - start < 90:
+    q = subprocess.run(['nvidia-smi', '--query-gpu=clocks.current.graphics,utilization.gpu,memory.used,memory.total,power.draw,power.limit,temperature.gpu,pstate,clocks.current.memory', '--format=csv'], capture_output=True, text=True).stdout.strip()
+    samples.append((round(time.time() - start, 1), q))
+    time.sleep(1)
+try:
+    p.wait(timeout=30)
+except Exception:
+    p.kill(); p.wait()
+t.join()
+print('N_LINES', len(lines))
+for l in lines[-2:]:
+    print(l.strip())
+print('SAMPLES')
+for s in samples:
+    print(s)
+"
+[/external_agent_tool_call]

@@ -1,0 +1,222 @@
+                                Return (WSLY) /* External reference */
+                            }
+                            Case (0x07)
+                            {
+                                Return (WSLW) /* External reference */
+                            }
+                            Case (0x08)
+                            {
+                                Return (WSLM) /* External reference */
+                            }
+                            Case (0x0A)
+                            {
+                                Return (WSLN) /* External reference */
+                            }
+
+                        }
+                    }
+                    Case (0x05)
+                    {
+                        Debug = "   NVPCF sub-func#5"
+                        Name (PBD5, Buffer (0x28)
+                        {
+                             0x00                                             // .
+                        })
+                        CreateByteField (PBD5, Zero, PTV5)
+                        CreateByteField (PBD5, One, PHB5)
+                        CreateByteField (PBD5, 0x02, TEB5)
+                        CreateByteField (PBD5, 0x03, NTE5)
+                        PTV5 = 0x11
+                        PHB5 = 0x04
+                        TEB5 = 0x24
+                        NTE5 = One
+                        CreateDWordField (PBD5, 0x04, F5O0)
+                        CreateDWordField (PBD5, 0x08, F5O1)
+                        CreateDWordField (PBD5, 0x0C, F5O2)
+                        CreateDWordField (PBD5, 0x10, F5O3)
+                        CreateDWordField (PBD5, 0x14, F5O4)
+                        CreateDWordField (PBD5, 0x18, F5O5)
+                        CreateDWordField (PBD5, 0x1C, F5O6)
+                        CreateDWordField (PBD5, 0x20, F5O7)
+                        CreateDWordField (PBD5, 0x24, F5O8)
+                        CreateField (Arg3, 0x20, 0x03, INC5)
+                        CreateDWordField (Arg3, 0x08, F5P1)
+                        CreateDWordField (Arg3, 0x0C, F5P2)
+                        Switch (ToInteger (INC5))
+                        {
+                            Case (Zero)
+                            {
+                                F5O0 = WMEN /* \_SB_.NPCF.WMEN */
+                                F5O1 = Zero
+                                F5O2 = Zero
+                                F5O3 = Zero
+                            }
+                            Case (One)
+                            {
+                                F5O0 = 0x0C
+                                F5O1 = Zero
+                                F5O2 = Zero
+                                F5O3 = Zero
+                            }
+                            Case (0x02)
+                            {
+                                F5O0 = Zero
+                                Local3 = Zero
+                                Local4 = Zero
+                                Local3 = \_SB.PC00.LPCB.EC0.CPTM /* External reference */
+                                Local3 <<= 0x10
+                                Local4 = \_SB.PC00.LPCB.EC0.FFAN /* External reference */
+                                F5O1 = (Local3 | Local4)
+                                Local3 = Zero
+                                Local4 = Zero
+                                Local3 = \_SB.PC00.LPCB.EC0.VGAT /* External reference */
+                                Local3 <<= 0x10
+                                Local4 = \_SB.PC00.LPCB.EC0.SDAN /* External reference */
+                                F5O2 = (Local3 | Local4)
+                                F5O3 = Zero
+                                F5O4 = Zero
+                                F5O5 = Zero
+                                F5O6 = Zero
+                                F5O7 = Zero
+                                F5O8 = Zero
+                            }
+                            Case (0x03)
+                            {
+                                CUSL = (F5P1 & 0xFF)
+                                If ((CUSL == One))
+                                {
+                                    \_SB.PC00.LPCB.EC0.WMS0 = 0x03
+                                }
+                                ElseIf ((CUSL == 0x02))
+                                {
+                                    \_SB.PC00.LPCB.EC0.WMS0 = 0x02
+                                }
+                                ElseIf ((CUSL == 0x03))
+                                {
+                                    \_SB.PC00.LPCB.EC0.WMS0 = One
+                                }
+                                ElseIf ((CUSL == 0xFF))
+                                {
+                                    \_SB.PC00.LPCB.EC0.WMS0 = Zero
+                                }
+                            }
+                            Case (0x04)
+                            {
+                                CUCT = F5P2 /* \_SB_.NPCF.NPCF.F5P2 */
+                            }
+                            Default
+                            {
+                                Return (0x80000002)
+                            }
+
+                        }
+
+                        Return (PBD5) /* \_SB_.NPCF.NPCF.PBD5 */
+                    }
+                    Case (0x07)
+                    {
+                        Debug = "   NVPCF sub-func#7"
+                        CreateDWordField (Arg3, 0x05, AMAX)
+                        CreateDWordField (Arg3, 0x09, ARAT)
+                        CreateDWordField (Arg3, 0x0D, DMAX)
+                        CreateDWordField (Arg3, 0x11, DRAT)
+                        CreateDWordField (Arg3, 0x15, TGPM)
+                        Return (Zero)
+                    }
+                    Case (0x08)
+                    {
+                        Debug = "   NVPCF sub-func#8"
+                        Return (Buffer (0x59)
+                        {
+                            /* 0000 */  0x10, 0x04, 0x11, 0x05, 0x64, 0x64, 0x19, 0x00,  // ....dd..
+                            /* 0008 */  0x00, 0x30, 0x75, 0x00, 0x00, 0x38, 0x4A, 0x00,  // .0u..8J.
+                            /* 0010 */  0x00, 0xA8, 0x61, 0x00, 0x00, 0x50, 0xCE, 0x18,  // ..a..P..
+                            /* 0018 */  0x00, 0x00, 0x48, 0x71, 0x00, 0x00, 0x68, 0x42,  // ..Hq..hB
+                            /* 0020 */  0x00, 0x00, 0xD8, 0x59, 0x00, 0x00, 0x3C, 0x38,  // ...Y..<8
+                            /* 0028 */  0x18, 0x00, 0x00, 0x48, 0x71, 0x00, 0x00, 0x80,  // ...Hq...
+                            /* 0030 */  0x3E, 0x00, 0x00, 0x08, 0x52, 0x00, 0x00, 0x28,  // >...R..(
+                            /* 0038 */  0xA2, 0x17, 0x00, 0x00, 0x60, 0x6D, 0x00, 0x00,  // ....`m..
+                            /* 0040 */  0xC8, 0x32, 0x00, 0x00, 0x68, 0x42, 0x00, 0x00,  // .2..hB..
+                            /* 0048 */  0x14, 0x0C, 0x17, 0x00, 0x00, 0x78, 0x69, 0x00,  // .....xi.
+                            /* 0050 */  0x00, 0xF8, 0x2A, 0x00, 0x00, 0xB0, 0x36, 0x00,  // ..*...6.
+                            /* 0058 */  0x00                                             // .
+                        })
+                    }
+                    Case (0x09)
+                    {
+                        Debug = "   NVPCF sub-func#9"
+                        CreateDWordField (Arg3, 0x03, CPTD)
+                        Return (Zero)
+                    }
+
+                }
+
+                Return (0x80000002)
+            }
+        }
+                        Notify (\_SB.PR08, 0x85) // Device-Specific
+                        Notify (\_SB.PR09, 0x85) // Device-Specific
+                        Notify (\_SB.PR10, 0x85) // Device-Specific
+                        Notify (\_SB.PR11, 0x85) // Device-Specific
+                    }
+                    Case (0x0A)
+                    {
+                        Notify (\_SB.PR00, 0x85) // Device-Specific
+                        Notify (\_SB.PR01, 0x85) // Device-Specific
+                        Notify (\_SB.PR02, 0x85) // Device-Specific
+                        Notify (\_SB.PR03, 0x85) // Device-Specific
+                        Notify (\_SB.PR04, 0x85) // Device-Specific
+                        Notify (\_SB.PR05, 0x85) // Device-Specific
+                        Notify (\_SB.PR06, 0x85) // Device-Specific
+                        Notify (\_SB.PR07, 0x85) // Device-Specific
+                        Notify (\_SB.PR08, 0x85) // Device-Specific
+                        Notify (\_SB.PR09, 0x85) // Device-Specific
+                    }
+                    Case (0x08)
+                    {
+                        Notify (\_SB.PR00, 0x85) // Device-Specific
+                        Notify (\_SB.PR01, 0x85) // Device-Specific
+                        Notify (\_SB.PR02, 0x85) // Device-Specific
+                        Notify (\_SB.PR03, 0x85) // Device-Specific
+                        Notify (\_SB.PR04, 0x85) // Device-Specific
+                        Notify (\_SB.PR05, 0x85) // Device-Specific
+                        Notify (\_SB.PR06, 0x85) // Device-Specific
+                        Notify (\_SB.PR07, 0x85) // Device-Specific
+                    }
+                    Case (0x07)
+                    {
+                        Notify (\_SB.PR00, 0x85) // Device-Specific
+                        Notify (\_SB.PR01, 0x85) // Device-Specific
+                        Notify (\_SB.PR02, 0x85) // Device-Specific
+                        Notify (\_SB.PR03, 0x85) // Device-Specific
+                        Notify (\_SB.PR04, 0x85) // Device-Specific
+                        Notify (\_SB.PR05, 0x85) // Device-Specific
+                        Notify (\_SB.PR06, 0x85) // Device-Specific
+                    }
+                    Case (0x06)
+                    {
+                        Notify (\_SB.PR00, 0x85) // Device-Specific
+                        Notify (\_SB.PR01, 0x85) // Device-Specific
+                        Notify (\_SB.PR02, 0x85) // Device-Specific
+                        Notify (\_SB.PR03, 0x85) // Device-Specific
+                        Notify (\_SB.PR04, 0x85) // Device-Specific
+                        Notify (\_SB.PR05, 0x85) // Device-Specific
+                    }
+                    Case (0x05)
+                    {
+                        Notify (\_SB.PR00, 0x85) // Device-Specific
+                        Notify (\_SB.PR01, 0x85) // Device-Specific
+                        Notify (\_SB.PR02, 0x85) // Device-Specific
+                        Notify (\_SB.PR03, 0x85) // Device-Specific
+                        Notify (\_SB.PR04, 0x85) // Device-Specific
+                    }
+                    Case (0x04)
+                    {
+                        Notify (\_SB.PR00, 0x85) // Device-Specific
+                        Notify (\_SB.PR01, 0x85) // Device-Specific
+                        Notify (\_SB.PR02, 0x85) // Device-Specific
+                        Notify (\_SB.PR03, 0x85) // Device-Specific
+                    }
+                    Case (0x03)
+                    {
+                        Notify (\_SB.PR00, 0x85) // Device-Specific

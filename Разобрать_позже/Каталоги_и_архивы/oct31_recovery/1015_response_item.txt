@@ -1,0 +1,247 @@
+nv-acpi: NPCF SSDT returns zeroed power budget — Dynamic Boost stuck at VBIOS default · Issue #1345 · NVIDIA/open-gpu-kernel-modules · GitHub (https://github.com/NVIDIA/open-gpu-kernel-modules/issues/1345)
+citeturn45search0 [wordlim: 200] Published: last month; Crawled: 2 days ago; GPU  | NVIDIA GeForce RTX 5050 Laptop GPU, GB207M die ... func 0x02 (`client_resource.c:3100-3173`): ...   * `client_resource.c:2942-3002` — `cliresCtrlCmdSystemNVPCFGetPowerModeInfo_IMPL` dispatches via `osCallACPI_DSM`
+
+## Root Cause Analysis
+
+### NPCF _DSM Structure
+
+The NPCF device (`\_SB.NPCF`) implements `\_DSM(UUID=36b49710-2483-11e7-9598-0800200c9a66, rev=0x200)` with these subfunctions:
+
+Subfunc  | Name  | Purpose
+--- | --- | ---
+0x00  | GET_SUPPORTED  | Returns bitmask of supported subfunctions
+0x01  | GET_STATIC_CONFIG_TABLES  | Static configuration (checksum-validated)
+0x02  | GET_DYNAMIC_PARAMS  | Dynamic power budget (TGPA/TPPA/MAGA offsets)
+0x08  | GET_DC_SYSTEM_POWER_LIMITS  | DC battery power limits (JPAC)
+
+### What the Driver Does With Each Subfunction
+
+func 0x00 (`client_resource.c:2942-3002`):
+
+  * Returns `Buffer(4)` — a bitmask of supported subfunctions
+  * The driver tests only bit 0 (`FLD_TEST_DRF(..._FUNC_GET_SUPPORTED_IS_SUPPORTED, _NO, ...)`)
+  * If bit 0 = 1 → PMO constructs, driver proceeds to func 0x02
+  * The stock BIOS returns `Buffer(4){0xBF,0x06,0x00,0x00}` — bit 0 IS set
+  * So the driver enters the dynamic boost path, but all data is zeroed
+
+func 0x02 (`client_resource.c:3100-3173`):
+
+  * Returns a 49-byte buffer with this memory layout:
+    
+    `Offset  Size  Field         Description
+    ------  ----  ------------  -----------
+    0x00    1     headerSize    Must be 0x05
+    0x01    1     commonSize    Must be 0x10
+    0x02    1     entrySize     Must be 0x1C
+    0x03    1     version       Must match driver's requested version
+    0x04    1     entryCount    Number of controller entries (1 on LOQ)
+    --- common section (0x10 bytes) ---
+    0x05    2     TGPA          CTGP AC offset in 125mW units
+                                Driver: pParams->ctgpOffsetmW = 125 * TGPA
+    0x07    2     TGPD          CTGP DC offset
+    --- entry section (0x1C bytes per entry) ---
+    0x19    2     TPPA          Target PP AC offset
+    0x1B    2     TPPD          Target PP DC offset
+    0x1D    2     MAGA          Max AC GPU offset
+    0x21    2     MIGA          Max idle GPU offset
+    0x25    2     DROP          Delta response offset
+    0x29    4     LTBC          Long-term budget cap
+    0x2D    4     STBC          Short-term budget cap
+    `
+
+The driver validates at `client_resource.c:3121-3135`:
+    
+    if ((headerOut.headerSize != 0x05) ||
+        (headerOut.commonSize != 0x10) ||
+        (headerOut.entrySize  != 0x1C))
+    {
+        status = NV_ERR_INVALID_DATA;
+    }
+
+Stock BIOS returns all-zeroed fields — TGPA=0x0000, TPPA=0x0000, MAGA=0x0000. The driver computes:
+
+  * `ctgpOffsetmW = 125 * 0 = 0W` — no CTGP boost
+  * `targetTppOffsetmW = 125 * 0 = 0W` — no PP offset
+  * `maxOutputOffsetmW = 125 * 0 = 0W` — no max output boost
+
+Result: Dynamic Boost is "supported" (bit 0 set) but all offsets are 0W. The GPU stays at VBIOS default 35W.
+
+func 0x01 — 14-byte static config with two's complement checksum:
+
+  * Sum all bytes except the last
+  * Negate: `(~sum) + 1` (one-byte two's complement)
+  * Must equal the last byte
+  * Stock BIOS: checksum 0xAB, data correct
+
+func 0x08 — 22-byte DC system power limits (only used on battery, not relevant to AC dynamic boost)
+
+Budget values explained:
+
+  * `TGPA = 0x0208` → 520 × 125mW = 65,000mW = 65W (TGP + CTGP + PPAB)
+  * `TPPA = 0x0438` → 1080 × 125mW = 135,000mW = 135W (total platform power budget)
+  * `MAGA = 0x03C0` → 960 × 125mW = 120,000mW = 120W (max AC GPU allocation)
+
+The driver extracts these at `client_resource.c:3160-3173`:
+    
+    pParams->ctgpOffsetmW = (NvS32)125 * (NvS16)DRF_VAL(..._CMD0_CTGP_AC_OFFSET, commonOut.param0);
+    pParams->targetTppOffsetmW = (NvS32)125 * (NvS16)DRF_VAL(..._CMD0_SIGNED0, entriesOut.param1);
+    pParams->maxOutputOffsetmW = (NvS32)125 * (NvS16)DRF_VAL(..._CMD0_SIGNED0, entriesOut.param2);
+
+
+### 2. GPS Pipeline Fix (SSDT#4)
+
+The GPS method in the NPCF SSDT needs three patches:
+
+a) Remove GPSS guard from _DSM dispatcher (line 232):
+    
+    // BEFORE:
+    If ((\_SB.PC00.PEG1.PEGP.GPSS != Zero))
+    { Return (\_SB.PC00.PEG1.PEGP.GPS (Arg0, Arg1, Arg2, Arg3)) }
+    
+    // AFTER: (guard removed)
+    Return (\_SB.PC00.PEG1.PEGP.GPS (Arg0, Arg1, Arg2, Arg3))
+
+b) Add Case(0x24) for GETPPL:
+
+## Key Driver Paths
+
+  * `nv-acpi.c:785-793` — hardcodes `pathname "\\_SB.NPCF._DSM"` for all NVPCF DSM calls
+  * `nv-acpi.c:361-365` — namespace walk discovers NPCF, overwrites globals unconditionally (last-wins)
+  * `client_resource.c:2942-3002` — `cliresCtrlCmdSystemNVPCFGetPowerModeInfo_IMPL` dispatches via `osCallACPI_DSM`
+  * `client_resource.c:2992-2994` — GET_SUPPORTED checks only bit 0 of `supportedFuncs`
+  * `client_resource.c:3100-3173` — func 0x02 validates header (0x05/0x10/0x1C), extracts TGPA/TPPA/MAGA
+  * `client_resource.c:2898-2940` — func 0x01 `_validateConfigStaticTable_2x` two's complement checksum
+  * `dynamic-power.c:1202-1223` — `os_get_dynamic_boost_support` probes via func 0x00
+  * `platform_request_handler_ctrl.c:601-643` — GETPPL (func 0x24) validates Major version = 1
+  * `platform_request_handler_ctrl.c:1060-1088` — `pfmreqhndlrCallACPI_EX` copies input→output, calls `osCallACPI_DSM`
+  * `platform_request_handler_ctrl.c:2174` — TGPU sensor update fails when PSHAREPARAMS incomplete
+--------------------------------------------------------------------------------
+NVIDIA-open-gpu-kernel-modules: src/nvidia/src/kernel/rmapi/client_resource.c Source File - doxygen documentation | Fossies Dox (https://fossies.org/dox/NVIDIA-open-gpu-kernel-modules-615.71.09/client__resource_8c_source.html)
+citeturn45search1 [wordlim: 200] Crawled: last month; _validateConfigStaticTable_2x ... Definition nvpcf.h:595
+
+Definition client_resource.c:3597
+
+cliresCtrlCmdNvdGetNvlogBufferInfo_IMPL
+
+NV_STATUS cliresCtrlCmdNvdGetNvlogBufferInfo_IMPL(RmClientResource *pRmCliRes, NV0000_CTRL_NVD_GET_NVLOG_BUFFER_INFO_PARAMS *pParams)
+
+Get Nvlog Buf Info. Returns current state of a specific buffer in the nvlog buffer system.
+
+Definition client_resource.c:3764
+
+cliresCtrlCmdClientSubscribeToImexChannel_IMPL
+
+NV_STATUS cliresCtrlCmdClientSubscribeToImexChannel_IMPL(RmClientResource *pRmCliRes, NV0000_CTRL_CLIENT_SUBSCRIBE_TO_IMEX_CHANNEL_PARAMS *pParams)
+
+Definition client_resource.c:5312
+
+cliresCtrlCmdSystemGpsBatchControl_IMPL
+
+NV_STATUS cliresCtrlCmdSystemGpsBatchControl_IMPL(RmClientResource *pRmCliRes, NV0000_CTRL_SYSTEM_GPS_BATCH_CONTROL_PARAMS *controlParams)
+
+Definition client_resource.c:5618
+
+cliresCtrlCmdGpuGetUuidInfo_IMPL
+
+NV_STATUS cliresCtrlCmdGpuGetUuidInfo_IMPL(RmClientResource *pRmCliRes, NV0000_CTRL_GPU_GET_UUID_INFO_PARAMS *pParams)
+
+Definition client_resource.c:4689
+
+_validateConfigStaticTable_2x
+
+static NV_STATUS _validateConfigStaticTable_2x(NvU8 *pData, NvU16 *pDataSize)
+
+Definition client_resource.c:2899
+
+cliresCtrlCmdGpuDetachIds_IMPL
+
+NV_STATUS cliresCtrlCmdGpuDetachIds_IMPL(RmClientResource *pRmCliRes, NV0000_CTRL_GPU_DETACH_IDS_PARAMS *pGpuDetachIds)
+
+Definition client_resource.c:1771
+
+cliresCtrlCmdSystemGetFabricStatus_IMPL
+
+NV_STATUS cliresCtrlCmdSystemGetFabricStatus_IMPL(RmClientResource *pRmCliRes, NV0000_CTRL_SYSTEM_GET_FABRIC_STATUS_PARAMS *pParams)
+
+Definition client_resource.c:4659
+
+cliresCtrlCmdGpuGetUuidFromGpuId_IMPL
+
+--------------------------------------------------------------------------------
+Chapter 5. Listing of Installed Components (https://download.nvidia.com/XFree86/Linux-x86_64/595.99.02/README/installedcomponents.html)
+citeturn45search2 [wordlim: 200] Crawled: last month;   * The NvFBC library (`/usr/lib/libnvidia-fbc.so.595.99.02`); The NVIDIA Framebuffer Capture library provides an interface to capture and optionally encode the framebuffer of an X server screen. ...   * NGX (`/usr/lib/libnvidia-ngx.so.595.99.02`); and the NVIDIA NGX Updater (`/usr/bin/nvidia-ngx-updater`); NGX is a collection of software which provides AI features to applications.
+  * The NvFBC library (`/usr/lib/libnvidia-fbc.so.595.99.02`); The NVIDIA Framebuffer Capture library provides an interface to capture and optionally encode the framebuffer of an X server screen.
+
+  * An X driver configuration file (`/usr/share/X11/xorg.conf.d/nvidia-drm-outputclass.conf`); If the X server is sufficiently new, this file will be installed to configure the X server to load the `nvidia_drv.so` driver automatically if it is started after the NVIDIA DRM kernel module (`nvidia-drm.ko`) is loaded. This feature is supported when running on a Linux kernel with CONFIG_DRM enabled.
+
+  * Predefined application profile keys and documentation for those keys can be found in the following files in the directory `/usr/share/nvidia/`: `nvidia-application-profiles-595.99.02-rc`, `nvidia-application-profiles-595.99.02-key-documentation`.
+
+See Appendix J, Application Profiles for more information.
+
+  * The OptiX library (`/usr/lib/libnvoptix.so.1`); This library implements the OptiX ray tracing engine. It is loaded by the `liboptix.so.*` library bundled with applications that use the OptiX API.
+
+OptiX also includes a data file `/usr/share/nvidia/nvoptix.bin`.
+
+  * The NVIDIA Optical Flow library (`/usr/lib/libnvidia-opticalflow.so.595.99.02`); The NVIDIA Optical Flow library can be used for hardware-accelerated computation of optical flow vectors and stereo disparity values on Turing and later NVIDIA GPUs. This is useful for some forms of computer vision and image analysis. The Optical Flow library depends on the NVCUVID library, which in turn depends on the CUDA library.
+
+  * NGX (`/usr/lib/libnvidia-ngx.so.595.99.02`); and the NVIDIA NGX Updater (`/usr/bin/nvidia-ngx-updater`); NGX is a collection of software which provides AI features to applications. Developers interested in using NGX in their applications should visit the following resources:
+
+    * https://developer.nvidia.com/rtx/ngx
+
+    * https://developer.nvidia.com/dlss
+
+NGX comes with nvidia-ngx-updater, a binary which updates NGX features without requiring a full application update. By default this functionality is disabled on Linux and needs to be enabled via a configuration file; see Chapter 38, NGX for details.
+
+--------------------------------------------------------------------------------
+Chapter 9. Known Issues (https://download.nvidia.com/XFree86/Linux-aarch64/595.99.02/README/knownissues.html)
+citeturn45search3 [wordlim: 200] Crawled: 2 months ago; NVIDIA recommends that NV-CONTROL client applications relink with version 1.10 or later of the NV-CONTROL client library (libXNVCtrl.a, in the nvidia-settings-595.99.02.tar.bz2 tarball). ... The only web released NVIDIA Linux driver that is affected by this problem (i.e., the only driver to use either version 1.8 or 1.9 of the NV-CONTROL X extension) is 1.0-8756.
+--------------------------------------------------------------------------------
+Ubuntu – File list of package nvidia-kernel-source-595-open/jammy-updates/amd64 (https://packages.ubuntu.com/jammy-updates/amd64/nvidia-kernel-source-595-open/filelist)
+citeturn45search4 [wordlim: 200] Crawled: 2 weeks ago;     /usr/src/nvidia-595.99.02/nvidia/nvlink_caps.c ...     /usr/src/nvidia-595.99.02/nvidia/nvlink_common.h
+--------------------------------------------------------------------------------
+nvidia-open-driver-G07-signed-64kb-devel-595.99.02-160100.2.4.aarch64 RPM (https://rpmfind.net/linux/RPM/opensuse/16.1/aarch64/nvidia-open-driver-G07-signed-64kb-devel-595.99.02-160100.2.4.aarch64.html)
+citeturn45search5 [wordlim: 200] Crawled: 3 weeks ago;     /usr/src/kernel-modules/nvidia-595.99.02-64kb/common/inc/dce_rm_client_ipc.h ...     /usr/src/kernel-modules/nvidia-595.99.02-64kb/common/inc/nv-kernel-interface-api.h
+--------------------------------------------------------------------------------
+nvidia-open-driver-G07-signed-nvidia-devel-595.99.02-160100.1.4.aarch64 RPM (https://www.rpmfind.net/linux/RPM/opensuse/16.1/aarch64/nvidia-open-driver-G07-signed-nvidia-devel-595.99.02-160100.1.4.aarch64.html)
+citeturn45search6 [wordlim: 200] Crawled: last month;     /usr/src/kernel-modules/nvidia-595.99.02-nvidia/common/inc/dce_rm_client_ipc.h ...     /usr/src/kernel-modules/nvidia-595.99.02-nvidia/common/inc/nv-kernel-interface-api.h
+--------------------------------------------------------------------------------
+nvidia-open-driver-G07-signed-default-devel-595.99.02-1.1.x86_64 RPM (https://www.rpmfind.net/linux/RPM/opensuse/tumbleweed/x86_64/nvidia-open-driver-G07-signed-default-devel-595.99.02-1.1.x86_64.html)
+citeturn45search7 [wordlim: 200] Crawled: last month;     /usr/src/kernel-modules/nvidia-595.99.02-default/common/inc/nvCpuUuid.h ...     /usr/src/kernel-modules/nvidia-595.99.02-default/common/inc/nvi2c.h
+--------------------------------------------------------------------------------
+NVAPI Reference Documentation (https://docs.nvidia.com/nvapi/functions_c.html)
+citeturn45search8 [wordlim: 200] Published: 8 months ago; Crawled: 8 months ago; NVIDIA - Open Source ...   * callback : _NV_GPU_CLIENT_UTILIZATION_PERIODIC_CALLBACK_SETTINGS_V1, _NV_RISE_CALLBACK_SETTINGS_V1 ...   * cbSize : NV_I2C_INFO_V1, NV_I2C_INFO_V2, NV_I2C_INFO_V3
+  * cc_blue_x : _NV_HDR_CAPABILITIES_V2, _NV_HDR_CAPABILITIES_V3
+--------------------------------------------------------------------------------
+nvidia-open-driver-G07-signed-64kb-devel-595.99.02-1.1.aarch64 RPM (https://www.rpmfind.net/linux/RPM/opensuse/ports/tumbleweed/aarch64/nvidia-open-driver-G07-signed-64kb-devel-595.99.02-1.1.aarch64.html)
+citeturn45search9 [wordlim: 200] Published: 2 months ago; Crawled: last month;     /usr/src/kernel-modules/nvidia-595.99.02-64kb/nvidia/nv-pci.c ...     /usr/src/kernel-modules/nvidia-595.99.02-64kb/nvidia/nvlink_common.h
+--------------------------------------------------------------------------------
+Ubuntu – Liste der Dateien in Paket nvidia-kernel-source-595/jammy-updates/amd64 (https://packages.ubuntu.com/de/jammy-updates/amd64/nvidia-kernel-source-595/filelist)
+citeturn45search10 [wordlim: 200] Crawled: last week;     /usr/src/nvidia-595.99.02/nvidia/nvlink_caps.c ...     /usr/src/nvidia-595.99.02/nvidia/nvlink_common.h
+--------------------------------------------------------------------------------
+nvidia-open-driver-G07-signed-64kb-devel-595.99.02-160000.2.1.aarch64 RPM (https://www.rpmfind.net/linux/RPM/opensuse/16.0/aarch64/nvidia-open-driver-G07-signed-64kb-devel-595.99.02-160000.2.1.aarch64.html)
+citeturn45search11 [wordlim: 200] Published: last month; Crawled: last month;     /usr/src/kernel-modules/nvidia-595.99.02-64kb/nvidia/nv_uvm_interface.c ...     /usr/src/kernel-modules/nvidia-595.99.02-64kb/nvidia/nvlink_common.h
+--------------------------------------------------------------------------------
+Possible drm-awaiter regression on NVIDIA after latest Nobara update — severe KWin/window dragging lag fixed by restoring early GPU loading (https://www.reddit.com/r/NobaraProject/comments/1wc3e3d/possible_drmawaiter_regression_on_nvidia_after/)
+citeturn45reddit12 [wordlim: 200] Published: last month;     NVIDIA 595.99.02 ...     Libinput: client bug: timer button-debounce-debounce-event7: ...     7.2.0-202.nobara.fc44.x86_64
+--------------------------------------------------------------------------------
+Cant get Nvidia GPU working (https://www.reddit.com/r/zorinos/comments/1xcvz41/cant_get_nvidia_gpu_working/)
+citeturn45reddit13 [wordlim: 200] Published: last week;   | NVIDIA-SMI 595.99.02              Driver Version: 595.99.02      CUDA Version: 13.2     |
+--------------------------------------------------------------------------------
+New NVIDIA Recommended Driver released: 595.99.02 (https://www.reddit.com/r/linux_gaming/comments/1w07sbq/new_nvidia_recommended_driver_released_5959902/)
+citeturn45reddit14 [wordlim: 200] Published: 2 months ago; # Linux x64 (AMD64/EM64T) Display Driver 595.99.02 ...     `nvidia-driver-595-open, (kernel modules provided by linux-modules-nvidia-595-open-generic-hwe-24.04)` ...       Try Cachy Proton 11 and `PROTON_VKD3D_HEAP=1 VKD3D_CONFIG=descriptor_heap`
+--------------------------------------------------------------------------------
+NVIDIA Fortran CUDA Interfaces (https://docs.nvidia.com/hpc-sdk/archive/26.3/pdf/hpc263cudaint.pdf)
+citeturn45search15 [wordlim: 200] Published: 7 months ago; Crawled: 7 months ago; 12.8.99 cusparseXcscsort . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . ... 12.9.1 cusparseDenseToSparse_bufferSize . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+--------------------------------------------------------------------------------
+A step in a new direction: NVIDIA GPU kernel driver memory forensics (https://dfrws.org/wp-content/uploads/2024/07/A-step-in-a-new-direction-NVIDIA-GPU-ke_2024_Forensic-Science-International.pdf)
+citeturn45search16 [wordlim: 200] Published: 2.3 years ago; Crawled: 2.3 years ago; <th>Open-Size</th> ... <tr><td>DispCommon</td><td>0x41f4f2</td><td>_nvoc_class_def_DispCommon</td><td>2232</td><td>_nv001948rm</td><td>3056</td><td>824</td></tr>
+<tr><td>DisplayApi</td><td>0xe9980c</td><td>_nvoc_class_def_DisplayApi</td><td>984</td><td>_nv001954rm</td><td>992</td><td>8</td></tr> ... <tr><td>DispSwObject</td><td>0x99ad6d</td><td>_nvoc_class_def_DispSwObject</td><td>1824</td><td>_nv001953rm</td><td>1804</td><td>20</td></tr> ... <tr><td>EventBuffer</td><td>0x63502b</td><td>_nvoc_class_def_EventBuffer</td><td>1000</td><td>_nv001959rm</td><td>1000</td><td>0</td></tr>
+--------------------------------------------------------------------------------
+NVIDIA Data Center GPU Driver (https://manuals.plus/m/cc4b73ba27f236fb8a947213e387623931fddc210911e485a196bfbcd055e352.pdf)
+citeturn45search17 [wordlim: 200] Published: 5 months ago; On nvswitch based systems, the nvidia-smi topo command showed NS for some ... The migration to CDPv2 introduced a regression where the entry patch was only ... blockIdx accesses in the function had been patched to read from the WAR memory. ... NVIDIA Data Center GPU Driver version 560.35.03
+--------------------------------------------------------------------------------
+NVIDIA Fortran CUDA Interfaces (https://docs.nvidia.com/hpc-sdk/archive/25.11/pdf/hpc2511cudaint.pdf)
+citeturn45search18 [wordlim: 200] Published: 11 months ago; Crawled: 11 months ago; 12.9.4 cusparseSparseToDense_bufferSize . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+--------------------------------------------------------------------------------
+NVIDIA Fortran CUDA Interfaces (https://docs.nvidia.com/hpc-sdk/archive/25.9/pdf/hpc259cudaint.pdf)
+citeturn45search19 [wordlim: 200] Published: 1.1 years ago; Crawled: 1.1 years ago; NVIDIA Fortran CUDA Interfaces, Release 25.9 ... This function returns the size of the buffer used in csric02.

@@ -1,0 +1,54 @@
+--- system architecture ---
+amd64
+--- installed package status ---
+dpkg-query: no packages found matching acpica-tools
+--- configured candidate versions ---
+acpica-tools:
+  Installed: (none)
+  Candidate: 20230628-1
+  Version table:
+     20230628-1 500
+        500 https://archive.ubuntu.com/ubuntu noble/universe amd64 Packages
+--- Noble package versions in local indexes ---
+acpica-tools | 20230628-1 | https://archive.ubuntu.com/ubuntu noble/universe amd64 Packages
+--- ACPI firmware table names ---
+APIC
+BGRT
+DBG2
+DBGP
+DMAR
+DSDT
+FACP
+FACS
+FIDT
+FPDT
+HPET
+LPIT
+MCFG
+NHLT
+PHAT
+SSDT1
+SSDT10
+SSDT11
+SSDT12
+SSDT13
+SSDT14
+SSDT2
+SSDT3
+SSDT4
+SSDT5
+SSDT6
+SSDT7
+SSDT8
+SSDT9
+TPM2
+UEFI
+WSMT
+dynamic/SSDT15
+dynamic/SSDT16
+dynamic/SSDT17
+dynamic/SSDT18
+dynamic/SSDT19
+dynamic/SSDT20
+dynamic/SSDT21
+dynamic/SSDT22

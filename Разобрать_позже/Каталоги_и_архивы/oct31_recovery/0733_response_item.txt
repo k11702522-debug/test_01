@@ -1,0 +1,1 @@
+{"chunk_id":"6a528a","wall_time_seconds":3.141572275,"exit_code":1,"original_token_count":57,"output":"sudo: a terminal is required to read the password; either use the -S option to read from standard input or configure an askpass helper\nsudo: a password is required\n\nError: package acpica-tools=20230628-1 not found in APT cache!\n"}

@@ -1,0 +1,677 @@
+ (https://docs.nvidia.com/deploy/nvidia-smi/index.html)
+citeturn26search0 [wordlim: 200] Crawled: 5 months ago; Power readings help to shed light on the current power usage of the GPU, and the factors that affect that usage. ... >   * Current Power Limit - Current GPU Ceiling Power limit requested by software like nvidia-smi, in watts. ...   * Added new query GPU options for default/max/min module power limits: 'nvidia-smi --query-gpu=module.power.{default_limit,max_limit,min_limit}'
+# NAME
+
+nvidia-smi - NVIDIA System Management Interface program
+
+# SYNOPSIS
+
+nvidia-smi [OPTION1 [ARG1]] [OPTION2 [ARG2]] ...
+
+# DESCRIPTION
+
+nvidia-smi (also NVSMI) provides monitoring and management capabilities for each of NVIDIA's Tesla, Quadro, GRID and GeForce devices from Fermi and higher architecture families. GeForce Titan series devices are supported for most functions with very limited information provided for the remainder of the Geforce brand. NVSMI is a cross platform tool that supports all standard NVIDIA driver-supported Linux distros, as well as 64bit versions of Windows starting with Windows Server 2008 R2. Metrics can be consumed directly by users via stdout, or provided by file via CSV and XML formats for scripting purposes.
+
+Note that much of the functionality of NVSMI is provided by the underlying NVML C-based library. See the NVIDIA developer website link below for more information about NVML. NVML-based python bindings are also available.
+
+The output of NVSMI is not guaranteed to be backwards compatible. Driver unload and reload is required for this to take effect. This can be done by unloading and reloading the kernel module. Requires root.
+
+## -svfd, --set-vf-derate=OFFSET
+
+Applies a negative frequency offset in MHz to the graphics clock VF curve for deterministic performance tuning. The offset value must be a negative integer within the allowed range specific to the GPU. Only supported on Rubin and newer architectures. Requires administrator privileges.
+
+## -gvfd, --get-vf-derate-info
+
+Displays the current VF derate offset and the allowed graphics clock VF curve offset range for the GPU. Only supported on Rubin and newer architectures.
+
+## -pl, --power-limit=POWER_LIMIT
+
+Specifies maximum power limit in watts. Accepts integer and floating point numbers. it takes an optional argument --scope. Only on supported devices from Kepler family. Value needs to be between Min and Max Power Limit as reported by nvidia-smi. Requires root.
+
+## -sc, --scope=0/GPU, 1/TOTAL_MODULE, 2/GPU_BASE
+
+Specifies the scope of the power limit. Following are the options: 0/GPU: This only changes power limits for the GPU. 1/Module: This changes the power limits for the module containing multiple components. E.g. GPU and CPU. 2/GPU Base: This changes the GPU base power setting.
+
+## -cc, --cuda-clocks=MODE
+
+Overrides or restores default CUDA clocks. Available arguments are: 0\|RESTORE_DEFAULT or 1\|OVERRIDE. Requires root.
+
+## -am, --accounting-mode=MODE
+
+Enables or disables GPU Accounting. With GPU Accounting one can keep track of usage of resources throughout lifespan of a single process. Only on supported devices from Kepler family. Requires administrator privileges. Available arguments are 0\|DISABLED or 1\|ENABLED.
+
+## -caa, --clear-accounted-apps
+
+Clears all processes accounted so far. Only on supported devices from Kepler family. Requires administrator privileges.
+
+## --auto-boost-default=MODE
+
+This option is deprecated and will be removed in a future CUDA release. Set the default auto boost policy to 0/DISABLED or 1/ENABLED, enforcing the change only after the last boost client has exited. Only on certain Tesla devices from the Kepler+ family and Maxwell-based GeForce devices. Requires root.
+
+## --auto-boost-permission=MODE
+
+This option is deprecated and will be removed in a future CUDA release. Allow non-admin/root control over auto boost mode. Available arguments are 0\|UNRESTRICTED, 1\|RESTRICTED. Only on certain Tesla devices from the Kepler+ family and Maxwell-based GeForce devices. Requires root.
+
+
+GPU Target Temperature Specification
+    
+
+The current target temperature for the GPU, in degrees Celsius. This is the temperature the GPU will attempt to maintain under load, when supported. Target temperature is user-configurable on supported devices using nvidia-smi options such as `-gtt` or `--gpu-target-temp`. Not supported on all devices.
+
+Memory Current Temp
+    
+
+Current temperature of GPU memory. Only available on supported devices.
+
+Memory Max Operating T.Limit Temp Specification
+    
+
+The temperature at which GPU SW will optimize its memory clocks for thermal conditions. Only available on supported devices.
+
+## GPU Power Readings
+
+Power readings help to shed light on the current power usage of the GPU, and the factors that affect that usage. When power management is enabled the GPU limits power draw under load to fit within a predefined power envelope by manipulating the current performance state. See below for limits of availability.
+
+Average Power Draw
+    
+
+The average power draw for the entire board for the last second, in watts. Only supported on Ampere (except GA100) or newer devices.
+
+Instantaneous Power Draw
+    
+
+The last measured power draw for the entire board, in watts.
+
+GPU Ceiling Power Limit
+    
+
+The GPU Ceiling Power limit determines the maximum power that the GPU can draw.
+
+>   * Current Power Limit - Current GPU Ceiling Power limit requested by software like nvidia-smi, in watts.
+> 
+>   * Requested Power Limit - GPU Ceiling Power limit currently enforced by the power management algorithm, in watts.
+> 
+>   * Default Power Limit - Default GPU Ceiling Power limit, in watts.
+
+GPU Base Power
+    
+
+The GPU Base Power setting determines the maximum power that the GPU can draw without steering available power from another component (e.g. a supported NVIDIA CPU).
+
+>   * Current Base Power - Current GPU Base Power setting requested by software like nvidia-smi, in watts.
+> 
+>   * Requested Base Power - GPU Base Power setting currently enforced by the power management algorithm, in watts.
+> 
+>   * Default Base Power - Default GPU Base Power setting, in watts.
+
+Min Power Limit
+    
+
+The minimum value in watts that power limit can be set to.
+
+Max Power Limit
+    
+
+The maximum value in watts that power limit can be set to.
+
+## Module Power Readings
+
+Power readings help to shed light on the current power usage of the Module, and the factors that affect that usage. A module is GPU + supported NVIDIA CPU + other components which consume power. When power management is enabled, the Module limits power draw under load to fit within a predefined power envelope by manipulating the current performance state. Supported on Hopper and newer datacenter products.
+
+Average Power Draw
+    
+
+The average power draw for the entire module for the last second, in watts.
+
+Instantaneous Power Draw
+    
+
+The last measured power draw for the entire module, in watts.
+
+Requested Power Limit
+    
+
+The power limit requested by software, in watts, for the whole module. Set by software such as nvidia-smi. Power Limit can be adjusted using -pl,--power-limit= switches with -s/--scope=1.
+
+Enforced Power Limit
+    
+
+The power management algorithm's power ceiling, in watts. Total module power draw is manipulated by the power management algorithm such that it stays under this value. This limit is the minimum of various limits such as the software limit listed above.
+
+Default Power Limit
+    
+
+The default power management algorithm's power ceiling, in watts. Module Power Limit will be set back to Default Power Limit after driver unload.
+
+Min Power Limit
+    
+
+The minimum value in watts that module power limit can be set to.
+
+Max Power Limit
+    
+
+The maximum value in watts that module power limit can be set to.
+
+## GPU Memory Power Readings
+
+Information about GPU memory power consumption.
+
+Average Power Draw
+    
+
+The average power draw for the GPU memory subsystem over the last second, in watts.
+
+Instantaneous Power Draw
+    
+
+The last measured power draw for the GPU memory subsystem, in watts.
+
+## Power Smoothing
+
+Power Smoothing related definitions and currently set values. This feature allows users to tune power parameters to minimize power fluctuations in large datacenter environments.
+
+Enabled
+    
+
+Value is "Yes" if the feature is enabled and "No" if the feature is not enabled.
+
+Delayed Power Smoothing Supported
+    
+
+Value is "Yes" if the Delayed Power Smoothing feature is supported and "No" if the feature is not supported.
+
+Privilege Level
+    
+
+The current privilege for the user. Value is 0, 1 or 2. Note that the higher the privilege level, the more information the user will have access to.
+
+Immediate Ramp Down
+    
+
+Values are "Enabled" or "Disabled". Indicates if ramp down hysteresis value will be honored (when enabled) or ignored (when disabled).
+
+Current TMP
+    
+
+The last read value of the Total Module Power, in watts.
+
+Current TMP FLoor
+    
+
+The last read value of the Total Module Power floor, in watts.
+
+Max % TMP Floor
+    
+
+The highest percentage value for which the Percent TMP Floor can be set.
+
+Min % TMP Floor
+    
+
+The lowest percentage value for which the Percent TMP Floor can be set.
+
+HW Lifetime % Remaining
+    
+
+As this feature is used, the circuitry which drives the feature wears down. This value gives the percentage of the remaining lifetime of this hardware.
+
+Current Primary Power Floor
+    
+
+The current value of the primary power floor, in watts. This value is calculated by doing TMP Ceiling * (% TMP FLoor value).
+
+Current Secondary Power Floor
+    
+
+The current value of the secondary power floor, in watts. This is the power floor that is applied during active workload periods on the GPU when primary floor activation window multiplier is set to a non-zero value.
+
+Min Primary Floor Activation Offset
+    
+
+This is the minimum primary floor activation offset accepted by the driver specified in watts. This is a static field.
+
+Min Primary Floor Activation Point
+    
+
+This is the minimum absolute raw value specified in watts that the driver will use for switching between primary and secondary floor. This point is calculated as 'secondary power floor + primary floor activation offset', and then computed value is floored to 'min primary floor activation point' by the driver at run time. This value is used to avoid setting of switch point too low accidentally.
+
+Window Multiplier
+    
+
+This is the multiplier unit specified in ms for other multipliers in the profile (primary floor activation window multiplier and primary floor target window multiplier). 
+Indicates whether State-Of-Charge Power Smoothing feature is enabled (Enabled/Disabled).
+
+## Workload Power Profiles
+
+Pre-tuned GPU profiles help to provide immediate, optimized configurations for Datacenter use cases. This sections includes information about the currently requested on enfornced power profiles.
+
+Requested Profiles
+    
+
+The list of user requested profiles.
+
+Enforced Profiles
+    
+
+Since many of the profiles have conflicting goals, some configurations of requested profiles are incompatible. This is the list of the requested profiles which are currently enforced.
+
+## EDPp Multiplier
+
+The EDPp multiplier expressed as a percentage. This feature is meant for system administrators and cannot be configured via NVML or nvidia-smi.
+
+## Clocks
+
+Current frequency at which parts of the GPU are running. All readings are in MHz. Note that it is possible for clocks to report a lower freqency than the lowest frequency that can be set by SW due to HW optimizations in certain scenarios.
+
+Graphics
+    
+
+Current frequency of graphics (shader) clock.
+
+Indicates whether auto boost mode is currently enabled for this GPU (On) or disabled for this GPU (Off). Shows (N/A) if boost is not supported. Auto boost allows dynamic GPU clocking based on power, thermal and utilization. When auto boost is disabled the GPU will attempt to maintain clocks at precisely the Current Application Clocks settings (whenever a CUDA context is active). With auto boost enabled the GPU will still attempt to maintain this floor, but will opportunistically boost to higher clocks when power, thermal and utilization headroom allow. This setting persists for the life of the CUDA context for which it was requested. Apps can request a particular mode either via an NVML call (see NVML SDK) or by setting the CUDA environment variable CUDA_AUTO_BOOST. This feature is deprecated and will be removed in a future CUDA release.
+
+Auto Boost Default
+    
+
+Indicates the default setting for auto boost mode, either enabled (On) or disabled (Off). Shows (N/A) if boost is not supported. Apps will run in the default mode if they have not explicitly requested a particular mode. Note: Auto Boost settings can only be modified if "Persistence Mode" is enabled, which is NOT by default. This feature is deprecated and will be removed in a future CUDA release.
+
+This includes the Profile ID, the Priority (where a lower number indicates a higher priority), and Profiles that conflict with the given profile. If two or more conflicting profiles are requested, not all my be enforced.
+    
+
+5) Get Requested Profiles
+    
+
+nvidia-smi power-profiles -gr
+    
+
+nvidia-smi power-profiles --get-requested
+    
+
+Get a list of all currently requested Power Profiles. Note that if any of the profiles conflict, then not all may be enforced.
+    
+
+6) Set Requested Profiles
+    
+
+nvidia-smi power-profiles -sr <Profile ID>
+    
+
+nvidia-smi power-profiles --set-requested <Profile ID(s)>
+    
+
+Adds the input profile(s) to the list of requested Power Profiles. The input is a comma separated list of profile IDs with no spaces. Requires root.
+    
+
+7) Clear Requested Profiles
+    
+
+nvidia-smi power-profiles -cr <Profile ID>
+    
+
+nvidia-smi power-profiles --clear-requested <Profile ID(s)>
+    
+
+Removes the input profile(s) to the list of requested Power Profiles. The input is a comma separated list of profile IDs with no spaces. 
+  * Added Nvlink version to 'nvidia-smi nvlink -info' output
+
+  * Added new option 'nvidia-smi power-profiles -or' to set and overwrite the requested power profiles.
+
+  * Added new field 'EDPp Multipler' to 'nvidia-smi -q', which expresses the EDPp ratio as a percentage.
+
+  * Added new field '--query-gpu=edpp_multipler' to retrieve the multipler.
+
+  * Added Unrepairable memory status to ECC field: 'nvidia-smi -q -d ECC'
+
+  * Modified the 'FB Memory Usage', 'BAR1 Memory Usage' fields in the 'nvidia-smi -q' output to 'Shared FB Memory Usage', 'Shared BAR1 Usage' respectively to indicate they are shared among the MIG devices associated with the same GPU instance.
+
+  * Added a new sub-option '-ei' to 'nvidia-smi vgpu -sl' to query the vGPU software scheduler logs on the user provided engine.
+
+  * Added new '--query-gpu' options for Delayed Power Smoothing:
+
+·
+    
+
+power_smoothing.supported
+
+·
+    
+
+power_smoothing.primary_power_floor
+
+·
+    
+
+power_smoothing.secondary_power_floor
+
+·
+    
+
+power_smoothing.min_primary_floor_activation_offset
+
+·
+    
+
+power_smoothing.min_primary_floor_activation_point
+
+·
+    
+
+power_smoothing.window_multiplier
+
+·
+    
+
+power_smoothing.curr_profile.secondary_power_floor
+
+·
+    
+
+power_smoothing.curr_profile.primary_floor_act_window_multiplier
+
+·
+    
+
+power_smoothing.curr_profile.primary_floor_tar_window_multiplier
+
+·
+    
+
+power_smoothing.curr_profile.primary_floor_act_offset
+
+·
+    
+
+power_smoothing.admin_override.secondary_power_floor
+
+·
+    
+
+power_smoothing.admin_override.primary_floor_act_window_multiplier
+
+·
+    
+
+power_smoothing.admin_override.primary_floor_tar_window_multiplier
+
+·
+    
+
+power_smoothing.admin_override.primary_floor_act_offset
+
+  * Added 4 new configurable profile fields in 'nvidia-smi power-smoothing'.
+
+## Changes between nvidia-smi v570 Update and v565
+
+## 
+
+  * Added new cmdline option '-\sLWidth' and '-\gLWidth' to 'nvidia-smi nvlink'
+
+  * Added new ability to display Nvlink sleep state with 'nvidia-smi nvlink -\s for Blackwell and onward generations'
+
+  * Added new query GPU options for average/instant module power draw: 'nvidia-smi --query-gpu=module.power.draw.{average,instant}'
+
+  * Added new query GPU options for default/max/min module power limits: 'nvidia-smi --query-gpu=module.power.{default_limit,max_limit,min_limit}'
+
+  * Added new query GPU options for module power limits: 'nvidia-smi --query-gpu=module.power.limit'
+
+  * Added new query GPU options for enforced module power limits: 'nvidia-smi --query-gpu=module.enforced.power.limit'
+
+  * Added new query GPU aliases for GPU Power options
+
+  * Added a new command to get confidential compute info: 'nvidia-smi conf-compute -q'
+
+  * Added new Power Profiles section in nvidia-smi -q and corresponding -d display flag POWER_PROFILES
+
+  * Added new Power Profiles option 'nvidia-smi power-profiles' to get/set power profiles related information.
+See --help-query-accounted-apps and -d ACCOUNTING
+
+  * Added the enforced power limit to the query output
+
+## Changes between nvidia-smi v4.304 RC and v4.304 Production
+
+## 
+
+  * Added reporting of GPU Operation Mode (GOM)
+
+  * Added new --gom switch to set GPU Operation Mode
+
+## Changes between nvidia-smi v3.295 and v4.304 RC
+
+## 
+
+  * Reformatted non-verbose output due to user feedback. Removed pending information from table.
+
+  * Print out helpful message if initialization fails due to kernel module not receiving interrupts
+
+  * Better error handling when NVML shared library is not present in the system
+
+  * Added new --applications-clocks switch
+
+  * Added new filter to --display switch. Run with -d SUPPORTED_CLOCKS to list possible clocks on a GPU
+
+  * When reporting free memory, calculate it from the rounded total and used memory so that values add up
+
+  * Added reporting of power management limit constraints and default limit
+
+  * Added new --power-limit switch
+
+  * Added reporting of texture memory ECC errors
+--------------------------------------------------------------------------------
+ (https://docs.nvidia.com/deploy/nvidia-smi/)
+citeturn26search1 [wordlim: 200] Crawled: 5 months ago; The power supply state can be any of the following: "Normal", "Abnormal", "High voltage", "Fan failure", "Heatsink temperature", "Current limit", "Voltage below UV alarm threshold", "Low-voltage", "I2C remote off command", "MOD_DISABLE input" or "Short pin transition". ... Affects the following '<b>nvidia-smi --query-gpu</b>' fields under the 'GPU Power Readings' section:
+Use "nvidia-smi cper -h" for more information.
+
+  * Added legend item 'DR - Disabled by regkey' to 'nvidia-smi topo -p2p'
+
+  * Added new fields to nvidia-smi nvlink -e
+
+·
+    
+
+PLR Xmit Blocks
+
+·
+    
+
+PLR Xmit Retry Blocks
+
+  * Clarified temperature limit reporting labels in nvidia-smi
+
+·
+    
+
+Renamed 'GPU T.Limit Temp' to 'GPU Current T.Limit Temp'
+
+·
+    
+
+Appended 'Specification' to static thresholds:
+
+·
+    
+
+GPU Shutdown/Slowdown/Max Operating T.Limit Temp
+
+·
+    
+
+GPU Target Temperature
+
+  * Added support for SW Thermal Slowdown clock event reason on Thor Jetson platforms
+
+  * Added new nvidia-smi nvlink --dataRate command to display nvlink data rate
+
+  * Added support for querying and setting GPU base power.
+
+·
+    
+
+Get/Set through nvidia-smi --power-limit, --query, and --query-gpu flags
+
+·
+    
+
+Can set requested GPU base power with '<b>nvidia-smi -pl XXXX --scope=2</b>'
+
+·
+    
+
+Can get GPU base power settings with '<b>nvidia-smi -q -d POWER</b>'
+
+·
+    
+
+Added new '<b>--query-gpu</b>' options for GPU base power:
+
+·
+    
+
+gpu.base.current
+
+·
+    
+
+gpu.base.requested
+
+·
+    
+
+gpu.base.default
+
+·
+    
+
+gpu.base.min
+
+·
+    
+
+gpu.base.max
+
+  * Moved GPU Power Limit fields in the 'GPU Power Readings' section to the 'GPU Ceiling Power Limit' sub-section.
+
+·
+    
+
+Fields are moved in the text output to the 'GPU Ceiling Power Limit' section.
+
+·
+    
+
+Fields are still kept in the old location for the XML output, but will be removed in a future release.
+
+·
+    
+
+Affects the following '<b>nvidia-smi --query-gpu</b>' fields under the 'GPU Power Readings' section:
+
+·
+    
+
+current_power_limit
+
+·
+    
+
+requested_power_limit
+
+·
+    
+
+default_power_limit
+
+Added 'MMA stall %' metric to 'nvidia-smi dmon -s n' to monitor MMA stall percentage
+
+  * Added 'nvidia-smi --set-vf-derate' and 'nvidia-smi --get-vf-derate-info' commands to apply and query the graphics clock VF curve frequency derate.
+
+Added new --query-gpu option for State-Of-Charge Power Smoothing feature enablement status:
+
+  * power_smoothing.soc_power_smoothing_enabled
+
+--------------------------------------------------------------------------------
+NVIDIA Grace Performance Tuning Guide (https://docs.nvidia.com/grace-performance-tuning-guide.pdf)
+citeturn26search9 [wordlim: 200] Published: 2.2 years ago; GPU  | nvidia-smi -q -d POWER  | Dumps Module and GPU power ...     GPU Power Readings ...         Current Power Limit               : 900.00 W
+monitoring the consumed Grace power, removing that from the Module power limit, and 
+giving the rest to the GPU. 
+The GPU can work within the new power limit or can stick to the limit that was explicitly set 
+for the GPU, where the lower of the two limits is respected. This leads to efficiently 
+balancing power between Grace and GPU to improve overall app perf by opportunistically 
+boosting the GoPU power budget. The GPU achieves power capping by using DVFS.
+Table 4-1.
+Power Management
+System  | Knobs  | Description
+--- | --- | ---
+GPU  | nvidia-smi -q -d POWER  | Dumps Module and GPU power
+temetry
+GPU  | nvidia-smi -pl <limit in Watt> -sc
+0  | Sets limit for the GPU. This will
+apply to the GPU if the limit is
+lower than the limit evaluated
+through “Automatic Power
+Steering”
+GPU  | nvidia-smi -pl <limit in Watt> -sc
+1  | Sets limit for the ModuleHere is the output from the NVSMI log:
+nvidia@localhost:~$ nvidia-smi -q -d POWER
+==============NVSMI LOG==============
+Timestamp                                 : Fri Oct  6 22:46:55 2023
+Driver Version                            : 535.122
+CUDA Version                              : 12.2
+Attached GPUs                             : 1
+GPU 00000009:01:00.0
+    GPU Power Readings
+        Power Draw                        : 77.61 W
+        Current Power Limit               : 900.00 W
+        Requested Power Limit             : 900.00 W
+        Default Power Limit               : 900.00 W
+        Min Power Limit                   : 100.00 W
+        Max Power Limit                   : 900.00 W
+    Power Samples
+        Duration                          : 2.36 sec
+        Number of Samples                 : 119
+        Max                               : 78.26 W
+        Min                               : 76.65 W
+        Avg                               : 77.48 W
+    Module Power Readings
+        Power Draw                        : 147.49 W
+        Current Power Limit               : 1000.00 W
+NVIDIA Grace Performance Tuning Guide
+DA-11438-001_05   |   32--------------------------------------------------------------------------------
+Power and Thermals — NVIDIA Grace Performance Tuning Guide (https://docs.nvidia.com/dccpu/grace-perf-tuning-guide/power-thermals.html)
+citeturn26search2 [wordlim: 200] Crawled: 2 weeks ago; GPU  | nvidia-smi -q -d POWER  | Dumps Module and GPU power temetry ...         GPU Power Readings ...             Current Power Limit      : 900.00 W
+--- | --- | ---
+GPU  | nvidia-smi -q -d POWER  | Dumps Module and GPU power temetry
+GPU  | nvidia-smi -pl <limit in Watt> -sc 0  | Sets limit for the GPU. This will apply to the GPU if the limit is lower than the limit evaluated through “Automatic Power Steering”
+GPU  | nvidia-smi -pl <limit in Watt> -sc 1  | Sets limit for the Module
+
+Here is the output from the NVSMI log:
+    
+    nvidia@localhost:~$ nvidia-smi -q -d POWER
+    ==============NVSMI LOG==============
+    Timestamp                : Fri Oct 6 22:46:55 2023
+    Driver Version           : 535.122
+    CUDA Version             : 12.2
+    
+    Attached GPUs            : 1
+    GPU 00000009:01:00.0
+        GPU Power Readings
+            Power Draw               : 77.61 W
+            Current Power Limit      : 900.00 W
+            Requested Power Limit    : 900.00
+            Default Power Limit      : 900.00 W
+            Min Power Limit          : 100.00 W
+            Max Power Limit          : 900.00 W
+        Power Samples
+            Duration                 : 2.36 sec
+--------------------------------------------------------------------------------
+ (https://docs.nvidia.com/deploy/nvidia-smi/?trk=article-ssr-frontend-pulse_little-text-block)
+citeturn26search3 [wordlim: 200] Crawled: 5 months ago; The current performance state for the GPU. ... SW power cap limit can be changed with nvidia-smi --power-limit=<Power Limit Value in W>
+--------------------------------------------------------------------------------
+Redfish API — NVIDIA Dynamic Power Software (https://docs.nvidia.com/datacenter/dps/versions/latest/guides/concepts/redfish.html)
+citeturn26search4 [wordlim: 200] Crawled: last week;     * `PowerLimitWatts.SetPoint` - Current power limit setpoint in Watts
+--------------------------------------------------------------------------------
+Redfish API — NVIDIA Dynamic Power Software (https://docs.nvidia.com/datacenter/dps/versions/0.10/guides/concepts/redfish.html)
+citeturn26search5 [wordlim: 200] Crawled: last week;     * `PowerLimitWatts.SetPoint` - Current power limit setpoint in Watts
+--------------------------------------------------------------------------------
+Power over Ethernet - PoE | Cumulus Linux 4.1 (https://docs.nvidia.com/networking-ethernet-software/cumulus-linux-41/System-Configuration/Power-over-Ethernet-PoE/)
+citeturn26search6 [wordlim: 200] Crawled: last month;           PD requested power Value: 51000

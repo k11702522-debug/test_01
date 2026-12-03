@@ -1,0 +1,317 @@
+`nvidia-dbus.conf ` lead to high security concerns - Linux - NVIDIA Developer Forums (https://forums.developer.nvidia.com/t/nvidia-dbus-conf-lead-to-high-security-concerns/215303)
+citeturn14search0 [wordlim: 200] Published: 4.4 years ago; Crawled: 4.2 years ago;         <allow send_requested_reply="true" send_type="method_return"/> ...         <allow send_destination="nvidia.powerd.server"/>
+
+# `nvidia-dbus.conf ` lead to high security concerns
+
+Graphics / Linux Linux
+
+security, linux-driver, linux
+
+yuezk May 23, 2022, 8:46am 1
+
+I’m using Nvidia Linux driver 510.73.05. And found that the `nvidia-dbus.conf` contains the following configurations:
+    
+    `<allow send_requested_reply="true"/>
+    <allow receive_requested_reply="true"/>
+    `
+
+This will lead to all the dbus services on the OS can be called without explicit permissions.
+
+BTW, dbus itself has had the same security issue before, see 18229 – send_requested_reply="true" allows all non-reply messages for details.
+
+birdie May 24, 2022, 11:07am 2
+
+I have NVIDIA drivers 510.73.05 installed and I don’t have this file. Could it come from your distro/packager?
+
+yuezk May 24, 2022, 3:27pm 3
+
+The absolute path is `/usr/share/dbus-1/system.d/nvidia-dbus.conf`.
+
+I’m using the package from the Arch community repo.
+
+But you can find the nvidia-dbus.conf if you extract the driver downloaded from
+https://www.nvidia.com/Download/driverResults.aspx/188994/en-us
+
+birdie May 24, 2022, 10:09pm 4
+
+I have a full installation, the file is not here.
+
+yuezk May 24, 2022, 11:44pm 5
+
+The absolute path on my system is `/usr/share/dbus-1/system.d/nvidia-dbus.conf`. I posted the wrong path in my previous reply.
+
+And I downloaded NVIDIA-Linux-x86_64-510.73.05.run from the official download site. Extracted it with the command `sh ./NVIDIA-Linux-x86_64-510.73.05.run --extract-only`, then I can found the `nvidia-dbus.conf` inside the extracted folder.
+    
+    `~/Downloads/NVIDIA-Linux-x86_64-510.73.05
+    ❯ ls -lh nvidia-dbus.conf             
+    -rw-r--r-- 1 kevin kevin 254  5月 7日 13:17 nvidia-dbus.conf
+    ~/Downloads/NVIDIA-Linux-x86_64-510.73.05
+    
+    ❯ cat nvidia-dbus.conf 
+    <busconfig>
+      <type>system</type>
+      <policy context="default">
+        <allow own="nvidia.powerd.client"/>
+        <allow own="nvidia.powerd.server"/>
+        <allow send_requested_reply="true"/>
+        <allow receive_requested_reply="true"/>
+      </policy>
+    </busconfig>
+    `
+
+I will try to install it in a VM to see whether the official driver would install the `nvidia-dbus.conf` or not.
+
+birdie May 25, 2022, 7:35am 6
+    
+    `find /  -xdev -type f | grep dbus | grep nvidia
+    ./usr/share/doc/NVIDIA_GLX-1.0/nvidia-dbus.conf
+    `
+
+Only in docs and it’s not used. Also this file does not match what you’ve got installed. Blame your packager.
+
+yuezk May 25, 2022, 11:00am 7
+
+The packager installed the `nvidia-dbus.conf` in the dbus config folder.
+
+https://github.com/archlinux/svntogit-packages/blob/c3c4a88ae527da814f20aa4aafc247227ee7b77d/trunk/PKGBUILD#L225
+
+Will report it to the packager manager.
+
+unsr May 25, 2022, 6:37pm 8
+
+Image birdie:
+
+> Only in docs and it’s not used.
+
+It’s part of the Dynamic Boost feature,
+
+https://download.nvidia.com/XFree86/Linux-x86_64/510.73.05/README/dynamicboost.html
+
+> Copy the dbus configuration file `nvidia-dbus.conf` from `/usr/share/doc/NVIDIA_GLX-1.0/` to `/etc/dbus-1/system.d` . If the `/etc/dbus-1/system.d` directory does not exist, create it before copying the file and reboot the system so that dbus can scan the newly created directory in the next boot.
+
+Even if it’s not present by default it still needs to be implemented in a secure way.
+
+yuezk May 29, 2022, 10:00am 10
+
+Issue logged to the packager as well. FS#74894 : package nvidia-utils contains high security concerns.
+
+timo.gurr May 30, 2022, 9:02pm 11
+
+As others have already mentioned it’s part of the Dynamic Boost feature as stated in the docs so no matter if a packager installs the file or the official docs advises people to do so (to my understanding the docs are also the main source for packagers) the outcome would be the same and the issue has to be fixed on the nvidia side to ship a sane nvidia-dbus.conf with their installer which does not implicate any security issues. Note: On Exherbo Linux our nvidia-drivers package also installed this file (due to this issue temporarily disabled …)
+
+aritger August 5, 2022, 5:23pm 12
+
+FYI, this should be addressed by the latest round of NVIDIA driver security releases: Security Bulletin: NVIDIA GPU Display Driver - August 2022 | NVIDIA
+This issue was assigned CVE‑2022‑31608.
+
+I think the proper content for nvidia-dbus.conf is:
+    
+    `<busconfig>
+      <type>system</type>
+      <policy context="default">
+        <allow own="nvidia.powerd.client"/>
+        <allow own="nvidia.powerd.server"/>
+        <allow send_requested_reply="true" send_type="method_return"/>
+        <allow send_requested_reply="true" send_type="error"/>
+        <allow receive_requested_reply="true" receive_type="method_return"/>
+        <allow receive_requested_reply="true" receive_type="error"/>
+        <allow send_destination="nvidia.powerd.server"/>
+        <allow receive_sender="nvidia.powerd.client"/>
+      </policy>
+    </busconfig>--------------------------------------------------------------------------------
+RTX 5090 Laptop (Colorful G16 Pro): Dynamic Boost capped at 120W after fixing nvidia-powerd — is 175W reachable on Linux? - Linux - NVIDIA Developer Forums (https://forums.developer.nvidia.com/t/rtx-5090-laptop-colorful-g16-pro-dynamic-boost-capped-at-120w-after-fixing-nvidia-powerd-is-175w-reachable-on-linux/385659)
+citeturn14search1 [wordlim: 200] Published: 2 weeks ago; Crawled: 2 weeks ago; Deepin’s NVIDIA driver package (595.99.02) ships /usr/share/doc/NVIDIA_GLX-1.0/nvidia-dbus.conf but does not install it to /etc/dbus-1/system.d/.
+
+# RTX 5090 Laptop (Colorful G16 Pro): Dynamic Boost capped at 120W after fixing nvidia-powerd — is 175W reachable on Linux?
+
+wacxhs October 12, 2026, 8:03am 1
+
+Summary
+
+On a Colorful G16 Pro (i9-14900HX + RTX 5090 Laptop GB203M, Deepin 23 / kernel 6.6.155, driver 595.99.02 proprietary), the GPU was stuck at the 95W default TGP. I fixed the nvidia-powerd setup and Dynamic Boost now works, but SBIOS only ever grants 120W under load — never more, while Windows + Colorful Control Center (turbo profile) reportedly reaches 175W on this chassis.
+
+Questions:
+
+  1. Has anyone with this or a similar OEM (Colorful / Tongfang / Clevo-based) gotten the full 175W boost budget on Linux?
+  2. Is the boost budget purely SBIOS/NVPCF-controlled, or is there anything driver-side that can raise the cap?
+  3. Is there a known mapping between OEM performance profiles (EC/WMI) and the NVPCF budget that nvidia-powerd negotiates?
+
+What was wrong and what I fixed
+
+Deepin’s NVIDIA driver package (595.99.02) ships /usr/share/doc/NVIDIA_GLX-1.0/nvidia-dbus.conf but does not install it to /etc/dbus-1/system.d/. Consequences:
+
+  * nvidia-powerd ran but could not register its bus name → Dynamic Boost dead
+  * GPU pinned at Default Power Limit 95W, compute loads ~800MHz, “SW Power Cap” throttle active
+
+Fix (verified working, powerd now owns nvidia.powerd.server on the system bus):
+
+sudo mkdir -p /etc/dbus-1/system.d
+sudo cp /usr/share/doc/NVIDIA_GLX-1.0/nvidia-dbus.conf /etc/dbus-1/system.d/
+sudo systemctl restart nvidia-powerd
+
+Current state after fix
+
+  * Idle: Current Power Limit 120W (Default still 95W) — boost active
+  * Under sustained compute load (nvidia-smi dmon, 1s samples): power flat at 117–118W, SM clock 900–930MHz, GPU temp 47→63°C over 90s, mem clock 14001MHz
+  * nvidia-smi -pl → “Changing power management limit is not supported in current scope” (expected on mobile)
+  * powerd journal shows no errors (no “SBIOS requested to disable Dynamic Boost”, no AutoFL errors)
+
+Things I already ruled out
+
+  * CPU power is not the bottleneck: lowering Intel RAPL PL1 from 110W → 55W → 35W does not change the GPU cap at all (still exactly 118W). Total system draw during compute is ~135W against a 330W adapter.
+  * AC power is connected (ADP1 online=1); battery reports “Not charging 98%” — if the OEM firmware gates boost on battery state this may be it, but I have no way to verify on Linux.
+  * All CPUs on performance governor; powerd’s documented schedutil/powersave interaction looks orthogonal since the cap never moves regardless of CPU limits.
+  * No WMI driver claims this machine: no colorful/tongfang driver in kernel 6.6, /sys/firmware/acpi/platform_profile does not exist, ~20 unclaimed WMI GUIDs in /sys/bus/wmi/devices/.
+
+Data points
+
+state  | power limit  | SM clock  | compute throughput
+--- | --- | --- | ---
+before fix (powerd dead)  | 95W  | 800MHz  | 100% (baseline)
+after fix  | 120W (dynamic)  | 930MHz  | ~115%
+Windows + Colorful Control Center turbo (reviews/other users)  | up to 175W  | ~2GHz+  | n/a
+
+System info
+
+  * Laptop: Colorful G16 Pro (DMI: COLORFUL / G16 Pro), i9-14900HX, RTX 5090 Laptop 24GB (10de:2c18)
+  * OS: Deepin 23 (beige), kernel 6.6.155-amd64-desktop-hwe
+  * Driver: 595.99.02 proprietary
+  * nvidia-powerd: 595.99.02, active, DBus connected, no errors
+  * /proc/driver/nvidia/gpus/…/power: “Notebook Dynamic Boost: Supported”
+
+Any pointers appreciated — especially from anyone with a Colorful/Tongfang 50-series laptop. I can attach an nvidia-bug-report.log.gz if needed.
+
+wacxhs October 12, 2026, 9:02am 2
+
+[SOLVED] Root cause found and fixed — full 175W unlocked
+
+Update: I reverse-engineered the firmware side and got the full 175W working on Linux. Sharing the full analysis and fix here since this thread covers everything needed.
+
+Root cause (three layers):
+
+  1. Deepin’s driver package doesn’t install nvidia-dbus.conf to /etc/dbus-1/system.d/, so nvidia-powerd couldn’t register its bus name → Dynamic Boost dead (fixed earlier in this thread, got me from 95W to 120W).
+  2. Even with powerd running, the cap stayed at 120W. Decompiling the DSDT revealed why: this OEM (Colorful, Tongfang-based chassis) keeps a firmware-side authorization flag — _SB.NPCF.CTGP (inside the NVPCF device, HID NVDA0820) — which is only set to 1 when the Windows Control Center switches performance profiles. Under Linux it stays 0 forever, and inside NPCF._DSM func 0x02: If CTGP == One: TGPA = ACBT, Else: TGPA = Zero. So powerd’s negotiation only ever received the base budget. This also explains the “SBIOS has requested to disable Dynamic Boost DC controller” error: the SBIOS refuses boost while the profile authorization is unset.
+  3. The activation path is _SB.PC00.LPCB.EC0.RCAP(0,0) — the same function the Windows tool triggers via WMI (GUID 644C5791-B7B0-4123-A90B-E93876E0DAAD, method WSAA, sub-command 0x0300, profile written to EC register APMD at offset 0x95).
+
+The fix:
+
+bash
+set the firmware authorization flag (firmware’s own path, not a blind write)
+echo ‘_SB.PC00.LPCB.EC0.RCAP 0 0’ > /proc/acpi/call
+
+confirm
+echo ‘_SB.NPCF.CTGP’ > /proc/acpi/call; cat /proc/acpi/call # → 0x1
+
+renegotiate NVPCF (mandatory — the cap won’t update without this)
+sudo systemctl restart nvidia-powerd
+
+nvidia-smi -q -d POWER now reports Current Power Limit = 175W (Max).
+
+Measured on this machine (RTX 5090 Laptop, LLVM pipeline fixed 500-token LLM decode benchmark):
+
+State  | Power Limit  | SM clock  | Throughput
+--- | --- | --- | ---
+powerd dead  | 95W  | ~800MHz  | ~29 tok/s
+powerd fine, CTGP=0  | 120W  | ~930MHz  | ~33 tok/s
+CTGP=1 + renegotiation  | 175W  | ~1545MHz  | 49–53 tok/s
+
+Sustained load: 168–169W flat at 69°C (firmware turbo thermal target 75°C still enforced — all protections remain active).
+
+Answers to my original questions:
+
+  1. Budget is controlled by SBIOS/NVPCF plus an OEM authorization flag — powerd alone can’t raise it.
+  2. Yes, driver-side action is possible: call the firmware’s own activation path (RCAP).
+  3. The mapping exists in the DSDT: WMI profile switch → EC APMD (0x95) → RCAP() → NPCF.CTGP → TGPA = ACBT.
+
+I’ve published the complete tool with safety checks, a systemd service for persistence across reboots, and full reverse-engineering notes (including an adaptation checklist for other Tongfang/Colorful machines) on GitHub:
+
+github.com
+
+External Image
+
+### GitHub - ddacxhs/colorful-gpu-unlock: Unlock the full GPU power budget (up to 175W) on...
+
+Unlock the full GPU power budget (up to 175W) on Colorful/Tongfang gaming laptops under Linux by activating the OEM firmware's boost authorization via ACPI. Verified on Colorful G16 Pro (RTX 5090 Laptop): 95W → 175W.
+
+Thanks to @IzzieBoopers 's 5080-Unlock_Linux for demonstrating that OEM WMI/EC flag toggling is the right approach on 50-series laptops, and to generix for the powerd documentation pointers.--------------------------------------------------------------------------------
+Rtx 3070 max-q power throttle at 100w with 5.25 64bit linux driver - Linux - NVIDIA Developer Forums (https://forums.developer.nvidia.com/t/rtx-3070-max-q-power-throttle-at-100w-with-5-25-64bit-linux-driver/250247)
+citeturn14search2 [wordlim: 200] Published: 3.5 years ago; Crawled: 3.5 years ago;         <allow send_requested_reply="true" send_type="method_return"/> ...         <allow send_destination="nvidia.powerd.server"/>
+
+# Rtx 3070 max-q power throttle at 100w with 5.25 64bit linux driver
+
+Graphics / Linux Linux
+
+nvidia-smi, wayland, power, linux-driver
+
+sunshineautumnfall April 17, 2023, 7:25pm 1
+
+Computer Type: laptop, Intel NUC X15 Laptop Kit LAPKC71F
+
+GPU: RTX 3070 max-q
+
+CPU:
+Intel® Core™ i7-11800H Processor (24M Cache, up to 4.60 GHz) , no overclock
+
+Motherboard: Intel LAPKC71F Motherboard , lastest bios KCTGL 357 0044
+
+RAM: Crucial 16GB ddr4 3200mhz x2, no overclock
+
+PSU: laptop PSU
+
+Operating System & Version: nobara 37 /modified fedora 37, upgraded
+
+GPU Drivers: 525.105.17 linux 64bit, upgraded, gnome environment
+
+Description of Problem:
+
+the GPU is supposed to have three power limit modes, 80w, 100w and 125w. the extra 25w from 100w comes from dynamic boost. There is a physcal button that controls the power limit modes. And in windows it can also be configured through laptop control software.
+
+I checked that i satisfy all the conditions for dynamic boost and in windows 11 dynamic boost works and i get 125w easily. I cannot get higher than 100w in linux and i tested with 3dmark and rdr2 benchmarks they all throttle the power at 100w. on window the power limit is 125w with firestrike 3dmark. I tried on both xorg 11 and wayland it doesnt work.
+
+Troubleshooting: I have read Chapter 23. Dynamic Boost on Linux
+
+I cannot follow the guide since i only have a nvdia-dbus.conf in /usr/share/dbus-1/system.d folder and i am not sure if its what i should move to /etc/dbus-1/system.d
+
+the contents of .conf.
+    
+    `<busconfig>
+      <type>system</type>
+      <policy context="default">
+        <allow own="nvidia.powerd.client"/>
+        <allow own="nvidia.powerd.server"/>
+        <allow send_requested_reply="true" send_type="method_return"/>
+        <allow send_requested_reply="true" send_type="error"/>
+        <allow receive_requested_reply="true" receive_type="method_return"/>
+        <allow receive_requested_reply="true" receive_type="error"/>
+        <allow send_destination="nvidia.powerd.server"/>
+        <allow receive_sender="nvidia.powerd.client"/>
+      </policy>
+    </busconfig>
+    `
+
+the service is running too.
+    
+    `$ systemctl --type=service --state=running | grep 'nvidia-powerd.service'
+    
+    nvidia-powerd.service loaded active running nvidia-powerd service
+    `
+
+What should I do?
+Is it a case of misconfigured / misplaced conf files, or some bug in the nvidia-powerd.service? Or could the driver have set a hard power limit on my dgpu so even the dynamic boost works the hard PL prevents the extra 25w power to be added to dgpu?
+Also is dynamic boost for nvidia cards only for xorg 11? in wayland the DynamicBoostSupport isnt even there.
+
+generix April 18, 2023, 9:43am 2
+
+Please run nvidia-bug-report.sh as root and attach the resulting nvidia-bug-report.log.gz file to your post.
+Thread about the configurable TDP:
+https://forums.developer.nvidia.com/t/has-anyone-been-able-to-run-an-rtx-3060-laptop-gpu-at-more-than-80w-on-linux/192959?u=generix
+
+sunshineautumnfall April 18, 2023, 5:28pm 3
+
+I might need more than a week for that since i have sent my linux laptop for repair.
+Sorry about that. Should I delete this thread and post it again when I get my laptop back? Or should I keep this thread and post the log later?
+Could you also clarify how dynamic boost works in general in linux 64bit driver? Is it affected by the hard power limit nvidia driver sets for the dgpu? So does the dynamic boost add the extra power budget regardless of what the hard power limit of dgpu set by the nvidia driver is. Or does it only allocate power budget within the hard power limit. Does it add 25 w to 100w or does it manage the total budget so 25 w comes from cpu and 100w comes from dgpu in a total hard PL of 125w?
+
+generix April 19, 2023, 1:28pm 4
+
+The system has a total power budget, shared between cpu and gpu. If the cpu doesn’t fully use its share momentarily, nvidia-powerd allows the gpu to use it, on top of the 100W limit.

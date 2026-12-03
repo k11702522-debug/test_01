@@ -1,0 +1,544 @@
+nvidia-graphics-drivers/debian/nvidia-kernel-common-580.install at master · pop-os/nvidia-graphics-drivers · GitHub (https://github.com/pop-os/nvidia-graphics-drivers/blob/master/debian/nvidia-kernel-common-580.install)
+citeturn10search0 [wordlim: 200] Crawled: last week; NVIDIA-Linux/nvidia-dbus.conf usr/share/dbus-1/system.d ... debian/nvidia-graphics-drivers.conf lib/modprobe.d
+
+NVIDIA-Linux/nvidia-powerd usr/bin
+
+NVIDIA-Linux/nvidia-dbus.conf usr/share/dbus-1/system.d
+
+NVIDIA-Linux/systemd/system/nvidia-powerd.service lib/systemd/system
+
+NVIDIA-Linux/systemd/nvidia-sleep.sh usr/bin
+
+NVIDIA-Linux/systemd/system-sleep/nvidia lib/systemd/system-sleep
+
+NVIDIA-Linux/systemd/system/nvidia-hibernate.service lib/systemd/system
+
+NVIDIA-Linux/systemd/system/nvidia-resume.service lib/systemd/system
+
+NVIDIA-Linux/systemd/system/nvidia-suspend.service lib/systemd/system
+
+NVIDIA-Linux/systemd/system/nvidia-suspend-then-hibernate.service lib/systemd/system
+
+debian/71-nvidia.rules lib/udev/rules.d
+
+debian/device-create/ub-device-create sbin
+
+debian/framebuffer-nvidia usr/share/initramfs-tools/hooks
+
+debian/nvidia-graphics-drivers.conf lib/modprobe.d
+
+debian/nvidia-graphics-drivers-kms.conf etc/modprobe.d--------------------------------------------------------------------------------
+yum-packaging-nvidia-driver/nvidia-driver.spec at main · NVIDIA/yum-packaging-nvidia-driver · GitHub (https://github.com/NVIDIA/yum-packaging-nvidia-driver/blob/main/nvidia-driver.spec)
+citeturn10search1 [wordlim: 200] Crawled: 2 weeks ago; install -p -m 0755 nvidia-{debugdump,smi,cuda-mps-control,cuda-mps-server,bug-report.sh,ngx-updater,powerd} %{buildroot}%{_bindir} ... install -p -m 0644 -D nvidia-dbus.conf %{buildroot}%{_datadir}/dbus-1/system.d/nvidia-dbus.conf ... appstream-util validate --nonet %{buildroot}%{_metainfodir}/com.nvidia.driver.metainfo.xml
+# OptiX
+
+install -p -m 0644 nvoptix.bin %{buildroot}%{_datadir}/nvidia/
+
+# Systemd units and script for suspending/resuming
+
+mkdir -p %{buildroot}%{_systemd_util_dir}/system-preset/
+
+install -p -m 0644 %{SOURCE9} %{SOURCE10} %{buildroot}%{_systemd_util_dir}/system-preset/
+
+mkdir -p %{buildroot}%{_unitdir}/
+
+install -p -m 0644 systemd/system/*.service %{buildroot}%{_unitdir}/
+
+install -p -m 0755 systemd/nvidia-sleep.sh %{buildroot}%{_bindir}/
+
+install -p -m 0755 -D systemd/system-sleep/nvidia %{buildroot}%{_systemd_util_dir}/system-sleep/nvidia
+
+install -p -m 0644 -D nvidia-dbus.conf %{buildroot}%{_datadir}/dbus-1/system.d/nvidia-dbus.conf
+
+# Ignore powerd binary exiting if hardware is not present
+
+# We should check for information in the DMI table
+
+sed -i -e 's/ExecStart=/ExecStart=-/g' %{buildroot}%{_unitdir}/nvidia-powerd.service
+
+# Vulkan layer
+
+install -p -m 0644 -D nvidia_layers.json %{buildroot}%{_datadir}/vulkan/implicit_layer.d/nvidia_layers.json
+
+# Install AppData and add modalias provides, do not use appstream-util add-provide as it mangles the xml
+
+install -p -m 0644 -D %{SOURCE6} %{buildroot}%{_metainfodir}/com.nvidia.driver.metainfo.xml
+
+%{SOURCE7} supported-gpus/supported-gpus.json %{buildroot}%{_metainfodir}/com.nvidia.driver.metainfo.xml
+
+mkdir -p %{buildroot}%{_datadir}/pixmaps/
+
+cp %{SOURCE8} %{buildroot}%{_datadir}/pixmaps/
+
+%check
+
+# Using appstreamcli: appstreamcli validate --strict
+
+# Icon type local is not supported by appstreamcli for drivers
+
+appstream-util validate --nonet %{buildroot}%{_metainfodir}/com.nvidia.driver.metainfo.xml
+
+%endif
+
+%ifarch x86_64 aarch64
+
+%post
+
+%systemd_post nvidia-hibernate.service
+
+%systemd_post nvidia-powerd.service
+
+%systemd_post nvidia-resume.service
+
+%systemd_post nvidia-suspend.service
+
+%systemd_post nvidia-suspend-then-hibernate.service
+
+%preun
+
+%systemd_preun nvidia-hibernate.service
+
+%systemd_preun nvidia-powerd.service
+
+%systemd_preun nvidia-resume.service
+
+%systemd_preun nvidia-suspend.service
+
+%systemd_preun nvidia-suspend-then-hibernate.service
+
+%postun
+
+%systemd_postun nvidia-hibernate.service
+
+%systemd_postun nvidia-powerd.service
+
+%systemd_postun nvidia-resume.service
+
+%systemd_postun nvidia-suspend.service
+
+%systemd_postun nvidia-suspend-then-hibernate.service
+
+%endif
+
+%ifarch x86_64 aarch64
+
+%files
+
+%license LICENSE
+
+%doc NVIDIA_Changelog README.txt html supported-gpus/supported-gpus.json
+
+%dir %{_sysconfdir}/nvidia
+
+%{_bindir}/nvidia-bug-report.sh
+
+%{_bindir}/nvidia-ngx-updater
+
+%ifarch x86_64
+
+%{_bindir}/nvidia-pcc
+
+%endif
+
+%{_bindir}/nvidia-powerd
+
+%{_bindir}/nvidia-sleep.sh
+
+%{_datadir}/dbus-1/system.d/nvidia-dbus.conf
+
+%{_datadir}/nvidia/nvidia-application-profiles*
+
+%{_prefix}/lib/nvidia/alternate-install-present
+
+%{_systemd_util_dir}/system-preset/70-nvidia-driver.preset
+
+%{_systemd_util_dir}/system-sleep/nvidia
+
+%{_unitdir}/nvidia-hibernate.service
+
+%{_unitdir}/nvidia-powerd.service
+
+%{_unitdir}/nvidia-resume.service
+
+%{_unitdir}/nvidia-suspend.service
+
+%{_unitdir}/nvidia-suspend-then-hibernate.service
+
+%{_datadir}/pixmaps/com.nvidia.driver.png
+
+%{_metainfodir}/com.nvidia.driver.metainfo.xml
+
+%files -n xorg-x11-nvidia
+
+%config(noreplace) %{_sysconfdir}/X11/xorg.conf.d/10-nvidia.conf
+
+%{_libdir}/xorg/modules/extensions/libglxserver_nvidia.so
+
+--------------------------------------------------------------------------------
+nvidia-driver/nvidia-driver.spec at master · negativo17/nvidia-driver · GitHub (https://github.com/negativo17/nvidia-driver/blob/master/nvidia-driver.spec)
+citeturn10search2 [wordlim: 200] Crawled: 3 weeks ago; install -p -m 0755 nvidia-{bug-report.sh,debugdump,smi,cuda-mps-control,cuda-mps-server,networking-bug-report.py,ngx-updater,powerd} %{buildroot}%{_bindir} ... install -p -m 0644 -D nvidia-dbus.conf %{buildroot}%{_datadir}/dbus-1/system.d/nvidia-dbus.conf ... appstream-util validate --nonet %{buildroot}%{_metainfodir}/com.nvidia.driver.metainfo.xml ... https://github.com/rpm-software-management/dnf5/pull/2929
+# NVIDIA specific configuration files
+
+mkdir -p %{buildroot}%{_datadir}/nvidia/
+
+install -p -m 0644 nvidia-application-profiles-%{version}-key-documentation \
+
+%{buildroot}%{_datadir}/nvidia/
+
+install -p -m 0644 nvidia-application-profiles-%{version}-rc \
+
+%{buildroot}%{_datadir}/nvidia/
+
+# OptiX
+
+install -p -m 0644 nvoptix.bin %{buildroot}%{_datadir}/nvidia/
+
+# Power management via DL, so also for servers
+
+install -p -m 0644 -D %{SOURCE7} %{buildroot}%{_unitdir}/nvidia-powerd.service
+
+install -p -m 0644 -D nvidia-dbus.conf %{buildroot}%{_datadir}/dbus-1/system.d/nvidia-dbus.conf
+
+install -p -m 0644 -D dlsnetparams.csv %{buildroot}%{_datadir}/nvidia/nvidia-powerd/dlsnetparams.csv
+
+install -p -m 0644 -D %{SOURCE8} %{buildroot}%{_udevrulesdir}/60-nvidia-powerd.rules
+
+# Vulkan layer
+
+install -p -m 0644 -D nvidia_layers.json %{buildroot}%{_datadir}/vulkan/implicit_layer.d/nvidia_layers.json
+
+# Install AppData and add modalias provides, do not use appstream-util add-provide as it mangles the xml
+
+install -p -m 0644 -D %{SOURCE40} %{buildroot}%{_metainfodir}/com.nvidia.driver.metainfo.xml
+
+%{SOURCE41} supported-gpus/supported-gpus.json %{buildroot}%{_metainfodir}/com.nvidia.driver.metainfo.xml
+
+mkdir -p %{buildroot}%{_datadir}/pixmaps/
+
+cp %{SOURCE42} %{buildroot}%{_datadir}/pixmaps/
+
+# nvsandboxutils configuration
+
+install -p -m 0644 -D sandboxutils-filelist.json %{buildroot}%{_datadir}/nvidia/files.d/sandboxutils-filelist.json
+
+%if 0%{?rhel} && 0%{?rhel} < 11
+
+mkdir -p %{buildroot}%{_sysconfdir}/dnf/plugins/needs-restarting.d
+
+echo %{name} > %{buildroot}%{_sysconfdir}/dnf/plugins/needs-restarting.d/%{name}.conf
+
+echo %{name}-cuda > %{buildroot}%{_sysconfdir}/dnf/plugins/needs-restarting.d/%{name}-cuda.conf
+
+%else
+
+mkdir -p %{buildroot}%{_datadir}/dnf5/suggest-reboot.d/
+
+echo %{name} > %{buildroot}%{_datadir}/dnf5/suggest-reboot.d/%{name}.conf
+
+echo %{name}-cuda > %{buildroot}%{_datadir}/dnf5/suggest-reboot.d/%{name}-cuda.conf
+
+%endif
+
+%check
+
+--------------------------------------------------------------------------------
+nvidia-glx-driver/package.yml at master · solus-packages/nvidia-glx-driver · GitHub (https://github.com/solus-packages/nvidia-glx-driver/blob/master/package.yml)
+citeturn10search3 [wordlim: 200] Crawled: 2 weeks ago; install -Dm00755 nvidia-powerd $installdir/usr/bin/nvidia-powerd
+
+install -Dm00644 nvidia-dbus.conf $installdir/usr/share/dbus-1/system.d/nvidia-dbus.conf
+# Enable Dynamic Boost support OOTB.
+
+install -Dm00755 nvidia-powerd $installdir/usr/bin/nvidia-powerd
+
+install -Dm00644 nvidia-dbus.conf $installdir/usr/share/dbus-1/system.d/nvidia-dbus.conf
+
+install -dm00755 $installdir/%libdir%/systemd/system/multi-user.target.wants
+
+ln -sv ../nvidia-powerd.service $installdir/%libdir%/systemd/system/multi-user.target.wants/
+
+# Make sure our glx is found, LDM will handle the main config file
+
+install -D -m 00644 $pkgfiles/xorg.conf $installdir/usr/share/X11/xorg.conf.d/10-nvidia.conf
+
+# install glxserver extension for xorg
+
+install -d $installdir/%libdir%/nvidia/modules
+
+mv $installdir/usr/lib64/libglxserver_nvidia.so* $installdir/%libdir%/nvidia/modules/
+
+# Nuke egl wayland conflict, we package it separately
+
+rm -fv $installdir/%libdir%/libnvidia-egl-wayland*
+
+# Compress modules with zstd
+
+find "$installdir" -name '*.ko' -exec strip --strip-debug {} \; -exec zstd {} \; -exec rm -v {} \;
+--------------------------------------------------------------------------------
+File: changelog | Debian Sources (https://sources.debian.org/src/nvidia-graphics-drivers/550.163.01-2/debian/changelog)
+citeturn10search4 [wordlim: 200] Published: 1.3 years ago; Crawled: today;     nvidia-graphics-drivers (510.85.02-2) experimental; urgency=medium ...       * Build the nvidia-powerd package, but ship the insecure nvidia-dbus.conf as
+    
+    nvidia-graphics-drivers (510.85.02-2) experimental; urgency=medium
+    
+      * Merge changes from 470.141.03-2.
+      * Switch to module-assistant-autopkgtest.
+    
+     -- Andreas Beckmann <anbe@debian.org>  Tue, 27 Sep 2022 18:31:11 +0200
+    
+    nvidia-graphics-drivers (510.85.02-1) UNRELEASED; urgency=medium
+    
+      * Build the nvidia-powerd package, but ship the insecure nvidia-dbus.conf as
+        an example only.  (Closes: #1014283)
+    
+     -- Andreas Beckmann <anbe@debian.org>  Wed, 10 Aug 2022 19:00:36 +0200
+    
+    nvidia-graphics-drivers (510.85.02-1) UNRELEASED; urgency=medium
+    
+      * New upstream production and Tesla branch release 510.85.02 (2022-08-02).
+        * Fixed CVE-2022-31607, CVE-2022-31608, CVE-2022-31615. (Closes: #1016621)
+          https://nvidia.custhelp.com/app/answers/detail/a_id/5383
+        * Improved compatibility with recent Linux kernels.
+    
+     -- Andreas Beckmann <anbe@debian.org>  Wed, 10 Aug 2022 07:24:37 +0200
+    
+    nvidia-graphics-drivers (510.85.02-1) experimental; urgency=medium
+--------------------------------------------------------------------------------
+Ubuntu – File list of package nvidia-kernel-common-580/resolute/all (https://packages.ubuntu.com/resolute/all/nvidia-kernel-common-580/filelist)
+citeturn10search5 [wordlim: 200] Crawled: today;     /etc/modprobe.d/nvidia-graphics-drivers-kms.conf ...     /usr/share/dbus-1/system.d/nvidia-dbus.conf
+
+# File list of package nvidia-kernel-common-580 in resolute of architecture all
+    
+    /etc/modprobe.d/nvidia-graphics-drivers-kms.conf
+    /lib/modprobe.d/nvidia-graphics-drivers.conf
+    /lib/systemd/system-sleep/nvidia
+    /lib/systemd/system/nvidia-hibernate.service
+    /lib/systemd/system/nvidia-powerd.service
+    /lib/systemd/system/nvidia-resume.service
+    /lib/systemd/system/nvidia-suspend-then-hibernate.service
+    /lib/systemd/system/nvidia-suspend.service
+    /lib/udev/rules.d/71-nvidia.rules
+    /sbin/ub-device-create
+    /usr/bin/nvidia-powerd
+    /usr/bin/nvidia-sleep.sh
+    /usr/share/dbus-1/system.d/nvidia-dbus.conf
+    /usr/share/doc/nvidia-kernel-common-580/LICENSE
+    /usr/share/doc/nvidia-kernel-common-580/changelog.Debian.gz
+    /usr/share/doc/nvidia-kernel-common-580/copyright
+    /usr/share/doc/nvidia-kernel-common-580/supported-gpus.json
+    /usr/share/initramfs-tools/hooks/framebuffer-nvidia--------------------------------------------------------------------------------
+void-packages/srcpkgs/nvidia/template at master · void-linux/void-packages · GitHub (https://github.com/void-linux/void-packages/blob/master/srcpkgs/nvidia/template)
+citeturn10search6 [wordlim: 200] Crawled: today; # nvidia-powerd ... vinstall nvidia-dbus.conf 644 usr/share/dbus-1/system.d
+# nvidia-xconfig
+
+vbin nvidia-xconfig
+
+gzip -d nvidia-xconfig.1.gz
+
+vman nvidia-xconfig.1
+
+# nvidia-settings
+
+vbin nvidia-settings
+
+gzip -d nvidia-settings.1.gz
+
+vman nvidia-settings.1
+
+vinstall nvidia-settings.desktop 644 usr/share/applications
+
+vinstall nvidia-settings.png 644 usr/share/pixmaps
+
+sed -e 's:__UTILS_PATH__:/usr/bin:' \
+
+-e 's:__PIXMAP_PATH__:/usr/share/pixmaps:' \
+
+-i ${DESTDIR}/usr/share/applications/nvidia-settings.desktop
+
+vinstall libnvidia-gtk3.so.${version} 755 usr/lib
+
+vinstall libnvidia-gtk2.so.${version} 755 usr/lib
+
+# application profiles (needed by nvidia-settings)
+
+vinstall nvidia-application-profiles-${version}-key-documentation \
+
+644 usr/share/nvidia
+
+vinstall nvidia-application-profiles-${version}-rc 644 usr/share/nvidia
+
+# nvidia-bug-report
+
+vbin nvidia-bug-report.sh nvidia-bug-report
+
+vbin nvidia-debugdump
+
+# nvidia-smi
+
+vbin nvidia-smi
+
+gzip -d nvidia-smi.1.gz
+
+vman nvidia-smi.1
+
+# nvidia-modprobe
+
+vinstall nvidia-modprobe 4755 usr/bin
+
+gzip -d nvidia-modprobe.1.gz
+
+vman nvidia-modprobe.1
+
+# nvidia-persistenced
+
+vbin nvidia-persistenced
+
+gzip -d nvidia-persistenced.1.gz
+
+vman nvidia-persistenced.1
+
+# nvidia-powerd
+
+vbin nvidia-powerd
+
+vsv nvidia-powerd
+
+mkdir -p usr/share/dbus-1/system.d
+
+vinstall nvidia-dbus.conf 644 usr/share/dbus-1/system.d
+
+vbin systemd/nvidia-sleep.sh
+
+mkdir -p usr/libexec/elogind/system-sleep
+
+vinstall ${FILESDIR}/nvidia-sleep.sh 0755 usr/libexec/elogind/system-sleep nvidia.sh
+
+vmkdir etc/zzz.d/suspend
+
+vinstall ${FILESDIR}/nvidia-suspend 0755 etc/zzz.d/suspend
+
+vmkdir etc/zzz.d/resume
+
+vinstall ${FILESDIR}/nvidia-resume 0755 etc/zzz.d/resume
+
+--------------------------------------------------------------------------------
+Nvidia-powerd service causes microstutters - Linux - NVIDIA Developer Forums (https://forums.developer.nvidia.com/t/nvidia-powerd-service-causes-microstutters/370960)
+citeturn10search7 [wordlim: 200] Published: 5 months ago; Crawled: 5 months ago; Initially posted as an open kernel modules issue: nvidia-powerd causes microstuttering · Issue #1061 · NVIDIA/open-gpu-kernel-modules · GitHub ... Save this as /etc/dbus-1/system.d/nvidia-dbus.conf
+The higher the refresh rate, the more noticeable it is. Very stuttery at 240hz with drops down to around 220fps.
+
+Alternatively, launch any demanding game with unlimited fps and observe bursts of microstutters. Used ARC Raiders and GTA V Enhanced to observe myself.
+
+Specs
+CPU: AMD Ryzen 7 7840HS
+Lenovo Legion Slim 5 16APH8
+GPU: RTX 4060
+
+Tested on Fedora and CachyOS. The issue does not happen without nvidia-powerd, but then I’m limited to 60W.
+
+The log is from March (the same one as on Github), though it does happen on the latest drivers as well:
+
+Vyrolian May 26, 2026, 5:15pm 2
+
+For those encountering the issue, there is a workaround to get full performance:
+
+Stress your GPU and CPU then freeze the nvidia-powerd process. That way you can get the full wattage out of your GPU while removing the stutters. Can be automated with a script, but the whole process is a bit inconsistent as you freeze everything at the power caps of when nvidia-powerd was working, and they are dynamic.
+
+You would also need to add a dbus rule so that dbus doesn’t run out of memory:
+    
+    `<busconfig>
+      <type>system</type>
+      <policy user="root">
+        <allow own="nvidia.powerd.server"/>
+      </policy>
+      <policy context="default">
+        <deny send_destination="nvidia.powerd.server"/>
+      </policy>
+    </busconfig>
+    `
+
+Save this as /etc/dbus-1/system.d/nvidia-dbus.conf
+
+Also, no dynamic wattage control means that the CPU would try running as fast as it can in demanding scenarios, so you’d probably want to cap the CPU clocks to avoid overheating (e.g. via `cpupower`).--------------------------------------------------------------------------------
+File: nvidia-powerd.install | Debian Sources (https://sources.debian.org/src/nvidia-graphics-drivers-tesla-535/535.274.02-1~deb13u1/debian/nvidia-powerd.install)
+citeturn10search8 [wordlim: 200] Crawled: last month; sources / nvidia-graphics-drivers-tesla-535 / 535.274.02-1~deb13u1 / debian / nvidia-powerd.install ...     `#nvidia-dbus.conf	usr/share/dbus-1/system.d/
+
+sources / nvidia-graphics-drivers-tesla-535 / 535.274.02-1~deb13u1 / debian / nvidia-powerd.install
+
+## File: nvidia-powerd.install
+
+package info (click to toggle)
+
+nvidia-graphics-drivers-tesla-535 535.274.02-1~deb13u1
+
+  * links: PTS (Debian Package Tracking System), VCS (Version Control System)
+  * area: non-free-firmware
+  * in suites: trixie
+  * size: 599,832 kB
+  * sloc (source lines of code): sh: 2,304,706; makefile: 516; perl: 45
+
+file content (2 lines) | stat: -rw-r--r-- 70 bytes  | parent folder | download | duplicates (8)
+    
+    `#nvidia-dbus.conf	usr/share/dbus-1/system.d/
+    nvidia-powerd		usr/sbin/
+    `--------------------------------------------------------------------------------
+Blackwell laptop: NPCF (NVDA0820) at \_SB.NPCF not bound — Dynamic Boost / NVPCF inactive on HP OMEN Slim 16t-an000 (board 8D40) · Issue #1162 · NVIDIA/open-gpu-kernel-modules · GitHub (https://github.com/NVIDIA/open-gpu-kernel-modules/issues/1162)
+citeturn10search9 [wordlim: 200] Published: 5 months ago; Crawled: 2 weeks ago; (Side note: Ubuntu's `nvidia-kernel-common-595` ships the `nvidia-powerd` binary but omits its D-Bus policy and systemd unit, so it never runs out of the box; I added the standard `/usr/share/dbus-1/system.d/nvidia-dbus.conf` to get it this far — it changed nothing, PMO stays `N/A`.) ... I therefore tested the `nvidia-powerd` binary extracted from the matching NVIDIA `580.173.02` driver package. ... https://github.com/kxj0258/mechrevo-rtx5070ti-linux-dynamic-boost
+## Secondary issue: missing per-OEM `nvidia-powerd` configs
+
+This is a separate observation that may compound the primary bug. `strings /usr/bin/nvidia-powerd` shows it loads per-platform XML `<configuration>` files (parsed via Boost `property_tree`) from `/usr/share/nvidia/nvidia-powerd/` (referenced filenames include `dlsargs.xml`), and would error out with `Unable to find '<configuration>' tag in XML file` if any are present but malformed.
+
+On Arch/CachyOS the `nvidia-utils-beta` 595.71.05-1 package (which owns `/usr/bin/nvidia-powerd`) does not ship that directory — `pacman -Ql nvidia-utils-beta | grep -i powerd` returns only the binary and the systemd unit. `pacman -Qkk` confirms 0 altered files, so this matches upstream packaging. Even if NPCF binding were fixed, `nvidia-powerd` would still fall back to defaults without OEM XMLs that NVIDIA evidently does not redistribute publicly. Suggest either (a) shipping a generic fallback XML in the public driver, or (b) documenting which OEMs are expected to provide it and where.
+--------------------------------------------------------------------------------
+xorg-x11-drv-nvidia/xorg-x11-drv-nvidia.spec at master · rpmfusion/xorg-x11-drv-nvidia · GitHub (https://github.com/rpmfusion/xorg-x11-drv-nvidia/blob/master/xorg-x11-drv-nvidia.spec)
+citeturn10search10 [wordlim: 200] Crawled: 2 days ago; # https://github.com/NVIDIA/nvidia-installer/blob/master/misc.c#L2443 ... Summary: NVIDIA's proprietary display driver for NVIDIA graphic cards ... install -p -m 0644 nvidia-dbus.conf %{buildroot}%{_dbus_systemd_dir} ... %config %{_modprobedir}/nvidia-power-management.conf
+# Install dbus config
+
+install -m 0755 -d %{buildroot}%{_dbus_systemd_dir}
+
+install -p -m 0644 nvidia-dbus.conf %{buildroot}%{_dbus_systemd_dir}
+
+# Ignore powerd binary exiting if hardware is not present
+
+# We should check for information in the DMI table
+
+sed -i -e 's/ExecStart=/ExecStart=-/g' %{buildroot}%{_unitdir}/nvidia-powerd.service
+
+install -p -m 0755 systemd/system-sleep/nvidia %{buildroot}%{_systemd_util_dir}/system-sleep/
+
+install -p -m 0755 systemd/nvidia-sleep.sh %{buildroot}%{_bindir}
+
+# Firmware
+
+mkdir -p %{buildroot}%{_firmwarepath}/nvidia/%{version}/
+
+install -p -m 0444 firmware/gsp_{ga,tu}10x.bin %{buildroot}%{_firmwarepath}/nvidia/%{version}/
+
+install -p -m 0444 firmware/ucodes_{ga,tu}10x.bin %{buildroot}%{_firmwarepath}/nvidia/%{version}/
+--------------------------------------------------------------------------------
+Ubuntu – File list of package nvidia-kernel-common-595/stonking/amd64 (https://packages.ubuntu.com/stonking/amd64/nvidia-kernel-common-595/filelist)
+citeturn10search11 [wordlim: 200] Crawled: last month;     /etc/modprobe.d/nvidia-graphics-drivers-kms.conf ...     /usr/share/dbus-1/system.d/nvidia-dbus.conf
+--------------------------------------------------------------------------------
+nvidia 560 beta branch updated to 560.31.02, fixes some important things (https://www.reddit.com/r/linux_gaming/comments/1elj0fq)
+citeturn10reddit12 [wordlim: 200] Published: 2.2 years ago; Crawled: 2.2 years ago; * Fixed a regression that caused nvidia-powerd to exit when nvidia-dbus.conf was not present in the /etc/dbus-1/system.d/ directory.
+--------------------------------------------------------------------------------
+How to enable dynamic boost on Linux Mint? (https://www.reddit.com/r/linux_gaming/comments/1ezfww9)
+citeturn10reddit13 [wordlim: 200] Published: 2.2 years ago; Crawled: 1.3 years ago; I'm using the driver version 550.90 and for the solutions I've looked online and a solution was to enable nvidia-powerd service to manually increase the limit as to how much power your GPU takes (URL\_gaming/comments/1bbdig6/psa\_nvidia\_may\_be\_artificially\_reducing\_your/) ... you need to copy the file /usr/share/doc/nvidia-driver-535/nvidia-dbus.conf into /etc/dbus-1/system.d/ and also /usr/share/doc/nvidia-kernel-common- 535/nvidia-powerd.service in /etc/systemd/system/. restart and activate the service.
+--------------------------------------------------------------------------------
+[PSA] NVIDIA may be artificially reducing your laptop's performance if you're using Linux (https://www.reddit.com/r/linux_gaming/comments/1bbdig6/psa_nvidia_may_be_artificially_reducing_your/)
+citeturn10reddit14 [wordlim: 200] Published: 2.6 years ago; The bug report is from last year and there have been many versions of drivers since, and presumably none of them have fixed the issue since the github issue is still open and I'm affected right now. ...    sudo cp /usr/share/doc/NVIDIA\_GLX-1.0/nvidia-dbus.conf /etc/dbus-1/system.d/ ...     I'm referring to the PRIME profiles in the Nvidia settings, which control graphics switching. ... Normally, it's supposed to completely deactivate the Nvidia driver, but when nvidia-powerd is active, the driver will still be loaded causing the dGPU to consume power when it's not supposed to.
+--------------------------------------------------------------------------------
+Nvidia limiting to 80w anyone else having that as of today [rtx laptop gpu]? (https://www.reddit.com/r/linux_gaming/comments/1668cw2/nvidia_limiting_to_80w_anyone_else_having_that_as/)
+citeturn10reddit15 [wordlim: 200] Published: 3.2 years ago; That was my fault telling you to do both before rebooting, because nvidia-dbus.conf needs to be scanned in at reboot before you can even enable nvidia-powerd. ...           What i meant there though is that nvidia.conf was located in a dif. directory `/usr/share/doc/nvidia-driver-535/nvidia-dbus.conf`, `sudo find / -xdev -type f | grep dbus | grep nvidia` was just i command i found to locate `nvidia-dbus.conf` the directory `/etc/dbus-1/system.d/` was already there so i just copied it. ...                 `sudo add-apt-repository ppa:graphics-drivers/ppa && sudo dpkg --add-architecture i386 && sudo apt update && sudo apt install -y nvidia-driver-535 libvulkan1 libvulkan1:i386` ... https://github.com/johnfanv2/LenovoLegionLinux
+--------------------------------------------------------------------------------
+Is it possible to enable Nvidia Dynamic Boost (https://www.reddit.com/r/NixOS/comments/150aofr)
+citeturn10reddit16 [wordlim: 200] Published: 3.3 years ago; Crawled: 3.3 years ago;   Just did a little bit of poking around on my Nvidia laptop and it seems that I cannot find the nvidia-dbus.conf anywhere in the nix store. ...     Found this pull request: https://github.com/NixOS/nixpkgs/pull/211300 ...                 nvidia-powerd.service: Failed at step EXEC spawning /nix/store/ljhr18mbjzmw2pazaxib3x8j1cr81062-nvidia-x11-535.54.03-6.4.3-bin/bin/nvidia-powerd: No such file or directory
+--------------------------------------------------------------------------------
+How can I throttle my mobile 4090 (again)? (https://www.reddit.com/r/linux_gaming/comments/1bxfhyr)
+citeturn10reddit17 [wordlim: 200] Published: 2.6 years ago; Crawled: 2.6 years ago; It not running disables manual power management on some GPUs under certain conditions (recent mobile ones when paired with an Intel CPU) on newer drivers. ... Looking for the install instruction in the driver documentation it says that I should copy `nvidia-dbus.conf` from `/usr/share/doc/NVIDIA_GLX-1.0/` - but `/usr/share/doc/NVIDIA_GLX-1.0/` doesn't exist on my Kubuntu install.
+--------------------------------------------------------------------------------
+I upgraded to 24.04 - now suspend does not work. (https://www.reddit.com/r/pop_os/comments/1kr7glu)
+citeturn10reddit18 [wordlim: 200] Published: 1.4 years ago; Crawled: 1.4 years ago; I updated to 24.04 and then install nvidia-driver-570 and uninstalled system76-:qdriver-nvidia. ... Jan 02 08:38:58 Device-001-D-L /usr/bin/nvidia-powerd\[787\]: Failed to detach GPU id 1024 ...   The command mentioned at the bottom of that documentation looks for nvidia-dbus.conf in a place that does not exist on my laptop.
+--------------------------------------------------------------------------------
+Is anybody able to make XMG Fusion 15 2022 / nuc x15 lapkc71f work in linux? (https://www.reddit.com/r/XMG_gg/comments/12po01b)
+citeturn10reddit19 [wordlim: 200] Published: 3.5 years ago; Crawled: 3.5 years ago; Is it simply a case of misconfiguration or misplaced nvidia-dbus.conf file or it is due to nvidia hard limiting my gpu power? ... I have not installed the tuxedo module / driver and tuxedo control center since i dont know if they are compatible with nobara 37 / fedora 37. ...   The biggest issue here is the Intel proprietary fan drivers so the CPU/GPU fans doesn't turbo up like the .benchmark mode is supposed to do.
+--------------------------------------------------------------------------------
+Tech Support and Question Megathread - April 2023 Edition (https://www.reddit.com/r/nvidia/comments/128bs6z)
+citeturn10reddit20 [wordlim: 200] Published: 3.6 years ago; Crawled: 3.6 years ago; I cannot follow the guide since i only have a nvdia-dbus.conf in /usr/share/dbus-1/system.d folder and i am not sure if its what i should move to /etc/dbus-1/system.d ... $ systemctl --type=service --state=running | grep 'nvidia-powerd.service' ... After a few restarts, managed to get my display back so I removed the drivers (using device manager) then manually installed the second most recent gpu driver (apr 13th version I think).

@@ -1,0 +1,385 @@
+ (https://docs.nvidia.com/deploy/nvidia-smi/index.html)
+citeturn27search0 [wordlim: 200] Crawled: 5 months ago; nvidia-smi (also NVSMI) provides monitoring and management capabilities for each of NVIDIA's Tesla, Quadro, GRID and GeForce devices from Fermi and higher architecture families. ... Displayed info includes all data listed in the (GPU ATTRIBUTES) or (UNIT ATTRIBUTES) sections of this document. ... Version numbers for each object in the GPU board's inforom storage. ... The "nvidia-smi power-profiles" command-line is used to manage Workload Power Profiles related data on the GPU.
+Following are the options: 0/GPU: This only changes power limits for the GPU. 1/Module: This changes the power limits for the module containing multiple components. E.g. GPU and CPU. 2/GPU Base: This changes the GPU base power setting.
+
+## -cc, --cuda-clocks=MODE
+
+Overrides or restores default CUDA clocks. Available arguments are: 0\|RESTORE_DEFAULT or 1\|OVERRIDE. Requires root.
+
+## -am, --accounting-mode=MODE
+
+Enables or disables GPU Accounting. With GPU Accounting one can keep track of usage of resources throughout lifespan of a single process. Only on supported devices from Kepler family. Requires administrator privileges. Available arguments are 0\|DISABLED or 1\|ENABLED.
+
+## -caa, --clear-accounted-apps
+
+Clears all processes accounted so far. Only on supported devices from Kepler family. Requires administrator privileges.
+
+## --auto-boost-default=MODE
+
+This option is deprecated and will be removed in a future CUDA release. Set the default auto boost policy to 0/DISABLED or 1/ENABLED, enforcing the change only after the last boost client has exited. Only on certain Tesla devices from the Kepler+ family and Maxwell-based GeForce devices. Requires root.
+
+## --auto-boost-permission=MODE
+
+This option is deprecated and will be removed in a future CUDA release. Allow non-admin/root control over auto boost mode. Available arguments are 0\|UNRESTRICTED, 1\|RESTRICTED. Only on certain Tesla devices from the Kepler+ family and Maxwell-based GeForce devices. Requires root.
+
+
+Host ID
+
+Index of the node within the slot containing this GPU.
+
+Peer Type
+
+Platform indicated NVLink-peer type (e.g. switch present or not).
+
+Module Id
+
+ID of this GPU within the node.
+
+GPU Fabric GUID
+
+Fabric ID for this GPU.
+
+## Inforom Version
+
+Version numbers for each object in the GPU board's inforom storage. The inforom is a small, persistent store of configuration and state data for the GPU. All inforom version fields are numerical. It can be useful to know these version numbers because some GPU features are only available with inforoms of a certain version or higher.
+
+If any of the fields below return Unknown Error additional Inforom verification check is performed and appropriate warning message is displayed.
+
+Image Version
+    
+
+Global version of the infoROM image. Image version just like VBIOS version uniquely describes the exact version of the infoROM flashed on the board in contrast to infoROM object version which is only an indicator of supported features.
+
+OEM Object
+    
+
+Version for the OEM configuration data.
+
+ECC Object
+    
+
+Version for the ECC recording data.
+
+Power Management Object
+    
+
+Version for the power management data.
+
+Inforom checksum validation
+    
+
+Inforom checksum validation ("valid", "invalid", "N/A") Only available via --query-gpu inforom.checksum_validation
+
+## Inforom BBX Object Flush
+
+Information about flushing of the blackbox data to the inforom storage.
+
+Latest Timestamp
+    
+
+The timestamp of the latest flush of the BBX Object during the current run.
+
+Latest Duration
+    
+
+The duration of the latest flush of the BBX Object during the current run.
+
+Time Run
+    
+
+The cumulative amount of time stored in the BBX tracking GPU driver lifetime.
+
+## GPU Operation Mode
+
+GOM allows one to reduce power usage and optimize GPU throughput by disabling GPU features.
+
+Each GOM is designed to meet specific user needs.
+
+In "All On" mode everything is enabled and running at full speed.
+
+The "Compute" mode is designed for running only compute tasks. Graphics operations are not allowed.
+
+The "Low Double Precision" mode is designed for running graphics applications that don't require high bandwidth double precision.
+
+GOM can be changed with the (--gom) flag.
+
+Supported on GK110 M-class and X-class Tesla products from the Kepler family. Not supported on Quadro and Tesla C-class products. Low Double Precision and All On modes are the only modes available for supported GeForce Titan products.
+
+Current
+    
+
+The GOM currently in use.
+
+Pending
+    
+
+The GOM that will be used on the next reboot.
+
+
+Average Latency
+    
+
+The average latency in microseconds of all active encoder sessions on this device.
+
+## DRAM Encryption Mode
+
+A flag that indicates whether DRAM Encryption support is enabled. May be either "Enabled" or "Disabled". Changes to DRAM Encryption mode require a reboot. Requires Inforom ECC object.
+
+Current
+    
+
+The DRAM Encryption mode that the GPU is currently operating under.
+
+Pending
+    
+
+The DRAM Encryption mode that the GPU will operate under after the next reboot.
+
+## ECC Mode
+
+A flag that indicates whether ECC support is enabled. May be either "Enabled" or "Disabled". Changes to ECC mode require a reboot. Requires Inforom ECC object version 1.0 or higher.
+
+Current
+    
+
+The ECC mode that the GPU is currently operating under.
+
+Pending
+    
+
+The ECC mode that the GPU will operate under after the next reboot.
+
+## ECC Errors
+
+NVIDIA GPUs can provide error counts for various types of ECC errors. Some ECC errors are either single or double bit, where single bit errors are corrected and double bit errors are uncorrectable. ## Module Power Readings
+
+Power readings help to shed light on the current power usage of the Module, and the factors that affect that usage. A module is GPU + supported NVIDIA CPU + other components which consume power. When power management is enabled, the Module limits power draw under load to fit within a predefined power envelope by manipulating the current performance state. Supported on Hopper and newer datacenter products.
+
+Average Power Draw
+    
+
+The average power draw for the entire module for the last second, in watts.
+
+Instantaneous Power Draw
+    
+
+The last measured power draw for the entire module, in watts.
+
+Requested Power Limit
+    
+
+The power limit requested by software, in watts, for the whole module. Set by software such as nvidia-smi. Power Limit can be adjusted using -pl,--power-limit= switches with -s/--scope=1.
+
+Enforced Power Limit
+    
+
+The power management algorithm's power ceiling, in watts. Total module power draw is manipulated by the power management algorithm such that it stays under this value. This limit is the minimum of various limits such as the software limit listed above.
+
+Default Power Limit
+    
+
+The default power management algorithm's power ceiling, in watts. Module Power Limit will be set back to Default Power Limit after driver unload.
+
+Min Power Limit
+    
+
+The minimum value in watts that module power limit can be set to.
+
+Max Power Limit
+    
+
+The maximum value in watts that module power limit can be set to.
+
+## GPU Memory Power Readings
+
+Information about GPU memory power consumption.
+
+Average Power Draw
+    
+
+The average power draw for the GPU memory subsystem over the last second, in watts.
+
+Instantaneous Power Draw
+    
+
+The last measured power draw for the GPU memory subsystem, in watts.
+
+## Power Smoothing
+
+Power Smoothing related definitions and currently set values. This feature allows users to tune power parameters to minimize power fluctuations in large datacenter environments.
+
+Enabled
+    
+
+Value is "Yes" if the feature is enabled and "No" if the feature is not enabled.
+
+Delayed Power Smoothing Supported
+--------------------------------------------------------------------------------
+Field Identifiers — NVIDIA DCGM Documentation (https://docs.nvidia.com/datacenter/dcgm/latest/dcgm-api/dcgm-api-field-ids.html)
+citeturn27search1 [wordlim: 200] Crawled: 4 months ago; Power management object inforom version.
+
+DCGM_FI_DEV_INFOROM_ECC_VERSION 80#
+    
+
+ECC inforom version.
+
+DCGM_FI_DEV_INFOROM_POWER_VERSION 81#
+    
+
+Power management object inforom version.
+
+DCGM_FI_DEV_INFOROM_IMAGE_VERSION 82#
+    
+
+Inforom image version.
+
+DCGM_FI_DEV_INFOROM_CHECKSUM 83#
+    
+
+Inforom configuration checksum.
+
+DCGM_FI_DEV_INFOROM_VALID 84#
+    
+
+Reads the infoROM from the flash and verifies the checksums.
+
+DCGM_FI_DEV_VBIOS_VERSION 85#
+    
+
+VBIOS version of the device.
+
+DCGM_FI_DEV_MEMORY_AFFINITY_0 86#
+    
+
+Device Memory node affinity, 0-63.
+
+DCGM_FI_DEV_MEMORY_AFFINITY_1 87#
+    
+
+Device Memory node affinity, 64-127.
+
+DCGM_FI_DEV_MEMORY_AFFINITY_2 88#
+    
+
+Device Memory node affinity, 128-191.
+
+DCGM_FI_DEV_MEMORY_AFFINITY_3 89#
+    
+
+Device Memory node affinity, 192-255.
+
+DCGM_FI_DEV_BAR1_TOTAL 90#
+    
+
+Total BAR1 of the GPU in MB.
+
+DCGM_FI_SYSTEM_GPU_SYNC_BOOST 91#
+    
+
+Deprecated - Sync boost settings on the node.
+--------------------------------------------------------------------------------
+ (https://docs.nvidia.com/deploy/nvidia-smi/)
+citeturn27search2 [wordlim: 200] Crawled: 5 months ago; Example commandline: nvidia-smi -q -d power,utilization, clock
+Reported as "N/A" if not supported.
+
+## FB Memory Usage
+
+On-board frame buffer memory information. Reported total memory can be affected by ECC state. If ECC does affect the total available memory, memory is decreased by several percent, due to the requisite parity bits. The driver may also reserve a small amount of memory for internal use, even without active work on the GPU. On systems where GPUs are NUMA nodes, the accuracy of FB memory utilization provided by nvidia-smi depends on the memory accounting of the operating system. This is because FB memory is managed by the operating system instead of the NVIDIA GPU driver. Typically, pages allocated from FB memory are not released even after the process terminates to enhance performance. In scenarios where the operating system is under memory pressure, it may resort to utilizing FB memory. Such actions can result in discrepancies in the accuracy of memory reporting. For all products.
+
+Total
+    
+
+Total size of FB memory.
+
+Reserved
+    
+
+Reserved size of FB memory.
+
+Used
+    
+
+Used size of FB memory.
+
+Free
+    
+
+Available size of FB memory.
+
+## BAR1 Memory Usage
+
+BAR1 is used to map the FB (device memory) so that it can be directly accessed by the CPU or by 3rd party devices (peer-to-peer on the PCIe bus).
+
+Total
+    
+
+Total size of BAR1 memory.
+
+Used
+    
+
+Used size of BAR1 memory.
+
+Free
+    
+
+Available size of BAR1 memory.
+
+## Compute Mode
+
+The compute mode flag indicates whether individual or multiple compute applications may run on the GPU.
+
+"Default" means multiple contexts are allowed per device.
+
+"Exclusive Process" means only one context is allowed per device, usable from multiple threads at a time.
+
+"Prohibited" means no contexts are allowed per device (no compute apps).
+
+"EXCLUSIVE_PROCESS" was added in CUDA 4.0. Prior CUDA releases supported only one exclusive mode, which is equivalent to "EXCLUSIVE_THREAD" in CUDA 4.0 and beyond.
+
+For all CUDA-capable products.
+
+--------------------------------------------------------------------------------
+Field Identifiers — NVIDIA DCGM Documentation latest documentation (https://docs.nvidia.com/datacenter/dcgm/2.4/dcgm-api/dcgm-api-field-ids.html)
+citeturn27search3 [wordlim: 200] Crawled: 5 months ago; Power management object inforom version.
+--------------------------------------------------------------------------------
+DCGM Library API Reference Guide :: GPU Deployment and Management Documentation (https://docs.nvidia.com/datacenter/dcgm/1.6/dcgm-api/group__dcgmFieldIdentifiers.html)
+citeturn27search4 [wordlim: 200] Published: 7.5 years ago; Crawled: 5 months ago; Power management object inforom version
+--------------------------------------------------------------------------------
+NVIDIA License System (https://docs.nvidia.com/license-system/latest/pdf/nvidia-license-system-quick-start-guide.pdf)
+citeturn27search12 [wordlim: 200] Published: 6 months ago; To verify the license status of a licensed client, run `nvidia-smi` with the `-q` or `--query` option from the licensed client, **not** the hypervisor host. ...   - Inforom Version: ...     - Power Management Object: N/A
+--------------------------------------------------------------------------------
+NVML API Reference Guide :: GPU Deployment and Management Documentation (https://docs.nvidia.com/deploy/archive/R535/nvml-api/group__nvmlDeviceEnumvs.html)
+citeturn27search5 [wordlim: 200] Published: 2.8 years ago; Crawled: last year; NVML_INFOROM_POWER = 2
+    The power management object.
+--------------------------------------------------------------------------------
+Field Identifiers — NVIDIA DCGM Documentation latest documentation (https://docs.nvidia.com/datacenter/dcgm/3.1/dcgm-api/dcgm-api-field-ids.html)
+citeturn27search6 [wordlim: 200] Crawled: last year; Power management object inforom version.
+--------------------------------------------------------------------------------
+DATACENTER GPU MANAGER API MANUAL (https://docs.nvidia.com/datacenter/dcgm/2.1/pdf/DCGM_API_Reference_Manual.pdf)
+citeturn27search13 [wordlim: 200] Published: 5.6 years ago; Power management object inforom version ... www.nvidia.com
+--------------------------------------------------------------------------------
+Field Identifiers — NVIDIA DCGM Documentation latest documentation (https://docs.nvidia.com/datacenter/dcgm/3.0/dcgm-api/dcgm-api-field-ids.html)
+citeturn27search7 [wordlim: 200] Crawled: last year; Power management object inforom version.
+--------------------------------------------------------------------------------
+Virtual GPU Software (https://docs.nvidia.com/vgpu/latest/pdf/grid-software-quick-start-guide.pdf)
+citeturn27search14 [wordlim: 200] Published: 6 months ago; Crawled: 5 months ago; Console output for `nvidia-smi -q` showing an NVSMI log with system and GPU details. ...   - Inforom Version: Image Version N/A; OEM Object N/A; ECC Object N/A; Power Management Object N/A
+--------------------------------------------------------------------------------
+NVML API Reference Guide :: GPU Deployment and Management Documentation (https://docs.nvidia.com/deploy/archive/R510/nvml-api/group__nvmlDeviceEnumvs.html)
+citeturn27search8 [wordlim: 200] Published: 4.8 years ago; Crawled: last year; NVML_INFOROM_POWER = 2
+    The power management object.
+--------------------------------------------------------------------------------
+NVIDIANVIDIA AI EnterpriseQuick Start GuideQSG-103 (https://docs.nvidia.com/ai-enterprise/4.3/pdf/nvidia-ai-enterprise-quick-start-guide.pdf)
+citeturn27search15 [wordlim: 200] Published: 7 months ago; displaying the licensed product name and status.To verify the license status of a licensed client, run `nvidia-smi` with the `-q` or `--query` optionfrom the licensed client, **not** the hypervisor host. ...     <td>Inforom Version</td> ...     <td>Power Management Object</td>
+--------------------------------------------------------------------------------
+NVIDIA AI Enterprise (https://docs.nvidia.com/ai-enterprise/3.1/pdf/nvidia-ai-enterprise-user-guide.pdf)
+citeturn27search16 [wordlim: 200] Published: 2.1 years ago; Screenshot of `nvidia-smi -q` output showing an NVIDIA GPU status report. ...   - Inforom Version: Image Version N/A, OEM Object N/A, ECC Object N/A, Power Management Object N/A
+--------------------------------------------------------------------------------
+License System Quick Start Guide - NVIDIA Docs (https://docs.nvidia.com/license-system/latest/nvidia-license-system-quick-start-guide/)
+citeturn27search9 [wordlim: 200] Crawled: today;         Inforom Version ...             Power Management Object           : N/A ...         vGPU Software Licensed Product Product Name : NVIDIA RTX Virtual Workstation License Status : Licensed (Expiry: 2022-11-23 10:41:16 GMT)
+--------------------------------------------------------------------------------
+Quick Start Guide — NVIDIA AI Enterprise (https://docs.nvidia.com/ai-enterprise/release-4/4.4/getting-started/quick-start-guide.html)
+citeturn27search10 [wordlim: 200] Published: 6 months ago; Crawled: 4 months ago; >         Inforom Version ... >             Power Management Object           : N/A ... >         vGPU Software Licensed Product Product Name : NVIDIA Virtual Compute Server License Status : Licensed (Expiry: 2022-11-23 10:41:16 GMT)
+--------------------------------------------------------------------------------
+License System Quick Start Guide - NVIDIA Docs (https://docs.nvidia.com/license-system/latest/nvidia-license-system-quick-start-guide/index.html)
+citeturn27search11 [wordlim: 200] Crawled: last month;         Inforom Version ...             Power Management Object           : N/A ...         vGPU Software Licensed Product Product Name : NVIDIA RTX Virtual Workstation License Status : Licensed (Expiry: 2022-11-23 10:41:16 GMT)

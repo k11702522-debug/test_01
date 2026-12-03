@@ -1,0 +1,7 @@
+Pre-check passed: Ollama API responds, `qwen2.5:3b` is available (Q4_K_M, ggml runner, ~1.9 GB), no current runner process. Now launching the controlled load test with parallel telemetry.
+
+**Что делаю:** Запускаю один потоковый запрос к Ollama (qwen2.5:3b, num_predict=1024) и параллельно через Python 3 собираю телеметрию nvidia-smi примерно каждую секунду (power.draw, power.limit, power.default_limit, такты, pstate, загрузка, VRAM, температура) плюс Clocks Event Reasons каждые 5 с. Общий таймаут ~80 с.
+
+**Зачем:** Поймать момент падения power.limit до 15 Вт под нагрузкой (или подтвердить его отсутствие), зафиксировать активность SW Power Cap / SW Thermal Slowdown, не внося изменений в систему.
+
+**Bash:**

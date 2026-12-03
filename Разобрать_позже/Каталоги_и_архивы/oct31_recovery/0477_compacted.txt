@@ -1,0 +1,2 @@
+ABSENT /etc/systemd/system/nvidia-powerd.service
+ABSENT /etc/dbus-1/system.d/nvidia-dbus.conf

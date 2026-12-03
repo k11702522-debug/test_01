@@ -1,0 +1,1 @@
+**Checking dynamic EC budget paths**

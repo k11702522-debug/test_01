@@ -1,0 +1,325 @@
+[Windows] NPCF Dynamic Boost targets eGPU instead of internal laptop GPU — RTX 5090 stuck at 95W with Thunderbolt eGPU · NVIDIA open-gpu-kernel-modules · Discussion #1075 · GitHub (https://github.com/NVIDIA/open-gpu-kernel-modules/discussions/1075)
+citeturn42search0 [wordlim: 200] Published: 7 months ago; Crawled: today; This locks the RTX 5090 Laptop at its base TDP of 95W instead of 175W.Testing performed: Condition | 5090 enforced power limit -- | -- eGPU disabled in Device Manager | 175W (correct) eGPU enabled | 95W (incorrect) eGPU enabled + NPCF disabled | 95W (no Dynamic Boost at all) eGPU enabled + NPCF cycled (disable/re-enable) | 95W eGPU enabled + MSI Center profile toggled (Extreme/Balanced/ECO via WMI) | 95W nvidia-smi -pl 175 (admin) | "Changing power management limit is not supported" NVML nvmlDeviceSetPowerManagementLimit | "Not Supported" Conclusion: NPCF is the sole source of Dynamic Boost for the laptop GPU. ... Rated TGP for this model is 175 W (vendor spec: CPU 125 W + GPU 175 W, liquid-cooling module). ... `_DSM` UUID `36b49710-2483-11e7-9598-0800200c9a66` is present.
+## Root cause, part 1 — firmware provides no NPCF↔GPU association
+
+The ACPI device sits directly under `\_SB`, as a peer of the PCI host bridges rather than a child of either GPU:
+    
+    `LocationPaths = ACPI(_SB_)#ACPI(NPCF)
+    Parent        = ACPI_HAL\PNP0C08\0
+    `
+
+The DSDT confirms it: AML references the fully-qualified path `\_SB.NPCF.CTGP`, and `CTGP` is a `Name(CTGP, 0)` data cell the driver writes into, not a callable method. `_DSM` UUID `36b49710-2483-11e7-9598-0800200c9a66` is present. This matches the placement described in #1162. So the firmware expresses no association, and the driver must choose a GPU at runtime.
+
+## Root cause, part 2 — the driver never derives one either
+
+Disassembly of the shipped `nvpcf.sys` (version `32.0.16.1051`, 309480 bytes, signed Microsoft Windows Hardware Compatibility Publisher). Linear sweep with recovery over `.text`, 60 171 instructions. Addresses relative to default image base `0x140000000`. The device-arrival handler is at `0x140004020`. For each arriving device it:
+
+  1. walks to the base PDO — `IoGetAttachedDeviceReference` (`0x140004126`), then `IoGetDeviceAttachmentBaseRef` (`0x140004132`);
+  2. queries `DEVPKEY_Device_Service` (GUID `a45c254e-df1c-4efd-8020-67d146a850e0`, pid 6) via `IoGetDevicePropertyData` (`0x140004182`);
+  3. compares it against the UTF-16 literal `nvlddmkm` using `RtlEqualUnicodeString` (`0x1400041c1`);
+  4. on match, records the device into a 16-slot table — presence flags at `[base + 0x1a0 + i*8]`, device objects at `[base + i*16 + 0xa8]`, capacity check `cmp dword ptr [rdi+0x98], 0x10` at `0x1400041e8`.
+That is the entire discriminator. Both GPUs run under `nvlddmkm`, so both match and both enter the table. There is no subsequent internal/external test — no bus-depth check, no subsystem-ID check, no removability check. I found 301 accesses to those table offsets across dozens of functions and no discriminating constant among them.
+
+--------------------------------------------------------------------------------
+nv-acpi: NPCF SSDT returns zeroed power budget — Dynamic Boost stuck at VBIOS default · Issue #1345 · NVIDIA/open-gpu-kernel-modules · GitHub (https://github.com/NVIDIA/open-gpu-kernel-modules/issues/1345)
+citeturn42search1 [wordlim: 200] Published: last month; Crawled: 2 days ago; NVIDIA driver  | 610.57.04 (open, nvidia-open) ... The GPS (GPU Power Steering) method in the same SSDT has three additional problems: ...   * `client_resource.c:3100-3173` — func 0x02 validates header (0x05/0x10/0x1C), extracts TGPA/TPPA/MAGA ...   * `platform_request_handler_ctrl.c:601-643` — GETPPL (func 0x24) validates Major version = 1
+
+### GPS Pipeline Issues (Secondary)
+
+The GPS (GPU Power Steering) method in the same SSDT has three additional problems:
+
+  1. GPSS guard blocks GPS calls: PEGP's `_DSM` checks `If ((GPSS != Zero))` before dispatching to `GPS()`. GPSS is a field in an OperationRegion (NOPR at 0x7387C018) that may not be mapped when `_INI` runs. The nvidia driver probes GPS at boot before NPCF's `_INI` sets GPSS=1.
+
+  2. Missing GETPPL (func 0x24): The GPS switch statement has no `Case(0x24)`, so it falls through to `Default → Return(0x80000002)`. The driver's `platform_request_handler_ctrl.c:629-641` expects a 12-byte buffer `{Version=0x00010000, PL1, PL2}`. Without it, `NV_ERR_INVALID_DATA` fires at line 2174.
+
+  3. GPSP buffer too small: The SSDT allocates `Buffer(0x28)` (40 bytes), but the driver's `PFM_REQ_HNDLR_PSHAREDATA` struct is 44 bytes (0x2C). The `ppmd` field at offset 0x28 is outside the buffer. The PPMD sensor is never populated, causing `NV_ERR_INVALID_DATA` at line 2117.
+
+## Evidence
+
+Stock BIOS func 0x02 return (49 bytes):
+    
+    `TGPA (offset 0x05): 0x0000 = 0W    ← should be 65W (0x0208)
+    TGPD (offset 0x07): 0x0000 = 0W
+    TPPA (offset 0x19): 0x0000 = 0W    ← should be 135W (0x0438)
+    MAGA (offset 0x1D): 0x0000 = 0W    ← should be 120W (0x03C0)
+    `
+
+func 0x00 return: `Buffer(4){0xBF,0x06,0x00,0x00}` — bit 0 IS set, so PMO constructs. But all downstream func 0x02/0x01 fields are zeroed.
+
+nvidia-smi after boot (stock):
+    
+    `Current Power Limit:  35.00W  (VBIOS default — never boosts)
+    Default Power Limit:  35.00W
+    Max Power Limit:      65.00W  (hardware maximum, never reached)
+    Requested Power Limit: N/A    (nvidia-powerd never requests boost)
+    `
+
+nvidia-powerd: Runs, DBus connected, zero activity logs. Falls back to "SBIOS support not found for NVPCF GET_SUPPORTED" → default TPP.
+
+dmesg:
+    
+    `NVRM: GPU0 PlatformRequestHandler failed to get target temp from SBIOS @ platform_request_handler_ctrl.c:2174
+    NVRM: GPU0 PlatformRequestHandler failed to get platform power mode from SBIOS @ platform_request_handler_ctrl.c:2117
+    `
+
+GPS func 0x24 (GETPPL): Returns `0x80000002` (not implemented — Case(0x24) missing from switch)
+
+GPS func 0x2A (PSHAREPARAMS): Returns 40-byte buffer but `RETN=0x00000000` — no sensors declared, PPMD never populated
+
+## Fix
+
+ACPI SSDT override via `CONFIG_ACPI_TABLE_UPGRADE` initrd mechanism. Two changes:
+
+### 1. NPCF Device Embedded in DSDT
+
+Embed `Device(NPCF)` at `Scope(\_SB)` in the DSDT. The nvidia-acpi driver hardcodes `pathname "\\_SB.NPCF._DSM"` (`nv-acpi.c:785-793`) — NPCF must be at `\_SB` scope.
+
+Complete NPCF device with corrected budgets:
+    
+    Scope (\_SB)
+    {
+        Device (NPCF)
+        {
+            Name (_HID, "NVDA0820")
+            Name (_UID, "NPCF")
+            Name (_STA, 0x0F)
+    
+            Method (_INI, 0, NotSerialized)
+            {
+                If (CondRefOf (\_SB.PC00.PEG1.PEGP.GPSS))
+                    ^^PC00.PEG1.PEGP.GPSS = One
+                If (CondRefOf (\_SB.PC00.PEG1.PEGP.NPCS))
+                    ^^PC00.PEG1.PEGP.NPCS = One
+            }
+    
+            Method (_DSM, 4, Serialized)
+
+Budget values explained:
+
+  * `TGPA = 0x0208` → 520 × 125mW = 65,000mW = 65W (TGP + CTGP + PPAB)
+  * `TPPA = 0x0438` → 1080 × 125mW = 135,000mW = 135W (total platform power budget)
+  * `MAGA = 0x03C0` → 960 × 125mW = 120,000mW = 120W (max AC GPU allocation)
+
+The driver extracts these at `client_resource.c:3160-3173`:
+    
+    pParams->ctgpOffsetmW = (NvS32)125 * (NvS16)DRF_VAL(..._CMD0_CTGP_AC_OFFSET, commonOut.param0);
+    pParams->targetTppOffsetmW = (NvS32)125 * (NvS16)DRF_VAL(..._CMD0_SIGNED0, entriesOut.param1);
+    pParams->maxOutputOffsetmW = (NvS32)125 * (NvS16)DRF_VAL(..._CMD0_SIGNED0, entriesOut.param2);
+
+
+### 2. GPS Pipeline Fix (SSDT#4)
+
+The GPS method in the NPCF SSDT needs three patches:
+
+a) Remove GPSS guard from _DSM dispatcher (line 232):
+    
+    // BEFORE:
+    If ((\_SB.PC00.PEG1.PEGP.GPSS != Zero))
+    { Return (\_SB.PC00.PEG1.PEGP.GPS (Arg0, Arg1, Arg2, Arg3)) }
+    
+    // AFTER: (guard removed)
+    Return (\_SB.PC00.PEG1.PEGP.GPS (Arg0, Arg1, Arg2, Arg3))
+
+b) Add Case(0x24) for GETPPL:
+    
+    Case (0x24)  // GPS_FUNC_GETPPL
+    {
+        Return (Buffer (0x0C)
+        {
+            0x00, 0x00, 0x01, 0x00,  // Version: Major=1 (0x00010000)
+            0xC8, 0xAF, 0x00, 0x00,  // PL1: 45000 mW (45W)
+            0xE8, 0xFD, 0x00, 0x00   // PL2: 65000 mW (65W)
+        })
+    }
+
+The driver validates at `platform_request_handler_ctrl.c:629-641`:
+    
+    if (FLD_TEST_DRF(0000_CTRL_PFM_REQ_HNDLR, _PPL_ARG0_VERSION, _MAJOR, _V1,
+                     acpiParamsEx.output[0]))  // output[0] bits 31:16 must == 1
+
+c) Enlarge GPSP buffer from 0x28 to 0x2C and set PPMD status bit:
+    
+    // BEFORE: Buffer(0x28) with 9 DWordFields (missing CTGP, PPMD)
+    // AFTER:  Buffer(0x2C) with 11 DWordFields
+    
+    Name (GPSP, Buffer (0x2C) {})  // was 0x28 (40 bytes)
+    CreateDWordField (GPSP, 0x00, RETN)
+    CreateDWordField (GPSP, 0x04, VRV1)
+    CreateDWordField (GPSP, 0x08, TGPU)
+    CreateDWordField (GPSP, 0x0C, PDTS)
+    CreateDWordField (GPSP, 0x10, SFAN)
+    CreateDWordField (GPSP, 0x14, SKNT)
+    CreateDWordField (GPSP, 0x18, CPUE)
+    CreateDWordField (GPSP, 0x1C, TMP1)
+    CreateDWordField (GPSP, 0x20, TMP2)
+    CreateDWordField (GPSP, 0x24, CTGP)  // NEW: maps to driver ctgp at offset 0x24
+    CreateDWordField (GPSP, 0x28, PPMD)  // NEW: maps to driver ppmd at offset 0x28
+    
+    // In Case(Zero) — SUPPORTED_FIELDS query:
+    RETN = 0x00010100  // bit 8 = TGPU, bit 16 = PPMD
+    // was 0x00000000 — no sensors declared
+
+The driver reads PPMD at `platform_request_handler_ctrl.c:1208-1219`:
+    
+    if (0 != DRF_VAL(..._PSHARE_PARAMS_STATUS, _PPMD, pPShareParams->status))
+    {
+        _pfmreqhndlrUpdatePpmdLimit(pPlatformRequestHandler, pGpu, NV_TRUE);
+    }
+
+### 3. OEM Revision Bump (All 22 CB-01 SSDTs)
+
+Every CB-01 SSDT must have OEM Revision ≥ 0x02. The kernel's `acpi_table_initrd_override()` silently skips if `firmware_rev >= initrd_rev`. Factory SSDTs have rev 0x01. Hex-patch byte offset 24-27 from `01 00 00 00` to `02 00 00 00` and recalculate the ACPI checksum.
+
+### After Fix
+    
+    `Current Power Limit:  65.00W  (Dynamic Boost active)
+    Synthetic load:       65W sustained (cuda-matmul 30s)
+    Genshin Impact avg:   53.1W (with CPU -75mV undervolt on shared heatsink)
+    AE_ALREADY_EXISTS:    0 (was 242)
+    Touchpad:             working (preserved)
+    GPS GETPPL:           {V1, PL1=45W, PL2=65W}
+    GPS PSHAREPARAMS:     44-byte buffer with PPMD=7 sensor
+    `
+
+## Key Driver Paths
+
+  * `nv-acpi.c:785-793` — hardcodes `pathname "\\_SB.NPCF._DSM"` for all NVPCF DSM calls
+  * `nv-acpi.c:361-365` — namespace walk discovers NPCF, overwrites globals unconditionally (last-wins)
+  * `client_resource.c:2942-3002` — `cliresCtrlCmdSystemNVPCFGetPowerModeInfo_IMPL` dispatches via `osCallACPI_DSM`
+  * `client_resource.c:2992-2994` — GET_SUPPORTED checks only bit 0 of `supportedFuncs`
+  * `client_resource.c:3100-3173` — func 0x02 validates header (0x05/0x10/0x1C), extracts TGPA/TPPA/MAGA
+  * `client_resource.c:2898-2940` — func 0x01 `_validateConfigStaticTable_2x` two's complement checksum
+  * `dynamic-power.c:1202-1223` — `os_get_dynamic_boost_support` probes via func 0x00
+  * `platform_request_handler_ctrl.c:601-643` — GETPPL (func 0x24) validates Major version = 1
+  * `platform_request_handler_ctrl.c:1060-1088` — `pfmreqhndlrCallACPI_EX` copies input→output, calls `osCallACPI_DSM`
+  * `platform_request_handler_ctrl.c:2174` — TGPU sensor update fails when PSHAREPARAMS incomplete
+--------------------------------------------------------------------------------
+Blackwell laptop: NPCF (NVDA0820) at \_SB.NPCF not bound — Dynamic Boost / NVPCF inactive on HP OMEN Slim 16t-an000 (board 8D40) · Issue #1162 · NVIDIA/open-gpu-kernel-modules · GitHub (https://github.com/NVIDIA/open-gpu-kernel-modules/issues/1162)
+citeturn42search2 [wordlim: 200] Published: 5 months ago; Crawled: 2 weeks ago; On an HP OMEN Slim 16t-an000 (DMI board `8D40`, RTX 5060 Laptop, BIOS F.13), the NVIDIA Open kernel module 595.71.05 (Blackwell-capable) does not bind the platform-side NVPCF device (`Device(NPCF)`, `_HID="NVDA0820"`) that lives at `\_SB.NPCF` rather than as a PCIe child of the GPU. ... Expected: Open module enumerates `\_SB.NPCF`, evaluates `_DSM` UUID `36b49710-2483-11e7-9598-0800200c9a66`, builds the PMO, and `nvidia-powerd` negotiates NVPCF GET_SUPPORTED / Dynamic Boost. ... https://github.com/kxj0258/mechrevo-rtx5070ti-linux-dynamic-boost
+## Firmware evidence (ACPI)
+
+`Device(NPCF)` is defined in `SSDT23` at `\_SB.NPCF` (not as a child of `\_SB.PC00.RP12.PXSX`). Extract from decompiled `SSDT23.dsl`:
+    
+    Device (NPCF)
+    {
+        Name (ATPP, 0xF0)        // base TPP
+        Name (DATP, 0x0168)      // dynamic adjusted TPP
+        Method (_HID, 0, NotSerialized)
+        {
+            Return ("NVDA0820")
+        }
+        Method (_DSM, 4, Serialized)
+        {
+            If ((Arg0 == ToUUID ("36b49710-2483-11e7-9598-0800200c9a66")))
+            {
+                // ... sub-functions 0/1/2 implemented
+                ATPP = 0xF0
+                If ((\_SB.PC00.LPCB.EC0.HPCM == 0x31)) { ... }   // performance
+                ElseIf ((\_SB.PC00.LPCB.EC0.HPCM == 0x21)) { ... }
+                ElseIf ((\_SB.PC00.LPCB.EC0.HPCM == 0x11)) { ... }
+                ElseIf ((\_SB.PC00.LPCB.EC0.HPCM == 0x04)) { ... }
+                ElseIf ((\_SB.PC00.LPCB.EC0.HPCM == 0x14)) { ... }
+                ElseIf ((\_SB.PC00.LPCB.EC0.HPCM == 0x24)) { ... }
+                ElseIf ((\_SB.PC00.LPCB.EC0.HPCM == 0x34)) { ... }
+            }
+        }
+    }
+
+DSDT external references confirm NPCF fields are used by AML elsewhere (`ATPP`, `DATP`, `CTGP`, `DBAC`, `DBDC`, `DTGP`, `ACBT`, `AMAT`, `AMIT`, `PABS`).
+
+ACPI device shows up in sysfs:
+    
+    `/sys/bus/acpi/devices/NVDA0820:00
+      status: 15 (Enabled + Present + Functional + Show in UI)
+      path:   \_SB_.NPCF
+    `
+
+`HPCM` is updated by the in-tree `hp-wmi` driver via `GM1A` (HP WMI cmd `0x1A`). Empirical mapping on this board after applying the `8D40` patch (CachyOS issue #157):
+
+`platform_profile`  | `HPCM` value  | In firmware allowlist?
+--- | --- | ---
+`low-power`  | `0x30`  | no
+`balanced`  | `0x30`  | no
+`performance`  | `0x31`  | yes
+
+So in `performance` the AML allowlist check (`HPCM ∈ {0x04, 0x11, 0x14, 0x21, 0x24, 0x31, 0x34}`) is satisfied and `_DSM` sub-func 2 of NPCF returns `ATPP=DATP`.
+
+
+## Why the proprietary driver is not a workaround
+
+We tested `nvidia-beta-dkms 595.71.05` (same upstream code, proprietary build) on the same kernel. The module loads but explicitly refuses Blackwell:
+    
+    `NVRM: The NVIDIA GPU 0000:01:00.0 (PCI ID: 10de:2d19) installed in this system
+          requires use of the NVIDIA open kernel modules. Please install the
+          NVIDIA open kernel modules to support this GPU.
+    NVRM: RmInitAdapter failed! (0x22:0x56:1017)
+    `
+
+NVIDIA gates Blackwell to Open in the proprietary blob's PCI ID allowlist, so Open is the only path for this GPU.
+
+## Expected vs Actual
+
+Expected: Open module enumerates `\_SB.NPCF`, evaluates `_DSM` UUID `36b49710-2483-11e7-9598-0800200c9a66`, builds the PMO, and `nvidia-powerd` negotiates NVPCF GET_SUPPORTED / Dynamic Boost. Power cap rises from 80 W (static) toward the firmware-advertised dynamic ceiling.
+
+Actual: Open module does not bind NPCF when it lives at `\_SB.NPCF` (peer of the GPU host bridge), only when it is a child of the GPU PCIe device. `nvidia-smi` reports `Power Management Object: N/A`. Cap stays at 80 W. Dynamic Boost effectively disabled on this Blackwell HP OEM platform.
+
+## Repro
+
+  1. Boot Linux on HP OMEN Slim `8D40` with `linux-cachyos-nvidia-open 595.71.05` (or any 595.x Open module).
+  2. `echo performance | sudo tee /sys/firmware/acpi/platform_profile`
+  3. Confirm AML state:
+     * `cat /sys/bus/acpi/devices/NVDA0820:00/status` → `15`
+     * HPCM via `hp-wmi`-mediated read (or just trust the AML allowlist match above)
+  4. `nvidia-smi -q | grep -A2 'Power Management Object'` → `N/A`
+  5. `journalctl -u nvidia-powerd -b` → only DBus connect line; no NVPCF activity
+
+        Name (DATP, Zero)
+        Name (DTPP, Zero)
+        ...
+        Method (_HID, 0, NotSerialized)
+        {
+            CDIS = Zero
+            Return ("NVDA0820")
+        }
+        ...
+        Method (_DSM, 4, Serialized)
+        {
+            If ((Arg0 == ToUUID ("36b49710-2483-11e7-9598-0800200c9a66")))
+            {
+                Return (NPCF (Arg0, Arg1, Arg2, Arg3))
+            }
+        }
+        Method (NPCF, 4, Serialized)
+        {
+            ...
+            Case (Zero)
+            {
+                ACBT = Zero
+                AMAT = 0x50
+                AMIT = 0xFFB0
+                ATPP = 0xF0
+                If ((\_SB.PC00.LPCB.EC0.HPCM == 0x31))
+                {
+                    ACBT = 0x50
+                    AMAT = 0x78
+                    AMIT = 0xFF88
+                }
+                ElseIf ((\_SB.PC00.LPCB.EC0.HPCM == 0x21)) { ... }
+                ElseIf ((\_SB.PC00.LPCB.EC0.HPCM == 0x11)) { ... }
+                ...
+            }
+        }
+    }
+
+With `platform_profile=performance`, `\_SB.PC00.LPCB.EC0.HPCM` reads `0x31` (confirmed independently via `CONFIG_ACPI_EC_DEBUGFS` register read, not just AML inspection) — i.e. the performance-mode condition referenced by the `NPCF` method is satisfied.
+
+On `DATP` specifically: static analysis of the full decompiled table (91KB `.dsl`, attached) found no AML path that assigns `DATP` a non-zero value — every reference is either the initial `Name (DATP, Zero)` or a read (`If (DATP != Zero) { ATPP = DATP }`). I can't rule out `DATP` being populated at runtime through a path static analysis wouldn't show (e.g. Arg3-driven, shared memory, or a side effect of a driver-side `_DSM` call this report's static grep can't see) — noting the absence as "not found by static analysis," not as "the firmware never sets it."
+
+Full `.dat`/`.dsl` for `SSDT23`: ssdt23-acpi.zip
+
+--------------------------------------------------------------------------------
+mechrevo-rtx5070ti-linux-dynamic-boost/docs/nvpcf-analysis.md at main · kxj0258/mechrevo-rtx5070ti-linux-dynamic-boost · GitHub (https://github.com/kxj0258/mechrevo-rtx5070ti-linux-dynamic-boost/blob/main/docs/nvpcf-analysis.md)
+citeturn42search3 [wordlim: 200] Crawled: 3 weeks ago; The firmware therefore contains an NVIDIA Platform Controller Framework device. ...     `36b49710-2483-11e7-9598-0800200c9a66
+--------------------------------------------------------------------------------
+GitHub - kxj0258/mechrevo-rtx5070ti-linux-dynamic-boost: Restore NVIDIA Dynamic Boost on Mechrevo RTX 5070 Ti Laptop under Ubuntu: fix the 65W static power limit and reach 140W using nvidia-powerd. · GitHub (https://github.com/kxj0258/mechrevo-rtx5070ti-linux-dynamic-boost)
+citeturn42search4 [wordlim: 200] Crawled: last week;     cat /proc/driver/nvidia/gpus/*/power ...     `36b49710-2483-11e7-9598-0800200c9a66

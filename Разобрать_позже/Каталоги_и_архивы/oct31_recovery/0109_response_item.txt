@@ -1,0 +1,15 @@
+
+
+
+**Что делаю:** Читаю `/proc/driver/nvidia/gpus/0000:01:00.0/power` — документированный NVIDIA-способ проверки поддержки Dynamic Boost прошивкой; проверяю `nvidia-settings -q DynamicBoostSupport` (только если уже установлен, устанавливать не буду); делаю снимок `nvidia-smi -q -d POWER,PERFORMANCE,TEMPERATURE` для текущих лимитов и флагов.
+
+**Зачем:** Подтвердить поддержку Dynamic Boost прошивкой и зафиксировать текущие `Current/Requested/Default/Max Power Limit` и активность `SW Power Cap` / `SW Thermal Slowdown` без изменений в системе.
+
+**Bash:**
+
+
+**Что делаю:** Читаю `/proc/driver/nvidia/gpus/0000:01:00.0/power` — документированный NVIDIA-способ проверки поддержки Dynamic Boost прошивкой; проверяю `nvidia-settings -q DynamicBoostSupport` (только если уже установлен, устанавливать не буду); делаю снимок `nvidia-smi -q -d POWER,PERFORMANCE,TEMPERATURE` для текущих лимитов и флагов.
+
+**Зачем:** Подтвердить поддержку Dynamic Boost прошивкой и зафиксировать текущие `Current/Requested/Default/Max Power Limit` и активность `SW Power Cap` / `SW Thermal Slowdown` без изменений в системе.
+
+**Bash:**

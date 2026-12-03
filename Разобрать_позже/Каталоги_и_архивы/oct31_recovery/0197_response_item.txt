@@ -1,0 +1,388 @@
+[Bug 2144603] Re: nvidia-utils-590: nvidia-powerd binary installed but systemd service file missing — mobile GPU TGP capped at 95W (https://www.mail-archive.com/ubuntu-bugs%40lists.ubuntu.com/msg6261959.html)
+citeturn4search0 [wordlim: 200] Published: 6 months ago; Crawled: 3 days ago; # [Bug 2144603] Re: nvidia-utils-590: nvidia-powerd binary installed but systemd service file missing — mobile GPU TGP capped at 95W ...     https://bugs.launchpad.net/ubuntu/+source/nvidia-graphics-drivers-595/+bug/2144603/+subscriptions
+
+# [Bug 2144603] Re: nvidia-utils-590: nvidia-powerd binary installed but systemd service file missing — mobile GPU TGP capped at 95W
+
+Timo Aaltonen Wed, 08 Apr 2026 20:14:28 -0700
+    
+    ** Package changed: nvidia-graphics-drivers-590 (Ubuntu) => nvidia-
+    graphics-drivers-595 (Ubuntu)
+    
+    
+    -- 
+    You received this bug notification because you are a member of Ubuntu
+    Bugs, which is subscribed to Ubuntu.
+    https://bugs.launchpad.net/bugs/2144603
+    
+    Title:
+      nvidia-utils-590: nvidia-powerd binary installed but systemd service
+      file missing — mobile GPU TGP capped at 95W
+    
+    To manage notifications about this bug go to:
+    https://bugs.launchpad.net/ubuntu/+source/nvidia-graphics-drivers-595/+bug/2144603/+subscriptions--------------------------------------------------------------------------------
+Ubuntu – File list of package nvidia-kernel-common-595/stonking/amd64 (https://packages.ubuntu.com/stonking/amd64/nvidia-kernel-common-595/filelist)
+citeturn4search1 [wordlim: 200] Crawled: last month; » Ubuntu » Packages » stonking » nvidia-kernel-common-595 » amd64 » File list ...     /usr/share/dbus-1/system.d/nvidia-dbus.conf
+
+» Ubuntu » Packages » stonking » nvidia-kernel-common-595 » amd64 » File list
+
+# File list of package nvidia-kernel-common-595 in stonking of architecture amd64
+    
+    /etc/modprobe.d/nvidia-graphics-drivers-kms.conf
+    /lib/modprobe.d/nvidia-graphics-drivers.conf
+    /lib/systemd/system-sleep/nvidia
+    /lib/systemd/system/nvidia-hibernate.service
+    /lib/systemd/system/nvidia-powerd.service
+    /lib/systemd/system/nvidia-resume.service
+    /lib/systemd/system/nvidia-suspend-then-hibernate.service
+    /lib/systemd/system/nvidia-suspend.service
+    /lib/systemd/system/systemd-hibernate.service.d/nvidia-suspend-nofreeze.conf
+    /lib/systemd/system/systemd-hybrid-sleep.service.d/nvidia-suspend-nofreeze.conf
+    /lib/systemd/system/systemd-suspend-then-hibernate.service.d/nvidia-suspend-nofreeze.conf
+    /lib/systemd/system/systemd-suspend.service.d/nvidia-suspend-nofreeze.conf
+    /lib/udev/rules.d/71-nvidia.rules
+    /sbin/ub-device-create
+    /usr/bin/nvidia-powerd
+    /usr/bin/nvidia-sleep.sh
+    /usr/share/dbus-1/system.d/nvidia-dbus.conf
+    /usr/share/doc/nvidia-kernel-common-595/LICENSE
+    /usr/share/doc/nvidia-kernel-common-595/changelog.Debian.gz
+    /usr/share/doc/nvidia-kernel-common-595/copyright
+    /usr/share/doc/nvidia-kernel-common-595/supported-gpus.json
+    /usr/share/initramfs-tools/hooks/framebuffer-nvidia--------------------------------------------------------------------------------
+from:"marc" (https://www.mail-archive.com/search?f=1&l=ubuntu-bugs%40lists.ubuntu.com&o=newest&q=from%3A%22marc%22)
+citeturn4search2 [wordlim: 200] Crawled: yesterday; >     https://bugs.launchpad.net/ubuntu/+source/linux/+bug/2171338/+attachment/6012868/+files/Ubuntu-Bug-2171338-2026-10-26.tar.gz ... ### [Bug 2144603] Re: nvidia-utils-590: nvidia-powerd binary installed but systemd service file missing — mobile GPU TGP capped at 95W ... >     backport for 595-noble here: https://github.com/canonical/nvidia-
+
+### [Bug 2144603] Re: nvidia-utils-590: nvidia-powerd binary installed but systemd service file missing — mobile GPU TGP capped at 95W
+
+2026-10-07 Thread Marc
+
+> My confirmed reproduction is on Noble. I’ve submitted the packaging
+>     backport for 595-noble here: https://github.com/canonical/nvidia-
+>     graphics-drivers/pull/91. Manually enabling nvidia-powerd raises the GPU
+>     power limit from 95 W to 175 W on my RTX 5090 laptop. Could this be
+>     reviewed for inclusion in the next Noble NVIDIA SRU, and is any
+>     additional testing needed?
+
+### [Bug 2168947] Re: freerdp 2.32 crashes on ctrl-c ctrl-v windows server rdp session
+
+2026-10-06 Thread Marc Deslauriers
+
+> Thanks for reporting this issue. We have now released 3.32.1. Please
+>     verify that it fixes this issue in your environment and comment back in
+>     this bug. Thanks!
+>     
+>     https://lists.ubuntu.com/archives/ubuntu-security-
+>     announce/2026-October/011350.html
+--------------------------------------------------------------------------------
+[Bug 2144603] [NEW] nvidia-utils-590: nvidia-powerd binary installed but systemd service file missing — mobile GPU TGP capped at 95W (https://www.mail-archive.com/ubuntu-bugs%40lists.ubuntu.com/msg6249153.html)
+citeturn4search3 [wordlim: 200] Published: 7 months ago; Crawled: today; # [Bug 2144603] [NEW] nvidia-utils-590: nvidia-powerd binary installed but systemd service file missing — mobile GPU TGP capped at 95W ...         $ systemctl status nvidia-powerd
+
+# [Bug 2144603] [NEW] nvidia-utils-590: nvidia-powerd binary installed but systemd service file missing — mobile GPU TGP capped at 95W
+
+Marc Mon, 16 Mar 2026 14:35:39 -0700
+    
+    Public bug reported:
+    
+    Package: nvidia-utils-590
+    Version: 590.48.01-0ubuntu0.24.04.4
+    Affects: Ubuntu 24.04 (Noble) / Linux Mint 22
+    
+    
+    ## Bug description
+    
+    The nvidia-powerd binary is installed correctly at /usr/bin/nvidia-powerd 
+    by the nvidia-utils-590 package, but no systemd service file is included. 
+    As a result the daemon never runs, and mobile NVIDIA GPUs are permanently 
+    capped at their conservative default TGP rather than their rated maximum.
+    
+    On an RTX 5090 Mobile this means the GPU is stuck at 95W instead of 175W 
+    — a loss of nearly half the GPU's performance — with no indication to the 
+    user that anything is wrong.
+    
+    ## Steps to reproduce
+    
+    1. Install nvidia-driver-590-open on Ubuntu 24.04 / Linux Mint 22
+    2. Verify binary is present:
+    
+        $ find / -name "nvidia-powerd" 2>/dev/null
+        /usr/bin/nvidia-powerd
+    
+    3. Check for service file:
+    
+        $ systemctl status nvidia-powerd
+        Unit nvidia-powerd.service could not be found.
+    
+    4. Check GPU power limit:
+    
+        $ nvidia-smi -q -d POWER | grep "Power Limit"
+        Current Power Limit  : 95.00 W
+        Requested Power Limit: 95.00 W
+        Default Power Limit  : 95.00 W
+        Min Power Limit      :  5.00 W
+        Max Power Limit      : 175.00 W
+    
+    ## Expected behaviour
+    
+    nvidia-powerd should start automatically at boot as a system service,
+    allowing the GPU to negotiate its full rated TGP with the system firmware.
+    
+    ## Actual behaviour
+    
+    nvidia-powerd binary is present but never runs. The GPU defaults to its 
+    conservative minimum TGP with no way for the user to override it via 
+    nvidia-smi (nvidia-smi -pl returns "not supported" for mobile GPUs).
+    
+    ## Workaround
+    
+    Manually creating the missing service file resolves the issue
+    immediately:
+    
+        sudo tee /etc/systemd/system/nvidia-powerd.service << 'EOF'
+        [Unit]
+        Description=NVIDIA Power Daemon
+        After=network.target
+    
+        [Service]
+        Type=simple
+        ExecStart=/usr/bin/nvidia-powerd
+        Restart=on-failure
+    
+        [Install]
+        WantedBy=multi-user.target
+        EOF
+    
+        sudo systemctl daemon-reload
+        sudo systemctl enable --now nvidia-powerd
+    
+    After starting the daemon:
+    
+        $ nvidia-smi -q -d POWER | grep "Power Limit"
+        Current Power Limit  : 175.00 W
+        Requested Power Limit: 175.00 W
+        Default Power Limit  :  95.00 W
+        Min Power Limit      :   5.00 W
+        Max Power Limit      : 175.00 W
+--------------------------------------------------------------------------------
+[Bug 2155159] [NEW] NVIDIA GSP firmware enters a power management reset loop, causing a hard system freeze (https://www.mail-archive.com/ubuntu-bugs%40lists.ubuntu.com/msg6282043.html)
+citeturn4search4 [wordlim: 200] Published: 5 months ago; Crawled: 2 days ago;     - NVIDIA driver: 595.71.05-0ubuntu0.26.04.1 (open kernel module, ...     - nvidia-powerd also crashes with SIGSEGV on every boot (separate bug, same
+--------------------------------------------------------------------------------
+`nvidia-dbus.conf ` lead to high security concerns - Linux - NVIDIA Developer Forums (https://forums.developer.nvidia.com/t/nvidia-dbus-conf-lead-to-high-security-concerns/215303)
+citeturn4search5 [wordlim: 200] Published: 4.4 years ago; Crawled: 4.2 years ago; > Copy the dbus configuration file `nvidia-dbus.conf` from `/usr/share/doc/NVIDIA_GLX-1.0/` to `/etc/dbus-1/system.d` .
+--------------------------------------------------------------------------------
+systemd-nspawn - ArchWiki (https://wiki.archlinux.org/title/Systemd-nspawn)
+citeturn4search6 [wordlim: 200] Crawled: 6 days ago;     --bind=/usr/share/dbus-1/system.d/nvidia-dbus.conf:/usr/share/dbus-1/system.d/nvidia-dbus.conf \
+--------------------------------------------------------------------------------
+[Bug 2158588] [NEW] RTX 5070 display output broken after linux-modules-nvidia-595-open upgrade from 7.0.0-22 to 7.0.0-27 (https://www.mail-archive.com/ubuntu-bugs%40lists.ubuntu.com/msg6288514.html)
+citeturn4search7 [wordlim: 200] Published: 4 months ago; Crawled: today;     nvidia-powerd[2192]: ERROR! ...     https://bugs.launchpad.net/ubuntu/+source/nvidia-graphics-drivers-595/+bug/2158588/+subscriptions
+--------------------------------------------------------------------------------
+FS#74894 : package nvidia-utils contains high security concerns. (https://bugs.archlinux.org/task/74894)
+citeturn4search8 [wordlim: 200] Published: 4.4 years ago; Crawled: 2.8 years ago; Notice that the `nvidia-dbus.conf` has been installed at `/usr/share/dbus-1/system.d/` folder.
+--------------------------------------------------------------------------------
+nvidia-graphics-drivers/debian/nvidia-kernel-common-580.install at master · pop-os/nvidia-graphics-drivers · GitHub (https://github.com/pop-os/nvidia-graphics-drivers/blob/master/debian/nvidia-kernel-common-580.install)
+citeturn4search9 [wordlim: 200] Crawled: last week; NVIDIA-Linux/nvidia-dbus.conf usr/share/dbus-1/system.d
+--------------------------------------------------------------------------------
+[Bug 2167617] [NEW] HWE kernel upgrade leaves nvidia.ko missing when linux-modules-nvidia meta is held (https://go.mail-archive.com/ubuntu-bugs%40lists.ubuntu.com/msg6311345.html)
+citeturn4search10 [wordlim: 200] Published: last month; Crawled: 4 days ago;     ## Suggested fix
+    
+    Ship `/etc/kernel/postinst.d/zz-nvidia-prebuilt-modules` in ...     Related: LP #2154617 (module package missing from the archive entirely — ...     Related: LP: #2159683 ...              Status: New
+    
+    
+    ** Tags: noble nvidia
+--------------------------------------------------------------------------------
+RTX 5090 Laptop (Colorful G16 Pro): Dynamic Boost capped at 120W after fixing nvidia-powerd — is 175W reachable on Linux? - Linux - NVIDIA Developer Forums (https://forums.developer.nvidia.com/t/rtx-5090-laptop-colorful-g16-pro-dynamic-boost-capped-at-120w-after-fixing-nvidia-powerd-is-175w-reachable-on-linux/385659)
+citeturn4search11 [wordlim: 200] Published: 2 weeks ago; Crawled: 2 weeks ago; Deepin’s NVIDIA driver package (595.99.02) ships /usr/share/doc/NVIDIA_GLX-1.0/nvidia-dbus.conf but does not install it to /etc/dbus-1/system.d/.
+--------------------------------------------------------------------------------
+Display Resolution Issue (https://cdck-file-uploads-global.s3.dualstack.us-west-2.amazonaws.com/nvidia/original/4X/2/e/7/2e7db5f8ae6161ef51c8205c6e64c9901273c521.pdf)
+citeturn4search12 [wordlim: 200] Published: 6 months ago; Display Resolution Issue ... Got it — this error changes the situation a bit.
+
+👉 You’re on Linux Mint 22 (based on Ubuntu 24.04 “noble”) ... ✅✅ OPTION 1 (BEST & CLEAN) — Install supported NVIDIA legacy driver (no kernel downgrade) ... https://chatgpt.com/c/69e97d1f-1258-8324-863c-0b56ca2490c2
+--------------------------------------------------------------------------------
+Troubleshooting (https://support.huaweicloud.com/eu/trouble-ecs/ecs-trouble-pdf.pdf)
+citeturn4search13 [wordlim: 200] Published: 7 months ago; Screenshot of `nvidia-smi` output showing a GPU status table; the fan value is highlighted as `0%` for an NVIDIA RTX A4000, with temperature `102C`, power `72W / 140W`, memory usage `4205MiB / 16376MiB`, and GPU-Util `99%`. ...   - If the command output is normal, adjust the service to limit the maximum power of the graphics card. ... <visual_element id="e3">
+Screenshot of kernel log output (`dmesg | grep -i NVRM`) showing NVRM messages indicating the NVIDIA GPU has fallen off the bus and is not responding to commands.
+--------------------------------------------------------------------------------
+Troubleshooting (https://support.huaweicloud.com/intl/en-us/trouble-ecs/ecs-trouble-pdf.pdf)
+citeturn4search14 [wordlim: 200] Published: last year; **nvidia-smi -q -d PAGE_RETIREMENT** ... # 7.4.3 What Do I Do If the Driver Is Unavailable After the Kernel Is Upgraded? ... - When you run the **nvidia-smi** command, the error message "failed to initialize NVML: Driver/library version mismatch" is displayed.
+--------------------------------------------------------------------------------
+"Failed to start nvidia-powered.service - nvidia-powerd service" error on boot (https://www.reddit.com/r/NobaraProject/comments/16v5fsq)
+citeturn4reddit15 [wordlim: 200] Published: 3.1 years ago; Crawled: 3.0 years ago; [Friday September 29 2023] [+5 votes] ...     × nvidia-powerd.service - nvidia-powerd service ...     sep 29 15:36:40 nobara-pc systemd[1]: nvidia-powerd.service: Main process exited, code=exited, status=1/FAILURE
+--------------------------------------------------------------------------------
+nVidia RTX 3060 Stuck in Low Power Mode? (https://www.reddit.com/r/linux_gaming/comments/1d5pyet)
+citeturn4reddit16 [wordlim: 200] Published: 2.4 years ago; Crawled: 2.4 years ago; - Copied the powerd service from /usr/share/doc/nvidia-kernel-common-555 to /lib/systemd/system and attempted to start it. ...     $ systemctl status nvidia-powerd
+--------------------------------------------------------------------------------
+Hard AMDGPU/NVIDIA driver crashout that resulted in a complete Plasma freeze and a forced shutdown (https://www.reddit.com/r/linuxquestions/comments/1s4mid2/hard_amdgpunvidia_driver_crashout_that_resulted/)
+citeturn4reddit17 [wordlim: 200] Published: 7 months ago; Does the `nvidia-powerd.service` wrongfully try to manage the AMDGPU card? ... lspci | grep -E "VGA|3D" ... This is safe to try, but don’t expect it to magically fix freezes.
+--------------------------------------------------------------------------------
+NVIDIA System Management User Guide (https://docs.nvidia.com/datacenter/nvsm/nvsm-user-guide/24.03/nvsm-user-guide.pdf)
+citeturn4search18 [wordlim: 200] Published: 2.2 years ago; Check nvidia Mellanox Config(nvidia-mlnx-config.service)................... ... Check Nvidia built kernel being used...................................... ... dgx-a100-system-configurations:23.3.-1  dgx-a100-system-tools-extra:22.12.-1 ... Check nvidia driver installed via .run file...............................
+--------------------------------------------------------------------------------
+Fedora + NVIDIA keeps breaking (https://www.reddit.com/r/Fedora/comments/1sfwyq5/fedora_nvidia_keeps_breaking/)
+citeturn4reddit19 [wordlim: 200] Published: 6 months ago; On reboot it often hangs with an `nvidia-powerd.service` timeout. ...   Nobel tech misspelled : https://github.com/wz790/Fedora-Noble-Setup ...       I waited like 3-5 minutes then reboot it then run nvidia-smi it started showing gpu info. ... What would happen though is at some point after a kernel update or two the nvidia module would stop being built saying something about it being "missing" in the update logs.
+--------------------------------------------------------------------------------
+[PSA] NVIDIA may be artificially reducing your laptop's performance if you're using Linux (https://www.reddit.com/r/linux_gaming/comments/1bbdig6/psa_nvidia_may_be_artificially_reducing_your/)
+citeturn4reddit20 [wordlim: 200] Published: 2.6 years ago; Alternatively, type `sudo nvidia-smi -q -d POWER` which will return your GPU's maximum power limit (which is what you would get on Windows) and its "default" power limit (which is what you can achieve on linux). ...   i can confirm this on fedora i had 175W on ubuntu/debian/popos i have 60W and chant do anything. ...       Also, I checked, but I get an error when looking for nvidia-powerd.service, it is not there.
+--------------------------------------------------------------------------------
+I upgraded to 24.04 - now suspend does not work. (https://www.reddit.com/r/pop_os/comments/1kr7glu)
+citeturn4reddit21 [wordlim: 200] Published: 1.4 years ago; Crawled: 1.4 years ago; Jan 02 08:38:58 Device-001-D-L systemd\[1\]: nvidia-powerd.service: Main process exited, code=exited, status=1/FAILURE ...     This should disable the service and fix your issue.
+--------------------------------------------------------------------------------
+Nvidia Dynamic Boost not working correctly on laptop (https://www.reddit.com/r/linux_gaming/comments/1vis1ng/nvidia_dynamic_boost_not_working_correctly_on/)
+citeturn4reddit22 [wordlim: 200] Published: 2 months ago; `nvidia-powerd` service is enabled and showing no errors. ... I'm using Arch with the nvidia driver version 610 and default kernel 7.1.4. ... Is there someone here who has an idea for how to fix this?
+--------------------------------------------------------------------------------
+Wayland doesn't appear to be working F41 KDE (https://www.reddit.com/r/Fedora/comments/1jh9uo4)
+citeturn4reddit23 [wordlim: 200] Published: 1.6 years ago; Crawled: 1.6 years ago; > kernel: nvidia 0000:01:00.0: \[drm\] Cannot find any crtc or sizessystemd\[1\]: Started nvidia-powerd.service - nvidia-powerd service.audit\[1\]: SERVICE\_START pid=1 uid=0 auid=4294967295 ses=4294967295 subj=system\_u:system\_r:init\_t:s0 msg='unit=nvidia-powerd comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? ... res=success'/usr/bin/nvidia-powerd\[1370\]: nvidia-powerd version:1.0(build 1)/usr/bin/nvidia-powerd\[1370\]: SBIOS support not found for NVPCF GET\_SUPPORTED function/usr/bin/nvidia-powerd\[1370\]: No matching GPU found/usr/bin/nvidia-powerd\[1370\]: Failed to initialize Dynamic Boost/usr/bin/nvidia-powerd\[1370\]: Failed to detach GPU id 256/usr/bin/nvidia-powerd\[1370\]: Failed to initialize Dynamic Boost/usr/bin/nvidia-powerd\[1370\]: Failed to detach GPU id 256systemd\[1\]: nvidia-powerd.service: Deactivated successfully.audit\[1\]: SERVICE\_STOP pid=1 uid=0 auid=4294967295 ses=4294967295 subj=system\_u:system\_r:init\_t:s0 msg='unit=nvidia-powerd comm="systemd" exe="/usr/lib/systemd/systemd" hostname=?
+--------------------------------------------------------------------------------
+Failed to start nvidia-powerd systemd service. Kernel 6.9.3 PopOS 22.04 (https://www.reddit.com/r/pop_os/comments/1ij4f5l)
+citeturn4reddit24 [wordlim: 200] Published: 1.7 years ago; Crawled: 1.7 years ago; Feb 04 21:40:39 pop-os systemd[1]: nvidia-powerd.service: Main process exited, code=exited, status=1/FAILURE ... Feb 04 22:09:28 pop-os systemd[1]: nvidia-powerd.service: Main process exited, code=exited, status=1/FAILURE
+--------------------------------------------------------------------------------
+nvidia-powerd issues on Fedora 36 (https://www.reddit.com/r/Fedora/comments/wiz9o5)
+citeturn4reddit25 [wordlim: 200] Published: 4.2 years ago; Crawled: 4.1 years ago; So this is what the service status showed after I killed it: ... ○ nvidia-powerd.service - nvidia-powerd service
+--------------------------------------------------------------------------------
+Boot issue (https://www.reddit.com/r/debian/comments/1t5gbga/boot_issue/)
+citeturn4reddit26 [wordlim: 200] Published: 5 months ago; [Wednesday May 06 2026] [+3 votes] ...     systemctl status nvidia-power-limit.service ...             you will get the latest drivers automatically everytime they are published and the kernel modules will be compiled every kernel update without ever needing to download/execute the runfile again. ... Is the nvidia driver loaded (lsmod), is there any kernel message about nvidia (dmesg | grep -i nvidia), is there any other service failure (systemctl --failed)
+--------------------------------------------------------------------------------
+Problem with Nvidia drivers (https://www.reddit.com/r/voidlinux/comments/1qqnfif/problem_with_nvidia_drivers/)
+citeturn4reddit27 [wordlim: 200] Published: 9 months ago; [Thursday January 29 2026] [+3 votes] ... ii nvidia-libs-580.126.09_1                  NVIDIA drivers for linux - common libraries ... You can reinstall by running `xbps-install -f nvidia-dkms`, in case that fails too, logs should be in..  `/var/lib/dkms/nvidia-dkms/580.126.09/6.12.68_1/x86_64/log/make.log` — adjust for driver and kernel version accordingly, as this is just the most recent "stable" releases that void provides. ...   If that doesn't work, you may have a blacklist of it enabled.. iirc that can be in files in /etc/modprobe.d/ or /etc/modules-load.d/ .. or on command line passed to kernel, if you messed with that. ...       did you manage to fix it i am facing the same issue
+--------------------------------------------------------------------------------
+[Bug 2144603] [NEW] nvidia-utils-590: nvidia-powerd binary installed but systemd service file missing — mobile GPU TGP capped at 95W (https://www.mail-archive.com/ubuntu-bugs%40lists.ubuntu.com/msg6249153.html)
+citeturn4view0 [wordlim: 200] Crawled: last month; Content type: text/html; Source: open({"ref_id":"turn3search7","lineno":null}); Redirected to URL: https://www.mail-archive.com/ubuntu-bugs@lists.ubuntu.com/msg6249153.html; Total lines: 135
+L0: 【0†Skip to site navigation (Press enter)】
+L1: # 【1†[Bug 2144603] [NEW] nvidia-utils-590: nvidia-powerd binary installed but systemd service file missing — mobile GPU TGP capped at 95W】
+L2: 【2†Marc】 【3†Mon, 16 Mar 2026 14:35:39 -0700】
+L3: 
+L4:     Public bug reported:
+L5: 
+L6:     Package: nvidia-utils-590
+L7:     Version: 590.48.01-0ubuntu0.24.04.4
+L8:     Affects: Ubuntu 24.04 (Noble) / Linux Mint 22
+L9: 
+L10: 
+L11:     ## Bug description
+L12: 
+L13:     The nvidia-powerd binary is installed correctly at /usr/bin/nvidia-powerd
+L14:     by the nvidia-utils-590 package, but no systemd service file is included.
+L15:     As a result the daemon never runs, and mobile NVIDIA GPUs are permanently
+L16:     capped at their conservative default TGP rather than their rated maximum.
+L17: 
+L18:     On an RTX 5090 Mobile this means the GPU is stuck at 95W instead of 175W
+L19:     — a loss of nearly half the GPU's performance — with no indication to the
+L20:     user that anything is wrong.
+L21: 
+L22:     ## Steps to reproduce
+L23: 
+L24:     1. Install nvidia-driver-590-open on Ubuntu 24.04 / Linux Mint 22
+L25:     2. Verify binary is present:
+L26: 
+L27:         $ find / -name "nvidia-powerd" 2>/dev/null
+L28:         /usr/bin/nvidia-powerd
+L29:     3. Check for service file:
+L30: 
+L31:         $ systemctl status nvidia-powerd
+L32:         Unit nvidia-powerd.service could not be found.
+L33: 
+L34:     4. Check GPU power limit:
+L35: 
+L36:         $ nvidia-smi -q -d POWER | grep "Power Limit"
+L37:         Current Power Limit  : 95.00 W
+L38:         Requested Power Limit: 95.00 W
+L39:         Default Power Limit  : 95.00 W
+L40:         Min Power Limit      :  5.00 W
+L41:         Max Power Limit      : 175.00 W
+L42: 
+L43:     ## Expected behaviour
+L44:     nvidia-powerd should start automatically at boot as a system service,
+L45:     allowing the GPU to negotiate its full rated TGP with the system firmware.
+L46: 
+L47:     ## Actual behaviour
+L48: 
+L49:     nvidia-powerd binary is present but never runs. The GPU defaults to its
+L50:     conservative minimum TGP with no way for the user to override it via
+L51:     nvidia-smi (nvidia-smi -pl returns "not supported" for mobile GPUs).
+L52: 
+L53:     ## Workaround
+L54: 
+L55:     Manually creating the missing service file resolves the issue
+L56:     immediately:
+L57: 
+L58:         sudo tee /etc/systemd/system/nvidia-powerd.service << 'EOF'
+L59:         [Unit]
+L60:         Description=NVIDIA Power Daemon
+L61:         After=network.target
+L62: 
+L63:         [Service]
+L64:         Type=simple
+L65:         ExecStart=/usr/bin/nvidia-powerd
+L66:         Restart=on-failure
+L67: 
+L68:         [Install]
+L69:         WantedBy=multi-user.target
+L70:         EOF
+L71: 
+L72:         sudo systemctl daemon-reload
+L73:         sudo systemctl enable --now nvidia-powerd
+L74: 
+L75:     After starting the daemon:
+L76:         $ nvidia-smi -q -d POWER | grep "Power Limit"
+L77:         Current Power Limit  : 175.00 W
+L78:         Requested Power Limit: 175.00 W
+L79:         Default Power Limit  :  95.00 W
+L80:         Min Power Limit      :   5.00 W
+L81:         Max Power Limit      : 175.00 W
+L82: 
+L83:     ## Fix required
+L84: 
+L85:     The nvidia-powerd.service systemd unit file should be included in the
+L86:     nvidia-utils-590 package. The binary, code and daemon are all working
+L87:     correctly — only the service file is missing from the package.
+L88:     ## System information
+L89: 
+L90:     Machine:  Alienware 18 Area-51 AA18250
+L91:     BIOS:     1.10.1 (12/10/2025)
+L92:     OS:       Linux Mint 22.x (Ubuntu 24.04 Noble base)
+L93:     Kernel:   6.14.0-37-generic
+L94:     Driver:   590.48.01 (nvidia-driver-590-open)
+L95:     GPU:      NVIDIA GeForce RTX 5090 Mobile (GB203M)
+L96:     CUDA:     13.1
+L97: 
+L98:     Installed package:
+L99:       nvidia-utils-590 590.48.01-0ubuntu0.24.04.4 amd64
+L100: 
+L101:     ## References
+L102: 
+L103:     This issue has been reported across multiple GPU generations since 2021:
+L104:     【4†https://forums.developer.nvidia.com/t/has-anyone-been-able-to-run-an-rtx-3060-laptop-gpu-at-more-than-80w-on-linux/192959†forums.developer.nvidia.com】
+L105:     【5†https://github.com/NVIDIA/open-gpu-kernel-modules/discussions/871†github.com】
+L106: 
+L107:     ** Affects: nvidia-graphics-drivers-590 (Ubuntu)
+L108:          Importance: Undecided
+L109:              Status: New
+L110: 
+L111:     --
+L112:     You received this bug notification because you are a member of Ubuntu
+L113:     Bugs, which is subscribed to Ubuntu.
+L114:     【6†https://bugs.launchpad.net/bugs/2144603†bugs.launchpad.net】
+L115: 
+L116:     Title:
+L117:       nvidia-utils-590: nvidia-powerd binary installed but systemd service
+L118:       file missing — mobile GPU TGP capped at 95W
+L119: 
+L120:     To manage notifications about this bug go to:
+L121:     【7†https://bugs.launchpad.net/ubuntu/+source/nvidia-graphics-drivers-590/+bug/2144603/+subscriptions†bugs.launchpad.net】
+L122: 
+L123: 
+L124:     --
+L125:     ubuntu-bugs mailing list
+L126:     【8†[email protected]】
+L127:     【9†https://lists.ubuntu.com/mailman/listinfo/ubuntu-bugs†lists.ubuntu.com】
+L128:   * 【10†Previous message】
+L129:   * 【11†View by thread】
+L130:   * 【12†View by date】
+L131:   * 【13†Next message】
+--------------------------------------------------------------------------------
+Internal Error ()
+citeturn4view1 [wordlim: 200] Source: open({"ref_id":"https://packages.ubuntu.com/noble-updates/amd64/nvidia-kernel-common-595/filelist","lineno":null}); 
+Failed to fetch https://packages.ubuntu.com/noble-updates/amd64/nvidia-kernel-common-595/filelist: (400) Timeout fetching--------------------------------------------------------------------------------
+Ubuntu – File list of package nvidia-kernel-common-595/stonking/amd64 (https://packages.ubuntu.com/stonking/amd64/nvidia-kernel-common-595/filelist)
+citeturn4view2 [wordlim: 200] Crawled: last month; Content type: text/html; Source: open({"ref_id":"https://packages.ubuntu.com/stonking/amd64/nvidia-kernel-common-595/filelist","lineno":null}); Total lines: 35
+L0: 【0†packages】 Skip to content
+L1: 
+L2: » 【1†Ubuntu†www.ubuntu.com】 » 【0†Packages】 » 【2†stonking】 » 【3†nvidia-kernel-common-595】 » 【4†amd64】 » File list

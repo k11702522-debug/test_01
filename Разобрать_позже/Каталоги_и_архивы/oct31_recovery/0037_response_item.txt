@@ -1,0 +1,36 @@
+[external_agent_tool_result]
+=== nvidia-powerd ===
+inactive
+Unit nvidia-powerd.service could not be found.
+=== /proc/driver/nvidia/gpus ===
+итого 0
+dr-xr-xr-x 3 root root 0 окт 28 12:46 .
+dr-xr-xr-x 6 root root 0 окт 28 12:46 ..
+dr-xr-xr-x 2 root root 0 окт 28 12:46 0000:01:00.0
+=== OLLAMA ===
+● ollama.service - Ollama Service
+     Loaded: loaded (/etc/systemd/system/ollama.service; enabled; preset: enabled)
+     Active: active (running) since Wed 2026-10-28 12:46:19 +05; 1 day 10h ago
+   Main PID: 1288 (ollama)
+      Tasks: 17 (limit: 34136)
+     Memory: 2.2G (peak: 2.5G)
+        CPU: 5min 16.709s
+     CGroup: /system.slice/ollama.service
+             └─1288 /usr/local/bin/ollama serve
+
+окт 29 10:11:09 konstantin-MaiBook-X-series ollama[1288]: time=2026-10-29T10:11:09.959+05:00 level=INFO source=model_recommendations.go:177 msg="model recommendations cache sleep scheduled" wait=3h57m56.684847786s consecutive_failures=0
+окт 29 14:09:07 konstantin-MaiBook-X-series ollama[1288]: time=2026-10-29T14:09:07.579+05:00 level=INFO source=model_recommendations.go:177 msg="model recommendations cache sleep scheduled" wait=3h40m46.462021364s consecutive_failures=0
+окт 29 17:49:55 konstantin-MaiBook-X-series ollama[1288]: time=2026-10-29T17:49:55.122+05:00 level=INFO source=model_recommendations.go:177 msg="model recommendations cache sleep scheduled" wait=4h35m3.153571279s consecutive_failures=0
+окт 29 22:24:59 konstantin-MaiBook-X-series ollama[1288]: time=2026-10-29T22:24:59.095+05:00 level=INFO source=model_recommendations.go:177 msg="model recommendations cache sleep scheduled" wait=3h55m23.549167134s consecutive_failures=0
+окт 29 22:51:43 konstantin-MaiBook-X-series ollama[1288]: [GIN] 2026/10/29 - 22:51:43 | 200 | 800.475µs |       127.0.0.1 | GET      "/api/tags"
+окт 29 22:54:32 konstantin-MaiBook-X-series ollama[1288]: [GIN] 2026/10/29 - 22:54:32 | 200 | 241.392µs |       127.0.0.1 | GET      "/api/version"
+окт 29 22:58:22 konstantin-MaiBook-X-series ollama[1288]: [GIN] 2026/10/29 - 22:58:22 | 200 | 142.635µs |       127.0.0.1 | HEAD     "/"
+окт 29 22:58:22 konstantin-MaiBook-X-series ollama[1288]: [GIN] 2026/10/29 - 22:58:22 | 200 | 579.743µs |       127.0.0.1 | GET      "/api/status"
+окт 29 22:58:22 konstantin-MaiBook-X-series ollama[1288]: [GIN] 2026/10/29 - 22:58:22 | 200 |   5.18ms |       127.0.0.1 | GET      "/api/tags"
+окт 29 22:58:23 konstantin-MaiBook-X-series ollama[1288]: [GIN] 2026/10/29 - 22:58:23 | 401 | 925.79ms |       127.0.0.1 | POST     "/api/me"
+=== OLLAMA VER/LIST/PS ===
+ollama version is 0.40.11
+NAME          ID              SIZE      MODIFIED   
+qwen2.5:3b    357c53fb659c    1.9 GB    2 days ago    
+NAME    ID    SIZE    PROCESSOR    CONTEXT    RUNNER    UNTIL
+[/external_agent_tool_result]

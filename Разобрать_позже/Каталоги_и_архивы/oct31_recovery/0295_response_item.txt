@@ -1,0 +1,1 @@
+**Checking packaged config contents**

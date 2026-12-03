@@ -1,0 +1,11 @@
+--- ollama list ---
+Error: Head "http://127.0.0.1:11434/": dial tcp 127.0.0.1:11434: socket: operation not permitted
+--- ollama ps ---
+Error: Head "http://127.0.0.1:11434/": dial tcp 127.0.0.1:11434: socket: operation not permitted
+--- nvidia-powerd ---
+Failed to connect to bus: Operation not permitted
+--- AC online candidates ---
+/sys/class/power_supply/AC0/online=1
+--- nvidia-smi ---
+NVIDIA-SMI has failed because it couldn't communicate with the NVIDIA driver. Make sure that the latest NVIDIA driver is installed and running.
+

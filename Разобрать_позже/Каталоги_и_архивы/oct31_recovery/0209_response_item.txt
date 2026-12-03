@@ -1,0 +1,9 @@
+Internal Error ()
+citeturn9view0 [wordlim: 200] Source: open({"ref_id":"https://github.com/canonical/nvidia-graphics-drivers/pull/91.patch","lineno":null}); 
+Failed to fetch https://github.com/canonical/nvidia-graphics-drivers/pull/91.patch: Cache miss--------------------------------------------------------------------------------
+Internal Error ()
+citeturn9view1 [wordlim: 200] Source: open({"ref_id":"https://github.com/canonical/nvidia-graphics-drivers/pull/91.diff","lineno":null}); 
+Failed to fetch https://github.com/canonical/nvidia-graphics-drivers/pull/91.diff: Cache miss--------------------------------------------------------------------------------
+Internal Error ()
+citeturn9view2 [wordlim: 200] Source: open({"ref_id":"https://github.com/canonical/nvidia-graphics-drivers/blob/595-noble/debian/nvidia-kernel-common-595.install","lineno":null}); 
+Failed to fetch https://github.com/canonical/nvidia-graphics-drivers/blob/595-noble/debian/nvidia-kernel-common-595.install: Cache miss

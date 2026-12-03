@@ -1,0 +1,93 @@
+--- ACPI devices: NVIDIA identifiers ---
+
+DEVICE /sys/bus/acpi/devices/NVDA0820:00
+path=\_SB_.NPCF
+hid=NVDA0820
+uid=NPCF
+status=15
+modalias=acpi:NVDA0820:
+driver=UNBOUND
+--- ACPI driver names ---
+hpet
+tpm_crb
+--- NVIDIA proc device directory ---
+total 0
+dr-xr-xr-x 2 nobody nogroup 0 Oct 31 19:38 .
+dr-xr-xr-x 3 nobody nogroup 0 Oct 31 19:38 ..
+-r--r--r-- 1 nobody nogroup 0 Oct 31 19:38 information
+-r--r--r-- 1 nobody nogroup 0 Oct 31 19:38 power
+-rw-r--r-- 1 nobody nogroup 0 Oct 31 19:38 registry
+--- NVIDIA proc power ---
+Runtime D3 status:          Enabled (fine-grained)
+Tegra iGPU Rail-Gating:     Disabled
+Video Memory:               Active
+
+GPU Hardware Support:
+ Video Memory Self Refresh: Supported
+ Video Memory Off:          Supported
+
+S0ix Power Management:
+ Platform Support:          Supported
+ Status:                    Disabled
+
+Notebook Dynamic Boost:     Supported
+--- AC power / UPower ---
+
+/sys/class/power_supply/AC0
+type=Mains
+online=1
+
+/sys/class/power_supply/BAT0
+type=Battery
+status=Full
+capacity=100
+voltage_now=12056000
+current_now=0
+
+/sys/class/power_supply/hidpp_battery_0
+type=Battery
+online=1
+status=Discharging
+
+/sys/class/power_supply/ucsi-source-psy-USBC000:001
+type=USB
+online=0
+status=Not charging
+voltage_now=0
+current_now=0
+
+(upower:409): UPower-WARNING **: 19:38:06.321: Cannot connect to upowerd: Could not connect: Operation not permitted
+--- thermal/hwmon sensor names ---
+/sys/class/hwmon/hwmon0 AC0
+/sys/class/hwmon/hwmon1 acpitz
+temp1_input=52000
+temp2_input=52000
+/sys/class/hwmon/hwmon2 BAT0
+/sys/class/hwmon/hwmon3 r8169_0_300:00
+temp1_input=46000
+/sys/class/hwmon/hwmon4 nvme
+temp1_label=Composite
+temp1_input=28850
+/sys/class/hwmon/hwmon5 ucsi_source_psy_USBC000:001
+/sys/class/hwmon/hwmon6 coretemp
+temp10_label=Core 8
+temp14_label=Core 12
+temp1_label=Package id 0
+temp22_label=Core 20
+temp23_label=Core 21
+temp24_label=Core 22
+temp25_label=Core 23
+temp2_label=Core 0
+temp6_label=Core 4
+temp10_input=65000
+temp14_input=58000
+temp1_input=70000
+temp22_input=70000
+temp23_input=70000
+temp24_input=70000
+temp25_input=70000
+temp2_input=66000
+temp6_input=59000
+/sys/class/hwmon/hwmon7 iwlwifi_1
+temp1_input=52000
+/sys/class/hwmon/hwmon8 hidpp_battery_0

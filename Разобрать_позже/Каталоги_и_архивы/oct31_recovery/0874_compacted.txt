@@ -1,0 +1,718 @@
+open-gpu-kernel-modules/src/nvidia/src/kernel/platform/platform_request_handler_ctrl.c at 595.99.02 · NVIDIA/open-gpu-kernel-modules · GitHub (https://github.com/NVIDIA/open-gpu-kernel-modules/blob/595.99.02/src/nvidia/src/kernel/platform/platform_request_handler_ctrl.c)
+citeturn34view0 [wordlim: 200] Crawled: last week; Content type: text/html; Source: find({"ref_id":"turn32view0","pattern":"GPS_FUNC_GETPPL"}); Total lines: 3964
+L3231: pParams->result[NV0000_CTRL_PFM_REQ_HNDLR_OUTPUT_PM1_AVAILABLE] = counterVal;
+L3232: 
+L3233: }
+L3234: 
+L3235: else
+L3236: 
+L3237: {
+L3238: 
+L3239: pParams->result[NV0000_CTRL_PFM_REQ_HNDLR_OUTPUT_PM1_AVAILABLE] = 0;
+L3240: 
+L3241: }
+L3242: 
+L3243: }
+L3244: 
+L3245: else
+L3246: 
+L3247: {
+L3248: 
+L3249: pParams->result[NV0000_CTRL_PFM_REQ_HNDLR_OUTPUT_PM1_AVAILABLE] = 0;
+L3250: 
+L3251: status = NV_ERR_NOT_SUPPORTED;
+L3252: 
+L3253: }
+L3254: 
+L3255: break;
+L3256: 
+L3257: }
+L3258: 
+L3259: case NV0000_CTRL_PFM_REQ_HNDLR_CMD_TYPE_GET_CPU_PACKAGE_LIMITS:
+L3260: 
+L3261: case NV0000_CTRL_PFM_REQ_HNDLR_CMD_TYPE_SET_CPU_PACKAGE_LIMITS:
+L3262: 
+L3263: {
+L3264: 
+L3265: NV0000_CTRL_PFM_REQ_HNDLR_CALL_ACPI_PARAMS_EX acpiParamsEx = {0};
+L3266: // Use EX type struct -- three NvU32s for both input and output for input
+L3267: 
+L3268: acpiParamsEx.inSize = NV0000_CTRL_PFM_REQ_HNDLR_PPL_ARGS_COUNT * sizeof(NvU32);
+L3269: 
+L3270: acpiParamsEx.input[NV0000_CTRL_PFM_REQ_HNDLR_PPL_ARGS_VERSION_IDX] =
+L3271: 
+L3272: FLD_SET_DRF(0000_CTRL_PFM_REQ_HNDLR, _PPL_ARG0_VERSION, _MAJOR, _V1,
+L3273: 
+L3274: acpiParamsEx.input[NV0000_CTRL_PFM_REQ_HNDLR_PPL_ARGS_VERSION_IDX]);
+L3275: 
+L3276: acpiParamsEx.outSize = NV0000_CTRL_PFM_REQ_HNDLR_PPL_ARGS_COUNT * sizeof(NvU32);
+L3277: if (pParams->cmd == NV0000_CTRL_PFM_REQ_HNDLR_CMD_TYPE_SET_CPU_PACKAGE_LIMITS)
+L3278: 
+L3279: {
+L3280: 
+L3281: acpiParamsEx.pfmreqhndlrFunc = GPS_FUNC_SETPPL;
+L3282: 
+L3283: acpiParamsEx.input[NV0000_CTRL_PFM_REQ_HNDLR_PPL_ARGS_LIMIT1_IDX] =
+L3284: 
+L3285: pParams->input[NV0000_CTRL_PFM_REQ_HNDLR_CMD_TYPE_SET_CPU_PACKAGE_LIMITS_PL1];
+L3286: 
+L3287: acpiParamsEx.input[NV0000_CTRL_PFM_REQ_HNDLR_PPL_ARGS_LIMIT2_IDX] =
+L3288: 
+L3289: pParams->input[NV0000_CTRL_PFM_REQ_HNDLR_CMD_TYPE_SET_CPU_PACKAGE_LIMITS_PL1] * 2;
+L3290: 
+L3291: }
+L3292: 
+L3293: else
+L3294: 
+L3295: {
+L3296: 
+L3297: acpiParamsEx.pfmreqhndlrFunc = GPS_FUNC_GETPPL;
+L3298: 
+L3299: }
+L3300: status = pfmreqhndlrCallACPI_EX(pGpu, &acpiParamsEx);
+L3301: 
+L3302: if (NV_OK == status)
+L3303: 
+L3304: {
+L3305: 
+L3306: // Check for major version 1
+L3307: 
+L3308: if (FLD_TEST_DRF(0000_CTRL_PFM_REQ_HNDLR, _PPL_ARG0_VERSION, _MAJOR, _V1,
+L3309: 
+L3310: acpiParamsEx.output[NV0000_CTRL_PFM_REQ_HNDLR_PPL_ARGS_VERSION_IDX]))
+L3311: 
+L3312: {
+L3313: 
+L3314: pParams->result[NV0000_CTRL_PFM_REQ_HNDLR_CMD_TYPE_GET_CPU_PACKAGE_LIMITS_PL1] =
+L3315: 
+L3316: acpiParamsEx.output[NV0000_CTRL_PFM_REQ_HNDLR_PPL_ARGS_LIMIT1_IDX];
+L3317: 
+L3318: pParams->result[NV0000_CTRL_PFM_REQ_HNDLR_CMD_TYPE_GET_CPU_PACKAGE_LIMITS_PL2] =
+L3319: acpiParamsEx.output[NV0000_CTRL_PFM_REQ_HNDLR_PPL_ARGS_LIMIT2_IDX];
+L3320: 
+L3321: }
+L3322: 
+L3323: else
+L3324: 
+L3325: {
+L3326: 
+L3327: status = NV_ERR_INVALID_DATA;
+L3328: 
+L3329: }
+L3330: 
+L3331: }
+L3332: 
+L3333: break;
+L3334: 
+L3335: }
+L3336: 
+L3337: case NV0000_CTRL_PFM_REQ_HNDLR_CMD_TYPE_GET_CPU_FREQ_LIMIT:
+L3338: 
+L3339: case NV0000_CTRL_PFM_REQ_HNDLR_CMD_TYPE_SET_CPU_FREQ_LIMIT:
+L3340: 
+L3341: {
+L3342: 
+L3343: NV0000_CTRL_PFM_REQ_HNDLR_CALL_ACPI_PARAMS_EX acpiParamsEx = {0};
+L3344: 
+L3345: // Use EX type struct -- two NvU32s for both input and output for input
+L3346: 
+L3347: acpiParamsEx.inSize = NV0000_CTRL_PFM_REQ_HNDLR_TRL_ARGS_COUNT * sizeof(NvU32);
+L3348: acpiParamsEx.input[NV0000_CTRL_PFM_REQ_HNDLR_TRL_ARGS_VERSION_IDX] =
+L3349: 
+L3350: FLD_SET_DRF(0000_CTRL_PFM_REQ_HNDLR, _TRL_ARG0_VERSION, _MAJOR, _V1,
+L3351: 
+L3352: acpiParamsEx.input[NV0000_CTRL_PFM_REQ_HNDLR_TRL_ARGS_VERSION_IDX]);
+L3353: 
+L3354: acpiParamsEx.outSize = NV0000_CTRL_PFM_REQ_HNDLR_TRL_ARGS_COUNT * sizeof(NvU32);
+L3355: 
+L3356: if (pParams->cmd == NV0000_CTRL_PFM_REQ_HNDLR_CMD_TYPE_SET_CPU_FREQ_LIMIT)
+L3357: 
+L3358: {
+L3359: 
+L3360: acpiParamsEx.pfmreqhndlrFunc = GPS_FUNC_SETTRL;
+L3361: 
+L3362: acpiParamsEx.input[NV0000_CTRL_PFM_REQ_HNDLR_TRL_ARGS_FREQ_MHZ_IDX] =
+L3363: pParams->input[NV0000_CTRL_PFM_REQ_HNDLR_CMD_TYPE_SET_CPU_FREQ_LIMIT_MHZ];
+L3364: 
+--------------------------------------------------------------------------------
+open-gpu-kernel-modules/src/nvidia/src/kernel/platform/platform_request_handler_ctrl.c at 595.99.02 · NVIDIA/open-gpu-kernel-modules · GitHub (https://github.com/NVIDIA/open-gpu-kernel-modules/blob/595.99.02/src/nvidia/src/kernel/platform/platform_request_handler_ctrl.c)
+citeturn34view1 [wordlim: 200] Crawled: last week; Content type: text/html; Source: find({"ref_id":"turn32view0","pattern":"_PFMREQHNDLR_PSHARE"}); Total lines: 3964
+No matching text found for "_PFMREQHNDLR_PSHARE"--------------------------------------------------------------------------------
+open-gpu-kernel-modules/src/nvidia/src/kernel/platform/platform_request_handler_ctrl.c at 595.99.02 · NVIDIA/open-gpu-kernel-modules · GitHub (https://github.com/NVIDIA/open-gpu-kernel-modules/blob/595.99.02/src/nvidia/src/kernel/platform/platform_request_handler_ctrl.c)
+citeturn34view2 [wordlim: 200] Crawled: last week; Content type: text/html; Source: find({"ref_id":"turn32view0","pattern":"UpdateTgpuLimit"}); Total lines: 3964
+No matching text found for "UpdateTgpuLimit"--------------------------------------------------------------------------------
+open-gpu-kernel-modules/src/nvidia/src/kernel/platform/platform_request_handler_ctrl.c at 595.99.02 · NVIDIA/open-gpu-kernel-modules · GitHub (https://github.com/NVIDIA/open-gpu-kernel-modules/blob/595.99.02/src/nvidia/src/kernel/platform/platform_request_handler_ctrl.c)
+citeturn34view3 [wordlim: 200] Crawled: last week; Content type: text/html; Source: find({"ref_id":"turn32view0","pattern":"failed to get platform power mode"}); Total lines: 3964
+L3348: acpiParamsEx.input[NV0000_CTRL_PFM_REQ_HNDLR_TRL_ARGS_VERSION_IDX] =
+L3349: 
+L3350: FLD_SET_DRF(0000_CTRL_PFM_REQ_HNDLR, _TRL_ARG0_VERSION, _MAJOR, _V1,
+L3351: 
+L3352: acpiParamsEx.input[NV0000_CTRL_PFM_REQ_HNDLR_TRL_ARGS_VERSION_IDX]);
+L3353: 
+L3354: acpiParamsEx.outSize = NV0000_CTRL_PFM_REQ_HNDLR_TRL_ARGS_COUNT * sizeof(NvU32);
+L3355: 
+L3356: if (pParams->cmd == NV0000_CTRL_PFM_REQ_HNDLR_CMD_TYPE_SET_CPU_FREQ_LIMIT)
+L3357: 
+L3358: {
+L3359: 
+L3360: acpiParamsEx.pfmreqhndlrFunc = GPS_FUNC_SETTRL;
+L3361: 
+L3362: acpiParamsEx.input[NV0000_CTRL_PFM_REQ_HNDLR_TRL_ARGS_FREQ_MHZ_IDX] =
+L3363: pParams->input[NV0000_CTRL_PFM_REQ_HNDLR_CMD_TYPE_SET_CPU_FREQ_LIMIT_MHZ];
+L3364: 
+L3365: }
+L3366: 
+L3367: else
+L3368: 
+L3369: {
+L3370: 
+L3371: acpiParamsEx.pfmreqhndlrFunc = GPS_FUNC_GETTRL;
+L3372: 
+L3373: acpiParamsEx.input[NV0000_CTRL_PFM_REQ_HNDLR_TRL_ARGS_FREQ_MHZ_IDX] = 0;
+L3374: 
+L3375: }
+L3376: 
+L3377: status = pfmreqhndlrCallACPI_EX(pGpu, &acpiParamsEx);
+L3378: 
+L3379: if (NV_OK == status)
+L3380: 
+L3381: {
+L3382: 
+L3383: // Check for major version 1
+L3384: 
+L3385: if (FLD_TEST_DRF(0000_CTRL_PFM_REQ_HNDLR, _TRL_ARG0_VERSION, _MAJOR, _V1,
+L3386: 
+L3387: acpiParamsEx.output[NV0000_CTRL_PFM_REQ_HNDLR_TRL_ARGS_VERSION_IDX]))
+L3388: 
+L3389: {
+L3390: pParams->result[NV0000_CTRL_PFM_REQ_HNDLR_CMD_TYPE_GET_CPU_FREQ_LIMIT_MHZ] =
+L3391: 
+L3392: acpiParamsEx.output[NV0000_CTRL_PFM_REQ_HNDLR_TRL_ARGS_FREQ_MHZ_IDX];
+L3393: 
+L3394: }
+L3395: 
+L3396: else
+L3397: 
+L3398: {
+L3399: 
+L3400: status = NV_ERR_INVALID_DATA;
+L3401: 
+L3402: }
+L3403: 
+L3404: }
+L3405: 
+L3406: break;
+L3407: 
+L3408: }
+L3409: 
+L3410: case NV0000_CTRL_PFM_REQ_HNDLR_CMD_TYPE_GET_PPM:
+L3411: 
+L3412: {
+L3413: 
+L3414: //
+L3415: 
+L3416: // Mask is cached in pfmreqhndlrStateLoad and when we recieve SBIOS notification on battery transitions in AC.
+L3417: 
+L3418: // Index is cached in pfmreqhndlrStateLoad, SBIOS notification and in the workItem to set the Platform power mode.
+L3419: // Return the cached values instead of making ACPI calls.
+L3420: 
+L3421: //
+L3422: 
+L3423: pParams->result[NV0000_CTRL_PFM_REQ_HNDLR_CMD_TYPE_GET_PPM_INDEX] =
+L3424: 
+L3425: (NvS32) pPlatformRequestHandler->ppmData.ppmIdxCurrent;
+L3426: 
+L3427: pParams->result[NV0000_CTRL_PFM_REQ_HNDLR_CMD_TYPE_GET_PPM_AVAILABLE_MASK] =
+L3428: 
+L3429: (NvS32) pPlatformRequestHandler->ppmData.ppmMaskCurrent;
+L3430: 
+L3431: status = NV_OK;
+L3432: 
+L3433: break;
+L3434: 
+L3435: }
+L3436: 
+L3437: case NV0000_CTRL_PFM_REQ_HNDLR_CMD_TYPE_SET_PPM:
+L3438: 
+L3439: {
+L3440: 
+L3441: // Return error if platform power modes are not supported
+L3442: if (pPlatformRequestHandler->ppmData.ppmMaskCurrent == NV0000_CTRL_PFM_REQ_HNDLR_PPM_MASK_INVALID)
+L3443: 
+L3444: {
+L3445: 
+L3446: status = NV_ERR_INVALID_DATA;
+L3447: 
+L3448: break;
+L3449: 
+L3450: }
+L3451: 
+L3452: NvU8 clientPpmIdx = (NvU8) pParams->input[NV0000_CTRL_PFM_REQ_HNDLR_CMD_TYPE_SET_PPM_INDEX];
+L3453: 
+L3454: // If requested mode is same as current mode, return success
+L3455: 
+L3456: if (pPlatformRequestHandler->ppmData.ppmIdxCurrent == clientPpmIdx)
+L3457: 
+L3458: {
+L3459: 
+L3460: status = NV_OK;
+L3461: 
+L3462: break;
+L3463: 
+L3464: }
+L3465: 
+L3466: // Return error for invalid mask or if index requested is not present in the mask
+L3467: if ((clientPpmIdx == NV0000_CTRL_PFM_REQ_HNDLR_PPM_INDEX_INVALID) ||
+L3468: 
+L3469: !(pPlatformRequestHandler->ppmData.ppmMaskCurrent & NVBIT(clientPpmIdx)))
+L3470: 
+L3471: {
+L3472: 
+L3473: status = NV_ERR_INVALID_DATA;
+L3474: 
+L3475: break;
+L3476: 
+L3477: }
+L3478: 
+L3479: status = NV_ERR_BUSY_RETRY;
+L3480: 
+L3481: if (!pPlatformRequestHandler->ppmData.bWorkItemPending)
+L3482: 
+L3483: {
+L3484: 
+L3485: pPlatformRequestHandler->ppmData.ppmIdxRequested = clientPpmIdx;
+L3486: 
+L3487: // Create a workItem to change Platform Power Mode
+L3488: 
+L3489: status = osQueueWorkItem(pGpu,
+L3490: 
+L3491: _pfmreqhndlrUpdatePlatformPowerModeWorkItem,
+L3492: 
+L3493: NULL,
+L3494: 
+L3495: (OsQueueWorkItemFlags){
+L3496: .bLockSema = NV_TRUE,
+L3497: 
+L3498: .apiLock = WORKITEM_FLAGS_API_LOCK_READ_WRITE,
+L3499: 
+L3500: .bLockGpus = NV_TRUE,
+L3501: 
+L3502: .bSetExpandedGpuVisibility = NV_TRUE});
+L3503: 
+L3504: if (status == NV_OK)
+L3505: 
+L3506: {
+L3507: 
+L3508: // Queing workitem succeeded, mark it as pending.
+L3509: 
+L3510: pPlatformRequestHandler->ppmData.bWorkItemPending = NV_TRUE;
+L3511: 
+L3512: }
+L3513: 
+L3514: }
+L3515: 
+L3516: break;
+L3517: 
+L3518: }
+L3519: 
+L3520: default:
+L3521: 
+L3522: {
+L3523: 
+L3524: NV_PRINTF(LEVEL_ERROR, "Unknown request %x\n", pParams->cmd);
+L3525: 
+L3526: status = NV_ERR_NOT_SUPPORTED;
+L3527: 
+L3528: break;
+L3529: 
+L3530: }
+L3531: 
+L3532: }
+L3533: 
+L3534: return status;
+L3535: 
+L3536: }
+L3537: 
+L3538: NV_STATUS
+L3539: 
+L3540: cliresCtrlCmdSystemPfmreqhndlrGetFrmData_IMPL
+L3541: 
+L3542: (
+L3543: RmClientResource *pRmCliRes,
+L3544: 
+L3545: NV0000_CTRL_SYSTEM_PFM_REQ_HNDLR_GET_FRM_DATA_PARAMS *pParams
+L3546: 
+L3547: )
+L3548: 
+L3549: {
+L3550: 
+L3551: OBJSYS *pSys = SYS_GET_INSTANCE();
+L3552: 
+L3553: PlatformRequestHandler *pPlatformRequestHandler = SYS_GET_PFM_REQ_HNDLR(pSys);
+L3554: 
+L3555: NvU8 logicalBufferStart;
+L3556: 
+L3557: NvU8 block0Size;
+L3558: 
+L3559: if (NULL==pPlatformRequestHandler)
+L3560: 
+L3561: {
+L3562: 
+L3563: return NV_ERR_NOT_SUPPORTED;
+L3564: 
+L3565: }
+L3566: 
+L3567: pParams->nextSampleNumber = pPlatformRequestHandler->frmData.nextSampleNumber;
+L3568: 
+L3569: // logical buffer starts at the oldest entry
+L3570: logicalBufferStart = ((pPlatformRequestHandler->frmData.nextSampleNumber) % NV0000_CTRL_SYSTEM_PFM_REQ_HNDLR_FRM_DATA_SAMPLE_SIZE);
+L3571: 
+L3572: // Block0 goes from the logical start of the buffer to the physical end of the buffer
+L3573: 
+L3574: block0Size = (NV0000_CTRL_SYSTEM_PFM_REQ_HNDLR_FRM_DATA_SAMPLE_SIZE - logicalBufferStart);
+L3575: portMemCopy(&(pParams->samples[0]), (sizeof(pPlatformRequestHandler->frmData.samples[0]) * block0Size), &(pPlatformRequestHandler->frmData.samples[logicalBufferStart]), (sizeof(pPlatformRequestHandler->frmData.samples[0]) * block0Size));
+L3576: 
+L3577: //
+L3578: 
+L3579: // if the logical buffer is wrapping from the physical end of the buffer back to the beginning,
+L3580: 
+L3581: // copy the logical end block to the end of the output buffer
+L3582: 
+L3583: //
+L3584: 
+L3585: if (0 != logicalBufferStart)
+L3586: 
+L3587: {
+L3588: portMemCopy(&(pParams->samples[block0Size]), (sizeof(pPlatformRequestHandler->frmData.samples[0]) * (logicalBufferStart)), &(pPlatformRequestHandler->frmData.samples[0]), (sizeof(pPlatformRequestHandler->frmData.samples[0]) * (logicalBufferStart)));
+L3589: 
+L3590: }
+L3591: 
+L3592: return NV_OK;
+L3593: 
+L3594: }
+L3595: 
+L3596: NV_STATUS
+L3597: 
+L3598: cliresCtrlCmdSystemPfmreqhndlrSetFrmData_IMPL
+L3599: 
+L3600: (
+L3601: 
+L3602: RmClientResource *pRmCliRes,
+L3603: 
+L3604: NV0000_CTRL_SYSTEM_PFM_REQ_HNDLR_SET_FRM_DATA_PARAMS *pParams
+L3605: 
+L3606: )
+L3607: 
+L3608: {
+L3609: 
+L3610: OBJSYS *pSys = SYS_GET_INSTANCE();
+--------------------------------------------------------------------------------
+open-gpu-kernel-modules/src/nvidia/src/kernel/platform/platform_request_handler_ctrl.c at 595.99.02 · NVIDIA/open-gpu-kernel-modules · GitHub (https://github.com/NVIDIA/open-gpu-kernel-modules/blob/595.99.02/src/nvidia/src/kernel/platform/platform_request_handler_ctrl.c)
+citeturn34view4 [wordlim: 200] Crawled: last week; Content type: text/html; Source: find({"ref_id":"turn32view0","pattern":"NvU32 *pPShareParams"}); Total lines: 3964
+No matching text found for "NvU32 *pPShareParams"--------------------------------------------------------------------------------
+open-gpu-kernel-modules/src/nvidia/src/kernel/platform/platform_request_handler_ctrl.c at 595.99.02 · NVIDIA/open-gpu-kernel-modules · GitHub (https://github.com/NVIDIA/open-gpu-kernel-modules/blob/595.99.02/src/nvidia/src/kernel/platform/platform_request_handler_ctrl.c)
+citeturn34view5 [wordlim: 200] Crawled: last week; Content type: text/html; Source: find({"ref_id":"turn32view0","pattern":"acpiParamsEx.output"}); Total lines: 3964
+L3266: // Use EX type struct -- three NvU32s for both input and output for input
+L3267: 
+L3268: acpiParamsEx.inSize = NV0000_CTRL_PFM_REQ_HNDLR_PPL_ARGS_COUNT * sizeof(NvU32);
+L3269: 
+L3270: acpiParamsEx.input[NV0000_CTRL_PFM_REQ_HNDLR_PPL_ARGS_VERSION_IDX] =
+L3271: 
+L3272: FLD_SET_DRF(0000_CTRL_PFM_REQ_HNDLR, _PPL_ARG0_VERSION, _MAJOR, _V1,
+L3273: 
+L3274: acpiParamsEx.input[NV0000_CTRL_PFM_REQ_HNDLR_PPL_ARGS_VERSION_IDX]);
+L3275: 
+L3276: acpiParamsEx.outSize = NV0000_CTRL_PFM_REQ_HNDLR_PPL_ARGS_COUNT * sizeof(NvU32);
+L3277: if (pParams->cmd == NV0000_CTRL_PFM_REQ_HNDLR_CMD_TYPE_SET_CPU_PACKAGE_LIMITS)
+L3278: 
+L3279: {
+L3280: 
+L3281: acpiParamsEx.pfmreqhndlrFunc = GPS_FUNC_SETPPL;
+L3282: 
+L3283: acpiParamsEx.input[NV0000_CTRL_PFM_REQ_HNDLR_PPL_ARGS_LIMIT1_IDX] =
+L3284: 
+L3285: pParams->input[NV0000_CTRL_PFM_REQ_HNDLR_CMD_TYPE_SET_CPU_PACKAGE_LIMITS_PL1];
+L3286: 
+L3287: acpiParamsEx.input[NV0000_CTRL_PFM_REQ_HNDLR_PPL_ARGS_LIMIT2_IDX] =
+L3288: 
+L3289: pParams->input[NV0000_CTRL_PFM_REQ_HNDLR_CMD_TYPE_SET_CPU_PACKAGE_LIMITS_PL1] * 2;
+L3290: 
+L3291: }
+L3292: 
+L3293: else
+L3294: 
+L3295: {
+L3296: 
+L3297: acpiParamsEx.pfmreqhndlrFunc = GPS_FUNC_GETPPL;
+L3298: 
+L3299: }
+L3300: status = pfmreqhndlrCallACPI_EX(pGpu, &acpiParamsEx);
+L3301: 
+L3302: if (NV_OK == status)
+L3303: 
+L3304: {
+L3305: 
+L3306: // Check for major version 1
+L3307: 
+L3308: if (FLD_TEST_DRF(0000_CTRL_PFM_REQ_HNDLR, _PPL_ARG0_VERSION, _MAJOR, _V1,
+L3309: 
+L3310: acpiParamsEx.output[NV0000_CTRL_PFM_REQ_HNDLR_PPL_ARGS_VERSION_IDX]))
+L3311: 
+L3312: {
+L3313: 
+L3314: pParams->result[NV0000_CTRL_PFM_REQ_HNDLR_CMD_TYPE_GET_CPU_PACKAGE_LIMITS_PL1] =
+L3315: 
+L3316: acpiParamsEx.output[NV0000_CTRL_PFM_REQ_HNDLR_PPL_ARGS_LIMIT1_IDX];
+L3317: 
+L3318: pParams->result[NV0000_CTRL_PFM_REQ_HNDLR_CMD_TYPE_GET_CPU_PACKAGE_LIMITS_PL2] =
+L3319: acpiParamsEx.output[NV0000_CTRL_PFM_REQ_HNDLR_PPL_ARGS_LIMIT2_IDX];
+L3320: 
+L3321: }
+L3322: 
+L3323: else
+L3324: 
+L3325: {
+L3326: 
+L3327: status = NV_ERR_INVALID_DATA;
+L3328: 
+L3329: }
+L3330: 
+L3331: }
+L3332: 
+L3333: break;
+L3334: 
+L3335: }
+L3336: 
+L3337: case NV0000_CTRL_PFM_REQ_HNDLR_CMD_TYPE_GET_CPU_FREQ_LIMIT:
+L3338: 
+L3339: case NV0000_CTRL_PFM_REQ_HNDLR_CMD_TYPE_SET_CPU_FREQ_LIMIT:
+L3340: 
+L3341: {
+L3342: 
+L3343: NV0000_CTRL_PFM_REQ_HNDLR_CALL_ACPI_PARAMS_EX acpiParamsEx = {0};
+L3344: 
+L3345: // Use EX type struct -- two NvU32s for both input and output for input
+L3346: 
+L3347: acpiParamsEx.inSize = NV0000_CTRL_PFM_REQ_HNDLR_TRL_ARGS_COUNT * sizeof(NvU32);
+L3348: acpiParamsEx.input[NV0000_CTRL_PFM_REQ_HNDLR_TRL_ARGS_VERSION_IDX] =
+L3349: 
+L3350: FLD_SET_DRF(0000_CTRL_PFM_REQ_HNDLR, _TRL_ARG0_VERSION, _MAJOR, _V1,
+L3351: 
+L3352: acpiParamsEx.input[NV0000_CTRL_PFM_REQ_HNDLR_TRL_ARGS_VERSION_IDX]);
+L3353: 
+L3354: acpiParamsEx.outSize = NV0000_CTRL_PFM_REQ_HNDLR_TRL_ARGS_COUNT * sizeof(NvU32);
+L3355: 
+L3356: if (pParams->cmd == NV0000_CTRL_PFM_REQ_HNDLR_CMD_TYPE_SET_CPU_FREQ_LIMIT)
+L3357: 
+L3358: {
+L3359: 
+L3360: acpiParamsEx.pfmreqhndlrFunc = GPS_FUNC_SETTRL;
+L3361: 
+L3362: acpiParamsEx.input[NV0000_CTRL_PFM_REQ_HNDLR_TRL_ARGS_FREQ_MHZ_IDX] =
+L3363: pParams->input[NV0000_CTRL_PFM_REQ_HNDLR_CMD_TYPE_SET_CPU_FREQ_LIMIT_MHZ];
+L3364: 
+L3365: }
+L3366: 
+L3367: else
+L3368: 
+L3369: {
+L3370: 
+L3371: acpiParamsEx.pfmreqhndlrFunc = GPS_FUNC_GETTRL;
+L3372: 
+L3373: acpiParamsEx.input[NV0000_CTRL_PFM_REQ_HNDLR_TRL_ARGS_FREQ_MHZ_IDX] = 0;
+L3374: 
+L3375: }
+L3376: 
+L3377: status = pfmreqhndlrCallACPI_EX(pGpu, &acpiParamsEx);
+L3378: 
+L3379: if (NV_OK == status)
+L3380: 
+L3381: {
+L3382: 
+L3383: // Check for major version 1
+L3384: 
+L3385: if (FLD_TEST_DRF(0000_CTRL_PFM_REQ_HNDLR, _TRL_ARG0_VERSION, _MAJOR, _V1,
+L3386: 
+L3387: acpiParamsEx.output[NV0000_CTRL_PFM_REQ_HNDLR_TRL_ARGS_VERSION_IDX]))
+L3388: 
+L3389: {
+L3390: pParams->result[NV0000_CTRL_PFM_REQ_HNDLR_CMD_TYPE_GET_CPU_FREQ_LIMIT_MHZ] =
+L3391: 
+L3392: acpiParamsEx.output[NV0000_CTRL_PFM_REQ_HNDLR_TRL_ARGS_FREQ_MHZ_IDX];
+L3393: 
+L3394: }
+L3395: 
+L3396: else
+L3397: 
+L3398: {
+L3399: 
+L3400: status = NV_ERR_INVALID_DATA;
+L3401: 
+L3402: }
+L3403: 
+L3404: }
+L3405: 
+L3406: break;
+L3407: 
+L3408: }
+L3409: 
+L3410: case NV0000_CTRL_PFM_REQ_HNDLR_CMD_TYPE_GET_PPM:
+L3411: 
+L3412: {
+L3413: 
+L3414: //
+L3415: 
+L3416: // Mask is cached in pfmreqhndlrStateLoad and when we recieve SBIOS notification on battery transitions in AC.
+L3417: 
+L3418: // Index is cached in pfmreqhndlrStateLoad, SBIOS notification and in the workItem to set the Platform power mode.
+L3419: // Return the cached values instead of making ACPI calls.
+L3420: 
+L3421: //
+L3422: 
+L3423: pParams->result[NV0000_CTRL_PFM_REQ_HNDLR_CMD_TYPE_GET_PPM_INDEX] =
+L3424: 
+L3425: (NvS32) pPlatformRequestHandler->ppmData.ppmIdxCurrent;
+L3426: 
+L3427: pParams->result[NV0000_CTRL_PFM_REQ_HNDLR_CMD_TYPE_GET_PPM_AVAILABLE_MASK] =
+L3428: 
+L3429: (NvS32) pPlatformRequestHandler->ppmData.ppmMaskCurrent;
+L3430: 
+L3431: status = NV_OK;
+L3432: 
+L3433: break;
+L3434: 
+L3435: }
+L3436: 
+L3437: case NV0000_CTRL_PFM_REQ_HNDLR_CMD_TYPE_SET_PPM:
+L3438: 
+L3439: {
+L3440: 
+L3441: // Return error if platform power modes are not supported
+L3442: if (pPlatformRequestHandler->ppmData.ppmMaskCurrent == NV0000_CTRL_PFM_REQ_HNDLR_PPM_MASK_INVALID)
+L3443: 
+L3444: {
+L3445: 
+L3446: status = NV_ERR_INVALID_DATA;
+L3447: 
+L3448: break;
+L3449: 
+L3450: }
+L3451: 
+L3452: NvU8 clientPpmIdx = (NvU8) pParams->input[NV0000_CTRL_PFM_REQ_HNDLR_CMD_TYPE_SET_PPM_INDEX];
+L3453: 
+L3454: // If requested mode is same as current mode, return success
+L3455: 
+L3456: if (pPlatformRequestHandler->ppmData.ppmIdxCurrent == clientPpmIdx)
+L3457: 
+L3458: {
+L3459: 
+L3460: status = NV_OK;
+L3461: 
+L3462: break;
+L3463: 
+L3464: }
+L3465: 
+L3466: // Return error for invalid mask or if index requested is not present in the mask
+L3467: if ((clientPpmIdx == NV0000_CTRL_PFM_REQ_HNDLR_PPM_INDEX_INVALID) ||
+L3468: 
+L3469: !(pPlatformRequestHandler->ppmData.ppmMaskCurrent & NVBIT(clientPpmIdx)))
+L3470: 
+L3471: {
+L3472: 
+L3473: status = NV_ERR_INVALID_DATA;
+L3474: 
+L3475: break;
+L3476: 
+L3477: }
+L3478: 
+L3479: status = NV_ERR_BUSY_RETRY;
+L3480: 
+L3481: if (!pPlatformRequestHandler->ppmData.bWorkItemPending)
+L3482: 
+L3483: {
+L3484: 
+L3485: pPlatformRequestHandler->ppmData.ppmIdxRequested = clientPpmIdx;
+L3486: 
+L3487: // Create a workItem to change Platform Power Mode
+L3488: 
+L3489: status = osQueueWorkItem(pGpu,
+L3490: 
+L3491: _pfmreqhndlrUpdatePlatformPowerModeWorkItem,
+L3492: 
+L3493: NULL,
+L3494: 
+L3495: (OsQueueWorkItemFlags){
+L3496: .bLockSema = NV_TRUE,
+L3497: 
+L3498: .apiLock = WORKITEM_FLAGS_API_LOCK_READ_WRITE,
+L3499: 
+L3500: .bLockGpus = NV_TRUE,
+L3501: 
+L3502: .bSetExpandedGpuVisibility = NV_TRUE});
+L3503: 
+L3504: if (status == NV_OK)
+L3505: 
+L3506: {
+L3507: 
+L3508: // Queing workitem succeeded, mark it as pending.
+L3509: 
+L3510: pPlatformRequestHandler->ppmData.bWorkItemPending = NV_TRUE;
+L3511: 
+L3512: }
+L3513: 
+L3514: }
+L3515: 
+L3516: break;
+L3517: 
+L3518: }
+L3519: 
+L3520: default:
+L3521: 
+L3522: {
+L3523: 
+L3524: NV_PRINTF(LEVEL_ERROR, "Unknown request %x\n", pParams->cmd);
+L3525: 
+L3526: status = NV_ERR_NOT_SUPPORTED;
+L3527: 
+L3528: break;
+L3529: 
+L3530: }
+L3531: 
+L3532: }
+L3533: 
+L3534: return status;
+L3535: 
+L3536: }
+L3537: 
+L3538: NV_STATUS
+L3539: 
+L3540: cliresCtrlCmdSystemPfmreqhndlrGetFrmData_IMPL
+L3541: 
+L3542: (
+L3543: RmClientResource *pRmCliRes,
+L3544: 
+L3545: NV0000_CTRL_SYSTEM_PFM_REQ_HNDLR_GET_FRM_DATA_PARAMS *pParams
+L3546: 
+L3547: )
+L3548: 
+L3549: {
+L3550: 
+L3551: OBJSYS *pSys = SYS_GET_INSTANCE();
+L3552: 
+L3553: PlatformRequestHandler *pPlatformRequestHandler = SYS_GET_PFM_REQ_HNDLR(pSys);
+L3554: 
+L3555: NvU8 logicalBufferStart;
+L3556: 
+L3557: NvU8 block0Size;
+L3558: 
+L3559: if (NULL==pPlatformRequestHandler)
+L3560: 
+L3561: {
+L3562: 
+L3563: return NV_ERR_NOT_SUPPORTED;
+L3564: 
+L3565: }
+L3566: 
+L3567: pParams->nextSampleNumber = pPlatformRequestHandler->frmData.nextSampleNumber;
+L3568: 
+L3569: // logical buffer starts at the oldest entry

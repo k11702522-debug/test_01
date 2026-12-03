@@ -1,0 +1,35 @@
+На этом проходе **статический разбор BIOS MAIBENBEN завершить нельзя**: исходные DSDT/SSDT недоступны для чтения без прав администратора. Попытка чтения в текущем окружении завершилась `PermissionError: [Errno 13] Permission denied`. AML-методы не выполнялись, генерация Ollama и нагрузочные тесты не запускались.
+
+### Что удалось установить по NVIDIA 595.99.02
+
+В исходнике драйвера две диагностические строки связаны с чтением двух датчиков платформы:
+
+- `PlatformRequestHandler failed to get target temp from SBIOS` — ошибка получения значения датчика TGPU через `pfmreqhndlrGetPerfSensorCounterById`.
+- `PlatformRequestHandler failed to get platform power mode from SBIOS` — ошибка получения датчика PPMD тем же механизмом.
+
+В опубликованном исходнике NVIDIA с тегом **595.99.02** эти строки находятся на строках 2038 и 1987 соответственно, а не на 2174 и 2117. Ветка для чтения TGPU/PPMD использует ACPI-запрос GPS `PSHAREPARAMS`; код передаёт буфер размера `sizeof(PFM_REQ_HNDLR_PSHAREDATA)`. Поэтому номера строк из имеющихся сообщений не совпадают с исходником этого тега и требуют сверки с точным исходным деревом, из которого собран установленный модуль. [Исходник NVIDIA 595.99.02](https://github.com/NVIDIA/open-gpu-kernel-modules/blob/595.99.02/src/nvidia/src/kernel/platform/platform_request_handler_ctrl.c) · [ветви чтения TGPU и PPMD](https://raw.githubusercontent.com/NVIDIA/open-gpu-kernel-modules/595.99.02/src/nvidia/src/kernel/platform/platform_request_handler_ctrl.c)
+
+Issue #1345 описывает на **другом ноутбуке Lenovo** предположительные проблемы NPCF/GPS, в том числе GPS-функцию `0x24` и 40-байтовый буфер вместо 44-байтового. Это полезные пункты для проверки, но не доказательство дефекта BIOS X525. [NVIDIA Issue #1345](https://github.com/NVIDIA/open-gpu-kernel-modules/issues/1345)
+
+### Результаты по самому X525
+
+| Проверяемый элемент | MAIBENBEN X525 |
+|---|---|
+| NPCF и путь `\_SB_.NPCF` | Ранее сообщено, но в этом проходе по AML не перепроверено |
+| NPCF `_DSM`, функции и возвращаемые данные | **Не установлено** |
+| GPS `GETPPL` `0x24` | **Не установлено** |
+| GPS `PSHAREPARAMS` `0x2A` и размер буфера | **Не установлено** |
+| Содержимое ATPP/DATP/TGPA/TPPA/MAGA/DBAC/DBDC и AC/DC-ветвления | **Не установлено** |
+| Объяснение переходов лимита 15→65→60→65→15 Вт при `AC0=1` | По имеющимся наблюдениям установить нельзя |
+
+Следовательно, сейчас нельзя подтвердить ни соответствие BIOS интерфейсу NVIDIA, ни конкретный дефект AML, ни то, что эти ошибки объясняют переключения лимита. Все такие выводы остаются **НЕ УСТАНОВЛЕНО** до разбора таблиц.
+
+### Следующий шаг
+
+Выполните в обычном терминале эту единственную команду. Она копирует только DSDT/SSDT из `/sys/firmware/acpi/tables/` в новый каталог `/tmp`, сохраняет подкаталоги и делает **копии** доступными для чтения:
+
+```bash
+sudo bash -c 'set -eu; d=$(mktemp -d /tmp/maibenben-x525-acpi.XXXXXX); mkdir -p "$d/tables"; find /sys/firmware/acpi/tables -type f \( -name DSDT -o -name "SSDT*" \) -print0 | while IFS= read -r -d "" f; do rel=${f#/sys/firmware/acpi/tables/}; mkdir -p "$d/tables/$(dirname "$rel")"; cp "$f" "$d/tables/$rel"; done; chmod -R a+rX "$d"; printf "ACPI_TABLE_DIR=%s\n" "$d"'
+```
+
+Передайте полученный путь и файлы из каталога. Тогда можно будет декомпилировать их извлечённым `iasl` **статически**, без исполнения AML.

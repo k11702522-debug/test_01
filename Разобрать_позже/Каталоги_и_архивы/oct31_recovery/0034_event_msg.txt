@@ -1,0 +1,3 @@
+[external_agent_tool_call: Bash]
+command: echo '=== nvidia-powerd ==='; systemctl is-active nvidia-powerd.service 2>&1; systemctl status nvidia-powerd.service --no-pager -l 2>&1 | head -60; echo '=== /proc/driver/nvidia/gpus ==='; ls -la /proc/driver/nvidia/gpus/ 2>&1; echo '=== OLLAMA ==='; systemctl status ollama --no-pager -l 2>&1 | head -50; echo '=== OLLAMA VER/LIST/PS ==='; ollama --version 2>&1; ollama list 2>&1 | head -20; ollama ps 2>&1 | head -20
+[/external_agent_tool_call]

@@ -1,0 +1,651 @@
+Issues · NVIDIA/open-gpu-kernel-modules · GitHub (https://github.com/NVIDIA/open-gpu-kernel-modules/issues)
+citeturn20search0 [wordlim: 200] Crawled: 4 days ago;   * ### RTX 5090 (GB202): Xid 79 "fallen off the bus" + Xid 154 under sustained CUDA inference, recurring since Oct 2026, spontaneous AER RxErr bursts at idle — open kernel module 615.71.09 ... NVIDIA/open-gpu-kernel-modules#1478 · Filter by author Loong0x00 opened on Oct 23, 2026
+
+  1. NVIDIA
+  2. open-gpu-kernel-modules
+
+## Repository navigation
+
+  *   * Code
+  * Issues500 (500)
+  * Pull requests120 (120)
+  * Discussions
+  * Actions
+  * Security and quality
+  * Insights
+
+
+# 
+
+Issues
+
+  * Clarification on GPU support for Maxwell/Pascal archs and binary/OS relationship
+
+#19 · BlueGoliath opened on May 11, 2022
+
+46
+
+## Issues
+
+  * Open 499 (499)
+  * Closed
+
+
+Newest
+
+  * Comfortable display density
+  * Compact display density
+
+  * ### Infinite kernel loop / deadlocked rmApi->Free in kgraphicsCreateGoldenImageChannel_IMPL on channel allocation failure (missing pRmApi switch under cleanup)
+
+bug
+
+NVIDIA/open-gpu-kernel-modules#1497 · Filter by author xa9igor opened on Oct 26, 2026
+
+  * ### RTX 5090 (GB202): Xid 79 "fallen off the bus" + Xid 154 under sustained CUDA inference, recurring since Oct 2026, spontaneous AER RxErr bursts at idle — open kernel module 615.71.09
+
+bug
+
+NVIDIA/open-gpu-kernel-modules#1495 · Filter by author racing-cars opened on Oct 26, 2026
+
+  * ### Runtime D3 (RTD3) disabled on Lenovo LOQ 15IAX9 due to SBIOS NV_ERR_INVALID_DATA (0x25) in platform_request_handler_ctrl.c (Driver 615.78.08)
+
+bug
+
+NVIDIA/open-gpu-kernel-modules#1489 · Filter by author ozkan-u opened on Oct 25, 2026
+
+1
+
+  * ### DP DSC monitor stays black after wake: state only a modeset programs is not restored when the monitor reappears
+
+NVIDIA/open-gpu-kernel-modules#1487 · Filter by author chilogen opened on Oct 25, 2026
+
+  * ### Hibernation never powers off since 595: the nv_pci_shutdown teardown deadlocks on nvkms_pm_lock, or waits forever on the GPU suspended by nv_pmops_freeze
+
+bug
+
+NVIDIA/open-gpu-kernel-modules#1486 · Filter by author dmalyuta opened on Oct 24, 2026
+
+  * ### [595.99.02] Xorg freeze with NVIDIA source and AMD sink: commit_work stuck in dma_fence wait (RTX 4070 + 5700G)
+
+NVIDIA/open-gpu-kernel-modules#1484 · Filter by author jcfs opened on Oct 24, 2026
+
+  * ### Unbounded loop in nv_find_pci_capability() hangs a CPU for hours when reading /proc/driver/nvidia/gpus/<bus>/information
+
+NVIDIA/open-gpu-kernel-modules#1479 · Filter by author brianmodel opened on Oct 23, 2026
+
+2
+
+  * ### RTX 5090 / 615.78.08: MCLK 18000 works; 18001 (+4000) is accepted, then PMU halts before workload (Xid 62/154)
+
+NVIDIA/open-gpu-kernel-modules#1478 · Filter by author Loong0x00 opened on Oct 23, 2026
+
+  * ### Quadro T1000 Mobile (TU117GLM, no iGPU): "Failed to initialize semaphore for plane fence" → atomic modeset -11 on display wake; eDP panel stays dark (610.57.04 and 615.78.08, Hyprland)
+
+NVIDIA/open-gpu-kernel-modules#1476 · Filter by author mudiam opened on Oct 23, 2026
+
+1
+
+  * ### HDR always rejected on HDMI 3D-capable sinks (projectors) on Blackwell, although infoframes are not shared
+
+NVIDIA/open-gpu-kernel-modules#1475 · Filter by author xDarkOne opened on Oct 22, 2026
+
+3
+
+  * ### Corrupt vblank timestamps on HDMI 2.1 DSC output (4K@240) — frame scheduling breaks under niri
+
+NVIDIA/open-gpu-kernel-modules#1474 · Filter by author ShizkMoon opened on Oct 22, 2026
+
+  * ### After S3 resume, GSP RPCs (mostly PERF_BOOST) take seconds while the RM API lock is held → desktop-wide stalls, later Xid 119 → 62 → 154 (RTX 4070, 615.78.08 open)
+
+NVIDIA/open-gpu-kernel-modules#1473 · Filter by author zerofltexx opened on Oct 22, 2026
+
+  * ### dkms build failed in centos stream 10 with linux 6.12.0-278.el10
+
+build-problem
+
+NVIDIA/open-gpu-kernel-modules#1472 · Filter by author Arondight opened on Oct 22, 2026
+
+1
+
+  * ### NULL pointer dereference in HMM after memory pressure causes gpu->cpu eviction
+
+bug
+
+NVIDIA/open-gpu-kernel-modules#1471 · Filter by author markasoftware-tc opened on Oct 21, 2026
+
+1
+
+  * ### Xid 79 / GPU fell off the bus on S3 resume (D3hot -> D0 fails), oops in systemd-sleep — RTX 3070, 615.78.08
+
+NVIDIA/open-gpu-kernel-modules#1470 · Filter by author alexisjsm opened on Oct 21, 2026
+
+1
+
+  * ### [Bug] RTX 5060 Laptop – Dynamic Boost limited to 65 W instead of 75 W on Linux (Lenovo ThinkPad T1g Gen 8)
+
+bug
+
+NVIDIA/open-gpu-kernel-modules#1469 · Filter by author newtonaxiom opened on Oct 21, 2026
+
+  * ### 615.71.10: build fails on Ubuntu linux-gcp 7.0.0-1014 (dma_buf_move_notify renamed without ops member rename)
+
+NVIDIA/open-gpu-kernel-modules#1465 · Filter by author galah92 opened on Oct 20, 2026
+
+  * ### GA107M (RTX 3050 Ti Laptop): NV_ERR_INVALID_OBJECT_HANDLE from serverGetClientUnderLock during long NVENC session w/ fine-grained Runtime D3, leads to driver hang
+
+NVIDIA/open-gpu-kernel-modules#1463 · Filter by author MizoWNA opened on Oct 20, 2026
+
+  * ### GSP-RM never clears display RG_SEM_SKIPPED error event, which leaves GSP ~98 % busy and GPU clocks pinned at max until suspend/resume
+
+bug
+
+NVIDIA/open-gpu-kernel-modules#1462 · Filter by author gulafaran opened on Oct 19, 2026
+
+  * ### 615.78.08 (open): external HDMI output stays black with GPU pegged at 99-100% from the first frame under Hyprland (RTX 3050 Ti Laptop); fully resolved by downgrading to 610.57.04
+
+NVIDIA/open-gpu-kernel-modules#1460 · Filter by author ciprianionita opened on Oct 19, 2026
+
+  * ### Two 4K@240 Hz DSC displays use all 4 heads on RTX 5080; a third display is rejected (works on Windows)
+
+bug
+
+NVIDIA/open-gpu-kernel-modules#1459 · Filter by author jtheoof opened on Oct 19, 2026
+
+4
+
+  * ### N1X (10de:2e03) on Surface Laptop Ultra: GPU carveout missing from EFI memory map, vmap() WARN, LUT allocation fails, oops in nvSetupOutputLUT5, machine resets
+
+NVIDIA/open-gpu-kernel-modules#1458 · Filter by author teo-casares opened on Oct 18, 2026
+
+1
+
+  * ### 615.78.08 regression: suspend hard-aborts when FBSR cannot reserve host memory (nvidia_suspend returned 0x1a); 615.71.09 tolerated the same reservation failure and suspended cleanly
+
+bug
+
+NVIDIA/open-gpu-kernel-modules#1457 · Filter by author Kraven1109 opened on Oct 18, 2026
+
+1
+
+  * ### 615.78.08 not placed to Debian repo
+
+build-problem
+
+NVIDIA/open-gpu-kernel-modules#1456 · Filter by author andyceo opened on Oct 18, 2026
+
+  * ### 610.57.04: NULL deref in nvDPLibSetAdaptiveSync (nvDisableVrr) on modeset after DP hot-replug through Thunderbolt dock
+
+NVIDIA/open-gpu-kernel-modules#1454 · Filter by author AdamWhitehurst opened on Oct 17, 2026
+
+2--------------------------------------------------------------------------------
+NVIDIA open-gpu-kernel-modules · Discussions · GitHub (https://github.com/NVIDIA/open-gpu-kernel-modules/discussions)
+citeturn20search1 [wordlim: 200] Crawled: today; # NVIDIA open-gpu-kernel-modules Discussions ... ### Latent dead-code issues found while auditing kernel-open/nvidia
+
+# NVIDIA open-gpu-kernel-modules Discussions
+
+## Pinned Discussions
+
+  * Image: aritger
+
+### Welcome to open-gpu-kernel-modules Discussions!
+
+📣 Announcements · aritger
+
+## Discussions
+
+  * You must be logged in to vote
+
+🙏
+
+### MX570 A: recurring Xid 79 without suspend on 610.57.04 and 615.78.08 — diagnostic guidance?
+
+Battlelamb asked Oct 26, 2026 in Q&A · Unanswered
+
+0
+
+  * You must be logged in to vote
+
+🙌
+
+### Native DirectX 12 on Linux 😁
+
+GoblinFlash started Oct 26, 2026 in Show and tell
+
+0
+
+  * You must be logged in to vote
+
+🙏
+
+### Turing supports
+
+jimho2010 asked Oct 26, 2026 in Q&A · Unanswered
+
+0
+
+  * You must be logged in to vote
+
+🙏
+
+### It mostly seems to work per nvidia-smi and p2pBandwidthLatencyTest, but...
+
+emerth asked Oct 25, 2026 in Q&A · Closed · Answered
+
+1
+
+  * You must be logged in to vote
+
+💬
+
+### Xorg segfault in nvidia_drv.so after Xid 69 (902d SET_PIXELS_FROM_MEMORY_DST_X0 = -10) when a WM frame is placed partly off-screen
+
+riagentic started Oct 24, 2026 in General
+
+0
+
+  * You must be logged in to vote
+
+🙏
+
+### [TU117] GSP-RM returns NV_ERR_GENERIC (0xFFFF) on INIT_DONE in an emulated ARM64 SoC; Booter succeeds and all firmware data verifies
+
+pl4y3pic asked Oct 23, 2026 in Q&A · Unanswered
+
+0
+
+  * You must be logged in to vote
+
+💬
+
+### Xid 79 "GPU has fallen off the bus" while idle on an RTX 3090 (AM5, Ubuntu): evidence thread — 27 events, 1 Hz telemetry, and why pcie_aspm=off does NOT disable ASPM in hardware
+
+El-Naka-AR started Sep 15, 2026 in General
+
+7
+
+  * You must be logged in to vote
+
+💡
+
+### Allow Limited and Full RGB Range Selection in Wayland via "Broadcast RGB" DRM Property
+
+CtrlAltF7 started Oct 19, 2026 in Ideas
+
+0
+
+  * You must be logged in to vote
+
+💡
+
+### Support Linux hardware monitor kernel API
+
+HowardZorn started Dec 9, 2023 in Ideas
+
+5
+
+  * You must be logged in to vote
+
+🙏
+
+### What handling is expected for GPU ACPI Notify(0xC5) alongside NPCF Notify(0xC0)?
+
+LIghtJUNction asked Oct 14, 2026 in Q&A · Unanswered
+
+0
+
+  * You must be logged in to vote
+
+💬
+
+### Bazzite Game Mode missing 4K60 on NVIDIA: a source patch that worked for my 4:2:0-only TV
+
+Phobos-7 started Oct 13, 2026 in General
+
+0
+
+  * You must be logged in to vote
+
+🙏
+
+### RTX 3060 Ti / 610.57.04: recurring Xid 79 and frozen display, including while monitor stays on
+
+conscientiousness asked Oct 7, 2026 in Q&A · Unanswered
+
+1
+
+  * You must be logged in to vote
+
+🙏
+
+### GSP_INIT_DONE returns NV_ERR_INVALID_STATE
+
+Indujan-Y asked Oct 6, 2026 in Q&A · Closed · Unanswered
+
+0
+
+  * You must be logged in to vote
+
+💡
+
+### [RFC]: Surviving Thunderbolt eGPU surprise-removal: a hardware-validated open-tree patch series
+
+atassis started Jun 10, 2026 in Ideas
+
+3
+
+  * You must be logged in to vote
+
+💡
+
+### PCIe copy engines are incorrectly sized when the guest has no visible root port
+
+saravan2 started Sep 29, 2026 in Ideas
+
+0
+
+  * You must be logged in to vote
+
+💡
+
+### Pascal support once proprietary support stops
+
+Q0AL started Sep 22, 2026 in Ideas
+
+0
+
+  * You must be logged in to vote
+
+💬
+
+### NULL pointer dereference in nvidia-modeset via nv_drm_framebuffer_create (DRM_IOCTL_MODE_ADDFB2)
+
+LeChatOTapas started Sep 11, 2026 in General
+
+1
+
+  * You must be logged in to vote
+
+💡
+
+### Feature request: expose globally identifiable per-SM/SMSP performance samples
+
+Loong0x00 started Sep 10, 2026 in Ideas
+
+0
+
+  * You must be logged in to vote
+
+💬
+
+### Nvidia on Hybrid laptops while on battery goes to D0 state randomly wasting battery life
+
+stoneflesh0 started Jun 12, 2026 in General
+
+2
+
+  * You must be logged in to vote
+
+🙏
+
+### PMU Firmware
+
+edisionnano asked Jun 1, 2022 in Q&A · Unanswered
+
+19
+
+  * You must be logged in to vote
+
+💡
+
+### [RFC] Recovering from Xid 79 / GPU fallen off the bus without rebooting Linux
+
+edwardgushchin started Aug 28, 2026 in Ideas
+
+1
+
+  * You must be logged in to vote
+
+🙏
+
+### Is there a GDR solution/workaround for RTX 5090?
+
+xzwgit asked Apr 9, 2026 in Q&A · Closed · Unanswered
+
+1
+
+  * You must be logged in to vote
+
+💬
+
+### Latent dead-code issues found while auditing kernel-open/nvidia
+
+VaggelisGian started Aug 25, 2026 in General
+
+1
+
+  * You must be logged in to vote
+
+🙏
+
+### Where do i report bug with a regression in a specific driver version that occurs with both MIT/GPL and Proprietary driver modules?
+
+Prosopho asked Jun 17, 2026 in Q&A · Unanswered
+
+2
+
+  * You must be logged in to vote
+
+💬
+
+### [Windows] NPCF Dynamic Boost targets eGPU instead of internal laptop GPU — RTX 5090 stuck at 95W with Thunderbolt eGPU
+
+zletpm started Mar 23, 2026 in General
+
+6--------------------------------------------------------------------------------
+GitHub - NVIDIA/open-gpu-kernel-modules: NVIDIA Linux open GPU kernel module source · GitHub (https://github.com/nvidia/open-gpu-kernel-modules)
+citeturn20search2 [wordlim: 200] Crawled: last month; NVIDIA Linux open GPU kernel module source
+Quadro T1000 with Max-Q Design  | 1FB9 1462 12BD
+Quadro T1000 with Max-Q Design  | 1FB9 17AA 22C0
+Quadro T1000 with Max-Q Design  | 1FB9 17AA 22C1
+NVIDIA T600 Laptop GPU  | 1FBA
+NVIDIA T500  | 1FBB
+NVIDIA T1200 Laptop GPU  | 1FBC
+NVIDIA GeForce GTX 1650  | 1FDD
+NVIDIA T1000 8GB  | 1FF0 1028 1612
+NVIDIA T1000 8GB  | 1FF0 103C 1612
+NVIDIA T1000 8GB  | 1FF0 103C 8A80
+NVIDIA T1000 8GB  | 1FF0 10DE 1612
+NVIDIA T1000 8GB  | 1FF0 17AA 1612
+NVIDIA T400 4GB  | 1FF2 1028 1613
+NVIDIA T400 4GB  | 1FF2 103C 1613
+NVIDIA T400E  | 1FF2 103C 18FF
+NVIDIA T400 4GB  | 1FF2 103C 8A80
+NVIDIA T400 4GB  | 1FF2 10DE 1613
+NVIDIA T400E  | 1FF2 10DE 18FF
+NVIDIA T400 4GB  | 1FF2 17AA 1613
+NVIDIA T400E  | 1FF2 17AA 18FF
+Quadro T1000  | 1FF9
+NVIDIA A100-SXM4-40GB  | 20B0
+NVIDIA A100-PG509-200  | 20B0 10DE 1450
+NVIDIA A100-SXM4-80GB  | 20B2 10DE 1463
+NVIDIA A100-SXM4-80GB  | 20B2 10DE 147F
+NVIDIA A100-SXM4-80GB  | 20B2 10DE 1622
+NVIDIA A100-SXM4-80GB  | 20B2 10DE 1623
+NVIDIA PG509-210  | 20B2 10DE 1625
+NVIDIA A100-SXM-64GB  | 20B3 10DE 14A7
+NVIDIA A100-SXM-64GB  | 20B3 10DE 14A8
+NVIDIA A100 80GB PCIe  | 20B5 10DE 1533
+NVIDIA A100 80GB PCIe  | 20B5 10DE 1642
+NVIDIA PG506-232  | 20B6 10DE 1492
+NVIDIA A30  | 20B7 10DE 1532
+NVIDIA A30  | 20B7 10DE 1804
+NVIDIA A30  | 20B7 10DE 1852
+NVIDIA A800-SXM4-40GB  | 20BD 10DE 17F4
+NVIDIA A100-PCIE-40GB  | 20F1 10DE 145F
+NVIDIA A800-SXM4-80GB  | 20F3 10DE 179B
+NVIDIA A800-SXM4-80GB  | 20F3 10DE 179C
+NVIDIA A800-SXM4-80GB  | 20F3 10DE 179D
+NVIDIA A800-SXM4-80GB  | 20F3 10DE 179E
+NVIDIA A800-SXM4-80GB  | 20F3 10DE 179F
+NVIDIA A800-SXM4-80GB  | 20F3 10DE 17A0
+NVIDIA A800-SXM4-80GB  | 20F3 10DE 17A1
+NVIDIA A800-SXM4-80GB  | 20F3 10DE 17A2
+NVIDIA A800 80GB PCIe  | 20F5 10DE 1799
+NVIDIA A800 80GB PCIe LC  | 20F5 10DE 179A
+NVIDIA A800 40GB Active  | 20F6 1028 180A
+NVIDIA A800 40GB Active  | 20F6 103C 180A
+NVIDIA A800 40GB Active  | 20F6 10DE 180A
+NVIDIA A800 40GB Active  | 20F6 17AA 180A
+NVIDIA AX800  | 20FD 10DE 17F8
+NVIDIA GeForce GTX 1660 Ti  | 2182
+NVIDIA GeForce GTX 1660  | 2184
+NVIDIA GeForce GTX 1650 SUPER  | 2187
+NVIDIA GeForce GTX 1650  | 2188
+NVIDIA CMP 30HX  | 2189
+NVIDIA GeForce GTX 1660 Ti  | 2191
+NVIDIA GeForce GTX 1660 Ti with Max-Q Design  | 2191 1028 0949
+NVIDIA GeForce GTX 1660 Ti with Max-Q Design  | 2191 103C 85FB
+NVIDIA GeForce GTX 1660 Ti with Max-Q Design  | 2191 103C 85FE
+NVIDIA GeForce GTX 1660 Ti with Max-Q Design  | 2191 103C 86D6
+NVIDIA GeForce GTX 1660 Ti with Max-Q Design  | 2191 103C 8741
+NVIDIA GeForce GTX 1660 Ti with Max-Q Design  | 2191 103C 8744
+NVIDIA GeForce GTX 1660 Ti with Max-Q Design  | 2191 103C 878D
+NVIDIA GeForce GTX 1660 Ti with Max-Q Design  | 2191 103C 87AF
+NVIDIA GeForce GTX 1660 Ti with Max-Q Design  | 2191 103C 87B3
+NVIDIA GeForce GTX 1660 Ti with Max-Q Design  | 2191 1043 171F
+NVIDIA GeForce GTX 1660 Ti with Max-Q Design  | 2191 1043 17EF
+NVIDIA GeForce GTX 1660 Ti with Max-Q Design  | 2191 1043 18D1
+NVIDIA GeForce GTX 1660 Ti with Max-Q Design  | 2191 1414 0032
+NVIDIA GeForce GTX 1660 Ti with Max-Q Design  | 2191 1462 128A
+NVIDIA GeForce GTX 1660 Ti with Max-Q Design  | 2191 1462 128B
+NVIDIA GeForce GTX 1660 Ti with Max-Q Design  | 2191 1462 12C6
+NVIDIA GeForce GTX 1660 Ti with Max-Q Design  | 2191 1462 12CB
+NVIDIA GeForce GTX 1660 Ti with Max-Q Design  | 2191 1462 12CC
+NVIDIA GeForce GTX 1660 Ti with Max-Q Design  | 2191 1462 12D9
+NVIDIA GeForce GTX 1660 Ti with Max-Q Design  | 2191 17AA 380C
+NVIDIA GeForce GTX 1660 Ti with Max-Q Design  | 2191 17AA 381D
+NVIDIA GeForce GTX 1660 Ti with Max-Q Design  | 2191 17AA 381E
+NVIDIA GeForce GTX 1650 Ti  | 2192
+NVIDIA GeForce GTX 1660 SUPER  | 21C4
+NVIDIA GeForce GTX 1660 Ti  | 21D1
+NVIDIA GeForce RTX 3090 Ti  | 2203
+NVIDIA GeForce RTX 3090  | 2204
+NVIDIA GeForce RTX 3080  | 2206
+NVIDIA GeForce RTX 3070 Ti  | 2207
+NVIDIA GeForce RTX 3080 Ti  | 2208
+NVIDIA GeForce RTX 3080  | 220A
+NVIDIA CMP 90HX  | 220D
+NVIDIA GeForce RTX 3080  | 2216
+NVIDIA RTX A6000  | 2230 1028 1459
+NVIDIA RTX A6000  | 2230 103C 1459
+NVIDIA RTX A6000  | 2230 10DE 1459
+NVIDIA RTX A6000  | 2230 17AA 1459
+NVIDIA RTX A5000  | 2231 1028 147E
+NVIDIA RTX A5000  | 2231 103C 147E
+NVIDIA RTX A5000  | 2231 10DE 147E
+NVIDIA RTX A5000  | 2231 17AA 147E
+NVIDIA RTX A4500  | 2232 1028 163C
+NVIDIA RTX A4500  | 2232 103C 163C
+NVIDIA RTX A4500  | 2232 10DE 163C
+## About
+
+NVIDIA Linux open GPU kernel module source
+
+### Stars
+
+17.4k stars
+
+### Watchers
+
+196 watching
+
+### Forks
+
+1.9k forks--------------------------------------------------------------------------------
+Drivers unbind hangs forever because of incorrect reference count. · Issue #1374 · NVIDIA/open-gpu-kernel-modules · GitHub (https://github.com/NVIDIA/open-gpu-kernel-modules/issues/1374)
+citeturn20search3 [wordlim: 200] Published: last month; Crawled: last month; New issue ... It is expected behavior according to the comment in nv-pci.c (https://github.com/NVIDIA/open-gpu-kernel-modules/blob/595.99.02/kernel-open/nvidia/nv-pci.c#L2339-L2340).
+
+NVIDIA / open-gpu-kernel-modules Public
+
+  * Notifications You must be signed in to change notification settings
+  * Fork 1.9k
+  * Star
+
+  * Code
+  * Issues 452
+  * Pull requests 105
+  * Discussions
+  * Actions
+  * Security and quality 0
+  * Insights
+
+Additional navigation options
+
+# Drivers unbind hangs forever because of incorrect reference count. #1374
+
+New issue
+
+Copy link
+
+New issue
+
+Copy link
+
+Open
+
+Open
+
+Drivers unbind hangs forever because of incorrect reference count.#1374
+
+Copy link
+
+## Description
+
+tholin
+
+opened on Sep 19, 2026
+
+Issue body actions
+
+I use 595.99.02 NVIDIA Linux Open GPU Kernel drivers and sometimes need to unbind the nvidia drivers to load another driver. This usually works fine but if any process uses the GPU at unbind time then the unbind stalls. It is expected behavior according to the comment in nv-pci.c (https://github.com/NVIDIA/open-gpu-kernel-modules/blob/595.99.02/kernel-open/nvidia/nv-pci.c#L2339-L2340). --------------------------------------------------------------------------------
+mmuWalkUnmap failure → "GPU lost from the bus" → UVM fatal error 0x60 during CUDA generation (RTX 5090, driver 610.57.04) · Issue #1342 · NVIDIA/open-gpu-kernel-modules · GitHub (https://github.com/NVIDIA/open-gpu-kernel-modules/issues/1342)
+citeturn20search4 [wordlim: 200] Published: last month; Crawled: 3 weeks ago; ### NVIDIA Open GPU Kernel Modules Version
+
+610.57.04 (open kernel module) ... This issue tracker is only for bugs specific to the open kernel driver.
+--------------------------------------------------------------------------------
+Display freezes requiring reboot usually shortly after resuming from suspend · Issue #1167 · NVIDIA/open-gpu-kernel-modules · GitHub (https://github.com/NVIDIA/open-gpu-kernel-modules/issues/1167)
+citeturn20search5 [wordlim: 200] Published: 5 months ago; Crawled: today;     19:57:19 computer kernel: NMI backtrace for cpu 4 skipped: idling at io_idle+0x3/0x30 ... FWIW, now that the system finally rebooted, I'm running the open Driver Version: 595.71.05 (I think it's required for Blackwell devices?). ... Have been hitting this issue quite often after resume from suspend on a Thinkpad P1 gen 6, across driver versions (580.x - 610.x): ...       CPU: 4 UID: 0 PID: 14896 Comm: nvidia-modeset/ Tainted: G          >
+      Tainted: [O]=OOT_MODULE, [E]=UNSIGNED_MODULE
+--------------------------------------------------------------------------------
+akmods-nvidia-open not installing the open-source driver · Issue #856 · NVIDIA/open-gpu-kernel-modules · GitHub (https://github.com/NVIDIA/open-gpu-kernel-modules/issues/856)
+citeturn20search6 [wordlim: 200] Crawled: 3 days ago; On a Dell Pro Max 16 laptop (Intel Arrow Lake-H + NVIDIA RTX PRO 1000 Blackwell, muxless Optimus), installing the plain `akmod-nvidia` package (no `-open` suffix) via `dnf` — not `akmod-nvidia-open` — worked correctly and automatically built the open kernel module. ... So on classic (non-OSTree) Fedora, `nvidia-kmod.spec`'s build-time `lspci`-based auto-detection (`nvidia-kmod-noopen-checks` against `supported-gpus/nvidia-kmod-noopen-pciids.txt`) does correctly select the open source tree for Blackwell without needing the standalone `-open` package at all — this issue's `rpm-ostree`-specific reproduction (`%_with_kmod_nvidia_open`/detection apparently not working the same way under OSTree) may be worth separating from the "auto-detect doesn't work" case, since on traditional installs it does work as designed.
+--------------------------------------------------------------------------------
+RTX 50-series (Blackwell): s2idle resume hangs on Linux 7.0 kernel; same driver works on 6.17 · Issue #1117 · NVIDIA/open-gpu-kernel-modules · GitHub (https://github.com/NVIDIA/open-gpu-kernel-modules/issues/1117)
+citeturn20search7 [wordlim: 200] Published: 6 months ago; Crawled: 2 weeks ago;      * GPU: AD107M GeForce RTX 4060 Max-Q / Mobile [10de:28a0] ... This is not a generic kernel 7.0 or hardware-platform issue by itself — the same driver and hardware suspend/resume cleanly on kernel 6.17, and suspend works on 7.0 when the NVIDIA kernel modules are not loaded. ... I'm on Fedora 43, kernel 7.0.11, open module built by RPM Fusion akmods (not DKMS) and reproduce it identically.
+--------------------------------------------------------------------------------
+RTX 5080 via Thunderbolt 5 eGPU: Hard lock on CUDA operations (nvidia-smi works at idle) · Issue #979 · NVIDIA/open-gpu-kernel-modules · GitHub (https://github.com/NVIDIA/open-gpu-kernel-modules/issues/979)
+citeturn20search8 [wordlim: 200] Published: 11 months ago; Crawled: 4 days ago;      * `NVreg_EnableGpuFirmware=0` — ignored by open kernel modules (as confirmed by NVIDIA staff in How to disable GSP in open gpu kernel? ...      * Loading Thunderbolt kernel module early via initramfs (`MODULES=(thunderbolt)` in mkinitcpio) ... Is NVIDIA aware of this issue with Blackwell + Thunderbolt on Linux?
+--------------------------------------------------------------------------------
+Mixing GPUs that support rebar and ones that do not does not work with this driver · NVIDIA open-gpu-kernel-modules · Discussion #1261 · GitHub (https://github.com/NVIDIA/open-gpu-kernel-modules/discussions/1261)
+citeturn20search9 [wordlim: 200] Published: 3 months ago; Crawled: last month; NVIDIA / open-gpu-kernel-modules Public ... https://github.com/vektorprime/open-gpu-kernel-modules
+--------------------------------------------------------------------------------
+NVIDIA open-gpu-kernel-modules Q A · Discussions · GitHub (https://github.com/NVIDIA/open-gpu-kernel-modules/discussions/categories/q-a)
+citeturn20search10 [wordlim: 200] Crawled: last week; ### Is there a GDR solution/workaround for RTX 5090? ... ### Where do i report bug with a regression in a specific driver version that occurs with both MIT/GPL and Proprietary driver modules?
+--------------------------------------------------------------------------------
+nvidia-modeset: suspend crash (jump_label BUG) caused by missing objtool NOP conversion in DKMS build · Issue #1095 · NVIDIA/open-gpu-kernel-modules · GitHub (https://github.com/NVIDIA/open-gpu-kernel-modules/issues/1095)
+citeturn20search11 [wordlim: 200] Published: 7 months ago; Crawled: 2 weeks ago;   2. open-gpu-kernel-modules ... Issue body actions
+
+### NVIDIA Open GPU Kernel Modules Version
+--------------------------------------------------------------------------------
+Failure of rational injectivity for maximal coarse assembly (https://github.com/openai/math/tree/main/preprints/Failure-of-rational-injectivity-for-maximal-coarse-assembly-October-5-2026)
+citeturn20academia12 [wordlim: 200] Published: 3 weeks ago; We construct a uniformly discrete bounded-geometry space whose maximal coarse assembly map has an infinite-order element in its kernel.
+--------------------------------------------------------------------------------
+An integral degree-three Gersten counterexample (https://github.com/openai/math/tree/main/preprints/An-Integral-Degree-Three-Gersten-Counterexample-September-26-2026)
+citeturn20academia13 [wordlim: 200] Published: last month; We construct a two-dimensional ramified regular local ring A in mixed characteristic $(0,5)$ for which the integral map $K_3(A)\to K_3(\mathop{\mathrm{Frac}}\nolimits A)$ has nonzero kernel.
+--------------------------------------------------------------------------------
+An integral counterexample to Gersten's conjecture (https://github.com/openai/math/tree/main/preprints/An-Integral-Counterexample-to-Gerstens-Conjecture-September-25-2026)
+citeturn20academia14 [wordlim: 200] Published: last month; We construct a two-dimensional ramified regular local ring A of mixed characteristic $(0,5)$ for which $K_5(A)\to K_5(\mathop{\mathrm{Frac}}\nolimits A)$ has a nonzero kernel.
+--------------------------------------------------------------------------------
+Counterexamples to weak chromatic splitting: sphere kernels and descent exponents (https://github.com/openai/math/tree/main/preprints/Counterexamples-to-weak-chromatic-splitting-sphere-kernels-and-descent-exponents-September-27-2026)
+citeturn20academia15 [wordlim: 200] Published: last month; The classical sphere product $\beta_1^{(p-1)^2}$ gives a nonzero kernel class in both ranges.

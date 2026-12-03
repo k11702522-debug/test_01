@@ -1,0 +1,1262 @@
+open-gpu-kernel-modules/kernel-open/nvidia/nv-acpi.c at 595.99.02 · NVIDIA/open-gpu-kernel-modules · GitHub (https://github.com/NVIDIA/open-gpu-kernel-modules/blob/595.99.02/kernel-open/nvidia/nv-acpi.c)
+citeturn24view0 [wordlim: 200] Crawled: last week; Content type: text/html; Source: open({"ref_id":"https://github.com/NVIDIA/open-gpu-kernel-modules/blob/595.99.02/kernel-open/nvidia/nv-acpi.c","lineno":null}); Total lines: 3827
+L0: 【0†Skip to content】
+L1: ## Navigation Menu
+L2: 
+L3: 【1†Sign in】
+L4: 
+L5: Appearance settings
+L6: 
+L7:   * Platform
+L8: 
+L9:     * AI CODE CREATION
+L10:       * 【2†GitHub CopilotWrite better code with AI】
+L11:       * 【3†GitHub Copilot appDirect agents from issue to merge】
+L12:       * 【4†MCP RegistryIntegrate external tools】
+L13: 
+L14:     * DEVELOPER WORKFLOWS
+L15:       * 【5†ActionsAutomate any workflow】
+L16:       * 【6†CodespacesInstant dev environments】
+L17:       * 【7†IssuesPlan and track work】
+L18:       * 【8†Code ReviewManage code changes】
+L19:       * 【9†Code QualityEnforce quality at merge】
+L20:     * APPLICATION SECURITY
+L21:       * 【10†GitHub Advanced SecurityFind and fix vulnerabilities】
+L22:       * 【11†Code securitySecure your code as you build】
+L23:       * 【12†Secret protectionStop leaks before they start】
+L24: 
+L25:     * EXPLORE
+L26:       * 【13†Why GitHub】
+L27:       * 【14†Documentation†docs.github.com】
+L28:       * 【15†Blog†github.blog】
+L29:       * 【16†Changelog†github.blog】
+L30:       * 【17†Marketplace】
+L31: 
+L32: 【18†View all features】
+L33: 
+L34:   * Solutions
+L35:     * BY COMPANY SIZE
+L36:       * 【19†Enterprises】
+L37:       * 【20†Small and medium teams】
+L38:       * 【21†Startups】
+L39:       * 【22†Nonprofits】
+L40: 
+L41:     * BY USE CASE
+L42:       * 【23†App Modernization】
+L43:       * 【24†DevSecOps】
+L44:       * 【25†DevOps】
+L45:       * 【26†CI/CD】
+L46:       * 【27†View all use cases】
+L47: 
+L48:     * BY INDUSTRY
+L49:       * 【28†Healthcare】
+L50:       * 【29†Financial services】
+L51:       * 【30†Manufacturing】
+L52:       * 【31†Government】
+L53:       * 【32†View all industries】
+L54: 
+L55: 【33†View all solutions】
+L56: 
+L57:   * Resources
+L58:     * EXPLORE BY TOPIC
+L59:       * 【34†AI】
+L60:       * 【35†Software Development】
+L61:       * 【36†DevOps】
+L62:       * 【37†Security】
+L63:       * 【38†View all topics】
+L64: 
+L65:     * EXPLORE BY TYPE
+L66:       * 【39†Customer stories】
+L67:       * 【40†Events & webinars】
+L68:       * 【41†Ebooks & reports】
+L69:       * 【42†Business insights】
+L70:       * 【43†GitHub Skills†skills.github.com】
+L71:     * SUPPORT & SERVICES
+L72:       * 【14†Documentation†docs.github.com】
+L73:       * 【44†Customer support†support.github.com】
+L74:       * 【45†Community forum】
+L75:       * 【46†Trust center】
+L76:       * 【47†Partners】
+L77: 
+L78: 【48†View all resources】
+L79: 
+L80:   * Open Source
+L81: 
+L82:     * COMMUNITY
+L83:       * 【49†GitHub SponsorsFund open source developers】
+L84:     * PROGRAMS
+L85:       * 【50†Security Lab†securitylab.github.com】
+L86:       * 【51†Maintainer Community†maintainers.github.com】
+L87:       * 【52†GitHub Stars†stars.github.com】
+L88:       * 【53†Archive Program†archiveprogram.github.com】
+L89: 
+L90:     * REPOSITORIES
+L91:       * 【54†Topics】
+L92:       * 【55†Trending】
+L93:       * 【56†Collections】
+L94: 
+L95:   * Enterprise
+L96: 
+L97:     * ENTERPRISE SOLUTIONS
+L98:       * 【19†Enterprise platformAI-powered developer platform】
+L99:     * AVAILABLE ADD-ONS
+L100:       * 【10†GitHub Advanced SecurityEnterprise-grade security features】
+L101:       * 【57†Copilot for BusinessEnterprise-grade AI features】
+L102:       * 【58†Premium SupportEnterprise-grade 24/7 support】
+L103: 
+L104:   * 【59†Pricing】
+L105: 
+L106: Search`/`
+L107: 
+L108: 【1†Sign in】
+L109: 
+L110: 【60†Sign up】
+L111: 
+L112: Appearance settings
+L113: You signed in with another tab or window. Reload to refresh your session. You signed out in another tab or window. Reload to refresh your session. You switched accounts on another tab or window. Reload to refresh your session. Dismiss alert
+L114: 
+L115:   1. 【61†NVIDIA】
+L116:   2. 【62†open-gpu-kernel-modules】
+L117: ## Repository navigation
+L118: 
+L119:   *   * 【62†Code】
+L120:   * 【63†Issues484 (484)】
+L121:   * 【64†Pull requests113 (113)】
+L122:   * 【65†Discussions】
+L123:   * 【66†Actions】
+L124:   * 【67†Security and quality】
+L125:   * 【68†Insights】
+L126: 
+L127: More items
+L128: 
+L129: ## Files Expand file tree
+L130: 
+L131: 595.99.02
+L132: 
+L133: ## Breadcrumbs
+L134: 
+L135:   1. 【69†open-gpu-kernel-modules】
+L136:   2. /【70†kernel-open】
+L137:   3. /【71†nvidia】
+L138: 
+L139: /
+L140: 
+L141: # nv-acpi.c
+L142: 
+L143: Copy path
+L144: 
+L145: [Input: Go to file]
+L146: 
+L147: Blame More file actions
+L148: 
+L149: Blame More file actions
+L150: 
+L151: ## Latest commit
+L152: 
+L153: 
+L154: 
+L155: ## History
+L156: 
+L157: History
+L158: 
+L159: 595.99.02
+L160: ## Breadcrumbs
+L161: 
+L162:   1. 【69†open-gpu-kernel-modules】
+L163:   2. /【70†kernel-open】
+L164:   3. /【71†nvidia】
+L165: 
+L166: /
+L167: 
+L168: # nv-acpi.c
+L169: 
+L170: Copy path
+L171: 
+L172: Top
+L173: ## File metadata and controls
+L174: 
+L175:   * Code
+L176: 
+L177:   * Blame
+L178: 
+L179: 1542 lines (1316 loc) · 40.8 KB
+L180: 
+L181: 【72†Raw】
+L182: 
+L183: Copy raw file
+L184: 
+L185: Download raw file
+L186: 
+L187: Open symbols panel
+L188: 
+L189: Edit and raw actions
+L190: 
+L191: 1
+L192: 
+L193: 2
+L194: 
+L195: 3
+L196: 
+L197: 4
+L198: 
+L199: 5
+L200: 
+L201: 6
+L202: 
+L203: 7
+L204: 
+L205: 8
+L206: 
+L207: 9
+L208: 
+L209: 10
+L210: 
+L211: 11
+L212: 
+L213: 12
+L214: 
+L215: 13
+L216: 
+L217: 14
+L218: 
+L219: 15
+L220: 
+L221: 16
+L222: 
+L223: 17
+L224: 
+L225: 18
+L226: 
+L227: 19
+L228: 
+L229: 20
+L230: 
+L231: 21
+L232: 
+L233: 22
+L234: 
+L235: 23
+L236: 
+L237: 24
+L238: 
+L239: 25
+L240: 
+L241: 26
+L242: 
+L243: 27
+L244: 
+L245: 28
+L246: 
+L247: 29
+L248: 
+L249: 30
+L250: 
+L251: 31
+L252: 
+L253: 32
+L254: 
+L255: 33
+L256: 
+L257: 34
+L258: 
+L259: 35
+L260: 
+L261: 36
+L262: 
+L263: 37
+L264: 
+L265: 38
+L266: 
+L267: 39
+L268: 
+L269: 40
+L270: 
+L271: 41
+L272: 
+L273: 42
+L274: 
+L275: 43
+L276: 
+L277: 44
+L278: 
+L279: 45
+L280: 
+L281: 46
+L282: 
+L283: 47
+L284: 
+L285: 48
+L286: 
+L287: 49
+L288: 
+L289: 50
+L290: 
+L291: 51
+L292: 
+L293: 52
+L294: 
+L295: 53
+L296: 
+L297: 54
+L298: 
+L299: 55
+L300: 
+L301: 56
+L302: 
+L303: 57
+L304: 
+L305: 58
+L306: 
+L307: 59
+L308: 
+L309: 60
+L310: 
+L311: 61
+L312: 
+L313: 62
+L314: 
+L315: 63
+L316: 
+L317: 64
+L318: 
+L319: 65
+L320: 
+L321: 66
+L322: 
+L323: 67
+L324: 
+L325: 68
+L326: 
+L327: 69
+L328: 
+L329: 70
+L330: 
+L331: 71
+L332: 
+L333: 72
+L334: 
+L335: 73
+L336: 
+L337: 74
+L338: 
+L339: 75
+L340: 
+L341: 76
+L342: 
+L343: 77
+L344: 
+L345: 78
+L346: 
+L347: 79
+L348: 
+L349: 80
+L350: 
+L351: 81
+L352: 
+L353: 82
+L354: 
+L355: 83
+L356: 
+L357: 84
+L358: 
+L359: 85
+L360: 
+L361: 86
+L362: 
+L363: 87
+L364: 88
+L365: 
+L366: 89
+L367: 
+L368: 90
+L369: 
+L370: 91
+L371: 
+L372: 92
+L373: 
+L374: 93
+L375: 
+L376: 94
+L377: 
+L378: 95
+L379: 
+L380: 96
+L381: 
+L382: 97
+L383: 
+L384: 98
+L385: 
+L386: 99
+L387: 
+L388: 100
+L389: 
+L390: 101
+L391: 
+L392: 102
+L393: 
+L394: 103
+L395: 
+L396: 104
+L397: 
+L398: 105
+L399: 
+L400: 106
+L401: 
+L402: 107
+L403: 
+L404: 108
+L405: 
+L406: 109
+L407: 
+L408: 110
+L409: 
+L410: 111
+L411: 
+L412: 112
+L413: 
+L414: 113
+L415: 
+L416: 114
+L417: 
+L418: 115
+L419: 
+L420: 116
+L421: 
+L422: 117
+L423: 
+L424: 118
+L425: 
+L426: 119
+L427: 
+L428: 120
+L429: 
+L430: 121
+L431: 
+L432: 122
+L433: 
+L434: 123
+L435: 
+L436: 124
+L437: 
+L438: 125
+L439: 
+L440: 126
+L441: 
+L442: 127
+L443: 
+L444: 128
+L445: 
+L446: 129
+L447: 
+L448: 130
+L449: 
+L450: 131
+L451: 
+L452: 132
+L453: 
+L454: 133
+L455: 
+L456: 134
+L457: 
+L458: 135
+L459: 
+L460: 136
+L461: 
+L462: 137
+L463: 
+L464: 138
+L465: 
+L466: 139
+L467: 
+L468: 140
+L469: 
+L470: 141
+L471: 
+L472: 142
+L473: 
+L474: 143
+L475: 
+L476: 144
+L477: 
+L478: 145
+L479: 
+L480: 146
+L481: 
+L482: 147
+L483: 
+L484: 148
+L485: 
+L486: 149
+L487: 
+L488: 150
+L489: 
+L490: 151
+L491: 
+L492: 152
+L493: 
+L494: 153
+L495: 
+L496: 154
+L497: 
+L498: 155
+L499: 
+L500: 156
+L501: 
+L502: 157
+L503: 
+L504: 158
+L505: 
+L506: 159
+L507: 
+L508: 160
+L509: 
+L510: 161
+L511: 
+L512: 162
+L513: 
+L514: 163
+L515: 
+L516: 164
+L517: 
+L518: 165
+L519: 
+L520: 166
+L521: 
+L522: 167
+L523: 
+L524: 168
+L525: 
+L526: 169
+L527: 
+L528: 170
+L529: 
+L530: 171
+L531: 
+L532: 172
+L533: 
+L534: 173
+L535: 
+L536: 174
+L537: 
+L538: 175
+L539: 
+L540: 176
+L541: 
+L542: 177
+L543: 
+L544: 178
+L545: 
+L546: 179
+L547: 
+L548: 180
+L549: 
+L550: 181
+L551: 
+L552: 182
+L553: 
+L554: 183
+L555: 
+L556: 184
+L557: 
+L558: 185
+L559: 
+L560: 186
+L561: 
+L562: 187
+L563: 
+L564: 188
+L565: 
+L566: 189
+L567: 
+L568: 190
+L569: 
+L570: 191
+--------------------------------------------------------------------------------
+Internal Error ()
+citeturn24view1 [wordlim: 200] Source: open({"ref_id":"https://github.com/NVIDIA/open-gpu-kernel-modules/blob/595.99.02/kernel-open/nvidia/nv-acpi.h","lineno":null}); 
+Failed to fetch https://github.com/NVIDIA/open-gpu-kernel-modules/blob/595.99.02/kernel-open/nvidia/nv-acpi.h: Cache miss--------------------------------------------------------------------------------
+open-gpu-kernel-modules/kernel-open/nvidia/nv-pci.c at 595.99.02 · NVIDIA/open-gpu-kernel-modules · GitHub (https://github.com/NVIDIA/open-gpu-kernel-modules/blob/595.99.02/kernel-open/nvidia/nv-pci.c)
+citeturn24view2 [wordlim: 200] Crawled: yesterday; Content type: text/html; Source: open({"ref_id":"https://github.com/NVIDIA/open-gpu-kernel-modules/blob/595.99.02/kernel-open/nvidia/nv-pci.c","lineno":null}); Total lines: 3857
+L0: 【0†Skip to content】
+L1: ## Navigation Menu
+L2: 
+L3:   * Products
+L4: 
+L5:     *       * 【1†GitHub Repository hosting, code review, and collaboration】
+L6:       * 【2†Copilot AI coding agent for tasks, projects and automated work】
+L7: 
+L8:     * Build & Ship
+L9:       * 【3†Actions CI/CD and automation】
+L10:       * 【4†Code Quality Quality analysis, fixes, and enforcement】
+L11:       * 【5†Codespaces Cloud development environments】
+L12:     * Secure
+L13:       * 【6†Code Security Vulnerability detection and remediation】
+L14:       * 【7†Secret Protection Secret scanning and leak prevention】
+L15: 
+L16: 【8†All Features】
+L17: 
+L18:   * Developers
+L19: 
+L20:     * Learn
+L21:       * 【9†Documentation†docs.github.com】
+L22:       * 【10†Training†learn.github.com】
+L23:       * 【11†Certifications†learn.github.com】
+L24: 
+L25:     * Build
+L26:       * 【12†Build with Copilot】
+L27:       * 【13†Customize Copilot†docs.github.com】
+L28:       * 【14†Integrations】
+L29:     * Explore
+L30:       * 【15†Trending repos】
+L31:       * 【16†GitHub Sponsors】
+L32:       * 【17†Events】
+L33: 
+L34:     *       * 【18†Changelog Your source for the latest features, improvements, and fixes across GitHub products, all in one place.†github.blog】
+L35: 
+L36:   * Businesses
+L37: 
+L38:     * By Stage
+L39:       * 【19†Enterprises】
+L40:       * 【20†Team】
+L41:       * 【21†Startups】
+L42:       * 【22†Nonprofits】
+L43:     * By Industry
+L44:       * 【23†Healthcare】
+L45:       * 【24†Financial services】
+L46:       * 【25†Manufacturing】
+L47:       * 【26†Government】
+L48:       * 【27†See all industries】
+L49: 
+L50:     * Evaluate GitHub
+L51:       * 【28†Why GitHub】
+L52:       * 【29†Customer Stories】
+L53:       * 【30†Business insights】
+L54:       * 【31†Trust Center】
+L55: 
+L56:     * Add-ons
+L57:       * 【32†GitHub Advanced Security Enterprise-grade code security】
+L58:       * 【33†Copilot for business Enterprise-grade AI features】
+L59:       * 【34†Premium Support Enterprise-grade 24/7 support】
+L60:   * Resources
+L61: 
+L62:     * Learn & Connect
+L63:       * 【9†Documentation†docs.github.com】
+L64:       * 【35†Resource center】
+L65:       * 【36†Blog†github.blog】
+L66:       * 【17†Events & webinars】
+L67:       * 【37†Community Forum】
+L68:       * 【29†Customer Stories】
+L69:       * 【14†Integrations】
+L70: 
+L71:     * Support
+L72:       * 【38†Customer support†help.github.com】
+L73:       * 【10†Training†learn.github.com】
+L74:       * 【39†GitHub Status†www.githubstatus.com】
+L75: 
+L76:     * Company
+L77:       * 【40†About】
+L78:       * 【41†Partners】
+L79:       * 【18†Changelog†github.blog】
+L80:     *       * 【42†GitHub Universe The event for developers, by developers — talks, workshops, and what’s next for GitHub.†githubuniverse.com】
+L81: 
+L82:   * 【43†Pricing】
+L83: 
+L84: Search`/`
+L85: 
+L86: 【44†Sign in】
+L87: 
+L88: 【45†Sign up】
+L89: 
+L90: Appearance settings
+L91: 
+L92: You signed in with another tab or window. Reload to refresh your session. You signed out in another tab or window. Reload to refresh your session. You switched accounts on another tab or window. Reload to refresh your session. Dismiss alert
+L93:   1. 【46†NVIDIA】
+L94:   2. 【47†open-gpu-kernel-modules】
+L95: ## Repository navigation
+L96: 
+L97:   *   * 【47†Code】
+L98:   * 【48†Issues 501 (501)】
+L99:   * 【49†Pull requests 121 (121)】
+L100:   * 【50†Discussions】
+L101:   * 【51†Actions】
+L102:   * 【52†Security and quality】
+L103:   * 【53†Insights】
+L104: 
+L105: More items
+L106: 
+L107: ## Files Expand file tree
+L108: 
+L109: 595.99.02
+L110: 
+L111: ## Breadcrumbs
+L112: 
+L113:   1. 【54†open-gpu-kernel-modules】
+L114:   2. /【55†kernel-open】
+L115:   3. /【56†nvidia】
+L116: 
+L117: /
+L118: 
+L119: # nv-pci.c
+L120: 
+L121: Copy path
+L122: 
+L123: [Input: Go to file]
+L124: 
+L125: Blame More file actions
+L126: 
+L127: Blame More file actions
+L128: 
+L129: ## Latest commit
+L130: 
+L131: 
+L132: 
+L133: ## History
+L134: 
+L135: History
+L136: 
+L137: 595.99.02
+L138: ## Breadcrumbs
+L139: 
+L140:   1. 【54†open-gpu-kernel-modules】
+L141:   2. /【55†kernel-open】
+L142:   3. /【56†nvidia】
+L143: 
+L144: /
+L145: 
+L146: # nv-pci.c
+L147: 
+L148: Copy path
+L149: 
+L150: Top
+L151: ## File metadata and controls
+L152: 
+L153:   * Code
+L154: 
+L155:   * Blame
+L156: 
+L157: 2787 lines (2395 loc) · 82.7 KB
+L158: 
+L159: 【57†Raw】
+L160: 
+L161: Copy raw file
+L162: 
+L163: Download raw file
+L164: 
+L165: Open symbols panel
+L166: 
+L167: Edit and raw actions
+L168: 
+L169: 1
+L170: 
+L171: 2
+L172: 
+L173: 3
+L174: 
+L175: 4
+L176: 
+L177: 5
+L178: 
+L179: 6
+L180: 
+L181: 7
+L182: 
+L183: 8
+L184: 
+L185: 9
+L186: 
+L187: 10
+L188: 
+L189: 11
+L190: 
+L191: 12
+L192: 
+L193: 13
+L194: 
+L195: 14
+L196: 
+L197: 15
+L198: 
+L199: 16
+L200: 
+L201: 17
+L202: 
+L203: 18
+L204: 
+L205: 19
+L206: 
+L207: 20
+L208: 
+L209: 21
+L210: 
+L211: 22
+L212: 
+L213: 23
+L214: 
+L215: 24
+L216: 
+L217: 25
+L218: 
+L219: 26
+L220: 
+L221: 27
+L222: 
+L223: 28
+L224: 
+L225: 29
+L226: 
+L227: 30
+L228: 
+L229: 31
+L230: 
+L231: 32
+L232: 
+L233: 33
+L234: 
+L235: 34
+L236: 
+L237: 35
+L238: 
+L239: 36
+L240: 
+L241: 37
+L242: 
+L243: 38
+L244: 
+L245: 39
+L246: 
+L247: 40
+L248: 
+L249: 41
+L250: 
+L251: 42
+L252: 
+L253: 43
+L254: 
+L255: 44
+L256: 
+L257: 45
+L258: 
+L259: 46
+L260: 
+L261: 47
+L262: 
+L263: 48
+L264: 
+L265: 49
+L266: 
+L267: 50
+L268: 
+L269: 51
+L270: 
+L271: 52
+L272: 
+L273: 53
+L274: 
+L275: 54
+L276: 
+L277: 55
+L278: 
+L279: 56
+L280: 
+L281: 57
+L282: 
+L283: 58
+L284: 
+L285: 59
+L286: 
+L287: 60
+L288: 
+L289: 61
+L290: 
+L291: 62
+L292: 
+L293: 63
+L294: 
+L295: 64
+L296: 
+L297: 65
+L298: 
+L299: 66
+L300: 
+L301: 67
+L302: 
+L303: 68
+L304: 
+L305: 69
+L306: 
+L307: 70
+L308: 
+L309: 71
+L310: 
+L311: 72
+L312: 
+L313: 73
+L314: 
+L315: 74
+L316: 
+L317: 75
+L318: 
+L319: 76
+L320: 
+L321: 77
+L322: 
+L323: 78
+L324: 
+L325: 79
+L326: 
+L327: 80
+L328: 
+L329: 81
+L330: 
+L331: 82
+L332: 
+L333: 83
+L334: 
+L335: 84
+L336: 
+L337: 85
+L338: 
+L339: 86
+L340: 
+L341: 87
+L342: 88
+L343: 
+L344: 89
+L345: 
+L346: 90
+L347: 
+L348: 91
+L349: 
+L350: 92
+L351: 
+L352: 93
+L353: 
+L354: 94
+L355: 
+L356: 95
+L357: 
+L358: 96
+L359: 
+L360: 97
+L361: 
+L362: 98
+L363: 
+L364: 99
+L365: 
+L366: 100
+L367: 
+L368: 101
+L369: 
+L370: 102
+L371: 
+L372: 103
+L373: 
+L374: 104
+L375: 
+L376: 105
+L377: 
+L378: 106
+L379: 
+L380: 107
+L381: 
+L382: 108
+L383: 
+L384: 109
+L385: 
+L386: 110
+L387: 
+L388: 111
+L389: 
+L390: 112
+L391: 
+L392: 113
+L393: 
+L394: 114
+L395: 
+L396: 115
+L397: 
+L398: 116
+L399: 
+L400: 117
+L401: 
+L402: 118
+L403: 
+L404: 119
+L405: 
+L406: 120
+L407: 
+L408: 121
+L409: 
+L410: 122
+L411: 
+L412: 123
+L413: 
+L414: 124
+L415: 
+L416: 125
+L417: 
+L418: 126
+L419: 
+L420: 127
+L421: 
+L422: 128
+L423: 
+L424: 129
+L425: 
+L426: 130
+L427: 
+L428: 131
+L429: 
+L430: 132
+L431: 
+L432: 133
+L433: 
+L434: 134
+L435: 
+L436: 135
+L437: 
+L438: 136
+L439: 
+L440: 137
+L441: 
+L442: 138
+L443: 
+L444: 139
+L445: 
+L446: 140
+L447: 
+L448: 141
+L449: 
+L450: 142
+L451: 
+L452: 143
+L453: 
+L454: 144
+L455: 
+L456: 145
+L457: 
+L458: 146
+L459: 
+L460: 147
+L461: 
+L462: 148
+L463: 
+L464: 149
+L465: 
+L466: 150
+L467: 
+L468: 151
+L469: 
+L470: 152
+L471: 
+L472: 153
+L473: 
+L474: 154
+L475: 
+L476: 155
+L477: 
+L478: 156
+L479: 
+L480: 157
+L481: 
+L482: 158
+L483: 
+L484: 159
+L485: 
+L486: 160
+L487: 
+L488: 161
+L489: 
+L490: 162
+L491: 
+L492: 163
+L493: 
+L494: 164
+L495: 
+L496: 165
+L497: 
+L498: 166
+L499: 
+L500: 167
+L501: 
+L502: 168
+L503: 
+L504: 169
+L505: 
+L506: 170
+L507: 
+L508: 171
+L509: 
+L510: 172
+L511: 
+L512: 173
+L513: 
+L514: 174
+L515: 
+L516: 175
+L517: 
+L518: 176
+L519: 
+L520: 177
+L521: 
+L522: 178
+L523: 
+L524: 179
+L525: 
+L526: 180
+L527: 
+L528: 181
+L529: 
+L530: 182
+L531: 
+L532: 183
+L533: 
+L534: 184
+L535: 
+L536: 185
+L537: 
+L538: 186
+L539: 
+L540: 187
+L541: 
+L542: 188
+L543: 
+L544: 189
+L545: 
+L546: 190
+L547: 
+L548: 191
+L549: 192
+L550: 
+L551: 193
+L552: 
+L553: 194
+L554: 
+L555: 195
+L556: 
+L557: 196
+L558: 
+L559: 197
+L560: 
+L561: 198
+L562: 
+L563: 199
+L564: 
+L565: 200
+L566: 
+L567: 201
+L568: 
+L569: 202
+L570: 
+L571: 203
+L572: 
+L573: 204
+L574: 
+L575: 205
+L576: 
+L577: 206
+L578: 
+L579: 207
+L580: 
+L581: 208
+L582: 
+L583: 209
+L584: 
+L585: 210
+L586: 
+L587: 211
+L588: 
+L589: 212
+L590: 
+L591: 213
+L592: 
+L593: 214
+L594: 
+L595: 215
+L596: 
+L597: 216
+L598: 
+L599: 217
+L600: 
+L601: 218
+L602: 
+L603: 219
+L604: 
+L605: 220
+L606: 
+L607: 221
+L608: 
+L609: 222
+L610: 
+L611: 223
+L612: 
+L613: 224
+L614: 
+L615: 225
+L616: 
+L617: 226
+L618: 
+L619: 227
+L620: 
+L621: 228
+L622: 
+L623: 229
+L624: 
+L625: 230
+L626: 
+L627: 231
+L628: 
+L629: 232
+L630: 
+L631: 233
+L632: 
+L633: 234
+L634: 
+L635: 235
+L636: 
+L637: 236
+L638: 
+L639: 237
+L640: 
+L641: 238
+L642: 
+L643: 239
+L644: 
+L645: 240
+L646: 
+L647: 241
+L648: 
+L649: 242
+L650: 
+L651: 243
+L652: 
+L653: 244
+L654: 
+L655: 245
+L656: 
+L657: 246
+L658: 
+L659: 247
+L660: 
+L661: 248
+L662: 
+L663: 249
+L664: 
+L665: 250
+L666: 
+L667: 251
+L668: 
+L669: 252
+L670: 
+L671: 253
+L672: 
+L673: 254
+L674: 
+L675: 255
+L676: 
+L677: 256
+L678: 
+L679: 257
+L680: 
+L681: 258
+L682: 

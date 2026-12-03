@@ -1,0 +1,618 @@
+from:"marc" (https://www.mail-archive.com/search?f=1&l=ubuntu-bugs%40lists.ubuntu.com&o=newest&q=from%3A%22marc%22)
+citeturn5search0 [wordlim: 200] Crawled: yesterday; ### [Bug 2144603] Re: nvidia-utils-590: nvidia-powerd binary installed but systemd service file missing — mobile GPU TGP capped at 95W ... >     backport for 595-noble here: https://github.com/canonical/nvidia- ... >     https://launchpad.net/~ubuntu-security/+archive/ubuntu/ubuntu-security-
+
+### [Bug 2171338] Re: Kernel panic in update_blocked_averages() on Ubuntu 24.04, linux 6.8.0-147-generic
+
+2026-10-26 Thread Marc Püschel
+
+> Another kernel Oops followed by a complete system freeze – 2026-10-26,
+>     16:54:26 CET
+>     
+>     Unfortunately, another severe kernel failure occurred today on Ubuntu
+>     24.04 LTS with kernel 6.8.0-147-generic.
+>     
+>     Initially, the mouse pointer stopped responding. It subsequently became
+>     movable again, but the desktop and the rest of the system remained
+>     unresponsive. A hardware reset was required.
+>     
+>     The previous boot's persistent journal contains the following kernel Oops:
+>     BUG: kernel NULL pointer dereference, address: 
+>     #PF: supervisor write access in kernel mode
+>     Oops: 0002 [#1] PREEMPT SMP NOPTI
+>     CPU: 5 PID: 752793 Comm: gnome-shell
+>     Not tainted 6.8.0-147-generic #147-Ubuntu
+>     RIP: 0010:alloc_file+0x82/0x170
+>     
+>     The call trace includes:
+>     alloc_file
+>        Status: New => Fix Committed
+>     
+
+### [Bug 2171737] [NEW] nss compromised certs tracking bug
+
+2026-10-21 Thread Marc Deslauriers
+
+> *** This bug is a security vulnerability ***
+>     
+>     Public security bug reported:
+>     
+>     Remove two CAs because of compromised intermediary certs
+>     
+>     ** Affects: nss (Ubuntu)
+>      Importance: Undecided
+>      Status: New
+>     
+>     ** Affects: nss (Ubuntu Trusty)
+>      Importance: Undecided
+>      Status: New
+>     
+>     ** Affects: nss (Ubuntu Xenial)
+>      Importance: Undecided
+>      Status: New
+>     
+>     ** Affects: nss (Ubuntu Bionic)
+>      Importance: Undecided
+>      Status: New
+>     
+>     ** Affects: nss (Ubuntu Focal)
+>      Importance: Undecided
+>      Status: New
+>     
+>     ** Affects: nss (Ubuntu Jammy)
+>      Importance: Undecided
+>      Status: New
+>     
+>     ** Affects: nss (Ubuntu Noble)
+>      Importance: Undecided
+>      Status: New
+>     
+>     ** Affects: nss (Ubuntu Resolute)
+
+### [Bug 2144603] Re: nvidia-utils-590: nvidia-powerd binary installed but systemd service file missing — mobile GPU TGP capped at 95W
+
+2026-10-07 Thread Marc
+
+> My confirmed reproduction is on Noble. I’ve submitted the packaging
+>     backport for 595-noble here: https://github.com/canonical/nvidia-
+>     graphics-drivers/pull/91. Manually enabling nvidia-powerd raises the GPU
+>     power limit from 95 W to 175 W on my RTX 5090 laptop. Could this be
+>     reviewed for inclusion in the next Noble NVIDIA SRU, and is any
+>     additional testing needed?
+
+### [Bug 2168947] Re: freerdp 2.32 crashes on ctrl-c ctrl-v windows server rdp session
+
+2026-10-06 Thread Marc Deslauriers
+
+> Thanks for reporting this issue. We have now released 3.32.1. Please
+>     verify that it fixes this issue in your environment and comment back in
+>     this bug. Thanks!
+>     
+>     https://lists.ubuntu.com/archives/ubuntu-security-
+>     announce/2026-October/011350.html
+--------------------------------------------------------------------------------
+Ubuntu – File list of package nvidia-kernel-common-595/stonking/amd64 (https://packages.ubuntu.com/stonking/amd64/nvidia-kernel-common-595/filelist)
+citeturn5search1 [wordlim: 200] Crawled: last month; » Ubuntu » Packages » stonking » nvidia-kernel-common-595 » amd64 » File list ...     /etc/modprobe.d/nvidia-graphics-drivers-kms.conf ...     /lib/systemd/system/nvidia-powerd.service
+
+» Ubuntu » Packages » stonking » nvidia-kernel-common-595 » amd64 » File list
+
+# File list of package nvidia-kernel-common-595 in stonking of architecture amd64
+    
+    /etc/modprobe.d/nvidia-graphics-drivers-kms.conf
+    /lib/modprobe.d/nvidia-graphics-drivers.conf
+    /lib/systemd/system-sleep/nvidia
+    /lib/systemd/system/nvidia-hibernate.service
+    /lib/systemd/system/nvidia-powerd.service
+    /lib/systemd/system/nvidia-resume.service
+    /lib/systemd/system/nvidia-suspend-then-hibernate.service
+    /lib/systemd/system/nvidia-suspend.service
+    /lib/systemd/system/systemd-hibernate.service.d/nvidia-suspend-nofreeze.conf
+    /lib/systemd/system/systemd-hybrid-sleep.service.d/nvidia-suspend-nofreeze.conf
+    /lib/systemd/system/systemd-suspend-then-hibernate.service.d/nvidia-suspend-nofreeze.conf
+    /lib/systemd/system/systemd-suspend.service.d/nvidia-suspend-nofreeze.conf
+    /lib/udev/rules.d/71-nvidia.rules
+    /sbin/ub-device-create
+    /usr/bin/nvidia-powerd
+    /usr/bin/nvidia-sleep.sh
+    /usr/share/dbus-1/system.d/nvidia-dbus.conf
+    /usr/share/doc/nvidia-kernel-common-595/LICENSE
+    /usr/share/doc/nvidia-kernel-common-595/changelog.Debian.gz
+    /usr/share/doc/nvidia-kernel-common-595/copyright
+    /usr/share/doc/nvidia-kernel-common-595/supported-gpus.json
+    /usr/share/initramfs-tools/hooks/framebuffer-nvidia--------------------------------------------------------------------------------
+Issues · canonical/nvidia-graphics-drivers · GitHub (https://github.com/canonical/nvidia-graphics-drivers/issues)
+citeturn5search2 [wordlim: 200] Crawled: 2 weeks ago;   * Pull requests5 (5) ... canonical/nvidia-graphics-drivers#92 · Filter by author mikkorantalainen opened on Aug 30, 2026 ...   * ### Change the NVIDIA driver version in the Ubuntu 26.04 beta
+
+  1. canonical
+  2. nvidia-graphics-drivers
+
+## Repository navigation
+
+  *   * Code
+  * Issues5 (5)
+  * Pull requests5 (5)
+  * Actions
+  * Projects
+  * Wiki
+  * Security and quality
+  * Insights
+
+
+# 
+
+Issues
+
+Change the issues type filter
+
+# 
+
+Issues
+
+New issue
+
+Search issues
+
+is:issue state:open
+
+is:issue state:open
+
+[Input: Search issues]
+
+Clear filter
+
+Search
+
+## Issues
+
+  * Open 5 (5)
+  * Closed
+
+Author
+
+Labels
+
+Projects
+
+Milestones
+
+Assignees
+
+Types
+
+Newest
+
+  * Comfortable display density
+  * Compact display density
+
+  * ### Xorg failure (abort/crash) after wake-up from S3 sleep on Nvidia drivers, workaround to Xorg
+
+canonical/nvidia-graphics-drivers#92 · Filter by author mikkorantalainen opened on Aug 30, 2026
+
+11
+
+  * ### Change the NVIDIA driver version in the Ubuntu 26.04 beta
+
+canonical/nvidia-graphics-drivers#84 · Filter by author Phil995511 opened on Mar 29, 2026
+
+  * ### OpenSSL 1.1 PKCS library should be installed
+
+canonical/nvidia-graphics-drivers#64 · Filter by author moconnor725 opened on Feb 7, 2024
+
+1
+
+  * ### 545: Outdated lintian-overrides files
+
+canonical/nvidia-graphics-drivers#63 · Filter by author Lastique opened on Jan 24, 2024
+
+  * ### Please provide correctly named libcuda1 and libnvidia-ml1 provides, maybe?
+
+canonical/nvidia-graphics-drivers#52 · Filter by author xnox opened on Feb 14, 2023--------------------------------------------------------------------------------
+driver versions · nvidia · GitHub (https://github.com/NVIDIA/gpu-driver-container/pkgs/container/driver/versions?filters%5Bversion_type%5D=tagged)
+citeturn5search3 [wordlim: 200] Crawled: 2 months ago;   * base-noble-6.8-generic-595 ... ` sha256:4f520867611a863e751f94e560c57dd2ac4c888f998cf0c0be63852d087e3b27 ...   * base-noble-6.8-nvidia-580
+`
+
+1 Version downloads
+
+  * base-noble-6.8-generic-595
+
+Published about 3 hours ago · Digest [Button: …]
+
+` sha256:4f520867611a863e751f94e560c57dd2ac4c888f998cf0c0be63852d087e3b27
+
+`
+
+1 Version downloads
+
+  * base-noble-6.8-azure-580
+
+Published about 3 hours ago · Digest [Button: …]
+
+` sha256:218030456a41515d3a4e01b474c92783918b277781ee686ea1510680904883d0
+
+`
+
+1 Version downloads
+
+  * base-noble-6.8-azure-595
+
+Published about 3 hours ago · Digest [Button: …]
+
+` sha256:fccd8525a6c3b0178d53e875cebaadcb653fd54cec08afc9fbaaaa7f5830ab59
+
+`
+
+1 Version downloads
+
+  * base-noble-6.8-oracle-595
+
+Published about 3 hours ago · Digest [Button: …]
+
+` sha256:6b4a9e718dfd33d4f526160c8e2e0cbef749e126de3fc382a3f9cc81661be749
+
+`
+
+1 Version downloads
+
+  * base-noble-6.8-aws-595
+
+Published about 3 hours ago · Digest [Button: …]
+
+` sha256:a86f269509d6e88149f0f7e55cc11e7219d4aa467debcbd8eb3f9a8d0420ef57
+
+`
+
+1 Version downloads
+
+  * base-noble-6.8-nvidia-580
+
+Published about 3 hours ago · Digest [Button: …]
+
+` sha256:34117b7fe69ceddcdbc0730b2d3a35489a2012aaf9f1187923ec2293d897b9a6
+
+`
+
+1 Version downloads
+
+  * base-noble-6.8-azure-fde-580
+
+Published about 3 hours ago · Digest [Button: …]
+
+` sha256:8edfc378ed2c09bc3ac2f68390c4e5a56f108f3566d226872ce731434a4bc729
+
+--------------------------------------------------------------------------------
+GitHub - canonical/ubuntu-drivers-common · GitHub (https://github.com/canonical/ubuntu-drivers-common)
+citeturn5search4 [wordlim: 200] Crawled: 2 days ago; This project also provides a system-bus D-Bus service that exposes driver information. ... For NVIDIA GPUs, the modalias-based detection can be overridden by a custom configuration file, which pins a specific driver series to a given PCI device ID and declares extra device features. ...   * `features`: a list of feature flags. `runtimepm` marks the device as supporting runtime power management for the pinned series, which makes `ubuntu-drivers` enable runtime PM for the NVIDIA driver during installation.
+
+## Custom NVIDIA configuration (`custom_supported_gpus.json`)
+
+For NVIDIA GPUs, the modalias-based detection can be overridden by a custom configuration file, which pins a specific driver series to a given PCI device ID and declares extra device features. This is mainly used by OEM enablement to ship a validated driver for a particular platform.
+
+The file is looked up in this order, and the first one found wins:
+
+  1. `/etc/custom_supported_gpus.json`
+  2. `/usr/share/oem-*-meta/custom_supported_gpus.json` (first match in sorted order)
+
+### Format
+    
+    {
+      "chips": [
+        {
+          "devid": "0x25BA",
+          "name": "TEST 25BA",
+          "branch": "580",
+          "features": [
+            "runtimepm"
+          ]
+        }
+      ]
+    }
+
+  * `devid`: the PCI device ID of the GPU, as an uppercase hexadecimal string with a `0x` prefix (this is the `d0000....` part of the modalias).
+  * `name`: a human-readable name, only used for logging.
+  * `branch`: the pinned driver series. Anything after the first `.` is ignored, so both `"580"` and `"580.1234"` select the `580` series.
+--------------------------------------------------------------------------------
+File: nvidia-powerd.examples | Debian Sources (https://sources.debian.org/src/nvidia-graphics-drivers/550.163.01-2/debian/nvidia-powerd.examples)
+citeturn5search5 [wordlim: 200] Crawled: last month; sources / nvidia-graphics-drivers / 550.163.01-2 / debian / nvidia-powerd.examples ...     `nvidia-dbus.conf
+    systemd/system/nvidia-powerd.service
+
+sources / nvidia-graphics-drivers / 550.163.01-2 / debian / nvidia-powerd.examples
+
+## File: nvidia-powerd.examples
+
+nvidia-graphics-drivers 550.163.01-2
+
+  * links: PTS (Debian Package Tracking System), VCS (Version Control System)
+  * area: non-free-firmware
+  * in suites: trixie
+  * size: 533,240 kB
+  * sloc (source lines of code): sh: 2,039,009; makefile: 516; perl: 45
+
+file content (2 lines) | stat: -rw-r--r-- 54 bytes  | parent folder | download | duplicates (13)
+    
+    `nvidia-dbus.conf
+    systemd/system/nvidia-powerd.service
+    `--------------------------------------------------------------------------------
+zypper-packaging-nvidia-driver/x11-video-nvidiaG05.spec at main · NVIDIA/zypper-packaging-nvidia-driver · GitHub (https://github.com/NVIDIA/zypper-packaging-nvidia-driver/blob/main/x11-video-nvidiaG05.spec)
+citeturn5search6 [wordlim: 200] Crawled: today; %config(noreplace) %{_dbus_systemd_dir}/nvidia-dbus.conf
+%exclude %{_prefix}/%{_lib}/libnvidia-cfg.so.*
+
+%{_bindir}/nvidia-sleep.sh
+
+/usr/lib/systemd/system/*.service
+
+%ifarch x86_64
+
+%config(noreplace) %{_dbus_systemd_dir}/nvidia-dbus.conf
+
+%endif
+
+%dir /usr/lib/systemd/system-sleep
+
+/usr/lib/systemd/system-sleep/nvidia
+
+%dir /lib/firmware/nvidia
+
+%dir /lib/firmware/nvidia/%{version}
+
+/lib/firmware/nvidia/%{version}/gsp*.bin
+
+%ifnarch ppc64le
+
+%{_datadir}/nvidia/nvoptix.bin
+
+%endif
+
+%files -n nvidia-computeG05
+
+%defattr(-,root,root)
+
+%dir %{_sysconfdir}/OpenCL
+
+%dir %{_sysconfdir}/OpenCL/vendors
+
+%config %{_sysconfdir}/OpenCL/vendors/nvidia.icd
+
+%{_mandir}/man1/nvidia-cuda-mps-control.1.gz
+
+%{_libdir}/libcuda.so*
+
+%{_libdir}/libcudadebugger.so*
+
+%if (0%{?sle_version} >= 150100 || 0%{?suse_version} >= 1550)
+
+%dir %{_libdir}/nvidia
+
+%{_libdir}/nvidia/libOpenCL.so*
+
+%ghost %{_libdir}/libOpenCL.so.1
+
+%ghost %{_sysconfdir}/alternatives/libOpenCL.so.1
+
+%else
+
+%{_libdir}/libOpenCL.so*
+
+%endif
+
+%{_libdir}/libnvidia-ml.so*
+
+%{_libdir}/libnvidia-opencl.so*
+
+%{_libdir}/libnvidia-ptxjitcompiler.so*
+
+%{_libdir}/libnvidia-nvvm.so*
+
+%{_bindir}/nvidia-smi
+
+%{_bindir}/nvidia-cuda-mps-control
+
+%{_bindir}/nvidia-cuda-mps-server
+
+%{_bindir}/nvidia-modprobe
+
+%ifarch x86_64
+
+%{_bindir}/nvidia-powerd
+
+%{_prefix}/lib/libcuda.so*
+
+%{_prefix}/lib/libOpenCL.so*
+
+%{_prefix}/lib/libnvidia-ml.so*
+
+%{_prefix}/lib/libnvidia-opencl.so*
+
+%{_prefix}/lib/libnvidia-ptxjitcompiler.so*
+
+%endif
+
+%files -n nvidia-glG05
+
+%defattr(-,root,root)
+
+%dir /etc/vulkan
+
+%dir /etc/vulkan/icd.d
+
+%dir /etc/vulkan/implicit_layer.d
+
+%dir %{_datadir}/egl
+
+%dir %{_datadir}/egl/egl_external_platform.d
+
+%config /etc/vulkan/icd.d/nvidia_icd.json
+
+%config /etc/vulkan/implicit_layer.d/nvidia_layers.json
+
+%config %{_datadir}/egl/egl_external_platform.d/10_nvidia_wayland.json
+
+%config %{_datadir}/egl/egl_external_platform.d/15_nvidia_gbm.json
+
+%dir %{_libdir}/gbm
+
+%{_libdir}/gbm/*
+
+%dir %{_datadir}/glvnd
+
+%dir %{_datadir}/glvnd/egl_vendor.d
+
+--------------------------------------------------------------------------------
+nvidia-graphics-drivers/debian/nvidia-kernel-common-580.install at master · pop-os/nvidia-graphics-drivers · GitHub (https://github.com/pop-os/nvidia-graphics-drivers/blob/master/debian/nvidia-kernel-common-580.install)
+citeturn5search7 [wordlim: 200] Crawled: last week; NVIDIA-Linux/nvidia-dbus.conf usr/share/dbus-1/system.d
+
+NVIDIA-Linux/systemd/system/nvidia-powerd.service lib/systemd/system ... debian/nvidia-graphics-drivers.conf lib/modprobe.d
+
+NVIDIA-Linux/nvidia-powerd usr/bin
+
+NVIDIA-Linux/nvidia-dbus.conf usr/share/dbus-1/system.d
+
+NVIDIA-Linux/systemd/system/nvidia-powerd.service lib/systemd/system
+
+NVIDIA-Linux/systemd/nvidia-sleep.sh usr/bin
+
+NVIDIA-Linux/systemd/system-sleep/nvidia lib/systemd/system-sleep
+
+NVIDIA-Linux/systemd/system/nvidia-hibernate.service lib/systemd/system
+
+NVIDIA-Linux/systemd/system/nvidia-resume.service lib/systemd/system
+
+NVIDIA-Linux/systemd/system/nvidia-suspend.service lib/systemd/system
+
+NVIDIA-Linux/systemd/system/nvidia-suspend-then-hibernate.service lib/systemd/system
+
+debian/71-nvidia.rules lib/udev/rules.d
+
+debian/device-create/ub-device-create sbin
+
+debian/framebuffer-nvidia usr/share/initramfs-tools/hooks
+
+debian/nvidia-graphics-drivers.conf lib/modprobe.d
+
+debian/nvidia-graphics-drivers-kms.conf etc/modprobe.d--------------------------------------------------------------------------------
+Intermittent boot hang: nvidia-drm load deadlocks in kgspInitRm (rmapiLockAcquire) on Blackwell laptop, still on 595.104.02 — coincides with a Thunderbolt dock attaching during GSP init · Issue #1421 · NVIDIA/open-gpu-kernel-modules · GitHub (https://github.com/NVIDIA/open-gpu-kernel-modules/issues/1421)
+citeturn5search8 [wordlim: 200] Published: 3 weeks ago; Crawled: 2 days ago;      * iGPU: Intel Arrow Lake-S Graphics, PCI ID `8086:7d67`, using `i915`; the internal eDP display is connected to the Intel GPU.
+     * Driver flavors tested: NVIDIA open kernel modules, Ubuntu precompiled packages signed by Canonical; Secure Boot enabled. ...      * Frequency: 1 hung boot out of 24 (16 clean on 595.91.07, then 1 of 8 on 595.99.02); hard power-off required, next boot normal
+
+## Matching lock-wait evidence
+
+In the 2026-10-11 failure with 580.178.04 + 7.0.0-34:
+
+     * The udev worker is blocked in `kgspInitRm_IMPL -> rmapiLockAcquire -> portSyncRwLockAcquireWrite -> down_write`.
+     * Two ACPI notification workers are blocked in `nv_acpi_nvpcf_event -> rm_acpi_nvpcf_notify -> rmapiLockAcquire`.
+     * The hung-task detector identifies the same likely rw-semaphore owner: `kworker/8:1`, PID 300, which is already idle (`state:I`) and has only an ordinary worker-thread stack, with no NVIDIA frames.
+     * `nvidia-powerd` is also in `D` state. I have not established whether it is a trigger or another victim.
+
+The saved 595 failure has the same GSP-init and ACPI lock-wait paths, with a different idle kworker identified as the likely lock owner. This strongly resembles the signature in #1421, but does not by itself prove a leaked lock or a complete deadlock cycle.
+
+## Control observation
+
+On 2026-10-10, the same `580.178.04 + 7.0.0-34` combination completed initialization:
+
+
+fdx-luciano-santos
+
+on Oct 16, 2026
+
+More actions
+
+Same signature here on Ampere, so it doesn't look specific to Blackwell.
+
+     * GPU: GA107M (RTX 3050 Ti Mobile), hybrid laptop with an AMD Rembrandt iGPU
+     * Driver: 595.99.02, open kernel modules (Ubuntu `nvidia-driver-595-open`)
+     * Kernel: 7.0.0-38-generic (Ubuntu 26.04), Wayland session
+     * Frequency: 1 hung boot out of 24 (16 clean on 595.91.07, then 1 of 8 on 595.99.02); hard power-off required, next boot normal
+     * Peripherals: a USB-C hub (not Thunderbolt; DP alt mode, USB Ethernet, card reader) was attached from power-on and enumerated ~5 s before `nvidia` loaded. No USB, Type-C or power events were logged during GSP init, so no hotplug in that window.
+     * Power: the hung boot is the only one that started on battery with the hub attached. The hub was attached in 10 clean boots (all on AC), and 2 clean boots started on battery without it. One occurrence, so possibly coincidence.
+
+`nvidia_drm` load hangs in GSP init. `modprobe`, `gpu-manager` and `nvidia-powerd` all block on the same rw-semaphore, reported as owned by an idle kworker:
+--------------------------------------------------------------------------------
+Two separable NVIDIA RM lock deadlocks on kernel 7.0.11 + driver 595.84: (1) GSP firmware init race at boot, (2) nvidia-powerd RM write-lock never released post-boot · Issue #4073 · pop-os/pop · GitHub (https://github.com/pop-os/pop/issues/4073)
+citeturn5search9 [wordlim: 200] Crawled: 2 days ago; # Two separable NVIDIA RM lock deadlocks on kernel 7.0.11 + driver 595.84: (1) GSP firmware init race at boot, (2) nvidia-powerd RM write-lock never released post-boot #4073 ... _OS 24.04 (COSMIC) install and SSD migration, discrete NVIDIA graphics would hang indefinitely during boot with `udev-worker`, `gpu-manager`, `nvidia-powerd`, and `nvidia-persistenced` all blocked on the same rw-semaphore.
+
+More items
+
+# Two separable NVIDIA RM lock deadlocks on kernel 7.0.11 + driver 595.84: (1) GSP firmware init race at boot, (2) nvidia-powerd RM write-lock never released post-boot #4073
+
+Open
+
+Two separable NVIDIA RM lock deadlocks on kernel 7.0.11 + driver 595.84: (1) GSP firmware init race at boot, (2) nvidia-powerd RM write-lock never released post-boot#4073
+
+## Description
+
+andtheWings
+
+opened on Aug 14, 2026
+
+Issue body actions
+
+## Summary
+
+After a fresh Pop!_OS 24.04 (COSMIC) install and SSD migration, discrete NVIDIA graphics would hang indefinitely during boot with `udev-worker`, `gpu-manager`, `nvidia-powerd`, and `nvidia-persistenced` all blocked on the same rw-semaphore. Purging and reinstalling `system76-driver-nvidia` (fresh DKMS build against the running kernel) did not fix it — the same hang reproduced identically afterward.
+
+Root cause was isolated to two distinct, separable issues in the NVIDIA driver's Resource Manager (RM) locking:
+
+  1. Boot-time GSP firmware init race — fixed by disabling GSP firmware offload (`nvidia.NVreg_EnableGpuFirmware=0`)
+--------------------------------------------------------------------------------
+nvidia-graphics-drivers-595/TESTING.md at master · pop-os/nvidia-graphics-drivers-595 · GitHub (https://github.com/pop-os/nvidia-graphics-drivers-595/blob/master/TESTING.md)
+citeturn5search10 [wordlim: 200] Crawled: today; Switchable graphics laptops can render with either the CPU-integrated GPU or the dedicated NVIDIA GPU. ...   * [Input] `/usr/share/doc/nvidia-kernel-common-VERSION/supported-gpus.json` is present after installing the driver and rebooting.
+
+## Laptop graphics (switchable graphics)
+
+Switchable graphics laptops can render with either the CPU-integrated GPU or the dedicated NVIDIA GPU. Before installing the driver update, make sure the machine is in Hybrid graphics mode.
+
+  * [Input] After update and reboot, the machine remained in Hybrid graphics mode.
+
+### Hybrid mode tests
+
+  * [Input] `/usr/share/doc/nvidia-kernel-common-VERSION/supported-gpus.json` is present after installing the driver and rebooting.
+  * [Input] Laptop suspends and resumes (works with a bluetooth device paired)
+  * [Input] `nvidia-smi` correctly reports the GPU's status
+  * [Input] DisplayPort (mDP and DP over USB-C) outputs (including sound) work as expected
+  * [Input] HDMI-out (including sound) works as expected
+  * [Input] External display becomes primary display when laptop lid is closed
+  * [Input] HDMI-out fractional scaling on extrnal monitor works at 125%, 150%, 175%
+  * [Input] DisplayPort (mDP and DP over USB-C) fractional scaling on extrnal monitor works at 125%, 150%, 175%
+--------------------------------------------------------------------------------
+Only list the target driver for custom configuration by KaiChuan-Hsieh · Pull Request #136 · canonical/ubuntu-drivers-common · GitHub (https://github.com/canonical/ubuntu-drivers-common/pull/136)
+citeturn5search11 [wordlim: 200] Published: 1.2 years ago; Crawled: 3 weeks ago;     nvidia-driver-595-open linux-modules-nvidia-595-open-generic-hwe-24.04
+
+> One could argue as well that if the default selection is picking a driver that has problems, then the problem relies within the driver itself, not the selection mechanism. Why would you install a 570-open when the recommended one from NVIDIA is 580-open?
+
+To the user who use the custom configuration, I assume they should know what they are doing and take responsibility for it.
+
+> Can you describe a bit more your use case?
+
+570-open is an example to reflect the available drivers. The actual requirements is that the GB300 requires nv590 which is not the LTSB and should have lower priority than nv580. It is why I require the ubuntu-drivers to have capabilities to do the force install by the custom configuration.
+
+binli commented Sep 10, 2026
+
+Copy link
+
+Copy Markdown
+
+Currently 595 PB is by default on 24.04 and 26.04 even 580 is LTSB.
+With this patch, I could select the 580 as the default driver.
+    
+    `$ cat /etc/custom_supported_gpus.json 
+    {
+      "chips": [
+        {
+          "devid": "0x27B0",
+          "name": "NVIDIA RTX 4000",
+          "branch": "580.173",
+          "features": [
+            "runtimepm"
+          ]
+        }
+      ]
+    `
+    
+    `$ ubuntu-drivers list --recommended
+    nvidia-driver-580 linux-modules-nvidia-580-generic-hwe-24.04
+    $ sudo mv /etc/custom_supported_gpus.json .
+    $ ubuntu-drivers list --recommended
+    nvidia-driver-595-open linux-modules-nvidia-595-open-generic-hwe-24.04
+    `
+
+--------------------------------------------------------------------------------
+Nvidia limiting to 80w anyone else having that as of today [rtx laptop gpu]? (https://www.reddit.com/r/linux_gaming/comments/1668cw2/nvidia_limiting_to_80w_anyone_else_having_that_as/)
+citeturn5reddit12 [wordlim: 200] Published: 3.2 years ago;           What i meant there though is that nvidia.conf was located in a dif. directory `/usr/share/doc/nvidia-driver-535/nvidia-dbus.conf`, `sudo find / -xdev -type f | grep dbus | grep nvidia` was just i command i found to locate `nvidia-dbus.conf` the directory `/etc/dbus-1/system.d/` was already there so i just copied it. ...           Now about what i would explain on ubuntu, i only got this after installing and ruining the nvidia driver on tuxedoOS, but basically again i got an error a different one though, on ubuntu however i am getting, `Failed to enable unit: Unit file nvidia-powerd.service does not exist.` on tuxedo again slight different but an error all the same, i think this is just missing packages, would know of any missing packages that i need to install? ...                   `dpkg -l | grep nvidiaii libnvidia-cfg1-535:amd64 535.86.05-1pop0~1689705886~22.04~5d5580b amd64 NVIDIA binary OpenGL/GLX configuration libraryii libnvidia-common-535 535.86.05-1pop0~1689705886~22.04~5d5580b all Shared files used by the NVIDIA librariesii libnvidia-compute-535:amd64 535.86.05-1pop0~1689705886~22.04~5d5580b amd64 NVIDIA libcompute packageii libnvidia-compute-535:i386 535.86.05-1pop0~1689705886~22.04~5d5580b i386 NVIDIA libcompute packageii libnvidia-decode-535:amd64 535.86.05-1pop0~1689705886~22.04~5d5580b amd64 NVIDIA Video Decoding runtime librariesii libnvidia-decode-535:i386 535.86.05-1pop0~1689705886~22.04~5d5580b i386 NVIDIA Video Decoding runtime librariesii libnvidia-encode-535:amd64 535.86.05-1pop0~1689705886~22.04~5d5580b amd64 NVENC Video Encoding runtime libraryii libnvidia-encode-535:i386 535.86.05-1pop0~1689705886~22.04~5d5580b i386 NVENC Video Encoding runtime libraryii libnvidia-extra-535:amd64 535.86.05-1pop0~1689705886~22.04~5d5580b amd64 Extra libraries for the NVIDIA driverii libnvidia-fbc1-535:amd64 535.86.05-1pop0~1689705886~22.04~5d5580b amd64 NVIDIA OpenGL-based Framebuffer Capture runtime libraryii libnvidia-fbc1-535:i386 535.86.05-1pop0~1689705886~22.04~5d5580b i386 NVIDIA OpenGL-based Framebuffer Capture runtime libraryii libnvidia-gl-535:amd64 535.86.05-1pop0~1689705886~22.04~5d5580b amd64 NVIDIA OpenGL/GLX/EGL/GLES GLVND libraries and Vulkan ICDii libnvidia-gl-535:i386 535.86.05-1pop0~1689705886~22.04~5d5580b i386 NVIDIA OpenGL/GLX/EGL/GLES GLVND libraries and Vulkan ICDii nvidia-compute-utils-535 535.86.05-1pop0~1689705886~22.04~5d5580b amd64 NVIDIA compute utilitiesii nvidia-dkms-535 535.86.05-1pop0~1689705886~22.04~5d5580b amd64 NVIDIA DKMS packageii nvidia-driver-525 535.86.05-1pop0~1689705886~22.04~5d5580b amd64 Transitional package for nvidia-driver-535ii nvidia-driver-535 535.86.05-1pop0~1689705886~22.04~5d5580b amd64 NVIDIA driver metapackageii nvidia-firmware-535-535.86.05 535.86.05-1pop0~1689705886~22.04~5d5580b amd64 Firmware files used by the kernel moduleii nvidia-kernel-common-535 535.86.05-1pop0~1689705886~22.04~5d5580b amd64 Shared files used with the kernel moduleii nvidia-kernel-source-535 535.86.05-1pop0~1689705886~22.04~5d5580b amd64 NVIDIA kernel source packageii nvidia-settings 510.47.03-0ubuntu1 amd64 Tool for configuring the NVIDIA graphics driverii nvidia-utils-535 535.86.05-1pop0~1689705886~22.04~5d5580b amd64 NVIDIA driver support binariesii screen-resolution-extra 0.18.2 all Extension for the nvidia-settings control panelii xserver-xorg-video-nvidia-535 535.86.05-1pop0~1689705886~22.04~5d5580b amd64 NVIDIA binary Xorg driver`

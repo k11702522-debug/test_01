@@ -1,0 +1,47 @@
+DSDT 493777 bytes 600
+SSDT1 908 bytes 600
+SSDT10 3301 bytes 600
+SSDT11 15082 bytes 600
+SSDT12 11050 bytes 600
+SSDT13 1111 bytes 600
+SSDT14 11598 bytes 600
+SSDT2 23819 bytes 600
+SSDT3 10913 bytes 600
+SSDT4 13267 bytes 600
+SSDT5 26919 bytes 600
+SSDT6 7817 bytes 600
+SSDT7 10883 bytes 600
+SSDT8 9047 bytes 600
+SSDT9 5365 bytes 600
+dynamic/SSDT15 916 bytes 600
+dynamic/SSDT16 1508 bytes 600
+dynamic/SSDT17 427 bytes 600
+dynamic/SSDT18 1210 bytes 600
+dynamic/SSDT19 7087 bytes 600
+dynamic/SSDT20 4152 bytes 600
+dynamic/SSDT21 4937 bytes 600
+dynamic/SSDT22 4027 bytes 600
+62c8b85b55c897a41c467ac41188b4086b670dadcfc170960f73da68c69da66b  /tmp/maibenben-x525-acpi.G67wFK/tables/DSDT
+7d9bf2acf8e4b1bdcc6c1654edc3e77a5ec9e6a08f50795431c8797e0c054c23  /tmp/maibenben-x525-acpi.G67wFK/tables/SSDT1
+9fbf33dd18eabf1c8ed8211f9554669d2ea7cfb4b7098b3693024e03e93445e9  /tmp/maibenben-x525-acpi.G67wFK/tables/SSDT10
+a761335ea985397defb4d5b7151d7d658459e6366c7bc46d822ee53b49a41f98  /tmp/maibenben-x525-acpi.G67wFK/tables/SSDT11
+92ab66763c82783e76597816317e816bf72f8985e4e8f808fc91bd9410bfce54  /tmp/maibenben-x525-acpi.G67wFK/tables/SSDT12
+1559b3a8e3ee66ded439b07339b8e979932eb1323942169def27bbfc7cce7ff9  /tmp/maibenben-x525-acpi.G67wFK/tables/SSDT13
+81ff2cf33f57c6609a3bcf140ec368449b6aa89ee855208ce5d17d105322ac52  /tmp/maibenben-x525-acpi.G67wFK/tables/SSDT14
+c094fb25178fcc9df3344fb2773c6e1575357992802fa93c2d5f41151d2d93e8  /tmp/maibenben-x525-acpi.G67wFK/tables/SSDT2
+3aa04f13031f3e00fa8a129ed46f65a164d25ee305c9d869bc910db9a9b7f96b  /tmp/maibenben-x525-acpi.G67wFK/tables/SSDT3
+8b347dd5624e22d93c29380e8d84b4658f8a55b13fb79f738625eeb389ac657d  /tmp/maibenben-x525-acpi.G67wFK/tables/SSDT4
+c6f258d6b5566ae483181839e0f4fce2ce5b251ecceb0be3ea12fe1c8dc8feaa  /tmp/maibenben-x525-acpi.G67wFK/tables/SSDT5
+e97a69c0a722ba485739d19b942d6a50141b788486c7c1db2c3420a5f90dac9c  /tmp/maibenben-x525-acpi.G67wFK/tables/SSDT6
+8601d541199e0fff01fb90c8ec8036b22b5bcfa8f0cfc9e974cd91b4d22c4d9a  /tmp/maibenben-x525-acpi.G67wFK/tables/SSDT7
+586a8940cac6ca21551cbcca9b5d80b110c1a357cf57d2be36d94ca33fad45d6  /tmp/maibenben-x525-acpi.G67wFK/tables/SSDT8
+12f3ff967e740df8242a9b886556b935ed5b3e8f5d134b2cd8728023c8cf0e1f  /tmp/maibenben-x525-acpi.G67wFK/tables/SSDT9
+a4a961e1fb42b8e74d0a494618433e555137e6923ae2d58be44fb0c379840473  /tmp/maibenben-x525-acpi.G67wFK/tables/dynamic/SSDT15
+30d9687085140006326f4388f93f6c11e23ac4e4ff20fe574161d5212ceaf9f5  /tmp/maibenben-x525-acpi.G67wFK/tables/dynamic/SSDT16
+ba3e9f8de1ad969d880705a046efd974629431e9c3a6c1ece3a07468538d53b9  /tmp/maibenben-x525-acpi.G67wFK/tables/dynamic/SSDT17
+256b2e6d6b65f0483620a3a406ea0c2249d5c59a7799bb181220e3ab6fa13ccc  /tmp/maibenben-x525-acpi.G67wFK/tables/dynamic/SSDT18
+d055d1a921660c8a0ee608ef5a1251f6e12cb895acbec78c95313ee093f0c52e  /tmp/maibenben-x525-acpi.G67wFK/tables/dynamic/SSDT19
+472267a40e3b45ae67daf8acfeb925a61eae97d39e9b5fdf0e4ea27a9e2084fc  /tmp/maibenben-x525-acpi.G67wFK/tables/dynamic/SSDT20
+be2ffd80acec715c990db021e3b971bcb377dcef1b9e9eb3dc2b13e4bfc6d150  /tmp/maibenben-x525-acpi.G67wFK/tables/dynamic/SSDT21
+2865798497440102e27730660949b1ebb2daa97c612d83e4af6dc44490facf0b  /tmp/maibenben-x525-acpi.G67wFK/tables/dynamic/SSDT22
+/tmp/x525-acpica-tools.6CQZwa/extracted/usr/bin/iasl

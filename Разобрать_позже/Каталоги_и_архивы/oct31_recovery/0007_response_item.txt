@@ -1,0 +1,3 @@
+[external_agent_tool_call: Bash]
+command: uname -r; echo '---OS RELEASE---'; cat /etc/os-release; echo '---DMI---'; cat /sys/class/dmi/id/product_name /sys/class/dmi/id/sys_vendor /sys/class/dmi/id/bios_version /sys/class/dmi/id/bios_date /sys/class/dmi/id/board_name 2>&1
+[/external_agent_tool_call]

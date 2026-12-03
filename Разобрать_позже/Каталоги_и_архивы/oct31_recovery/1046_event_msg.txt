@@ -1,0 +1,4 @@
+595.99.02
+/lib/modules/7.0.0-42-generic/updates/dkms/nvidia.ko
+919309EF6954372EFADD77E
+7.0.0-42-generic SMP preempt mod_unload modversions 

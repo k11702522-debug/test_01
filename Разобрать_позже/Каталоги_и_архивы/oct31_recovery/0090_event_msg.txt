@@ -1,0 +1,34 @@
+Продолжи диагностику. Предыдущий тест показал:
+- SW Power Cap: Active почти сразу после старта генерации
+- Частоты 210 МГц, P8, power.draw ~8.2 Вт
+- SW Thermal Slowdown: Active
+- В CSV power.limit = [N/A]
+
+Цель: точно зафиксировать значение Current Power Limit в момент, когда SW Power Cap уже Active.
+
+Действия (только read-only):
+
+1. Запусти короткую генерацию Ollama (qwen2.5:3b, num_predict=256, stream=true), чтобы быстро активировать нагрузку.
+
+2. Через 8–12 секунд после старта генерации (когда SW Power Cap уже должен быть Active) выполни:
+   nvidia-smi -q -d POWER,PERFORMANCE,CLOCK,TEMPERATURE
+
+3. Сразу после этого сделай ещё один снимок:
+   nvidia-smi --query-gpu=pstate,utilization.gpu,power.draw,power.limit,power.default_limit,clocks.current.graphics,temperature.gpu --format=csv
+
+4. Дождись окончания короткой генерации или оборви её через ~25–30 секунд.
+
+5. В отчёте укажи:
+   - Точное значение Current Power Limit / Requested / Default / Max
+   - Состояние всех Clocks Event Reasons
+   - Были ли 15 Вт
+   - Один следующий шаг
+
+Правила:
+- Не используй sudo
+- Не меняй систему
+- Не устанавливай пакеты
+- Перед командами кратко пиши «Что делаю» и «Зачем»
+- После отчёта остановись
+
+Начинай.

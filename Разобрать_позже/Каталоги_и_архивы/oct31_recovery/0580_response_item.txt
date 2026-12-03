@@ -1,0 +1,472 @@
+Blackwell laptop: NPCF (NVDA0820) at \_SB.NPCF not bound — Dynamic Boost / NVPCF inactive on HP OMEN Slim 16t-an000 (board 8D40) · Issue #1162 · NVIDIA/open-gpu-kernel-modules · GitHub (https://github.com/NVIDIA/open-gpu-kernel-modules/issues/1162)
+citeturn23view0 [wordlim: 200] Crawled: yesterday; Content type: text/html; Source: open({"ref_id":"turn21view0","lineno":130}); Total lines: 912
+L80:     *       * 【42†GitHub Universe The event for developers, by developers — talks, workshops, and what’s next for GitHub.†githubuniverse.com】
+L81: 
+L82:   * 【43†Pricing】
+L83: 
+L84: Search`/`
+L85: 
+L86: 【44†Sign in】
+L87: 
+L88: 【45†Sign up】
+L89: 
+L90: Appearance settings
+L91: 
+L92: You signed in with another tab or window. Reload to refresh your session. You signed out in another tab or window. Reload to refresh your session. You switched accounts on another tab or window. Reload to refresh your session. Dismiss alert
+L93:   1. 【46†NVIDIA】
+L94:   2. 【47†open-gpu-kernel-modules】
+L95: ## Repository navigation
+L96: 
+L97:   *   * 【47†Code】
+L98:   * 【48†Issues 502 (502)】
+L99:   * 【49†Pull requests 121 (121)】
+L100:   * 【50†Discussions】
+L101:   * 【51†Actions】
+L102:   * 【52†Security and quality】
+L103:   * 【53†Insights】
+L104: 
+L105: More items
+L106: # Blackwell laptop: NPCF (NVDA0820) at \_SB.NPCF not bound — Dynamic Boost / NVPCF inactive on HP OMEN Slim 16t-an000 (board 8D40) #1162
+L107: 
+L108: New issue
+L109: 
+L110: Copy link
+L111: 
+L112: New issue
+L113: 
+L114: Copy link
+L115: 
+L116: Open
+L117: 
+L118: Open
+L119: 
+L120: 【54†Blackwell laptop: NPCF (NVDA0820) at \_SB.NPCF not bound — Dynamic Boost / NVPCF inactive on HP OMEN Slim 16t-an000 (board 8D40)】#1162
+L121: 
+L122: Copy link
+L123: 
+L124: ## Description
+L125: 
+L126: 【55†Otogr28】
+L127: 
+L128: opened 【56†on May 24, 2026】
+L129: 
+L130: Issue body actions
+L131: # Blackwell laptop: NPCF (`NVDA0820`) at `\_SB.NPCF` not bound — Dynamic Boost / NVPCF inactive on HP OMEN Slim 16t-an000 (board `8D40`)
+L132: ## Summary
+L133: 
+L134: On an HP OMEN Slim 16t-an000 (DMI board `8D40`, RTX 5060 Laptop, BIOS F.13), the NVIDIA Open kernel module 595.71.05 (Blackwell-capable) does not bind the platform-side NVPCF device (`Device(NPCF)`, `_HID="NVDA0820"`) that lives at `\_SB.NPCF` rather than as a PCIe child of the GPU. Result:
+L135:   * `nvidia-smi -q` reports `Power Management Object: N/A`
+L136:   * `nvidia-powerd` connects D-Bus and then sits silent (no NVPCF negotiation)
+L137:   * `power.max_limit` is 90 W, `enforced.power.limit` is 80 W — the firmware-default static cap
+L138:   * In Windows + OMEN Gaming Hub, this same GPU reaches ~110 W via Dynamic Boost / NVPCF
+L139:   * The proprietary driver cannot be used as a fallback: it hard-rejects Blackwell with `requires use of the NVIDIA open kernel modules` (`RmInitAdapter failed! (0x22:0x56:1017)`)
+L140: The firmware is correct. The HP `hp-wmi` driver writes `HPCM` (EC offset `0x95`) into the firmware allowlist on `platform_profile=performance`. The chain breaks inside the Open module: it never builds the PMO for an NPCF device that is not a PCIe child of the GPU.
+L141: ## System
+L142: 
+L143:  |
+L144: --- | ---
+L145: Model  | HP OMEN Slim 16t-an000
+L146: DMI board  | `8D40`
+L147: BIOS  | F.13 (2026-01-21)
+L148: GPU  | NVIDIA GeForce RTX 5060 Laptop (PCI `10de:2d19`)
+L149: VBIOS  | `98.06.2A.80.76`
+L150: CPU  | Intel Core Ultra 9 285H
+L151: OS  | CachyOS, kernel `7.0.9-1-cachyos` (LTO Clang)
+L152: Driver  | `linux-cachyos-nvidia-open` 595.71.05 (GSP firmware: `gsp_ga10x.bin`, `gsp_tu10x.bin` + embedded Blackwell)
+L153: `nvidia-utils-beta`  | 595.71.05-1
+L154: ## Firmware evidence (ACPI)
+L155: `Device(NPCF)` is defined in `SSDT23` at `\_SB.NPCF` (not as a child of `\_SB.PC00.RP12.PXSX`). Extract from decompiled `SSDT23.dsl`:
+L156: 
+L157:     Device (NPCF)
+L158:     {
+L159:         Name (ATPP, 0xF0)        // base TPP
+L160:         Name (DATP, 0x0168)      // dynamic adjusted TPP
+L161:         Method (_HID, 0, NotSerialized)
+L162:         {
+L163:             Return ("NVDA0820")
+L164:         }
+L165:         Method (_DSM, 4, Serialized)
+L166:         {
+L167:             If ((Arg0 == ToUUID ("36b49710-2483-11e7-9598-0800200c9a66")))
+L168:             {
+--------------------------------------------------------------------------------
+Blackwell laptop: NPCF (NVDA0820) at \_SB.NPCF not bound — Dynamic Boost / NVPCF inactive on HP OMEN Slim 16t-an000 (board 8D40) · Issue #1162 · NVIDIA/open-gpu-kernel-modules · GitHub (https://github.com/NVIDIA/open-gpu-kernel-modules/issues/1162)
+citeturn23view1 [wordlim: 200] Crawled: yesterday; Content type: text/html; Source: open({"ref_id":"turn21view0","lineno":260}); Total lines: 912
+L248: On Arch/CachyOS the `nvidia-utils-beta` 595.71.05-1 package (which owns `/usr/bin/nvidia-powerd`) does not ship that directory — `pacman -Ql nvidia-utils-beta | grep -i powerd` returns only the binary and the systemd unit. `pacman -Qkk` confirms 0 altered files, so this matches upstream packaging. Even if NPCF binding were fixed, `nvidia-powerd` would still fall back to defaults without OEM XMLs that NVIDIA evidently does not redistribute publicly.
+L249: Suggest either (a) shipping a generic fallback XML in the public driver, or (b) documenting which OEMs are expected to provide it and where.
+L250: ## Why the proprietary driver is not a workaround
+L251: 
+L252: We tested `nvidia-beta-dkms 595.71.05` (same upstream code, proprietary build) on the same kernel. The module loads but explicitly refuses Blackwell:
+L253: 
+L254:     `NVRM: The NVIDIA GPU 0000:01:00.0 (PCI ID: 10de:2d19) installed in this system
+L255:           requires use of the NVIDIA open kernel modules. Please install the
+L256:           NVIDIA open kernel modules to support this GPU.
+L257:     NVRM: RmInitAdapter failed! (0x22:0x56:1017)
+L258:     `
+L259: NVIDIA gates Blackwell to Open in the proprietary blob's PCI ID allowlist, so Open is the only path for this GPU.
+L260: ## Expected vs Actual
+L261: 
+L262: Expected: Open module enumerates `\_SB.NPCF`, evaluates `_DSM` UUID `36b49710-2483-11e7-9598-0800200c9a66`, builds the PMO, and `nvidia-powerd` negotiates NVPCF GET_SUPPORTED / Dynamic Boost. Power cap rises from 80 W (static) toward the firmware-advertised dynamic ceiling.
+L263: Actual: Open module does not bind NPCF when it lives at `\_SB.NPCF` (peer of the GPU host bridge), only when it is a child of the GPU PCIe device. `nvidia-smi` reports `Power Management Object: N/A`. Cap stays at 80 W. Dynamic Boost effectively disabled on this Blackwell HP OEM platform.
+L264: ## Repro
+L265: 
+L266:   1. Boot Linux on HP OMEN Slim `8D40` with `linux-cachyos-nvidia-open 595.71.05` (or any 595.x Open module).
+L267:   2. `echo performance | sudo tee /sys/firmware/acpi/platform_profile`
+L268:   3. Confirm AML state:
+L269:      * `cat /sys/bus/acpi/devices/NVDA0820:00/status` → `15`
+L270:      * HPCM via `hp-wmi`-mediated read (or just trust the AML allowlist match above)
+L271:   4. `nvidia-smi -q | grep -A2 'Power Management Object'` → `N/A`
+L272:   5. `journalctl -u nvidia-powerd -b` → only DBus connect line; no NVPCF activity
+L273: ## Attachments included in this report
+L274: 
+L275: Captured in `~/coding/omenLinuxHub/docs/acpi-dump/`:
+L276:   * `nvidia-bug-report.log.gz` — full driver/system snapshot generated by `nvidia-bug-report.sh`
+L277:   * `SSDT23` (raw) + `SSDT23.dsl` (decompiled with `iasl -d`) — the NPCF device
+L278:   * `dsdt.dat` / `dsdt.dsl` — DSDT with NPCF external references and AML that drives HPCM
+L279:   * All other ACPI tables for completeness
+L280:   * `gpu-burn-2026-05-24.csv` — 90 s sample under `gpu-burn` (CUDA cublas saturation). Confirms `sw_power_cap=Active` and 80 W flat, with no thermal throttle of any kind.
+L281: 
+L282: * * *
+L283: Happy to test patches. The board is reproducible and I can also test against newer kernel/driver combos as they become available.
+L284: 
+L285: — Otoniel Matute (【55†@Otogr28】)
+L286: 
+L287: Reactions are currently unavailable
+L288: ## Activity
+L289: 
+L290:   1. ### Otogr28 commented on May 24, 2026
+L291: 
+L292: 【55†Otogr28】
+L293: 
+L294: 【58†on May 24, 2026】
+L295: 
+L296: Author
+L297: 
+L298: More actions
+L299: 
+L300: 【59†nvidia-bug-report.log.gz】
+L301: 
+L302: 【60†gpu-burn-2026-05-24.csv】
+L303: 
+L304: 【61†SSDT23.dsl.txt】
+L305: 
+L306:   2. ### javipd commented on Jun 18, 2026
+L307: 
+L308: 【62†javipd】
+L309: 
+L310: 【63†on Jun 18, 2026】
+L311: 
+L312: More actions
+L313: 
+L314: Same defect on a second vendor's board: ASUS ROG Zephyrus G14 (GA403WW), RTX 5080 Laptop
+--------------------------------------------------------------------------------
+RTX 3070 Laptop hard-capped at ~55W when SysPwrLimitGetInfo fails on Lenovo Legion H1CN — no fallback to static vBIOS TGP · Issue #1344 · NVIDIA/open-gpu-kernel-modules · GitHub (https://github.com/NVIDIA/open-gpu-kernel-modules/issues/1344)
+citeturn23view2 [wordlim: 200] Crawled: today; Content type: text/html; Source: open({"ref_id":"turn21view1","lineno":130}); Total lines: 271
+L80:     *       * 【42†GitHub Universe The event for developers, by developers — talks, workshops, and what’s next for GitHub.†githubuniverse.com】
+L81: 
+L82:   * 【43†Pricing】
+L83: 
+L84: Search`/`
+L85: 
+L86: 【44†Sign in】
+L87: 
+L88: 【45†Sign up】
+L89: 
+L90: Appearance settings
+L91: 
+L92: You signed in with another tab or window. Reload to refresh your session. You signed out in another tab or window. Reload to refresh your session. You switched accounts on another tab or window. Reload to refresh your session. Dismiss alert
+L93:   1. 【46†NVIDIA】
+L94:   2. 【47†open-gpu-kernel-modules】
+L95: ## Repository navigation
+L96: 
+L97:   *   * 【47†Code】
+L98:   * 【48†Issues 501 (501)】
+L99:   * 【49†Pull requests 121 (121)】
+L100:   * 【50†Discussions】
+L101:   * 【51†Actions】
+L102:   * 【52†Security and quality】
+L103:   * 【53†Insights】
+L104: 
+L105: More items
+L106: # RTX 3070 Laptop hard-capped at ~55W when SysPwrLimitGetInfo fails on Lenovo Legion H1CN — no fallback to static vBIOS TGP #1344
+L107: 
+L108: New issue
+L109: 
+L110: Copy link
+L111: 
+L112: New issue
+L113: 
+L114: Copy link
+L115: 
+L116: Closed
+L117: 
+L118: Closed
+L119: 
+L120: 【54†RTX 3070 Laptop hard-capped at ~55W when SysPwrLimitGetInfo fails on Lenovo Legion H1CN — no fallback to static vBIOS TGP】#1344
+L121: 
+L122: Copy link
+L123: 
+L124: ## Description
+L125: 
+L126: 【55†blvcksenpai】
+L127: 
+L128: opened 【56†on Sep 8, 2026】
+L129: 
+L130: Issue body actions
+L131: # RTX 3070 Laptop GPU hard-capped ~55W: SBIOS power table negotiated as "unsupported", driver never applies an operating power limit
+L132: 
+L133: ##THIS IS REPORT IS GENERATED BY OPENCODE
+L134: ## Environment
+L135:   * Laptop: Lenovo Legion 5 15TH6H (Type 82JH), BIOS H1CN58WW (newest), 300W proprietary AC adapter, AC present (`ADP0/online=1`, battery Full)
+L136:   * GPU: NVIDIA GeForce RTX 3070 Mobile / Max-Q (GA104M `10de:24dd`), VBIOS `94.04.4F.00.1C`, Lenovo subsystem `17aa:3f91`; dGPU mode (hybrid off)
+L137:   * OS: CachyOS, kernels tested CachyOS 7.2.2, 7.2.3 and 6.18.40/6.18.48 LTS
+L138:   * Driver: tested open modules 610.43.03 and 610.57.04 (same results both, matched userland)
+L139:   * Wayland/X11 GNOME, `nvidia-powerd` enabled (identical failure with it masked)
+L140: ## Symptom
+L141: 
+L142: GPU never draws above ~55 W regardless of workload, util, clocks, pstate or power source mode. At 100% util in games it downclocks to ~1400 MHz to honor the implicit budget (`nvidia-smi` P3, ~13–30 FPS depending on title). No thermal (60–65 °C), no EC brake, no eco/quiet mode.
+L143: Representative measure under NVENC H.264 4K60 (clocks unrestrained: 1935–1950 MHz, P0, VRAM 7001 MHz):
+L144: 
+L145:     `54.48 W, 1935 MHz, 2100 MHz, 23 %, 7001 MHz, P0
+L146:     54.60 W, 1935 MHz, 2100 MHz, 16 %, 7001 MHz, P0
+L147:     55.21 W, 1920 MHz, 2100 MHz, 23 %, 7001 MHz, P0
+L148:     `
+L149: 
+L150: Power pins at ~55 W at only ~20 % utilization → this is a configured operating budget, not an active throttle (no throttle counters tick during it).
+L151: ## Relevant nvidia-smi state
+L152: 
+L153:     `GPU Ceiling Power Limit
+L154:         Current Power Limit    : 115.00 W
+L155:         Requested Power Limit  : N/A
+L156:         Default Power Limit    : 115.00 W
+L157:     GPU Base Power
+L158:         Current Base Power     : N/A
+L159:         Requested Base Power   : N/A
+L160:         Default Base Power     : N/A
+L161:     Min Power Limit           : 1.00 W
+L162:     Max Power Limit           : 130.00 W   # EC allows this; RM refuses to use it
+L163:     `
+--------------------------------------------------------------------------------
+RTX 3070 Laptop hard-capped at ~55W when SysPwrLimitGetInfo fails on Lenovo Legion H1CN — no fallback to static vBIOS TGP · Issue #1344 · NVIDIA/open-gpu-kernel-modules · GitHub (https://github.com/NVIDIA/open-gpu-kernel-modules/issues/1344)
+citeturn23view3 [wordlim: 200] Crawled: today; Content type: text/html; Source: open({"ref_id":"turn21view1","lineno":180}); Total lines: 271
+L174: The NVIDIA power-management framework reads the AC/Dynamic-Boost power table from the platform (NVPCF communicate) via `SysPwrLimitGetInfo`. This OEM SBIOS responds so the request fails ("DC power limits table is not supported" / "disable Dynamic Boost DC controller"), and the RM silently falls back to a conservative ~55 W operating budget instead of the static vBIOS base TGP of 115 W.
+L175: The same failure signature is reported in Bazzite #4384 (MSI GP66, RTX 3070 Laptop) and CachyOS-Settings 【57†#203】 (Lenovo Legion 82JU). Note: in Bazzite #4384, disabling powerd restored full TGP; on this Legion H1CN platform disabling powerd does NOT restore power (cap persists ~55 W on all stacks above).
+L176: ## Impact
+L177: 
+L178: Games run below half the GPU's intended performance. Mitigation `nvidia-smi -lgc 2000` (lock clocks) does not raise the budget; power still settles ≤ ~55 W.
+L179: 
+L180: ## Request
+L181: 
+L182:   * When power-table negotiation with the SBIOS fails, fall back to the static/vBIOS base TGP (115 W here) rather than a fixed reduced budget; or
+L183:   * make the power-table fetch resilient to SBIOSes that answer "unsupported" (e.g. re-negotiate via the standard platform interface, retry, or accept the EC ceiling).
+L184: ## Activity
+L185: 
+L186:   1. ### blvcksenpai commented on Sep 8, 2026
+L187: 
+L188: 【55†blvcksenpai】
+L189: 
+L190: 【58†on Sep 8, 2026】
+L191: 
+L192: Author
+L193: 
+L194: More actions
+L195: ## Cross-referencing: vendor-cross-cutting cluster, not a one-off
+L196: 
+L197: Additional data points confirming the same failure class across multiple vendors and GPU generations:
+L198: Issue  | GPU  | Symptom
+L199: --- | --- | ---
+L200: 【59†#1295】  | RTX 4070 Laptop  | "105W laptop stuck at 55W" — same 55W ceiling, powerd does nothing, `-pl` unsupported
+L201: 【60†#1310】  | RTX PRO 1000 Blackwell / ThinkPad P14s  | `PlatformRequestHandler` fails at init (`platform_request_handler_ctrl.c:2117`), GPU locked 25W vs reported 35/50W; Windows = 38.9W / +47% FPS
+L202: 【61†#1162】  | RTX 5060 Blackwell / HP OMEN Slim  | `Power Management Object: N/A` — `Device(NPCF)` at `\_SB.NPCF` (not a PCIe child of GPU) never bound by open module; static 80W cap; OS-independent
+L203: 【62†#966】  | RTX 5080 / ASUS  | DB DC enabled-check happens only at daemon startup; errors irreversibly if unavailable at boot — root design flaw
+L204: 【63†#1059】  | RTX 4060 / Legion Slim 5 16APH8  | Restarting powerd alone preserves PM; reloading nvidia_drm alongside breaks it — shows statefulness of negotiation path
+L205: 【64†#392】  | AMD 4000/5000 + NVIDIA (triaged `NV-Triaged`)  | "Dynamic Boost doesn't work on AMD CPUs" — acknowledged 2022, fix claimed in 535, still reported broken in 545/550 per 2024 comments
+L206: ### This machine (additional context)
+L207: 
+L208:      * Laptop: Lenovo Legion 5i Pro 16ACH6H (82JH), BIOS H1CN58WW
+L209:      * GPU: RTX 3070 Mobile / Max-Q (GA104M `10de:24dd`), VBIOS `94.04.4F.00.1C`
+L210:      * Driver: 610.57.04 open kernel module (also reproduced on 610.43.03)
+L211:      * Kernel: CachyOS 7.2.3-1-cachyos, also 6.18.48-1-cachyos-lts
+L212: 
+L213: Key evidence:
+--------------------------------------------------------------------------------
+PlatformRequestHandler: missing !bInit guard on bSystemParamLimitUpdate causes NV_ERR_INVALID_DATA at boot · Issue #1360 · NVIDIA/open-gpu-kernel-modules · GitHub (https://github.com/NVIDIA/open-gpu-kernel-modules/issues/1360)
+citeturn23view4 [wordlim: 200] Crawled: today; Content type: text/html; Source: open({"ref_id":"turn21view2","lineno":135}); Total lines: 224
+L80:     *       * 【42†GitHub Universe The event for developers, by developers — talks, workshops, and what’s next for GitHub.†githubuniverse.com】
+L81: 
+L82:   * 【43†Pricing】
+L83: 
+L84: Search`/`
+L85: 
+L86: 【44†Sign in】
+L87: 
+L88: 【45†Sign up】
+L89: 
+L90: Appearance settings
+L91: 
+L92: You signed in with another tab or window. Reload to refresh your session. You signed out in another tab or window. Reload to refresh your session. You switched accounts on another tab or window. Reload to refresh your session. Dismiss alert
+L93:   1. 【46†NVIDIA】
+L94:   2. 【47†open-gpu-kernel-modules】
+L95: ## Repository navigation
+L96: 
+L97:   *   * 【47†Code】
+L98:   * 【48†Issues 501 (501)】
+L99:   * 【49†Pull requests 122 (122)】
+L100:   * 【50†Discussions】
+L101:   * 【51†Actions】
+L102:   * 【52†Security and quality】
+L103:   * 【53†Insights】
+L104: 
+L105: More items
+L106: # PlatformRequestHandler: missing !bInit guard on bSystemParamLimitUpdate causes NV_ERR_INVALID_DATA at boot #1360
+L107: 
+L108: New issue
+L109: 
+L110: Copy link
+L111: 
+L112: New issue
+L113: 
+L114: Copy link
+L115: 
+L116: Open
+L117: 
+L118: 【54†#1402】
+L119: 
+L120: Open
+L121: 
+L122: 【55†PlatformRequestHandler: missing !bInit guard on bSystemParamLimitUpdate causes NV_ERR_INVALID_DATA at boot】#1360
+L123: 
+L124: 【54†#1402】
+L125: 
+L126: Copy link
+L127: 
+L128: ## Description
+L129: 
+L130: 【56†Punch-Pain】
+L131: 
+L132: opened 【57†on Sep 14, 2026】
+L133: 
+L134: Issue body actions
+L135: ## Problem
+L136: At boot, `PlatformRequestHandler` fires two `NV_ERR_INVALID_DATA` assertions:
+L137: 
+L138:     `NVRM: GPU0 nvAssertOkFailedNoLog: Assertion failed: Invalid data passed [NV_ERR_INVALID_DATA] (0x00000025) returned from PlatformRequestHandler failed to get target temp from SBIOS @ platform_request_handler_ctrl.c:2174
+L139:     NVRM: GPU0 nvAssertOkFailedNoLog: Assertion failed: Invalid data passed [NV_ERR_INVALID_DATA] (0x00000025) returned from PlatformRequestHandler failed to get platform power mode from SBIOS @ platform_request_handler_ctrl.c:2117
+L140:     `
+L141: These are boot-only cosmetic (runtime works fine), but the root cause is a missing guard in the driver.
+L142: ## Root Cause
+L143: In `_pfmreqhndlrCallPshareStatus` (`platform_request_handler_ctrl.c`), the `bSystemParamLimitUpdate` block at line 2467 has no `!bInit` guard:
+L144: 
+L145:     // line 2467 — MISSING guard
+L146:     if (pPfmreqhndlrData->PFMREQHNDLRACPIData.bSystemParamLimitUpdate)
+L147:     {
+L148:         _pfmreqhndlrUpdateTgpuLimit(pPlatformRequestHandler, pGpu);   // line 2473 → 2174 ASSERT
+L149:         _pfmreqhndlrUpdatePpmdLimit(pPlatformRequestHandler, pGpu, NV_FALSE);  // line 2482 → 2117 ASSERT
+L150:         pPfmreqhndlrData->PFMREQHNDLRACPIData.bSystemParamLimitUpdate = NV_FALSE;
+L151:     }
+L152: Every other block in the same function has a guard:
+L153: 
+L154: Line  | Block  | Guard
+L155: --- | --- | ---
+L156: 2387  | EDPpeak  | `&& !bInit`
+L157: 2442  | UserConfigTGP  | `&& !bInit`
+L158: 2457  | PlatformCustomization  | `(bInit)`
+L159: 2467  | bSystemParamLimitUpdate  | none
+L160: During init, `PSHARESTATUS` (func 0x20) returns `_UPDATE_LIMIT_PENDING`. The driver immediately calls `_pfmreqhndlrUpdateTgpuLimit` and `_pfmreqhndlrUpdatePpmdLimit` before `PSHAREPARAMS` (func 0x2A) has initialized the TGPU/PPMD sensor counters. The counters are `bSupported=false && !bVolatile`, so `pfmreqhndlrGetPerfSensorCounterById` returns `NV_ERR_INVALID_DATA`.
+L161: The init-time PPMD update at line 1218 (after PSHAREPARAMS) already handles boot-time PPMD initialization correctly. The `bSystemParamLimitUpdate` block should be deferred to runtime, matching the pattern used by every other block.
+L162: ## Fix
+L163: 
+L164: One-line change at `platform_request_handler_ctrl.c:2467`:
+L165: 
+L166:     // BEFORE:
+L167:     if (pPfmreqhndlrData->PFMREQHNDLRACPIData.bSystemParamLimitUpdate)
+L168: 
+L169:     // AFTER:
+L170:     if (pPfmreqhndlrData->PFMREQHNDLRACPIData.bSystemParamLimitUpdate && !bInit)
+L171: 
+L172: ## Environment
+L173: 
+L174:   * Driver: 610.57.04 (open)
+L175:   * GPU: RTX 5050 Laptop (GB207M, 10DE:2D98)
+L176:   * Kernel: 7.2.3-1-cachyos
+L177:   * Platform: Lenovo LOQ 15IRX11
+--------------------------------------------------------------------------------
+RTX 5050 Laptop (Blackwell GB107) — GPU power capped below max TGP on Linux; PlatformRequestHandler fails to query SBIOS (Lenovo LOQ 15AHP10) · Issue #1393 · NVIDIA/open-gpu-kernel-modules · GitHub (https://github.com/NVIDIA/open-gpu-kernel-modules/issues/1393)
+citeturn23view5 [wordlim: 200] Crawled: 3 days ago; Content type: text/html; Source: open({"ref_id":"turn21view3","lineno":175}); Total lines: 276
+L128: # RTX 5050 Laptop (Blackwell GB107) — GPU power capped below max TGP on Linux; PlatformRequestHandler fails to query SBIOS (Lenovo LOQ 15AHP10) #1393
+L129: 
+L130: New issue
+L131: 
+L132: Copy link
+L133: 
+L134: New issue
+L135: 
+L136: Copy link
+L137: 
+L138: Open
+L139: 
+L140: Open
+L141: 
+L142: 【69†RTX 5050 Laptop (Blackwell GB107) — GPU power capped below max TGP on Linux; PlatformRequestHandler fails to query SBIOS (Lenovo LOQ 15AHP10)】#1393
+L143: 
+L144: Copy link
+L145: 
+L146: Labels
+L147: 
+L148: 【70†bugSomething isn't working】Something isn't working
+L149: ## Description
+L150: 
+L151: 【71†kavyanshjoshi-debug】
+L152: 
+L153: opened 【72†on Sep 24, 2026】
+L154: 
+L155: Issue body actions
+L156: 
+L157: ### NVIDIA Open GPU Kernel Modules Version
+L158: 
+L159: 615.71.09
+L160: 
+L161: ### Please confirm this issue does not happen with the proprietary driver (of the same version). This issue tracker is only for bugs specific to the open kernel driver.
+L162: 
+L163:   * [Input] I confirm that this does not happen with the proprietary driver package.
+L164: 
+L165: ### Operating System and Version
+L166: 
+L167: Fedora 44 Workstation
+L168: 
+L169: ### Kernel Release
+L170: 
+L171: 7.2.7-200.fc44.x86_64 (stable)
+L172: ### Please confirm you are running a stable release kernel (e.g. not a -rc). We do not accept bug reports for unreleased kernels.
+L173: 
+L174:   * [Input] I am running on a stable kernel release.
+L175: 
+L176: ### Hardware: GPU
+L177: 
+L178: NVIDIA GeForce RTX 5050 Laptop GPU (Blackwell, GB107, 8 GB GDDR7)
+L179: ### Describe the bug
+L180: 
+L181: The GPU never reaches its maximum power limit under Linux. nvidia-smi reports a Default Power Limit of 35 W and a Max Power Limit of 115 W, but under sustained 100% load the GPU is stuck in P2 state with SW Power Cap: Active, drawing only ~78–90 W (fluctuating), never approaching 115 W. Requested Power Limit stays N/A.
+L182: At every boot, the driver logs an NVRM assertion showing the PlatformRequestHandler failing to query the SBIOS via the NVPCF ACPI interface:
+L183: 
+L184:     `NVRM: GPU0 _acpiDsmCallbackInit: SBIOS suggested GPS_2X supports function 517, but the call failed!
+L185:     NVRM: GPU0 nvAssertOkFailedNoLog: Assertion failed: Invalid data passed [NV_ERR_INVALID_DATA] (0x00000025) returned from PlatformRequestHandler failed to get target temp from SBIOS @ platform_request_handler_ctrl.c:2175
+L186:     NVRM: GPU0 nvAssertOkFailedNoLog: Assertion failed: Invalid data passed [NV_ERR_INVALID_DATA] (0x00000025) returned from PlatformRequestHandler failed to get platform power mode from SBIOS @ platform_request_handler_ctrl.c:2118
+L187:     This fires at driver init, before nvidia-powerd negotiates anything, so the daemon runs against an already-broken foundation.
+L188:     `
+L189: A/B evidence:
+L190: 
+L191:   * nvidia-powerd stopped → GPU capped at exactly 35 W (the base default).
+L192:   * nvidia-powerd running → cap rises to 75–90 W but fluctuates and never reaches the 115 W max.
+L193: 
+L194: sudo nvidia-smi -pl 100 fails with Changing power management limit is not supported in current scope.
+L195: 
+L196: The NVPCF device itself is present and healthy on this platform:
+L197: 
+L198:   * /sys/bus/acpi/devices/NVDA0820:00 → path _SB_.NPCF, status 15.
+L199: This matches the pattern already reported across multiple Blackwell laptop vendors (RTX 4050/5060/5070/5080/PRO 1000) in 【73†#1162】 and 【74†#1310】, where Dynamic Boost depends on a vendor-specific ACPI/WMI path that the generic Linux path fails to drive. On Windows the same GPU reaches its full TGP.
+L200: ### To Reproduce
+L201: 
+L202: To Reproduce
+L203: 
+L204:   1. Boot Fedora 44 on the Lenovo LOQ 15AHP10 (RTX 5050 Laptop, hybrid graphics) on AC power.

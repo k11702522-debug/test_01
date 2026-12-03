@@ -1,0 +1,64 @@
+APIC READ_ERROR PermissionError(13, 'Permission denied')
+BGRT READ_ERROR PermissionError(13, 'Permission denied')
+DBG2 READ_ERROR PermissionError(13, 'Permission denied')
+DBGP READ_ERROR PermissionError(13, 'Permission denied')
+DMAR READ_ERROR PermissionError(13, 'Permission denied')
+DSDT READ_ERROR PermissionError(13, 'Permission denied')
+FACP READ_ERROR PermissionError(13, 'Permission denied')
+FACS READ_ERROR PermissionError(13, 'Permission denied')
+FIDT READ_ERROR PermissionError(13, 'Permission denied')
+FPDT READ_ERROR PermissionError(13, 'Permission denied')
+HPET READ_ERROR PermissionError(13, 'Permission denied')
+LPIT READ_ERROR PermissionError(13, 'Permission denied')
+MCFG READ_ERROR PermissionError(13, 'Permission denied')
+NHLT READ_ERROR PermissionError(13, 'Permission denied')
+PHAT READ_ERROR PermissionError(13, 'Permission denied')
+SSDT1 READ_ERROR PermissionError(13, 'Permission denied')
+SSDT10 READ_ERROR PermissionError(13, 'Permission denied')
+SSDT11 READ_ERROR PermissionError(13, 'Permission denied')
+SSDT12 READ_ERROR PermissionError(13, 'Permission denied')
+SSDT13 READ_ERROR PermissionError(13, 'Permission denied')
+SSDT14 READ_ERROR PermissionError(13, 'Permission denied')
+SSDT2 READ_ERROR PermissionError(13, 'Permission denied')
+SSDT3 READ_ERROR PermissionError(13, 'Permission denied')
+SSDT4 READ_ERROR PermissionError(13, 'Permission denied')
+SSDT5 READ_ERROR PermissionError(13, 'Permission denied')
+SSDT6 READ_ERROR PermissionError(13, 'Permission denied')
+SSDT7 READ_ERROR PermissionError(13, 'Permission denied')
+SSDT8 READ_ERROR PermissionError(13, 'Permission denied')
+SSDT9 READ_ERROR PermissionError(13, 'Permission denied')
+TPM2 READ_ERROR PermissionError(13, 'Permission denied')
+UEFI READ_ERROR PermissionError(13, 'Permission denied')
+WSMT READ_ERROR PermissionError(13, 'Permission denied')
+data READ_ERROR IsADirectoryError(21, 'Is a directory')
+dynamic READ_ERROR IsADirectoryError(21, 'Is a directory')
+--- journal in the exact 90-second observation window ---
+--- current NVIDIA process list ---
+Sat Oct 31 19:53:44 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 595.99.02              Driver Version: 595.99.02      CUDA Version: 13.2     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA GeForce RTX 3050 ...    Off |   00000000:01:00.0  On |                  N/A |
+| N/A   48C    P8              5W /   15W |      96MiB /   4096MiB |     15%      Default |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|    0   N/A  N/A            1125      G   /usr/lib/xorg/Xorg                       69MiB |
++-----------------------------------------------------------------------------------------+
+--- final AC/BAT/profile/service state ---
+1
+Full
+100
+balanced
+ActiveState=active
+SubState=running
+UnitFileState=enabled

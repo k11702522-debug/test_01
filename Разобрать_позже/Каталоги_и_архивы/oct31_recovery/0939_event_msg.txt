@@ -1,0 +1,530 @@
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/SSDT3.dsl:14: *     Checksum         0x2A
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/SSDT3.dsl:34:    External (_SB_.PC00.PEG0.PEGP, DeviceObj)
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/SSDT3.dsl:35:    External (_SB_.PC00.PEG0.PEGP.PAHC, MethodObj)    // 0 Arguments
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/SSDT3.dsl:36:    External (_SB_.PC00.PEG0.PEGP.PNVM, MethodObj)    // 0 Arguments
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/SSDT3.dsl:48:    External (_SB_.PC00.PEG1.PEGP, DeviceObj)
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/SSDT3.dsl:49:    External (_SB_.PC00.PEG1.PEGP.PAHC, MethodObj)    // 0 Arguments
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/SSDT3.dsl:50:    External (_SB_.PC00.PEG1.PEGP.PNVM, MethodObj)    // 0 Arguments
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/SSDT3.dsl:61:    External (_SB_.PC00.PEG2.PEGP, DeviceObj)
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/SSDT3.dsl:62:    External (_SB_.PC00.PEG2.PEGP.PAHC, MethodObj)    // 0 Arguments
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/SSDT3.dsl:63:    External (_SB_.PC00.PEG2.PEGP.PNVM, MethodObj)    // 0 Arguments
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/SSDT3.dsl:74:    External (_SB_.PC00.PEG3.PEGP, DeviceObj)
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/SSDT3.dsl:75:    External (_SB_.PC00.PEG3.PEGP.PAHC, MethodObj)    // 0 Arguments
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/SSDT3.dsl:76:    External (_SB_.PC00.PEG3.PEGP.PNVM, MethodObj)    // 0 Arguments
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/SSDT3.dsl:182:                            If ((\_SB.PC00.PEG0.PEGP.PNVM () || \_SB.PC00.PEG0.PEGP.PAHC ()))
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/SSDT3.dsl:636:                            If ((\_SB.PC00.PEG1.PEGP.PNVM () || \_SB.PC00.PEG1.PEGP.PAHC ()))
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/SSDT3.dsl:1091:                            If ((\_SB.PC00.PEG2.PEGP.PNVM () || \_SB.PC00.PEG2.PEGP.PAHC ()))
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/SSDT3.dsl:1547:                                If ((\_SB.PC00.PEG3.PEGP.PNVM () || \_SB.PC00.PEG3.PEGP.PAHC ()))
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/SSDT3.dsl:1940:    Scope (\_SB.PC00.PEG0.PEGP)
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/SSDT3.dsl:2054:        Scope (\_SB.PC00.PEG1.PEGP)
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/SSDT3.dsl:2077:    Scope (\_SB.PC00.PEG1.PEGP)
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/SSDT3.dsl:2191:        Scope (\_SB.PC00.PEG2.PEGP)
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/SSDT3.dsl:2214:    Scope (\_SB.PC00.PEG2.PEGP)
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/SSDT3.dsl:2328:        Scope (\_SB.PC00.PEG3.PEGP)
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/SSDT3.dsl:2353:        Scope (\_SB.PC00.PEG3.PEGP)
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/SSDT4.dsl:1554:                        0x24, 
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/SSDT4.dsl:1560:                        0x2A, 
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/SSDT4.dsl:1749:                        0x24, 
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/SSDT4.dsl:1755:                        0x2A, 
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/dynamic_SSDT20.dsl:479:                Return (\_SB.PR00.GCPC (0x24))
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/dynamic_SSDT20.dsl:545:                Return (\_SB.PR00.GCPC (0x2A))
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/dynamic_SSDT17.dsl:37:        Method (GPSD, 2, NotSerialized)
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/dynamic_SSDT17.dsl:85:                Return (HPSD) /* \_SB_.PR00.GPSD.HPSD */
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/dynamic_SSDT17.dsl:88:            Return (SPSD) /* \_SB_.PR00.GPSD.SPSD */
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/dynamic_SSDT17.dsl:93:            Return (GPSD (Zero, CM00))
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/dynamic_SSDT21.dsl:24:    External (_SB_.PR00.GPSD, MethodObj)    // 2 Arguments
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/dynamic_SSDT21.dsl:160:                Return (\_SB.PR00.GPSD (One, CM01))
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/dynamic_SSDT21.dsl:171:                Return (\_SB.PR00.GPSD (0x02, CM02))
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/dynamic_SSDT21.dsl:182:                Return (\_SB.PR00.GPSD (0x03, CM03))
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/dynamic_SSDT21.dsl:193:                Return (\_SB.PR00.GPSD (0x04, CM04))
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/dynamic_SSDT21.dsl:204:                Return (\_SB.PR00.GPSD (0x05, CM05))
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/dynamic_SSDT21.dsl:215:                Return (\_SB.PR00.GPSD (0x06, CM06))
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/dynamic_SSDT21.dsl:226:                Return (\_SB.PR00.GPSD (0x07, CM07))
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/dynamic_SSDT21.dsl:237:                Return (\_SB.PR00.GPSD (0x08, CM08))
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/dynamic_SSDT21.dsl:248:                Return (\_SB.PR00.GPSD (0x09, CM09))
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/dynamic_SSDT21.dsl:259:                Return (\_SB.PR00.GPSD (0x0A, CM10))
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/dynamic_SSDT21.dsl:270:                Return (\_SB.PR00.GPSD (0x0B, CM11))
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/dynamic_SSDT21.dsl:281:                Return (\_SB.PR00.GPSD (0x0C, CM12))
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/dynamic_SSDT21.dsl:292:                Return (\_SB.PR00.GPSD (0x0D, CM13))
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/dynamic_SSDT21.dsl:303:                Return (\_SB.PR00.GPSD (0x0E, CM14))
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/dynamic_SSDT21.dsl:314:                Return (\_SB.PR00.GPSD (0x0F, CM15))
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/dynamic_SSDT21.dsl:325:                Return (\_SB.PR00.GPSD (0x10, CM16))
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/dynamic_SSDT21.dsl:336:                Return (\_SB.PR00.GPSD (0x11, CM17))
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/dynamic_SSDT21.dsl:347:                Return (\_SB.PR00.GPSD (0x12, CM18))
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/dynamic_SSDT21.dsl:358:                Return (\_SB.PR00.GPSD (0x13, CM19))
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/dynamic_SSDT21.dsl:369:                Return (\_SB.PR00.GPSD (0x14, CM20))
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/dynamic_SSDT21.dsl:380:                Return (\_SB.PR00.GPSD (0x15, CM21))
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/dynamic_SSDT21.dsl:391:                Return (\_SB.PR00.GPSD (0x16, CM22))
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/dynamic_SSDT21.dsl:402:                Return (\_SB.PR00.GPSD (0x17, CM23))
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/dynamic_SSDT21.dsl:413:                Return (\_SB.PR00.GPSD (0x18, CM24))
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/dynamic_SSDT21.dsl:424:                Return (\_SB.PR00.GPSD (0x19, CM25))
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/dynamic_SSDT21.dsl:435:                Return (\_SB.PR00.GPSD (0x1A, CM26))
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/dynamic_SSDT21.dsl:446:                Return (\_SB.PR00.GPSD (0x1B, CM27))
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/dynamic_SSDT21.dsl:457:                Return (\_SB.PR00.GPSD (0x1C, CM28))
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/dynamic_SSDT21.dsl:468:                Return (\_SB.PR00.GPSD (0x1D, CM29))
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/dynamic_SSDT21.dsl:479:                Return (\_SB.PR00.GPSD (0x1E, CM30))
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/dynamic_SSDT21.dsl:490:                Return (\_SB.PR00.GPSD (0x1F, CM31))
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/dynamic_SSDT21.dsl:501:                Return (\_SB.PR00.GPSD (0x20, CM32))
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/dynamic_SSDT21.dsl:512:                Return (\_SB.PR00.GPSD (0x21, CM33))
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/dynamic_SSDT21.dsl:523:                Return (\_SB.PR00.GPSD (0x22, CM34))
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/dynamic_SSDT21.dsl:534:                Return (\_SB.PR00.GPSD (0x23, CM35))
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/dynamic_SSDT21.dsl:545:                Return (\_SB.PR00.GPSD (0x24, CM36))
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/dynamic_SSDT21.dsl:556:                Return (\_SB.PR00.GPSD (0x25, CM37))
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/dynamic_SSDT21.dsl:567:                Return (\_SB.PR00.GPSD (0x26, CM38))
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/dynamic_SSDT21.dsl:578:                Return (\_SB.PR00.GPSD (0x27, CM39))
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/dynamic_SSDT21.dsl:589:                Return (\_SB.PR00.GPSD (0x28, CM40))
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/dynamic_SSDT21.dsl:600:                Return (\_SB.PR00.GPSD (0x29, CM41))
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/dynamic_SSDT21.dsl:611:                Return (\_SB.PR00.GPSD (0x2A, CM42))
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/dynamic_SSDT21.dsl:622:                Return (\_SB.PR00.GPSD (0x2B, CM43))
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/dynamic_SSDT21.dsl:633:                Return (\_SB.PR00.GPSD (0x2C, CM44))
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/dynamic_SSDT21.dsl:644:                Return (\_SB.PR00.GPSD (0x2D, CM45))
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/dynamic_SSDT21.dsl:655:                Return (\_SB.PR00.GPSD (0x2E, CM46))
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/dynamic_SSDT21.dsl:666:                Return (\_SB.PR00.GPSD (0x2F, CM47))
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/dynamic_SSDT21.dsl:677:                Return (\_SB.PR00.GPSD (0x30, CM48))
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/dynamic_SSDT21.dsl:688:                Return (\_SB.PR00.GPSD (0x31, CM49))
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/dynamic_SSDT21.dsl:699:                Return (\_SB.PR00.GPSD (0x32, CM50))
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/dynamic_SSDT21.dsl:710:                Return (\_SB.PR00.GPSD (0x33, CM51))
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/dynamic_SSDT21.dsl:721:                Return (\_SB.PR00.GPSD (0x34, CM52))
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/dynamic_SSDT21.dsl:732:                Return (\_SB.PR00.GPSD (0x35, CM53))
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/dynamic_SSDT21.dsl:743:                Return (\_SB.PR00.GPSD (0x36, CM54))
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/dynamic_SSDT21.dsl:754:                Return (\_SB.PR00.GPSD (0x37, CM55))
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/dynamic_SSDT21.dsl:765:                Return (\_SB.PR00.GPSD (0x38, CM56))
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/dynamic_SSDT21.dsl:776:                Return (\_SB.PR00.GPSD (0x39, CM57))
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/dynamic_SSDT21.dsl:787:                Return (\_SB.PR00.GPSD (0x3A, CM58))
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/dynamic_SSDT21.dsl:798:                Return (\_SB.PR00.GPSD (0x3B, CM59))
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/dynamic_SSDT21.dsl:809:                Return (\_SB.PR00.GPSD (0x3C, CM60))
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/dynamic_SSDT21.dsl:820:                Return (\_SB.PR00.GPSD (0x3D, CM61))
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/dynamic_SSDT21.dsl:831:                Return (\_SB.PR00.GPSD (0x3E, CM62))
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/dynamic_SSDT21.dsl:842:                Return (\_SB.PR00.GPSD (0x3F, CM63))
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/SSDT5.dsl:46:    External (_SB_.PC00.PEG0.PEGP, DeviceObj)
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/SSDT5.dsl:47:    External (_SB_.PC00.PEG0.PEGP.PAHC, MethodObj)    // 0 Arguments
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/SSDT5.dsl:70:    External (_SB_.PC00.PEG1.PEGP, DeviceObj)
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/SSDT5.dsl:71:    External (_SB_.PC00.PEG1.PEGP.ATID, UnknownObj)
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/SSDT5.dsl:72:    External (_SB_.PC00.PEG1.PEGP.GC6I, MethodObj)    // 0 Arguments
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/SSDT5.dsl:73:    External (_SB_.PC00.PEG1.PEGP.GC6O, MethodObj)    // 0 Arguments
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/SSDT5.dsl:74:    External (_SB_.PC00.PEG1.PEGP.LTRE, IntObj)
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/SSDT5.dsl:75:    External (_SB_.PC00.PEG1.PEGP.NVID, UnknownObj)
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/SSDT5.dsl:76:    External (_SB_.PC00.PEG1.PEGP.PAHC, MethodObj)    // 0 Arguments
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/SSDT5.dsl:77:    External (_SB_.PC00.PEG1.PEGP.PEGB.PEGE.DEDP, DeviceObj)
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/SSDT5.dsl:78:    External (_SB_.PC00.PEG1.PEGP.VEID, UnknownObj)
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/SSDT5.dsl:97:    External (_SB_.PC00.PEG2.PEGP, DeviceObj)
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/SSDT5.dsl:98:    External (_SB_.PC00.PEG2.PEGP.PAHC, MethodObj)    // 0 Arguments
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/SSDT5.dsl:668:                \_SB.PC00.PEG1.LREN = \_SB.PC00.PEG1.PEGP.LTRE /* External reference */
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/SSDT5.dsl:684:                \_SB.PC00.PEG1.LREN = \_SB.PC00.PEG1.PEGP.LTRE /* External reference */
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/SSDT5.dsl:1026:                \_SB.PC00.PEG1.LREN = \_SB.PC00.PEG1.PEGP.LTRE /* External reference */
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/SSDT5.dsl:1042:                \_SB.PC00.PEG1.LREN = \_SB.PC00.PEG1.PEGP.LTRE /* External reference */
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/SSDT5.dsl:1300:        Scope (\_SB.PC00.PEG0.PEGP)
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/SSDT5.dsl:1440:                \_SB.PC00.PEG1.LREN = \_SB.PC00.PEG1.PEGP.LTRE /* External reference */
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/SSDT5.dsl:1456:                \_SB.PC00.PEG1.LREN = \_SB.PC00.PEG1.PEGP.LTRE /* External reference */
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/SSDT5.dsl:1714:        Scope (\_SB.PC00.PEG2.PEGP)
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/SSDT5.dsl:1906:                        Notify (\_SB.PC00.PEG1.PEGP, Arg1)
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/SSDT5.dsl:1909:                    Notify (\_SB.PC00.PEG1.PEGP, 0x80) // Status Change
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/SSDT5.dsl:1951:                            Notify (\_SB.PC00.PEG1.PEGP.PEGB.PEGE.DEDP, 0x87) // Device-Specific
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/SSDT5.dsl:1956:                            Notify (\_SB.PC00.PEG1.PEGP.PEGB.PEGE.DEDP, 0x86) // Device-Specific
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/SSDT5.dsl:1989:            Scope (\_SB.PC00.PEG1.PEGP)
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/SSDT5.dsl:2116:                                \_SB.PC00.PEG1.PEGP.GC6O ()
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/SSDT5.dsl:2120:                                \_SB.PC00.PEG1.PEGP.GC6O ()
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/SSDT5.dsl:2140:                            While ((\_SB.PC00.PEG1.PEGP.VEID != 0x10DE))
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/SSDT5.dsl:2151:                            \_SB.PC00.PEG1.LREN = \_SB.PC00.PEG1.PEGP.LTRE /* External reference */
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/SSDT5.dsl:2153:                            \_SB.PC00.PEG1.PEGP.NVID = HYSS /* External reference */
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/SSDT5.dsl:2170:                        \_SB.PC00.PEG1.LREN = \_SB.PC00.PEG1.PEGP.LTRE /* External reference */
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/SSDT5.dsl:2172:                        \_SB.PC00.PEG1.PEGP.ATID = HYSS /* External reference */
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/SSDT5.dsl:2186:                        \_SB.PC00.PEG1.LREN = \_SB.PC00.PEG1.PEGP.LTRE /* External reference */
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/SSDT5.dsl:2202:                    \_SB.PC00.PEG1.LREN = \_SB.PC00.PEG1.PEGP.LTRE /* External reference */
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/SSDT5.dsl:2219:                \_SB.PC00.PEG1.LREN = \_SB.PC00.PEG1.PEGP.LTRE /* External reference */
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/SSDT5.dsl:2236:                                \_SB.PC00.PEG1.PEGP.GC6I ()
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/SSDT5.dsl:2240:                                \_SB.PC00.PEG1.PEGP.GC6I ()
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/SSDT5.dsl:2245:                            \_SB.PC00.PEG1.PEGP.LTRE = \_SB.PC00.PEG1.LREN /* External reference */
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/SSDT5.dsl:2252:                        \_SB.PC00.PEG1.PEGP.LTRE = \_SB.PC00.PEG1.LREN /* External reference */
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/SSDT5.dsl:2261:                    \_SB.PC00.PEG1.LREN = \_SB.PC00.PEG1.PEGP.LTRE /* External reference */
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/SSDT5.dsl:2540:            If (((Local0 == 0x24) || (Local0 == 0x25)))
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/SSDT14.dsl:42:    External (_SB_.PC00.PEG1.PEGP, DeviceObj)
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/SSDT14.dsl:43:    External (_SB_.PC00.PEG1.PEGP._ADR, DeviceObj)
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/SSDT14.dsl:147:    Scope (\_SB.PC00.PEG1.PEGP)
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/SSDT14.dsl:191:    Scope (\_SB.PC00.PEG1.PEGP)
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/SSDT14.dsl:228:        Name (DGPS, Zero)
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/SSDT14.dsl:241:            If ((\_SB.PC00.PEG1.PEGP.VEID != 0xFFFF))
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/SSDT14.dsl:253:            If ((DGPS != Zero))
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/SSDT14.dsl:256:                DGPS = Zero
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/SSDT14.dsl:269:                If ((DGPS == Zero))
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/SSDT14.dsl:272:                    DGPS = One
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/SSDT14.dsl:309:                ROM1 = RBF1 /* \_SB_.PC00.PEG1.PEGP.RBF1 */
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/SSDT14.dsl:314:                ROM1 = RBF2 /* \_SB_.PC00.PEG1.PEGP.RBF2 */
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/SSDT14.dsl:319:                ROM1 = RBF3 /* \_SB_.PC00.PEG1.PEGP.RBF3 */
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/SSDT14.dsl:324:                ROM1 = RBF4 /* \_SB_.PC00.PEG1.PEGP.RBF4 */
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/SSDT14.dsl:329:                ROM1 = RBF5 /* \_SB_.PC00.PEG1.PEGP.RBF5 */
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/SSDT14.dsl:334:                ROM1 = RBF6 /* \_SB_.PC00.PEG1.PEGP.RBF6 */
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/SSDT14.dsl:339:            ROM2 = TMPB /* \_SB_.PC00.PEG1.PEGP._ROM.TMPB */
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/SSDT14.dsl:340:            Return (ROM2) /* \_SB_.PC00.PEG1.PEGP._ROM.ROM2 */
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/SSDT14.dsl:356:                Return (\_SB.PC00.PEG1.PEGP.GPS (Arg0, Arg1, Arg2, Arg3))
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/SSDT14.dsl:361:                Return (\_SB.PC00.PEG1.PEGP.NVJT (Arg0, Arg1, Arg2, Arg3))
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/SSDT14.dsl:441:                        /* 0068 */  0x41, 0x5D, 0xC9, 0x00, 0x01, 0x24, 0x2E, 0x00,  // A]...$..
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/SSDT14.dsl:452:                        Return (OPVK) /* \_SB_.PC00.PEG1.PEGP._DSM.OPVK */
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/SSDT14.dsl:457:                        Return (OPDR) /* \_SB_.PC00.PEG1.PEGP._DSM.OPDR */
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/SSDT14.dsl:510:                        \_SB.PC00.PEG1.PEGP.OPCE = OMPR /* \_SB_.PC00.PEG1.PEGP._DSM.OMPR */
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/SSDT14.dsl:531:                            \_SB.PC00.PEG1.PEGP.GPRF = One
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/SSDT14.dsl:535:                            \_SB.PC00.PEG1.PEGP.GPRF = Zero
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/SSDT14.dsl:539:                    SNSR = \_SB.PC00.PEG1.PEGP.GPRF
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/SSDT14.dsl:540:                    If ((\_SB.PC00.PEG1.PEGP.SGST () != Zero))
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/SSDT14.dsl:563:                        HGFL = BUFF /* \_SB_.PC00.PEG1.PEGP._DSM.BUFF */
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/SSDT14.dsl:586:                Local0 = CMDR /* \_SB_.PC00.PEG1.PEGP.CMDR */
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/SSDT14.dsl:588:                VGAR = VGAB /* \_SB_.PC00.PEG1.PEGP.VGAB */
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/SSDT14.dsl:600:                    VGAB = VGAR /* \_SB_.PC00.PEG1.PEGP.VGAR */
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/SSDT14.dsl:644:            GPSS,   32, 
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/SSDT14.dsl:655:            GPSP,   8, 
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/SSDT14.dsl:839:    Scope (\_SB.PC00.PEG1.PEGP)
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/SSDT14.dsl:853:            \_SB.PC00.PEG1.PEGP.LTRE = \_SB.PC00.PEG1.LREN
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/SSDT14.dsl:867:            While ((\_SB.PC00.PEG1.PEGP.VEID != 0x10DE))
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/SSDT14.dsl:872:            \_SB.PC00.PEG1.LREN = \_SB.PC00.PEG1.PEGP.LTRE
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/SSDT14.dsl:924:                    Return (JTCA) /* \_SB_.PC00.PEG1.PEGP.NVJT.JTCA */
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/SSDT14.dsl:958:                        Return (JTPC) /* \_SB_.PC00.PEG1.PEGP.NVJT.JTPC */
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/SSDT14.dsl:1016:                    Return (JTPC) /* \_SB_.PC00.PEG1.PEGP.NVJT.JTPC */
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/SSDT14.dsl:1025:                    Local0 = (\_SB.PC00.PEG1.PEGP.NHDA << 0x02)
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/SSDT14.dsl:1035:    Scope (\_SB.PC00.PEG1.PEGP)
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/SSDT14.dsl:1040:        Name (GPSP, Buffer (0x28){})
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/SSDT14.dsl:1041:        CreateDWordField (GPSP, Zero, RETN)
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/SSDT14.dsl:1042:        CreateDWordField (GPSP, 0x04, VRV1)
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/SSDT14.dsl:1043:        CreateDWordField (GPSP, 0x08, TGPU)
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/SSDT14.dsl:1044:        CreateDWordField (GPSP, 0x0C, PDTS)
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/SSDT14.dsl:1045:        CreateDWordField (GPSP, 0x10, SFAN)
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/SSDT14.dsl:1046:        CreateDWordField (GPSP, 0x14, SKNT)
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/SSDT14.dsl:1047:        CreateDWordField (GPSP, 0x18, CPUE)
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/SSDT14.dsl:1048:        CreateDWordField (GPSP, 0x1C, TMP1)
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/SSDT14.dsl:1049:        CreateDWordField (GPSP, 0x20, TMP2)
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/SSDT14.dsl:1050:        Method (GPS, 4, Serialized)
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/SSDT14.dsl:1052:            Debug = "------- NV GPS DSM --------"
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/SSDT14.dsl:1062:                    Debug = "GPS fun 0"
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/SSDT14.dsl:1070:                    Debug = "GPS fun 19"
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/SSDT14.dsl:1084:                    Debug = "GPS fun 32"
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/SSDT14.dsl:1102:                    Return (RET1) /* \_SB_.PC00.PEG1.PEGP.GPS_.RET1 */
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/SSDT14.dsl:1104:                Case (0x2A)
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/SSDT14.dsl:1106:                    Debug = "GPS fun 42"
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/SSDT14.dsl:1114:                            Return (GPSP) /* \_SB_.PC00.PEG1.PEGP.GPSP */
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/SSDT14.dsl:1120:                            Return (GPSP) /* \_SB_.PC00.PEG1.PEGP.GPSP */
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/SSDT14.dsl:1134:                            Return (GPSP) /* \_SB_.PC00.PEG1.PEGP.GPSP */
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/SSDT14.dsl:1148:    Scope (\_SB.PC00.PEG1.PEGP)
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/SSDT14.dsl:1167:                Local0 = IOB2 /* \_SB_.PC00.PEG1.PEGP.CAFL.IOB2 */
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/SSDT14.dsl:1175:        Device (NPCF)
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/SSDT14.dsl:1180:            Name (DBAC, Zero)
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/SSDT14.dsl:1181:            Name (DBDC, One)
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/SSDT14.dsl:1184:            Name (ATPP, 0x0168)
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/SSDT14.dsl:1193:                Return ("NVDA0820")
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/SSDT14.dsl:1196:            Name (_UID, "NPCF")  // _UID: Unique ID
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/SSDT14.dsl:1214:                If ((Arg0 == ToUUID ("36b49710-2483-11e7-9598-0800200c9a66") /* Unknown UUID */))
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/SSDT14.dsl:1216:                    Return (NPCF (Arg0, Arg1, Arg2, Arg3))
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/SSDT14.dsl:1452:            Method (NPCF, 4, Serialized)
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/SSDT14.dsl:1498:                        CreateWordField (PBD2, 0x05, TGPA)
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/SSDT14.dsl:1502:                        CreateWordField (PBD2, 0x19, TPPA)
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/SSDT14.dsl:1504:                        CreateWordField (PBD2, 0x1D, MAGA)
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/SSDT14.dsl:1515:                        CreateField (Arg3, 0xB2, One, CGPS)
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/SSDT14.dsl:1520:                                TGPA = ACBT /* \_SB_.NPCF.ACBT */
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/SSDT14.dsl:1524:                                TGPA = Zero
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/SSDT14.dsl:1527:                            TGPD = DCBT /* \_SB_.NPCF.DCBT */
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/SSDT14.dsl:1529:                            PC02 = (DBAC | (DBDC << One))
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/SSDT14.dsl:1530:                            TPPA = ATPP /* \_SB_.NPCF.ATPP */
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/SSDT14.dsl:1531:                            TPPD = DTPP /* \_SB_.NPCF.DTPP */
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/SSDT14.dsl:1534:                                MAGA = AMAT /* \_SB_.NPCF.AMAT */
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/SSDT14.dsl:1535:                                MIGA = AMIT /* \_SB_.NPCF.AMIT */
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/SSDT14.dsl:1539:                                MAGA = Zero
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/SSDT14.dsl:1560:                            If ((ToInteger (CGPS) == One)){}
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/SSDT14.dsl:1565:                            TGPA = Zero
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/SSDT14.dsl:1569:                            TPPA = Zero
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/SSDT14.dsl:1571:                            MAGA = Zero
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/SSDT14.dsl:1577:                        Return (PBD2) /* \_SB_.NPCF.NPCF.PBD2 */
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/SSDT14.dsl:1680:                        TEB5 = 0x24
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/SSDT14.dsl:1690:                        CreateDWordField (PBD5, 0x24, F5O8)
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/SSDT14.dsl:1698:                                F5O0 = WMEN /* \_SB_.NPCF.WMEN */
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/SSDT14.dsl:1754:                                CUCT = F5P2 /* \_SB_.NPCF.NPCF.F5P2 */
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/SSDT14.dsl:1763:                        Return (PBD5) /* \_SB_.NPCF.NPCF.PBD5 */
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/SSDT14.dsl:1790:                            /* 0050 */  0x00, 0xF8, 0x2A, 0x00, 0x00, 0xB0, 0x36, 0x00,  // ..*...6.
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/SSDT10.dsl:243:                        /* 0008 */  0x24, 0x01, 0x00, 0x07, 0x00, 0x00, 0x00, 0x00,  // $.......
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/SSDT10.dsl:266:                        /* 0008 */  0x24, 0x01, 0x00, 0x07, 0x00, 0x00, 0x00, 0x00,  // $.......
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/SSDT11.dsl:43:    External (_SB_.PC00.PEG0.PEGP, DeviceObj)
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/SSDT11.dsl:1116:                Notify (\_SB.PC00.PEG0.PEGP, 0x02) // Device Wake
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:67:    External (_SB_.NPCF, UnknownObj)
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:68:    External (_SB_.NPCF.ACBT, UnknownObj)
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:69:    External (_SB_.NPCF.AMAT, UnknownObj)
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:70:    External (_SB_.NPCF.AMIT, UnknownObj)
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:71:    External (_SB_.NPCF.ATPP, UnknownObj)
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:72:    External (_SB_.NPCF.CTGP, UnknownObj)
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:73:    External (_SB_.NPCF.DBAC, UnknownObj)
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:74:    External (_SB_.NPCF.DMAT, UnknownObj)
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:75:    External (_SB_.NPCF.DMIT, UnknownObj)
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:76:    External (_SB_.NPCF.NPCF, MethodObj)    // 4 Arguments
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:77:    External (_SB_.NPCF.WMEN, UnknownObj)
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:140:    External (_SB_.PC00.PEG0.PEGP.BCCX, UnknownObj)
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:141:    External (_SB_.PC00.PEG0.PEGP.ISGX, MethodObj)    // 0 Arguments
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:142:    External (_SB_.PC00.PEG0.PEGP.PAHC, MethodObj)    // 0 Arguments
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:143:    External (_SB_.PC00.PEG0.PEGP.PIXX, UnknownObj)
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:144:    External (_SB_.PC00.PEG0.PEGP.PNVM, MethodObj)    // 0 Arguments
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:145:    External (_SB_.PC00.PEG0.PEGP.PRES, MethodObj)    // 0 Arguments
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:146:    External (_SB_.PC00.PEG0.PEGP.SCCX, UnknownObj)
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:147:    External (_SB_.PC00.PEG0.PEGP.WIST, MethodObj)    // 0 Arguments
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:148:    External (_SB_.PC00.PEG0.PEGP.WWST, MethodObj)    // 0 Arguments
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:160:    External (_SB_.PC00.PEG1.PEGP.BCCX, UnknownObj)
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:161:    External (_SB_.PC00.PEG1.PEGP.EDP1, DeviceObj)
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:162:    External (_SB_.PC00.PEG1.PEGP.ISGX, MethodObj)    // 0 Arguments
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:163:    External (_SB_.PC00.PEG1.PEGP.PAHC, MethodObj)    // 0 Arguments
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:164:    External (_SB_.PC00.PEG1.PEGP.PEGB.PEGE.DEDP, DeviceObj)
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:165:    External (_SB_.PC00.PEG1.PEGP.PIXX, UnknownObj)
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:166:    External (_SB_.PC00.PEG1.PEGP.PNVM, MethodObj)    // 0 Arguments
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:167:    External (_SB_.PC00.PEG1.PEGP.PRES, MethodObj)    // 0 Arguments
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:168:    External (_SB_.PC00.PEG1.PEGP.SCCX, UnknownObj)
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:169:    External (_SB_.PC00.PEG1.PEGP.WIST, MethodObj)    // 0 Arguments
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:170:    External (_SB_.PC00.PEG1.PEGP.WWST, MethodObj)    // 0 Arguments
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:178:    External (_SB_.PC00.PEG2.PEGP.BCCX, UnknownObj)
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:179:    External (_SB_.PC00.PEG2.PEGP.ISGX, MethodObj)    // 0 Arguments
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:180:    External (_SB_.PC00.PEG2.PEGP.PAHC, MethodObj)    // 0 Arguments
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:181:    External (_SB_.PC00.PEG2.PEGP.PIXX, UnknownObj)
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:182:    External (_SB_.PC00.PEG2.PEGP.PNVM, MethodObj)    // 0 Arguments
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:183:    External (_SB_.PC00.PEG2.PEGP.PRES, MethodObj)    // 0 Arguments
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:184:    External (_SB_.PC00.PEG2.PEGP.SCCX, UnknownObj)
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:185:    External (_SB_.PC00.PEG2.PEGP.WIST, MethodObj)    // 0 Arguments
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:186:    External (_SB_.PC00.PEG2.PEGP.WWST, MethodObj)    // 0 Arguments
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:1488:        Offset (0x2A1), 
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:3819:                0x24
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:3979:                0x2A
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:4147:                0x24
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:6689:                Device (PEGP)
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:6708:                Device (PEGP)
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:6727:                Device (PEGP)
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:6746:                Device (PEGP)
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:8581:            Offset (0x24), 
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:14530:                0x24, 
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:14569:                0x24, 
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:15122:            OperationRegion (GPPX, SystemMemory, Local2, 0x24)
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:29289:                Offset (0x24), 
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:30984:            0x24, 
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:30990:            0x2A, 
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:33969:            Name (_UID, 0x24)  // _UID: Unique ID
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:34005:            Name (_UID, 0x2A)  // _UID: Unique ID
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:34248:            Notify (\_SB.PC00.PEG1.PEGP.PEGB.PEGE.DEDP, Arg0)
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:34596:                DerefOf (WRDY [One]) [0x24] = CD21 /* \CD21 */
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:34602:                DerefOf (WRDY [One]) [0x2A] = CD27 /* \CD27 */
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:34788:                DerefOf (EWRY [One]) [0x24] = ST71 /* \ST71 */
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:34794:                DerefOf (EWRY [One]) [0x2A] = ST77 /* \ST77 */
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:35803:                    DerefOf (WRDY [One]) [0x24] = CD21 /* \CD21 */
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:35809:                    DerefOf (WRDY [One]) [0x2A] = CD27 /* \CD27 */
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:35995:                    DerefOf (EWRY [One]) [0x24] = ST71 /* \ST71 */
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:36001:                    DerefOf (EWRY [One]) [0x2A] = ST77 /* \ST77 */
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:37011:                    DerefOf (WRDY [One]) [0x24] = CD21 /* \CD21 */
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:37017:                    DerefOf (WRDY [One]) [0x2A] = CD27 /* \CD27 */
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:37203:                    DerefOf (EWRY [One]) [0x24] = ST71 /* \ST71 */
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:37209:                    DerefOf (EWRY [One]) [0x2A] = ST77 /* \ST77 */
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:38219:                    DerefOf (WRDY [One]) [0x24] = CD21 /* \CD21 */
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:38225:                    DerefOf (WRDY [One]) [0x2A] = CD27 /* \CD27 */
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:38411:                    DerefOf (EWRY [One]) [0x24] = ST71 /* \ST71 */
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:38417:                    DerefOf (EWRY [One]) [0x2A] = ST77 /* \ST77 */
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:39425:                DerefOf (WRDY [One]) [0x24] = CD21 /* \CD21 */
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:39431:                DerefOf (WRDY [One]) [0x2A] = CD27 /* \CD27 */
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:39617:                DerefOf (EWRY [One]) [0x24] = ST71 /* \ST71 */
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:39623:                DerefOf (EWRY [One]) [0x2A] = ST77 /* \ST77 */
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:40632:                    DerefOf (WRDY [One]) [0x24] = CD21 /* \CD21 */
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:40638:                    DerefOf (WRDY [One]) [0x2A] = CD27 /* \CD27 */
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:40824:                    DerefOf (EWRY [One]) [0x24] = ST71 /* \ST71 */
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:40830:                    DerefOf (EWRY [One]) [0x2A] = ST77 /* \ST77 */
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:41840:                    DerefOf (WRDY [One]) [0x24] = CD21 /* \CD21 */
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:41846:                    DerefOf (WRDY [One]) [0x2A] = CD27 /* \CD27 */
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:42032:                    DerefOf (EWRY [One]) [0x24] = ST71 /* \ST71 */
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:42038:                    DerefOf (EWRY [One]) [0x2A] = ST77 /* \ST77 */
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:43048:                    DerefOf (WRDY [One]) [0x24] = CD21 /* \CD21 */
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:43054:                    DerefOf (WRDY [One]) [0x2A] = CD27 /* \CD27 */
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:43240:                    DerefOf (EWRY [One]) [0x24] = ST71 /* \ST71 */
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:43246:                    DerefOf (EWRY [One]) [0x2A] = ST77 /* \ST77 */
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:44254:                DerefOf (WRDY [One]) [0x24] = CD21 /* \CD21 */
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:44260:                DerefOf (WRDY [One]) [0x2A] = CD27 /* \CD27 */
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:44446:                DerefOf (EWRY [One]) [0x24] = ST71 /* \ST71 */
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:44452:                DerefOf (EWRY [One]) [0x2A] = ST77 /* \ST77 */
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:45461:                    DerefOf (WRDY [One]) [0x24] = CD21 /* \CD21 */
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:45467:                    DerefOf (WRDY [One]) [0x2A] = CD27 /* \CD27 */
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:45653:                    DerefOf (EWRY [One]) [0x24] = ST71 /* \ST71 */
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:45659:                    DerefOf (EWRY [One]) [0x2A] = ST77 /* \ST77 */
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:46669:                    DerefOf (WRDY [One]) [0x24] = CD21 /* \CD21 */
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:46675:                    DerefOf (WRDY [One]) [0x2A] = CD27 /* \CD27 */
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:46861:                    DerefOf (EWRY [One]) [0x24] = ST71 /* \ST71 */
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:46867:                    DerefOf (EWRY [One]) [0x2A] = ST77 /* \ST77 */
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:47877:                    DerefOf (WRDY [One]) [0x24] = CD21 /* \CD21 */
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:47883:                    DerefOf (WRDY [One]) [0x2A] = CD27 /* \CD27 */
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:48069:                    DerefOf (EWRY [One]) [0x24] = ST71 /* \ST71 */
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:48075:                    DerefOf (EWRY [One]) [0x2A] = ST77 /* \ST77 */
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:49085:                    DerefOf (WRDY [One]) [0x24] = CD21 /* \CD21 */
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:49091:                    DerefOf (WRDY [One]) [0x2A] = CD27 /* \CD27 */
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:49277:                    DerefOf (EWRY [One]) [0x24] = ST71 /* \ST71 */
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:49283:                    DerefOf (EWRY [One]) [0x2A] = ST77 /* \ST77 */
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:50293:                    DerefOf (WRDY [One]) [0x24] = CD21 /* \CD21 */
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:50299:                    DerefOf (WRDY [One]) [0x2A] = CD27 /* \CD27 */
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:50485:                    DerefOf (EWRY [One]) [0x24] = ST71 /* \ST71 */
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:50491:                    DerefOf (EWRY [One]) [0x2A] = ST77 /* \ST77 */
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:51501:                    DerefOf (WRDY [One]) [0x24] = CD21 /* \CD21 */
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:51507:                    DerefOf (WRDY [One]) [0x2A] = CD27 /* \CD27 */
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:51693:                    DerefOf (EWRY [One]) [0x24] = ST71 /* \ST71 */
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:51699:                    DerefOf (EWRY [One]) [0x2A] = ST77 /* \ST77 */
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:52709:                    DerefOf (WRDY [One]) [0x24] = CD21 /* \CD21 */
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:52715:                    DerefOf (WRDY [One]) [0x2A] = CD27 /* \CD27 */
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:52901:                    DerefOf (EWRY [One]) [0x24] = ST71 /* \ST71 */
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:52907:                    DerefOf (EWRY [One]) [0x2A] = ST77 /* \ST77 */
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:53917:                    DerefOf (WRDY [One]) [0x24] = CD21 /* \CD21 */
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:53923:                    DerefOf (WRDY [One]) [0x2A] = CD27 /* \CD27 */
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:54109:                    DerefOf (EWRY [One]) [0x24] = ST71 /* \ST71 */
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:54115:                    DerefOf (EWRY [One]) [0x2A] = ST77 /* \ST77 */
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:55125:                    DerefOf (WRDY [One]) [0x24] = CD21 /* \CD21 */
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:55131:                    DerefOf (WRDY [One]) [0x2A] = CD27 /* \CD27 */
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:55317:                    DerefOf (EWRY [One]) [0x24] = ST71 /* \ST71 */
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:55323:                    DerefOf (EWRY [One]) [0x2A] = ST77 /* \ST77 */
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:56333:                    DerefOf (WRDY [One]) [0x24] = CD21 /* \CD21 */
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:56339:                    DerefOf (WRDY [One]) [0x2A] = CD27 /* \CD27 */
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:56525:                    DerefOf (EWRY [One]) [0x24] = ST71 /* \ST71 */
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:56531:                    DerefOf (EWRY [One]) [0x2A] = ST77 /* \ST77 */
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:57541:                    DerefOf (WRDY [One]) [0x24] = CD21 /* \CD21 */
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:57547:                    DerefOf (WRDY [One]) [0x2A] = CD27 /* \CD27 */
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:57733:                    DerefOf (EWRY [One]) [0x24] = ST71 /* \ST71 */
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:57739:                    DerefOf (EWRY [One]) [0x2A] = ST77 /* \ST77 */
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:58749:                    DerefOf (WRDY [One]) [0x24] = CD21 /* \CD21 */
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:58755:                    DerefOf (WRDY [One]) [0x2A] = CD27 /* \CD27 */
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:58941:                    DerefOf (EWRY [One]) [0x24] = ST71 /* \ST71 */
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:58947:                    DerefOf (EWRY [One]) [0x2A] = ST77 /* \ST77 */
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:59957:                    DerefOf (WRDY [One]) [0x24] = CD21 /* \CD21 */
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:59963:                    DerefOf (WRDY [One]) [0x2A] = CD27 /* \CD27 */
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:60149:                    DerefOf (EWRY [One]) [0x24] = ST71 /* \ST71 */
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:60155:                    DerefOf (EWRY [One]) [0x2A] = ST77 /* \ST77 */
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:61165:                    DerefOf (WRDY [One]) [0x24] = CD21 /* \CD21 */
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:61171:                    DerefOf (WRDY [One]) [0x2A] = CD27 /* \CD27 */
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:61357:                    DerefOf (EWRY [One]) [0x24] = ST71 /* \ST71 */
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:61363:                    DerefOf (EWRY [One]) [0x2A] = ST77 /* \ST77 */
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:62373:                    DerefOf (WRDY [One]) [0x24] = CD21 /* \CD21 */
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:62379:                    DerefOf (WRDY [One]) [0x2A] = CD27 /* \CD27 */
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:62565:                    DerefOf (EWRY [One]) [0x24] = ST71 /* \ST71 */
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:62571:                    DerefOf (EWRY [One]) [0x2A] = ST77 /* \ST77 */
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:63581:                    DerefOf (WRDY [One]) [0x24] = CD21 /* \CD21 */
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:63587:                    DerefOf (WRDY [One]) [0x2A] = CD27 /* \CD27 */
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:63773:                    DerefOf (EWRY [One]) [0x24] = ST71 /* \ST71 */
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:63779:                    DerefOf (EWRY [One]) [0x2A] = ST77 /* \ST77 */
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:64789:                    DerefOf (WRDY [One]) [0x24] = CD21 /* \CD21 */
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:64795:                    DerefOf (WRDY [One]) [0x2A] = CD27 /* \CD27 */
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:64981:                    DerefOf (EWRY [One]) [0x24] = ST71 /* \ST71 */
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:64987:                    DerefOf (EWRY [One]) [0x2A] = ST77 /* \ST77 */
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:65997:                    DerefOf (WRDY [One]) [0x24] = CD21 /* \CD21 */
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:66003:                    DerefOf (WRDY [One]) [0x2A] = CD27 /* \CD27 */
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:66189:                    DerefOf (EWRY [One]) [0x24] = ST71 /* \ST71 */
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:66195:                    DerefOf (EWRY [One]) [0x2A] = ST77 /* \ST77 */
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:67205:                    DerefOf (WRDY [One]) [0x24] = CD21 /* \CD21 */
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:67211:                    DerefOf (WRDY [One]) [0x2A] = CD27 /* \CD27 */
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:67397:                    DerefOf (EWRY [One]) [0x24] = ST71 /* \ST71 */
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:67403:                    DerefOf (EWRY [One]) [0x2A] = ST77 /* \ST77 */
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:68210:                /* 0028 */  0x8A, 0x43, 0x24, 0xC1, 0x0E, 0x60, 0x30, 0x1A,  // .C$..`0.
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:68211:                /* 0030 */  0x40, 0x24, 0x07, 0x42, 0x2E, 0x98, 0x98, 0x00,  // @$.B....
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:68212:                /* 0038 */  0x11, 0x10, 0xF2, 0x2A, 0xC0, 0xA6, 0x00, 0x93,  // ...*....
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:68213:                /* 0040 */  0x20, 0xEA, 0xDF, 0x1F, 0xA2, 0x24, 0x38, 0x94,  //  ....$8.
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:68216:                /* 0058 */  0x63, 0x48, 0x2A, 0x0D, 0x9C, 0x12, 0x58, 0x0A,  // cH*...X.
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:68224:                /* 0098 */  0xB6, 0x46, 0x71, 0x2A, 0x85, 0x0B, 0x90, 0x8E,  // .Fq*....
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:68235:                /* 00F0 */  0x4B, 0x80, 0x37, 0x24, 0x19, 0x13, 0x60, 0x0D,  // K.7$..`.
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:68238:                /* 0108 */  0x24, 0xC8, 0xD1, 0x22, 0x46, 0x89, 0x1F, 0x32,  // $.."F..2
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:68265:                /* 01E0 */  0xE7, 0x04, 0x8D, 0x2A, 0xE6, 0x09, 0x7A, 0x52,  // ...*..zR
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:68268:                /* 01F8 */  0xC2, 0xC5, 0x52, 0x48, 0x2A, 0x84, 0x86, 0xE5,  // ..RH*...
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:68280:                /* 0258 */  0x88, 0x30, 0xD1, 0x0C, 0x8F, 0x09, 0x39, 0x2A,  // .0....9*
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:68281:                /* 0260 */  0x2A, 0x6B, 0x5C, 0xA8, 0xB1, 0xFA, 0x6C, 0xF0,  // *k\...l.
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:68301:                /* 0300 */  0x44, 0x0A, 0x09, 0x3C, 0x48, 0xA0, 0x24, 0xC1,  // D..<H.$.
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:68307:                /* 0330 */  0xE7, 0x03, 0x5C, 0xD0, 0xE7, 0x81, 0x09, 0x24,  // ..\....$
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:68313:                /* 0360 */  0xC8, 0x4B, 0x24, 0x0E, 0x2D, 0xD6, 0x11, 0xFB,  // .K$.-...
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:68322:                /* 03A8 */  0x89, 0x7D, 0x31, 0xE8, 0xC0, 0xEA, 0x93, 0x24,  // .}1....$
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:68383:                /* 0020 */  0x20, 0x14, 0x03, 0x89, 0xC0, 0xA2, 0x69, 0x24,  //  .....i$
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:68401:                /* 00B0 */  0x8E, 0x20, 0x81, 0x23, 0x24, 0x30, 0xCC, 0x31,  // . .#$0.1
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:68406:                /* 00D8 */  0x21, 0x68, 0x4A, 0x51, 0x0E, 0x2A, 0x48, 0xB8,  // !hJQ.*H.
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:68418:                /* 0138 */  0x70, 0x32, 0x3A, 0x07, 0x94, 0x2A, 0xC0, 0xEC,  // p2:..*..
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:68455:                /* 0260 */  0x1E, 0x24, 0x8E, 0x47, 0xC1, 0x26, 0xCE, 0x07,  // .$.G.&..
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:71036:    Scope (_SB.PC00.PEG0.PEGP)
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:71127:    Scope (_SB.PC00.PEG1.PEGP)
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:71218:    Scope (_SB.PC00.PEG2.PEGP)
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:73350:                DSDF (GRPC (^^PC00.PEG0.PEGP.GRPT ()), PARS ("\\_SB.PC00.PEG0"))
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:73351:                DSDF (GRPC (^^PC00.PEG1.PEGP.GRPT ()), PARS ("\\_SB.PC00.PEG1"))
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:73352:                DSDF (GRPC (^^PC00.PEG2.PEGP.GRPT ()), PARS ("\\_SB.PC00.PEG2"))
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:74315:                DerefOf (WRDY [One]) [0x24] = CD21 /* \CD21 */
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:74321:                DerefOf (WRDY [One]) [0x2A] = CD27 /* \CD27 */
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:74507:                DerefOf (EWRY [One]) [0x24] = ST71 /* \ST71 */
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:74513:                DerefOf (EWRY [One]) [0x2A] = ST77 /* \ST77 */
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:79023:                        CreateDWordField (DSMB, 0x24, DEV8)
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:79558:                        CreateDWordField (DSMB, 0x24, DEV8)
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:80051:                        CreateDWordField (DSMB, 0x24, DEV8)
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:80528:                        CreateDWordField (DSMB, 0x24, DEV8)
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:81005:                        CreateDWordField (DSMB, 0x24, DEV8)
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:81482:                        CreateDWordField (DSMB, 0x24, DEV8)
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:82936:                    /* 0058 */  0x24, 0x01, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,  // $.......
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:98138:            Offset (0x24), 
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:99057:                    ^^NPCF.CTGP = One
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:99061:                    ^^NPCF.ACBT = Local0
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:99062:                    Notify (NPCF, 0xC0) // Hardware-Specific
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:99069:                    ^^NPCF.ACBT = Local0
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:99070:                    Notify (NPCF, 0xC0) // Hardware-Specific
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:99074:                    ^^NPCF.DBAC = Arg1
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:99075:                    Notify (NPCF, 0xC0) // Hardware-Specific
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:99079:                    ^^NPCF.DBAC = Zero
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:99086:                    ^^NPCF.AMAT = Local0
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:99087:                    ^^NPCF.AMIT = Local1
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:99088:                    Notify (NPCF, 0xC0) // Hardware-Specific
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:99094:                    ^^NPCF.ATPP = Local0
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:99095:                    Notify (NPCF, 0xC0) // Hardware-Specific
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:99101:                        ^^NPCF.DBAC = Zero
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:99106:                        ^^NPCF.ATPP = Local0
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:99107:                        ^^NPCF.AMAT = Local1
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:99108:                        Notify (NPCF, 0xC0) // Hardware-Specific
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:99112:                        ^^NPCF.DBAC = One
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:99113:                        Notify (NPCF, 0xC0) // Hardware-Specific
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:99119:                    ^^NPCF.WMEN = Arg1
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:99120:                    Notify (NPCF, 0xC1) // Hardware-Specific
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:99124:                    ^^NPCF.WMEN = ^^PC00.LPCB.EC0.WHMS /* \_SB_.PC00.LPCB.EC0_.WHMS */
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:99125:                    Notify (NPCF, 0xC1) // Hardware-Specific
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:99130:                    Notify (^^PC00.PEG0.PEGP, 0xC0) // Hardware-Specific
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:99134:                    Notify (^^PC00.PEG0.PEGP, 0xC0) // Hardware-Specific
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:99688:                GPST,   1, 
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:99938:                Notify (^^^PEG1.PEGP.EDP1, 0x87) // Device-Specific
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:99945:                Notify (^^^PEG1.PEGP.EDP1, 0x86) // Device-Specific
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:100072:                Notify (NPCF, 0xC0) // Hardware-Specific
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:100073:                ^^^^NPCF.NPCF (ToUUID ("36b49710-2483-11e7-9598-0800200c9a66") /* Unknown UUID */, 0x0100, 0x02, One)
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:100080:                Notify (NPCF, 0xC0) // Hardware-Specific
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:100081:                ^^^^NPCF.NPCF (ToUUID ("36b49710-2483-11e7-9598-0800200c9a66") /* Unknown UUID */, 0x0100, 0x02, Zero)
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:100090:                ^^^^NPCF.ACBT = Local0
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:100091:                Notify (NPCF, 0xC0) // Hardware-Specific
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:100099:                    ^^^^NPCF.DBAC = Zero
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:100102:                    ^^^^NPCF.AMAT = Local1
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:100103:                    Notify (NPCF, 0xC0) // Hardware-Specific
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:100107:                    ^^^^NPCF.DBAC = One
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:100108:                    Notify (NPCF, 0xC0) // Hardware-Specific
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:100115:                ^^^^NPCF.WMEN = WHMS /* \_SB_.PC00.LPCB.EC0_.WHMS */
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:100116:                Notify (NPCF, 0xC1) // Hardware-Specific
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:100122:                Notify (^^^PEG1.PEGP, 0xC0) // Hardware-Specific
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:100129:                Notify (^^^PEG1.PEGP, 0xD1) // Hardware-Specific
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:100136:                Notify (^^^PEG1.PEGP, 0xD2) // Hardware-Specific
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:100143:                Notify (^^^PEG1.PEGP, 0xD3) // Hardware-Specific
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:100150:                Notify (^^^PEG1.PEGP, 0xD4) // Hardware-Specific
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:100157:                Notify (^^^PEG1.PEGP, 0xD5) // Hardware-Specific
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:100191:                Notify (^^^PEG1.PEGP, 0x81) // Information Change
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:100288:                0x2A30, 
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:100543:            CreateDWordField (AC00, 0x24, SAC9)
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:101269:                /* 0048 */  0x11, 0xF4, 0x2A, 0xC0, 0xA6, 0x00, 0x93, 0x02,  // ..*.....
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:101276:                /* 0080 */  0x90, 0x3D, 0x04, 0x2A, 0x75, 0x08, 0x28, 0x39,  // .=.*u.(9
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:101284:                /* 00C0 */  0xE7, 0x77, 0x24, 0x67, 0x77, 0x74, 0x47, 0x92,  // .w$gwtG.
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:101293:                /* 0108 */  0x42, 0x85, 0xC4, 0x0C, 0x24, 0xF8, 0xFF, 0xFF,  // B...$...
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:101302:                /* 0150 */  0x06, 0x8B, 0x10, 0x2A, 0x9E, 0x51, 0xCF, 0x39,  // ...*.Q.9
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:101307:                /* 0178 */  0x34, 0x2A, 0x26, 0x01, 0x50, 0x1A, 0x40, 0x24,  // 4*&.P.@$
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:101312:                /* 01A0 */  0x1E, 0x21, 0x3B, 0x24, 0x18, 0x10, 0xEF, 0xFD,  // .!;$....
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:101314:                /* 01B0 */  0x3E, 0x00, 0xCB, 0x24, 0x4F, 0xF3, 0x18, 0x2A,  // >..$O..*
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:101326:                /* 0210 */  0x9E, 0xC8, 0xFB, 0x81, 0x07, 0xF7, 0x24, 0x02,  // ......$.
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:101332:                /* 0240 */  0xB8, 0x35, 0x2A, 0xCF, 0xB0, 0xAF, 0x89, 0x08,  // .5*.....
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:101364:                /* 0340 */  0xE7, 0x80, 0xC7, 0x23, 0xBC, 0x02, 0x24, 0x0E,  // ...#..$.
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:101377:                /* 03A8 */  0x3D, 0x86, 0x41, 0x44, 0x3D, 0x2A, 0x9F, 0x24,  // =.AD=*.$
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:101422:                /* 0510 */  0x0B, 0xB8, 0x07, 0x49, 0xF0, 0x1D, 0x2A, 0x80,  // ...I..*.
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:101427:                /* 0538 */  0xE7, 0x3C, 0x2A, 0x9F, 0x2C, 0x30, 0x68, 0xCF,  // .<*.,0h.
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:101475:                /* 06B8 */  0x50, 0x2A, 0x4E, 0x16, 0x14, 0xC4, 0x80, 0x8E,  // P*N.....
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:101508:                /* 07C0 */  0x17, 0x35, 0x46, 0x73, 0x50, 0x24, 0xC2, 0x31,  // .5FsP$.1
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:101519:                /* 0818 */  0x14, 0xF3, 0xE0, 0x11, 0x24, 0x5A, 0x30, 0x23,  // ....$Z0#
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:101556:                /* 0940 */  0x47, 0x48, 0xF0, 0x5C, 0x34, 0xDE, 0x24, 0x70,  // GH.\4.$p
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:101582:                /* 0A10 */  0x89, 0xF4, 0x33, 0x24, 0xFA, 0x72, 0x10, 0xA0,  // ..3$.r..
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:101618:    Name (WTBR, Buffer (0x2A)
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:101642:    Name (WTBO, Buffer (0x2A)
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:101666:    Name (WTBP, Buffer (0x2A)
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:101690:    Name (WTBS, Buffer (0x2A)
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:101714:    Name (WTBY, Buffer (0x2A)
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:101738:    Name (WTBW, Buffer (0x2A)
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:101762:    Name (WTBM, Buffer (0x2A)
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:101786:    Name (WTBN, Buffer (0x2A)
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/DSDT.dsl:101810:    Name (WTBV, Buffer (0x2A)

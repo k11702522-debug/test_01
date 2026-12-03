@@ -1,0 +1,642 @@
+open-gpu-kernel-modules/kernel-open/nvidia/nv-acpi.c at 595.99.02 · NVIDIA/open-gpu-kernel-modules · GitHub (https://github.com/NVIDIA/open-gpu-kernel-modules/blob/595.99.02/kernel-open/nvidia/nv-acpi.c)
+citeturn25view0 [wordlim: 200] Crawled: last week; Content type: text/html; Source: find({"ref_id":"turn24view0","pattern":"NVDA0820"}); Total lines: 3827
+No matching text found for "NVDA0820"--------------------------------------------------------------------------------
+open-gpu-kernel-modules/kernel-open/nvidia/nv-acpi.c at 595.99.02 · NVIDIA/open-gpu-kernel-modules · GitHub (https://github.com/NVIDIA/open-gpu-kernel-modules/blob/595.99.02/kernel-open/nvidia/nv-acpi.c)
+citeturn25view1 [wordlim: 200] Crawled: last week; Content type: text/html; Source: find({"ref_id":"turn24view0","pattern":"acpi_get_devices"}); Total lines: 3827
+No matching text found for "acpi_get_devices"--------------------------------------------------------------------------------
+open-gpu-kernel-modules/kernel-open/nvidia/nv-acpi.c at 595.99.02 · NVIDIA/open-gpu-kernel-modules · GitHub (https://github.com/NVIDIA/open-gpu-kernel-modules/blob/595.99.02/kernel-open/nvidia/nv-acpi.c)
+citeturn25view2 [wordlim: 200] Crawled: last week; Content type: text/html; Source: find({"ref_id":"turn24view0","pattern":"_DSM"}); Total lines: 3827
+L2264: #define BIX_BATTERY_TECHNOLOGY_OFFSET 0x4
+L2265: 
+L2266: #define BIF_BATTERY_TECHNOLOGY_OFFSET 0x3
+L2267: 
+L2268: #define BATTERY_RECHARGABLE 0x1
+L2269: 
+L2270: /* Maximum size of ACPI _DSM method's 4th argument */
+L2271: 
+L2272: #define NV_MAX_ACPI_DSM_PARAM_SIZE 1024
+L2273: 
+L2274: // Used for NVPCF event handling
+L2275: 
+L2276: static acpi_handle nvpcf_handle = NULL;
+L2277: 
+L2278: static acpi_handle nvpcf_device_handle = NULL;
+L2279: 
+L2280: static nv_acpi_t *nvpcf_nv_acpi_object = NULL;
+L2630: void nv_acpi_unregister_notifier(nv_linux_state_t *nvl)
+L2631: 
+L2632: {
+L2633: 
+L2634: unregister_acpi_notifier(&nvl->acpi_nb);
+L2635: 
+L2636: if (nvl->nv_acpi_object != NULL)
+L2637: 
+L2638: {
+L2639: 
+L2640: nv_uninstall_notifier(nvl->nv_acpi_object, nv_acpi_notify_event);
+L2641: 
+L2642: nvl->nv_acpi_object = NULL;
+L2643: 
+L2644: }
+L2645: 
+L2646: }
+L2647: 
+L2648: /*
+L2649: 
+L2650: * acpi methods init function.
+L2651: 
+L2652: * check if the NVIF, _DSM and WMMX methods are present in the acpi namespace.
+L2653: 
+L2654: * store NVIF, _DSM and WMMX handle if found.
+L2655: 
+L2656: */
+L2657: 
+L2658: void NV_API_CALL nv_acpi_methods_init(NvU32 *handlesPresent)
+L2659: 
+L2660: {
+L2661: if (!handlesPresent) // Caller passed us invalid pointer.
+L2662: 
+L2663: return;
+L2664: 
+L2665: *handlesPresent = 0;
+L2666: 
+L2667: NV_ACPI_WALK_NAMESPACE(ACPI_TYPE_DEVICE, ACPI_ROOT_OBJECT,
+L2668: 
+L2669: ACPI_UINT32_MAX, nv_acpi_find_methods, NULL, NULL);
+L2670: 
+L2671: if (nvif_handle)
+L2672: 
+L2673: {
+L2674: 
+L2675: *handlesPresent = NV_ACPI_NVIF_HANDLE_PRESENT;
+L2676: 
+L2677: }
+L2678: 
+L2679: if (wmmx_handle)
+L2680: 
+L2681: *handlesPresent = *handlesPresent | NV_ACPI_WMMX_HANDLE_PRESENT;
+L2682: 
+L2683: if (psr_handle)
+L2684: 
+L2685: {
+L2686: 
+L2687: // Since _PSR is not a per-GPU construct we only need to register a
+L3280: #endif
+L3281: 
+L3282: return NV_ERR_NOT_SUPPORTED;
+L3283: 
+L3284: }
+L3285: 
+L3286: dsm_params[0].buffer.type = ACPI_TYPE_BUFFER;
+L3287: 
+L3288: dsm_params[0].buffer.length = 0x10;
+L3289: 
+L3313: dsm_params[3].buffer.type = ACPI_TYPE_BUFFER;
+L3314: 
+L3315: dsm_params[3].buffer.length = arg3Size;
+L3316: 
+L3317: dsm_params[3].buffer.pointer = arg3;
+L3318: 
+L3319: }
+L3320: 
+L3321: // parameters for dsm calls (GUID, rev, subfunction, data)
+L3322: 
+L3323: input.count = 4;
+L3324: 
+L3325: input.pointer = dsm_params;
+L3326: 
+L3327: status = acpi_evaluate_object(dev_handle, pathname, &input, &output);
+L3328: 
+L3329: if (ACPI_FAILURE(status))
+L3330: 
+L3331: {
+L3332: 
+L3333: nv_printf(NV_DBG_INFO,
+L3334: 
+L3335: "NVRM: %s: failed to evaluate _DSM method!\n", __FUNCTION__);
+L3336: 
+L3337: return NV_ERR_OPERATING_SYSTEM;
+L3338: 
+L3339: }
+L3340: 
+L3341: dsm = output.pointer;
+L3342: 
+L3343: if (dsm != NULL)
+L3344: 
+L3345: {
+L3346: if (outStatus)
+L3347: 
+L3348: {
+L3349: 
+L3350: *outStatus = dsm->buffer.pointer[3] << 24 |
+L3351: 
+L3352: dsm->buffer.pointer[2] << 16 |
+L3353: 
+L3354: dsm->buffer.pointer[1] << 8 |
+L3355: 
+L3356: dsm->buffer.pointer[0];
+L3357: 
+L3358: }
+L3359: 
+L3360: rmStatus = nv_acpi_extract_object(dsm, pOutData, *pSize, &data_size);
+L3361: 
+L3362: *pSize = data_size;
+L3363: 
+L3364: }
+L3365: 
+L3366: else
+L3367: 
+L3368: {
+L3369: 
+L3370: *pSize = 0;
+L3371: 
+L3372: }
+L3373: 
+L3374: if (rmStatus != NV_OK)
+L3375: 
+L3376: {
+L3377: 
+L3378: nv_printf(NV_DBG_ERRORS,
+L3379: 
+L3380: "NVRM: %s: DSM data invalid!\n", __FUNCTION__);
+L3381: 
+L3382: }
+L3383: 
+L3384: kfree(output.pointer);
+L3385: 
+L3386: return rmStatus;
+L3387: 
+L3388: }
+L3389: 
+L3390: /*
+L3391: 
+L3392: * This function executes a _DSM ACPI method.
+L3393: 
+L3394: */
+L3395: NV_STATUS NV_API_CALL nv_acpi_dsm_method(
+L3396: 
+L3397: nv_state_t *nv,
+L3398: 
+L3399: NvU8 *pAcpiDsmGuid,
+L3400: 
+L3401: NvU32 acpiDsmRev,
+L3402: 
+L3403: NvBool acpiNvpcfDsmFunction,
+L3404: 
+L3405: NvU32 acpiDsmSubFunction,
+L3406: 
+L3407: void *pInParams,
+L3408: 
+L3409: NvU16 inParamSize,
+L3410: 
+L3411: NvU32 *outStatus,
+L3412: 
+L3413: void *pOutData,
+L3414: 
+L3415: NvU16 *pSize
+L3416: 
+L3417: )
+L3418: 
+L3419: {
+L3420: 
+L3421: NV_STATUS rmStatus = NV_ERR_OPERATING_SYSTEM;
+L3422: 
+L3423: NvU8 *argument3 = NULL;
+L3424: 
+L3425: nv_linux_state_t *nvl = NV_GET_NVL_FROM_NV_STATE(nv);
+L3426: 
+L3427: acpi_handle dev_handle = ACPI_HANDLE(nvl->dev);
+L3428: 
+L3429: NvU8 *pathname = "_DSM";
+L3430: 
+L3431: if (!dev_handle)
+L3432: 
+L3433: return NV_ERR_INVALID_ARGUMENT;
+L3434: if ((!pInParams) || (inParamSize > NV_MAX_ACPI_DSM_PARAM_SIZE) || (!pOutData) || (!pSize))
+L3435: 
+L3436: {
+L3437: 
+L3438: nv_printf(NV_DBG_INFO,
+L3439: 
+L3440: "NVRM: %s: invalid argument(s)!\n", __FUNCTION__);
+L3441: 
+L3442: return NV_ERR_INVALID_ARGUMENT;
+L3443: 
+L3444: }
+L3445: 
+L3446: rmStatus = os_alloc_mem((void **)&argument3, inParamSize);
+L3447: 
+L3448: if (rmStatus != NV_OK)
+L3449: 
+L3450: return rmStatus;
+L3451: 
+L3452: memcpy(argument3, pInParams, inParamSize);
+L3453: 
+L3454: if (acpiNvpcfDsmFunction)
+L3455: 
+L3456: {
+L3457: 
+L3458: //
+L3459: 
+L3460: // acpi_evaluate_object() can operate with either valid object pathname or
+L3461: // valid object handle. For NVPCF DSM function, use valid pathname as we do
+L3462: 
+L3463: // not have device handle for NVPCF device
+L3464: 
+L3465: //
+L3466: 
+L3467: dev_handle = NULL;
+L3468: 
+L3469: pathname = "\\_SB.NPCF._DSM";
+L3470: 
+L3471: }
+L3472: 
+L3473: rmStatus = nv_acpi_evaluate_dsm_method(dev_handle, pathname, pAcpiDsmGuid, acpiDsmRev,
+L3474: 
+L3475: acpiDsmSubFunction, argument3, inParamSize,
+L3476: 
+L3477: NV_FALSE, NULL, pOutData, pSize);
+L3478: 
+L3479: os_free_mem(argument3);
+L3480: 
+L3481: return rmStatus;
+L3482: 
+L3483: }
+L3484: 
+L3485: /*
+L3486: 
+L3487: * This function executes a _DDC ACPI method.
+L3488: 
+L3489: */
+L3490: 
+L3491: NV_STATUS NV_API_CALL nv_acpi_ddc_method(
+L3492: 
+L3493: nv_state_t *nv,
+L3494: void *pEdidBuffer,
+L3495: 
+L3496: NvU32 *pSize,
+L3497: 
+L3498: NvBool bReadMultiBlock
+L3499: 
+L3500: )
+L3501: 
+L3502: {
+L3503: 
+L3504: acpi_status status;
+L3505: 
+L3506: union acpi_object *ddc = NULL;
+L3507: 
+L3508: NvU32 i, largestEdidSize;
+L3509: 
+L3510: nv_linux_state_t *nvl = NV_GET_NVL_FROM_NV_STATE(nv);
+L3511: 
+L3512: acpi_handle dev_handle = ACPI_HANDLE(nvl->dev);
+L3513: 
+L3514: acpi_handle lcd_dev_handle = NULL;
+L3515: 
+L3516: acpi_handle handle = NULL;
+L3517: 
+L3518: if (!dev_handle)
+L3519: 
+L3520: return NV_ERR_INVALID_ARGUMENT;
+L3521: 
+L3522: if (!NV_MAY_SLEEP())
+L3523: 
+L3524: {
+L3525: #if defined(DEBUG)
+L3526: 
+L3527: nv_printf(NV_DBG_ERRORS,
+L3528: 
+L3529: "NVRM: %s: invalid context!\n",
+L3530: 
+L3531: __FUNCTION__);
+L3532: #endif
+L3533: 
+L3534: return NV_ERR_NOT_SUPPORTED;
+L3535: 
+L3536: }
+L3537: 
+L3538: while (lcd_dev_handle == NULL)
+L3539: 
+L3540: {
+L3541: 
+L3542: unsigned long long device_id = 0;
+L3543: 
+L3544: status = acpi_get_next_object(ACPI_TYPE_DEVICE, dev_handle,
+L3545: 
+L3546: handle, &handle);
+L3547: 
+L3548: if (ACPI_FAILURE(status) || (handle == NULL))
+L3549: 
+L3550: break;
+L3551: 
+L3552: status = acpi_evaluate_integer(handle, "_ADR", NULL, &device_id);
+L3553: 
+L3554: if (ACPI_FAILURE(status))
+L3555: 
+L3556: /* Couldnt query device_id for this device */
+L3557: 
+L3558: continue;
+L3559: 
+L3560: switch (device_id & 0xffff) {
+L3561: 
+L3562: case 0x0110:
+L3563: 
+L3564: case 0x0118:
+L3565: 
+L3566: case 0x0400:
+L3567: 
+L3568: case 0xA420:
+L3569: 
+L3570: lcd_dev_handle = handle;
+--------------------------------------------------------------------------------
+open-gpu-kernel-modules/kernel-open/nvidia/nv-acpi.c at 595.99.02 · NVIDIA/open-gpu-kernel-modules · GitHub (https://github.com/NVIDIA/open-gpu-kernel-modules/blob/595.99.02/kernel-open/nvidia/nv-acpi.c)
+citeturn25view3 [wordlim: 200] Crawled: last week; Content type: text/html; Source: find({"ref_id":"turn24view0","pattern":"NVPCF"}); Total lines: 3827
+L2264: #define BIX_BATTERY_TECHNOLOGY_OFFSET 0x4
+L2265: 
+L2266: #define BIF_BATTERY_TECHNOLOGY_OFFSET 0x3
+L2267: 
+L2268: #define BATTERY_RECHARGABLE 0x1
+L2269: 
+L2270: /* Maximum size of ACPI _DSM method's 4th argument */
+L2271: 
+L2272: #define NV_MAX_ACPI_DSM_PARAM_SIZE 1024
+L2273: 
+L2274: // Used for NVPCF event handling
+L2275: 
+L2276: static acpi_handle nvpcf_handle = NULL;
+L2277: 
+L2278: static acpi_handle nvpcf_device_handle = NULL;
+L2279: 
+L2280: static nv_acpi_t *nvpcf_nv_acpi_object = NULL;
+L2281: #define ACPI_NVPCF_EVENT_CHANGE 0xC0
+L2282: 
+L2283: /*
+L2284: 
+L2285: * This callback will be invoked by the acpi_notifier_call_chain()
+L2286: 
+L2287: */
+L2288: 
+L2289: static int nv_acpi_notifier_call_chain_handler(
+L2290: 
+L2291: struct notifier_block *nb,
+L2292: 
+L2293: unsigned long val,
+L2294: 
+L2295: void *data
+L2296: 
+L2297: )
+L2298: 
+L2299: {
+L2300: 
+L2301: struct acpi_bus_event *info = data;
+L2302: 
+L2303: /*
+L2304: 
+L2305: * The ACPI_VIDEO_NOTIFY_PROBE will be sent for display hot-plug/unplug.
+L2306: 
+L2307: * This event will be received first by the acpi-video driver
+L2308: 
+L2309: * and then it will be notified through acpi_notifier_call_chain().
+L2310: 
+L2311: */
+L2376: #define ACPI_POWER_SOURCE_CHANGE_EVENT 0x80
+L2377: 
+L2378: static void nv_acpi_powersource_hotplug_event(acpi_handle handle, u32 event_type, void *data)
+L2379: 
+L2380: {
+L2381: 
+L2382: /*
+L2383: 
+L2384: * This function will handle acpi events from the linux kernel, used
+L2385: 
+L2386: * to detect notifications from Power Source device
+L2387: 
+L2388: */
+L2389: 
+L2390: nv_acpi_t *pNvAcpiObject = data;
+L2391: 
+L2392: u32 ac_plugged = 0;
+L2393: 
+L2394: if (event_type == ACPI_POWER_SOURCE_CHANGE_EVENT || event_type == ACPI_POWER_SOURCE_BUS_CHANGE_EVENT)
+L2395: 
+L2396: {
+L2397: 
+L2398: if (nv_acpi_get_powersource(&ac_plugged) != NV_OK)
+L2399: 
+L2400: return;
+L2401: rm_power_source_change_event(pNvAcpiObject->sp, !ac_plugged);
+L2402: 
+L2403: }
+L2404: 
+L2405: }
+L2406: 
+L2407: static void nv_acpi_nvpcf_event(acpi_handle handle, u32 event_type, void *data)
+L2408: 
+L2409: {
+L2410: 
+L2411: nv_acpi_t *pNvAcpiObject = data;
+L2412: 
+L2413: if (event_type == ACPI_NVPCF_EVENT_CHANGE)
+L2414: 
+L2415: {
+L2416: 
+L2417: rm_acpi_nvpcf_notify(pNvAcpiObject->sp);
+L2418: 
+L2419: }
+L2420: 
+L2421: else
+L2422: 
+L2423: {
+L2424: 
+L2425: nv_printf(NV_DBG_INFO,"NVRM: %s: NVPCF event 0x%x is not supported\n", __FUNCTION__, event_type);
+L2426: 
+L2427: }
+L2428: 
+L2429: }
+L2430: 
+L2431: /*
+L2432: 
+L2433: * End of ACPI event handler functions
+L2434: 
+L2435: */
+L2436: /* Do the necessary allocations and install notifier "handler" on the device-node "device" */
+L2437: 
+L2438: static nv_acpi_t* nv_install_notifier(
+L2439: 
+L2440: struct acpi_handle *handle,
+L2441: 
+L2442: acpi_notify_handler handler,
+L2443: 
+L2444: void *notifier_data
+L2445: 
+L2446: )
+L2447: 
+L2448: {
+L2449: 
+L2450: nvidia_stack_t *sp = NULL;
+L2451: 
+L2452: nv_acpi_t *pNvAcpiObject = NULL;
+L2453: 
+L2454: NV_STATUS rmStatus = NV_ERR_GENERIC;
+L2455: 
+L2456: acpi_status status = -1;
+L2457: 
+L2458: if (!handle)
+L2459: 
+L2460: return NULL;
+L2461: 
+L2462: if (nv_kmem_cache_alloc_stack(&sp) != 0)
+L2463: 
+L2464: {
+L2465: 
+L2466: return NULL;
+L2467: 
+L2468: }
+L2469: 
+L2470: rmStatus = os_alloc_mem((void **) &pNvAcpiObject, sizeof(nv_acpi_t));
+L3461: // valid object handle. For NVPCF DSM function, use valid pathname as we do
+L3462: 
+L3463: // not have device handle for NVPCF device
+L3464: 
+L3465: //
+L3466: 
+L3467: dev_handle = NULL;
+L3468: 
+L3469: pathname = "\\_SB.NPCF._DSM";
+L3470: 
+L3471: }
+L3472: 
+L3473: rmStatus = nv_acpi_evaluate_dsm_method(dev_handle, pathname, pAcpiDsmGuid, acpiDsmRev,
+L3474: 
+L3475: acpiDsmSubFunction, argument3, inParamSize,
+L3476: 
+L3477: NV_FALSE, NULL, pOutData, pSize);
+L3478: 
+L3479: os_free_mem(argument3);
+L3480: 
+L3481: return rmStatus;
+L3482: 
+L3483: }
+L3484: 
+L3485: /*
+L3486: 
+L3487: * This function executes a _DDC ACPI method.
+L3488: 
+L3489: */
+L3490: 
+L3491: NV_STATUS NV_API_CALL nv_acpi_ddc_method(
+L3492: 
+L3493: nv_state_t *nv,
+L3494: void *pEdidBuffer,
+L3495: 
+L3496: NvU32 *pSize,
+L3497: 
+L3498: NvBool bReadMultiBlock
+L3499: 
+L3500: )
+L3501: 
+L3502: {
+L3503: 
+L3504: acpi_status status;
+L3505: 
+L3506: union acpi_object *ddc = NULL;
+L3507: 
+L3508: NvU32 i, largestEdidSize;
+L3509: 
+L3510: nv_linux_state_t *nvl = NV_GET_NVL_FROM_NV_STATE(nv);
+L3511: 
+L3512: acpi_handle dev_handle = ACPI_HANDLE(nvl->dev);
+L3513: 
+L3514: acpi_handle lcd_dev_handle = NULL;
+L3515: 
+L3516: acpi_handle handle = NULL;
+L3517: 
+L3518: if (!dev_handle)
+L3519: 
+L3520: return NV_ERR_INVALID_ARGUMENT;
+L3521: 
+L3522: if (!NV_MAY_SLEEP())
+L3523: 
+L3524: {
+--------------------------------------------------------------------------------
+open-gpu-kernel-modules/kernel-open/nvidia/nv-acpi.c at 595.99.02 · NVIDIA/open-gpu-kernel-modules · GitHub (https://github.com/NVIDIA/open-gpu-kernel-modules/blob/595.99.02/kernel-open/nvidia/nv-acpi.c)
+citeturn25view4 [wordlim: 200] Crawled: last week; Content type: text/html; Source: find({"ref_id":"turn24view0","pattern":"acpi_get_handle"}); Total lines: 3827
+L2727: acpi_handle method_handle;
+L2728: 
+L2729: if (!acpi_get_handle(handle, "NVIF", &method_handle))
+L2730: 
+L2731: {
+L2732: 
+L2733: nvif_handle = method_handle;
+L2734: 
+L2735: }
+L2736: 
+L2737: if (!acpi_get_handle(handle, "WMMX", &method_handle))
+L2738: 
+L2739: {
+L2740: 
+L2741: wmmx_handle = method_handle;
+L2742: 
+L2743: }
+L2744: 
+L2745: if (!acpi_get_handle(handle, "_PSR", &method_handle))
+L2746: 
+L2747: {
+L2748: 
+L2749: psr_handle = method_handle;
+L2750: 
+L2751: psr_device_handle = handle;
+L2752: 
+L2753: }
+L2754: 
+L2755: if (!acpi_get_handle(handle, "NPCF", &method_handle))
+L2756: 
+L2757: {
+L2758: 
+L2759: nvpcf_handle = method_handle;
+L2760: 
+L2761: nvpcf_device_handle = handle;
+L2762: 
+L2763: }
+L2764: 
+L2765: return 0;
+L2766: 
+L2767: }
+L2768: void NV_API_CALL nv_acpi_methods_uninit(void)
+L2769: 
+L2770: {
+L2771: 
+L2772: nvif_handle = NULL;
+L2773: 
+L2774: wmmx_handle = NULL;
+L2775: 
+L2776: if (psr_nv_acpi_object != NULL)
+L2777: 
+L2778: {
+L2779: 
+L2780: nv_uninstall_notifier(psr_nv_acpi_object, nv_acpi_powersource_hotplug_event);
+L2781: 
+L2782: psr_handle = NULL;
+L2783: 
+L2784: psr_device_handle = NULL;
+L2785: 
+L2786: psr_nv_acpi_object = NULL;
+L2787: 
+L2788: }
+L2789: 
+L2790: if (nvpcf_nv_acpi_object != NULL)
+L2791: 
+L2792: {
+L2793: 
+L2794: nv_uninstall_notifier(nvpcf_nv_acpi_object, nv_acpi_nvpcf_event);
+L2795: 
+L2796: nvpcf_handle = NULL;
+L2797: 
+L2798: nvpcf_device_handle = NULL;
+L2799: 
+L2800: nvpcf_nv_acpi_object = NULL;
+L2801: 
+L2802: }
+L2803: 
+L2804: }

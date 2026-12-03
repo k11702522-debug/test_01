@@ -1,0 +1,674 @@
+Nvidia-powerd service causes microstutters - Linux - NVIDIA Developer Forums (https://forums.developer.nvidia.com/t/nvidia-powerd-service-causes-microstutters/370960)
+citeturn11search0 [wordlim: 200] Published: 5 months ago; Crawled: 5 months ago;         <allow own="nvidia.powerd.server"/> ... Save this as /etc/dbus-1/system.d/nvidia-dbus.conf
+The higher the refresh rate, the more noticeable it is. Very stuttery at 240hz with drops down to around 220fps.
+
+Alternatively, launch any demanding game with unlimited fps and observe bursts of microstutters. Used ARC Raiders and GTA V Enhanced to observe myself.
+
+Specs
+CPU: AMD Ryzen 7 7840HS
+Lenovo Legion Slim 5 16APH8
+GPU: RTX 4060
+
+Tested on Fedora and CachyOS. The issue does not happen without nvidia-powerd, but then I’m limited to 60W.
+
+The log is from March (the same one as on Github), though it does happen on the latest drivers as well:
+
+Vyrolian May 26, 2026, 5:15pm 2
+
+For those encountering the issue, there is a workaround to get full performance:
+
+Stress your GPU and CPU then freeze the nvidia-powerd process. That way you can get the full wattage out of your GPU while removing the stutters. Can be automated with a script, but the whole process is a bit inconsistent as you freeze everything at the power caps of when nvidia-powerd was working, and they are dynamic.
+
+You would also need to add a dbus rule so that dbus doesn’t run out of memory:
+    
+    `<busconfig>
+      <type>system</type>
+      <policy user="root">
+        <allow own="nvidia.powerd.server"/>
+      </policy>
+      <policy context="default">
+        <deny send_destination="nvidia.powerd.server"/>
+      </policy>
+    </busconfig>
+    `
+
+Save this as /etc/dbus-1/system.d/nvidia-dbus.conf
+
+Also, no dynamic wattage control means that the CPU would try running as fast as it can in demanding scenarios, so you’d probably want to cap the CPU clocks to avoid overheating (e.g. via `cpupower`).--------------------------------------------------------------------------------
+ngd 510 new stuff (https://alioth-lists.debian.net/pipermail/pkg-nvidia-devel/2022-February/019947.html)
+citeturn11search1 [wordlim: 200] Published: 4.7 years ago; Crawled: 4.7 years ago;     W: nvidia-powerd: dbus-policy-without-send-destination usr/share/dbus-1/system.d/nvidia-dbus.conf (rule 3) <policy context="default"><allow send_requested_reply="true"/> ...     N:     <deny send_interface="com.example.MyInterface"/>
+# ngd 510 new stuff
+
+Andreas Beckmann anbe at debian.org (pkg-nvidia-devel@alioth-lists.debian.net)
+Sat Feb 5 12:15:15 GMT 2022
+    
+    Hi Luca,
+    
+    the 510 driver comes with two new things:
+    
+    * libnvidia-compiler-next.so.#VERSION#
+    
+    which has the same soname as libnvidia-compiler.so.#VERSION#
+    How is that intended to be used?
+    
+    * nvidia-powerd
+    
+    comes with a nvidia-dbus.conf that lintian does not like
+    
+    <busconfig>
+       <type>system</type>
+       <policy context="default">
+         <allow own="nvidia.powerd.client"/>
+         <allow own="nvidia.powerd.server"/>
+         <allow send_requested_reply="true"/>
+         <allow receive_requested_reply="true"/>
+       </policy>
+    </busconfig>
+    
+    E: nvidia-powerd: dbus-policy-excessively-broad usr/share/dbus-1/system.d/nvidia-dbus.conf (rule 3) <policy context="default"><allow send_requested_reply="true"/>
+    N:
+    N:   The package contains D-Bus policy configuration that matches broad classes
+    N:   of messages.     N:   for details.
+    N:
+    N:   Visibility: error
+    N:   Show-Always: no
+    N:   Check: desktop/dbus
+    
+    W: nvidia-powerd: dbus-policy-without-send-destination usr/share/dbus-1/system.d/nvidia-dbus.conf (rule 3) <policy context="default"><allow send_requested_reply="true"/>
+    N:
+    N:   The package contains D-Bus policy configuration that uses one of the
+    N:   send_* conditions, but does not specify a send_destination, and is not
+    N:   specific to root.
+    N:
+    N:   Rules of the form
+    N:
+    N:     <allow send_interface="com.example.MyInterface"/>
+    N:
+    N:   allow messages with the given interface to be sent to *any* service, not
+    N:   just the one installing the rule, which is rarely what was intended.
+    N:
+    N:   Similarly, on the system bus, rules of the form
+    N:
+    N:     <deny send_interface="com.example.MyInterface"/>
+    N:
+    N:   are redundant with the system bus's default-deny policy, and have
+    N:   unintended effects on other services.
+    N:
+    N:   This check ignores rules of the form
+    N:
+    N:     <policy user="root">
+    N:       <allow ... />
+    N:     </policy>
+    N:
+    N:   which are commonly used for the "agent" pattern seen in services like
+    N:   BlueZ and NetworkManager: a root-privileged daemon calls out to one or
+    N:   more per-user user interface agent processes with no specific name, so
+    N:   send_destination is not easily applicable. However, such rules should
+    N:   still be made as specific as possible to avoid undesired side-effects.
+    N:
+    N:   Please refer to https://bugs.freedesktop.org/show_bug.cgi?id=18961 and
+    N:   http://lists.freedesktop.org/archives/dbus/2008-February/009401.html for
+    N:   details.
+    N:
+    N:   Visibility: warning
+    N:   Show-Always: no
+    N:   Check: desktop/dbus
+    
+    How could that be improved?
+    I have no clue how that stuff works.
+    
+    Andreas--------------------------------------------------------------------------------
+nvidia-x11 595.71.05 on release-26.05 ships an empty nvidia-dbus.conf, breaking dbus-broker (unbootable) · Issue #545966 · NixOS/nixpkgs (https://github.com/NixOS/nixpkgs/issues/545966)
+citeturn11search2 [wordlim: 200] Published: 3 months ago; Crawled: last month;         <allow own="nvidia.powerd.server"/> ... Fetching the file in question with `nix store cat --store https://cache.nixos-cuda.org -/nix/store/wlfmcl2p1ky39plx7xba4azgn0y74mi0-nvidia-x11-595.71.05-bin/share/dbus-1/system.d/nvidia-dbus.conf` also shows the expected content.
+    
+    # builder.sh:193
+    if [ -e "nvidia-dbus.conf" ]; then
+        install -Dm644 nvidia-dbus.conf $bin/share/dbus-1/system.d/nvidia-dbus.conf
+
+So an empty extraction is shipped verbatim instead of being caught at build time.
+
+### Suggested fix
+
+Two independent hardening steps:
+
+  1. Guard the install on a non-empty file, so a bad extraction fails loudly instead of shipping an empty policy file that bricks `dbus-broker`:
+    
+    if [ -s "nvidia-dbus.conf" ]; then
+        install -Dm644 nvidia-dbus.conf $bin/share/dbus-1/system.d/nvidia-dbus.conf
+    else
+        echo "nvidia-dbus.conf is missing or empty after unpack" >&2
+        exit 1
+    fi
+
+  2. Investigate why the unpack of `NVIDIA-Linux-x86_64-595.71.05.run` yields an empty `nvidia-dbus.conf` under the post-staging-next-26.05 iteration 2 - 2026-07-08 #538950 toolchain (the `.run` payload itself is unchanged).
+
+### Impact
+
+Anyone on `release-26.05` using the proprietary NVIDIA driver (`stable` / `production`) with `dbus-broker` gets an unbootable system on their next `nixos-rebuild`. Because the empty output is cached, a plain rebuild reproduces it deterministically.
+
+### Local workaround (self-healing)
+
+Restores the policy file only when the shipped one is empty, so it becomes a no-op once this is fixed:
+    
+    hardware.nvidia.package = config.boot.kernelPackages.nvidiaPackages.stable.overrideAttrs (old: {
+      postFixup = (old.postFixup or "") + ''
+        f="$bin/share/dbus-1/system.d/nvidia-dbus.conf"
+        if [ -e "$f" ] && [ ! -s "$f" ]; then
+          cat > "$f" <<'EOF'
+    <busconfig>
+      <type>system</type>
+      <policy user="root">
+        <allow own="nvidia.powerd.server"/>
+      </policy>
+      <policy context="default">
+        <allow send_destination="nvidia.powerd.server"/>
+      </policy>
+    </busconfig>
+    EOF
+        fi
+      '';
+    });
+
+### Notify maintainers
+
+cc @Kiskae @edwtjo
+
+### Metadata
+
+  * release-26.05
+  * `linuxPackages.nvidiaPackages.production` / `.stable` = nvidia-x11 595.71.05
+  * x86_64-linux
+
+--------------------------------------------------------------------------------
+yum-packaging-nvidia-driver/nvidia-driver.spec at main · NVIDIA/yum-packaging-nvidia-driver · GitHub (https://github.com/NVIDIA/yum-packaging-nvidia-driver/blob/main/nvidia-driver.spec)
+citeturn11search3 [wordlim: 200] Crawled: 2 weeks ago; sed -i -e 's/ExecStart=/ExecStart=-/g' %{buildroot}%{_unitdir}/nvidia-powerd.service ... appstream-util validate --nonet %{buildroot}%{_metainfodir}/com.nvidia.driver.metainfo.xml
+# OptiX
+
+install -p -m 0644 nvoptix.bin %{buildroot}%{_datadir}/nvidia/
+
+# Systemd units and script for suspending/resuming
+
+mkdir -p %{buildroot}%{_systemd_util_dir}/system-preset/
+
+install -p -m 0644 %{SOURCE9} %{SOURCE10} %{buildroot}%{_systemd_util_dir}/system-preset/
+
+mkdir -p %{buildroot}%{_unitdir}/
+
+install -p -m 0644 systemd/system/*.service %{buildroot}%{_unitdir}/
+
+install -p -m 0755 systemd/nvidia-sleep.sh %{buildroot}%{_bindir}/
+
+install -p -m 0755 -D systemd/system-sleep/nvidia %{buildroot}%{_systemd_util_dir}/system-sleep/nvidia
+
+install -p -m 0644 -D nvidia-dbus.conf %{buildroot}%{_datadir}/dbus-1/system.d/nvidia-dbus.conf
+
+# Ignore powerd binary exiting if hardware is not present
+
+# We should check for information in the DMI table
+
+sed -i -e 's/ExecStart=/ExecStart=-/g' %{buildroot}%{_unitdir}/nvidia-powerd.service
+
+# Vulkan layer
+
+install -p -m 0644 -D nvidia_layers.json %{buildroot}%{_datadir}/vulkan/implicit_layer.d/nvidia_layers.json
+
+# Install AppData and add modalias provides, do not use appstream-util add-provide as it mangles the xml
+
+install -p -m 0644 -D %{SOURCE6} %{buildroot}%{_metainfodir}/com.nvidia.driver.metainfo.xml
+
+%{SOURCE7} supported-gpus/supported-gpus.json %{buildroot}%{_metainfodir}/com.nvidia.driver.metainfo.xml
+
+mkdir -p %{buildroot}%{_datadir}/pixmaps/
+
+cp %{SOURCE8} %{buildroot}%{_datadir}/pixmaps/
+
+%check
+
+# Using appstreamcli: appstreamcli validate --strict
+
+# Icon type local is not supported by appstreamcli for drivers
+
+appstream-util validate --nonet %{buildroot}%{_metainfodir}/com.nvidia.driver.metainfo.xml
+
+%endif
+
+%ifarch x86_64 aarch64
+
+%post
+
+%systemd_post nvidia-hibernate.service
+
+%systemd_post nvidia-powerd.service
+
+%systemd_post nvidia-resume.service
+
+%systemd_post nvidia-suspend.service
+
+%systemd_post nvidia-suspend-then-hibernate.service
+
+%preun
+
+%systemd_preun nvidia-hibernate.service
+
+%systemd_preun nvidia-powerd.service
+
+%systemd_preun nvidia-resume.service
+
+%systemd_preun nvidia-suspend.service
+
+%systemd_preun nvidia-suspend-then-hibernate.service
+
+%postun
+
+%systemd_postun nvidia-hibernate.service
+
+%systemd_postun nvidia-powerd.service
+
+%systemd_postun nvidia-resume.service
+
+%systemd_postun nvidia-suspend.service
+
+%systemd_postun nvidia-suspend-then-hibernate.service
+
+%endif
+
+%ifarch x86_64 aarch64
+
+%files
+
+%license LICENSE
+
+%doc NVIDIA_Changelog README.txt html supported-gpus/supported-gpus.json
+
+%dir %{_sysconfdir}/nvidia
+
+%{_bindir}/nvidia-bug-report.sh
+
+%{_bindir}/nvidia-ngx-updater
+
+%ifarch x86_64
+
+%{_bindir}/nvidia-pcc
+
+%endif
+
+%{_bindir}/nvidia-powerd
+
+%{_bindir}/nvidia-sleep.sh
+
+%{_datadir}/dbus-1/system.d/nvidia-dbus.conf
+
+%{_datadir}/nvidia/nvidia-application-profiles*
+
+%{_prefix}/lib/nvidia/alternate-install-present
+
+%{_systemd_util_dir}/system-preset/70-nvidia-driver.preset
+
+%{_systemd_util_dir}/system-sleep/nvidia
+
+%{_unitdir}/nvidia-hibernate.service
+
+%{_unitdir}/nvidia-powerd.service
+
+%{_unitdir}/nvidia-resume.service
+
+%{_unitdir}/nvidia-suspend.service
+
+%{_unitdir}/nvidia-suspend-then-hibernate.service
+
+%{_datadir}/pixmaps/com.nvidia.driver.png
+
+%{_metainfodir}/com.nvidia.driver.metainfo.xml
+
+%files -n xorg-x11-nvidia
+
+%config(noreplace) %{_sysconfdir}/X11/xorg.conf.d/10-nvidia.conf
+
+%{_libdir}/xorg/modules/extensions/libglxserver_nvidia.so
+
+--------------------------------------------------------------------------------
+`nvidia-dbus.conf ` lead to high security concerns - Linux - NVIDIA Developer Forums (https://forums.developer.nvidia.com/t/nvidia-dbus-conf-lead-to-high-security-concerns/215303)
+citeturn11search4 [wordlim: 200] Published: 4.4 years ago; Crawled: 4.2 years ago;         <allow own="nvidia.powerd.server"/> ... > Copy the dbus configuration file `nvidia-dbus.conf` from `/usr/share/doc/NVIDIA_GLX-1.0/` to `/etc/dbus-1/system.d` .
+
+# `nvidia-dbus.conf ` lead to high security concerns
+
+Graphics / Linux Linux
+
+security, linux-driver, linux
+
+yuezk May 23, 2022, 8:46am 1
+
+I’m using Nvidia Linux driver 510.73.05. And found that the `nvidia-dbus.conf` contains the following configurations:
+    
+    `<allow send_requested_reply="true"/>
+    <allow receive_requested_reply="true"/>
+    `
+
+This will lead to all the dbus services on the OS can be called without explicit permissions.
+
+BTW, dbus itself has had the same security issue before, see 18229 – send_requested_reply="true" allows all non-reply messages for details.
+
+birdie May 24, 2022, 11:07am 2
+
+I have NVIDIA drivers 510.73.05 installed and I don’t have this file. Could it come from your distro/packager?
+
+yuezk May 24, 2022, 3:27pm 3
+
+The absolute path is `/usr/share/dbus-1/system.d/nvidia-dbus.conf`.
+
+I’m using the package from the Arch community repo.
+
+But you can find the nvidia-dbus.conf if you extract the driver downloaded from
+https://www.nvidia.com/Download/driverResults.aspx/188994/en-us
+
+birdie May 24, 2022, 10:09pm 4
+
+I have a full installation, the file is not here.
+
+yuezk May 24, 2022, 11:44pm 5
+
+The absolute path on my system is `/usr/share/dbus-1/system.d/nvidia-dbus.conf`. I posted the wrong path in my previous reply.
+
+And I downloaded NVIDIA-Linux-x86_64-510.73.05.run from the official download site. Extracted it with the command `sh ./NVIDIA-Linux-x86_64-510.73.05.run --extract-only`, then I can found the `nvidia-dbus.conf` inside the extracted folder.
+    
+    `~/Downloads/NVIDIA-Linux-x86_64-510.73.05
+    ❯ ls -lh nvidia-dbus.conf             
+    -rw-r--r-- 1 kevin kevin 254  5月 7日 13:17 nvidia-dbus.conf
+    ~/Downloads/NVIDIA-Linux-x86_64-510.73.05
+    
+    ❯ cat nvidia-dbus.conf 
+    <busconfig>
+      <type>system</type>
+      <policy context="default">
+        <allow own="nvidia.powerd.client"/>
+        <allow own="nvidia.powerd.server"/>
+        <allow send_requested_reply="true"/>
+Note: On Exherbo Linux our nvidia-drivers package also installed this file (due to this issue temporarily disabled …)
+
+aritger August 5, 2022, 5:23pm 12
+
+FYI, this should be addressed by the latest round of NVIDIA driver security releases: Security Bulletin: NVIDIA GPU Display Driver - August 2022 | NVIDIA
+This issue was assigned CVE‑2022‑31608.
+
+I think the proper content for nvidia-dbus.conf is:
+    
+    `<busconfig>
+      <type>system</type>
+      <policy context="default">
+        <allow own="nvidia.powerd.client"/>
+        <allow own="nvidia.powerd.server"/>
+        <allow send_requested_reply="true" send_type="method_return"/>
+        <allow send_requested_reply="true" send_type="error"/>
+        <allow receive_requested_reply="true" receive_type="method_return"/>
+        <allow receive_requested_reply="true" receive_type="error"/>
+        <allow send_destination="nvidia.powerd.server"/>
+        <allow receive_sender="nvidia.powerd.client"/>
+      </policy>
+    </busconfig>--------------------------------------------------------------------------------
+`nvidia-dbus.conf ` lead to high security concerns - #5 by yuezk - Linux - NVIDIA Developer Forums (https://forums.developer.nvidia.com/t/nvidia-dbus-conf-lead-to-high-security-concerns/215303/5)
+citeturn11search5 [wordlim: 200] Published: 4.4 years ago; Crawled: 4.2 years ago; /NVIDIA-Linux-x86_64-510.73.05.run --extract-only`, then I can found the `nvidia-dbus.conf` inside the extracted folder. ...         <allow own="nvidia.powerd.server"/>
+
+# `nvidia-dbus.conf ` lead to high security concerns
+
+yuezk May 24, 2022, 11:44pm 5
+
+The absolute path on my system is `/usr/share/dbus-1/system.d/nvidia-dbus.conf`. I posted the wrong path in my previous reply.
+
+And I downloaded NVIDIA-Linux-x86_64-510.73.05.run from the official download site. Extracted it with the command `sh ./NVIDIA-Linux-x86_64-510.73.05.run --extract-only`, then I can found the `nvidia-dbus.conf` inside the extracted folder.
+    
+    `~/Downloads/NVIDIA-Linux-x86_64-510.73.05
+    ❯ ls -lh nvidia-dbus.conf             
+    -rw-r--r-- 1 kevin kevin 254  5月 7日 13:17 nvidia-dbus.conf
+    ~/Downloads/NVIDIA-Linux-x86_64-510.73.05
+    
+    ❯ cat nvidia-dbus.conf 
+    <busconfig>
+      <type>system</type>
+      <policy context="default">
+        <allow own="nvidia.powerd.client"/>
+        <allow own="nvidia.powerd.server"/>
+        <allow send_requested_reply="true"/>
+        <allow receive_requested_reply="true"/>
+      </policy>
+    </busconfig>
+    `
+
+I will try to install it in a VM to see whether the official driver would install the `nvidia-dbus.conf` or not.--------------------------------------------------------------------------------
+nvidia-graphics-drivers/debian/nvidia-kernel-common-580.install at master · pop-os/nvidia-graphics-drivers · GitHub (https://github.com/pop-os/nvidia-graphics-drivers/blob/master/debian/nvidia-kernel-common-580.install)
+citeturn11search6 [wordlim: 200] Crawled: last week; NVIDIA-Linux/systemd/system/nvidia-powerd.service lib/systemd/system ... debian/nvidia-graphics-drivers.conf lib/modprobe.d
+
+NVIDIA-Linux/nvidia-powerd usr/bin
+
+NVIDIA-Linux/nvidia-dbus.conf usr/share/dbus-1/system.d
+
+NVIDIA-Linux/systemd/system/nvidia-powerd.service lib/systemd/system
+
+NVIDIA-Linux/systemd/nvidia-sleep.sh usr/bin
+
+NVIDIA-Linux/systemd/system-sleep/nvidia lib/systemd/system-sleep
+
+NVIDIA-Linux/systemd/system/nvidia-hibernate.service lib/systemd/system
+
+NVIDIA-Linux/systemd/system/nvidia-resume.service lib/systemd/system
+
+NVIDIA-Linux/systemd/system/nvidia-suspend.service lib/systemd/system
+
+NVIDIA-Linux/systemd/system/nvidia-suspend-then-hibernate.service lib/systemd/system
+
+debian/71-nvidia.rules lib/udev/rules.d
+
+debian/device-create/ub-device-create sbin
+
+debian/framebuffer-nvidia usr/share/initramfs-tools/hooks
+
+debian/nvidia-graphics-drivers.conf lib/modprobe.d
+
+debian/nvidia-graphics-drivers-kms.conf etc/modprobe.d--------------------------------------------------------------------------------
+RTX 5090 Laptop (Colorful G16 Pro): Dynamic Boost capped at 120W after fixing nvidia-powerd — is 175W reachable on Linux? - Linux - NVIDIA Developer Forums (https://forums.developer.nvidia.com/t/rtx-5090-laptop-colorful-g16-pro-dynamic-boost-capped-at-120w-after-fixing-nvidia-powerd-is-175w-reachable-on-linux/385659)
+citeturn11search7 [wordlim: 200] Published: 2 weeks ago; Crawled: 2 weeks ago; Fix (verified working, powerd now owns nvidia.powerd.server on the system bus): ... Deepin’s driver package doesn’t install nvidia-dbus.conf to /etc/dbus-1/system.d/, so nvidia-powerd couldn’t register its bus name → Dynamic Boost dead (fixed earlier in this thread, got me from 95W to 120W).
+Consequences:
+
+  * nvidia-powerd ran but could not register its bus name → Dynamic Boost dead
+  * GPU pinned at Default Power Limit 95W, compute loads ~800MHz, “SW Power Cap” throttle active
+
+Fix (verified working, powerd now owns nvidia.powerd.server on the system bus):
+
+sudo mkdir -p /etc/dbus-1/system.d
+sudo cp /usr/share/doc/NVIDIA_GLX-1.0/nvidia-dbus.conf /etc/dbus-1/system.d/
+sudo systemctl restart nvidia-powerd
+
+Current state after fix
+
+  * Idle: Current Power Limit 120W (Default still 95W) — boost active
+  * Under sustained compute load (nvidia-smi dmon, 1s samples): power flat at 117–118W, SM clock 900–930MHz, GPU temp 47→63°C over 90s, mem clock 14001MHz
+  * nvidia-smi -pl → “Changing power management limit is not supported in current scope” (expected on mobile)
+  * powerd journal shows no errors (no “SBIOS requested to disable Dynamic Boost”, no AutoFL errors)
+
+Things I already ruled out
+
+  * CPU power is not the bottleneck: lowering Intel RAPL PL1 from 110W → 55W → 35W does not change the GPU cap at all (still exactly 118W). --------------------------------------------------------------------------------
+Blackwell laptop: NPCF (NVDA0820) at \_SB.NPCF not bound — Dynamic Boost / NVPCF inactive on HP OMEN Slim 16t-an000 (board 8D40) · Issue #1162 · NVIDIA/open-gpu-kernel-modules · GitHub (https://github.com/NVIDIA/open-gpu-kernel-modules/issues/1162)
+citeturn11search8 [wordlim: 200] Published: 5 months ago; Crawled: 2 weeks ago;     /usr/share/doc/nvidia-kernel-common-580/nvidia-powerd.service ... I therefore tested the `nvidia-powerd` binary extracted from the matching NVIDIA `580.173.02` driver package. ...     Graphics Clock         : ~2505 MHz ... https://github.com/kxj0258/mechrevo-rtx5070ti-linux-dynamic-boost
+
+     * cat /sys/bus/acpi/devices/NVDA0820:00/path
+Results in: `_SB_.NPCF`
+
+     * cat /sys/bus/acpi/devices/NVDA0820:00/status
+Resuts in: `15`
+
+## nvidia-smi
+    
+    name                           : NVIDIA GeForce RTX 5070 Laptop GPU
+    driver_version                 : 610.57.04
+    power.draw.average             : 74.34 W
+    power.draw.instant             : 71.89 W
+    power.limit.current            : 80.00 W
+    power.limit.requested          : N/A
+    power.limit.default            : 50.00 W
+    power.limit.min                : 5.00 W
+    power.limit.max                : 115.00 W
+    clocks_event_reasons.sw_power_cap            : Active
+    clocks_event_reasons.sw_thermal_slowdown     : Not Active
+    clocks_event_reasons.hw_thermal_slowdown     : Not Active
+    clocks_event_reasons.hw_power_brake_slowdown : Not Active
+
+`Requested Power Limit` never leaves `N/A` under any workload I've thrown at it, including a sustained benchmark (Superposition benchmark) run holding the GPU at 100% utilization for several minutes. Temps stayed in the mid 60s°C to 70s°C the whole time, nowhere near thermal limits, so same as the other reports here, the cap is clearly the static NVPCF default and not thermal.
+
+## nvidia-powerd
+
+Checking the nvidia powerd status: (systemctl status nvidia-powerd)
+    
+    ● nvidia-powerd.service - nvidia-powerd service
+    Active: active (running)
+        Aug 29 20:54:18 nvidia-powerd[139129]: nvidia-powerd version:2.0 (build 1)
+        Aug 29 20:54:18 nvidia-powerd[139129]: DBus Connection is established
+
+Same as reported for the HP and ASUS boards, nothing after those two lines, no matter how long I leave it running or how hard I load the GPU.
+
+`LACT` also shows it hitting `SW_POWER_CAP`:
+
+--------------------------------------------------------------------------------
+dbus-unbreaker | test whether dbus-broker will break the boot / Community Contributions / Arch Linux Forums (https://bbs.archlinux.org/viewtopic.php?id=292494)
+citeturn11search9 [wordlim: 200] Published: 2.7 years ago; Crawled: last month;     ERROR: /usr/share/dbus-1/system.d/nvidia-dbus.conf does not remotely look like a D-Bus busconfig file ...         <allow own="nvidia.powerd.server"/>
+    Registered: 2012-09-03
+    Posts: 77,902
+
+### Re: dbus-unbreaker | test whether dbus-broker will break the boot
+
+The test checks for a very broad (but maybe not enough) doctype pattern
+    
+    `cat /usr/share/dbus-1/system.d/nvidia-dbus.conf`
+
+> I have zero issues on my system, btw.
+
+Are you using dbus-broker-units?
+
+own_prefix is a false positive (ie. not part of the dtd, but supported by  the spec)
+
+* * *
+
+## #10 2024-02-08 10:22:16
+
+Fuxino
+    Member
+    Image
+    From: Slovakia
+    Registered: 2014-09-26
+    Posts: 198
+
+### Re: dbus-unbreaker | test whether dbus-broker will break the boot
+
+seth wrote:
+
+> `cat /usr/share/dbus-1/system.d/nvidia-dbus.conf`
+    
+    `$ cat /usr/share/dbus-1/system.d/nvidia-dbus.conf
+    <busconfig>
+      <type>system</type>
+      <policy context="default">
+        <allow own="nvidia.powerd.server"/>
+        <allow send_requested_reply="true" send_type="method_return"/>
+        <allow send_requested_reply="true" send_type="error"/>
+        <allow receive_requested_reply="true" receive_type="method_return"/>
+        <allow receive_requested_reply="true" receive_type="error"/>
+        <allow send_destination="nvidia.powerd.server"/>
+      </policy>
+    </busconfig>`
+
+seth wrote:
+
+> Are you using dbus-broker-units?
+
+Yes, of course, I should have specified it Image: smile
+
+* * *
+
+Arch + XMonad
+
+Dotfiles: https://git.shouldnt.work/fuxino/dotfiles
+
+Offline
+
+--------------------------------------------------------------------------------
+nvidia-driver/nvidia-driver.spec at master · negativo17/nvidia-driver · GitHub (https://github.com/negativo17/nvidia-driver/blob/master/nvidia-driver.spec)
+citeturn11search10 [wordlim: 200] Crawled: 3 weeks ago; Source7: nvidia-powerd.service ... appstream-util validate --nonet %{buildroot}%{_metainfodir}/com.nvidia.driver.metainfo.xml ... https://github.com/rpm-software-management/dnf5/pull/2929
+# NVIDIA specific configuration files
+
+mkdir -p %{buildroot}%{_datadir}/nvidia/
+
+install -p -m 0644 nvidia-application-profiles-%{version}-key-documentation \
+
+%{buildroot}%{_datadir}/nvidia/
+
+install -p -m 0644 nvidia-application-profiles-%{version}-rc \
+
+%{buildroot}%{_datadir}/nvidia/
+
+# OptiX
+
+install -p -m 0644 nvoptix.bin %{buildroot}%{_datadir}/nvidia/
+
+# Power management via DL, so also for servers
+
+install -p -m 0644 -D %{SOURCE7} %{buildroot}%{_unitdir}/nvidia-powerd.service
+
+install -p -m 0644 -D nvidia-dbus.conf %{buildroot}%{_datadir}/dbus-1/system.d/nvidia-dbus.conf
+
+install -p -m 0644 -D dlsnetparams.csv %{buildroot}%{_datadir}/nvidia/nvidia-powerd/dlsnetparams.csv
+
+install -p -m 0644 -D %{SOURCE8} %{buildroot}%{_udevrulesdir}/60-nvidia-powerd.rules
+
+# Vulkan layer
+
+install -p -m 0644 -D nvidia_layers.json %{buildroot}%{_datadir}/vulkan/implicit_layer.d/nvidia_layers.json
+
+# Install AppData and add modalias provides, do not use appstream-util add-provide as it mangles the xml
+
+install -p -m 0644 -D %{SOURCE40} %{buildroot}%{_metainfodir}/com.nvidia.driver.metainfo.xml
+
+%{SOURCE41} supported-gpus/supported-gpus.json %{buildroot}%{_metainfodir}/com.nvidia.driver.metainfo.xml
+
+mkdir -p %{buildroot}%{_datadir}/pixmaps/
+
+cp %{SOURCE42} %{buildroot}%{_datadir}/pixmaps/
+
+# nvsandboxutils configuration
+
+install -p -m 0644 -D sandboxutils-filelist.json %{buildroot}%{_datadir}/nvidia/files.d/sandboxutils-filelist.json
+
+%if 0%{?rhel} && 0%{?rhel} < 11
+
+mkdir -p %{buildroot}%{_sysconfdir}/dnf/plugins/needs-restarting.d
+
+echo %{name} > %{buildroot}%{_sysconfdir}/dnf/plugins/needs-restarting.d/%{name}.conf
+
+echo %{name}-cuda > %{buildroot}%{_sysconfdir}/dnf/plugins/needs-restarting.d/%{name}-cuda.conf
+
+%else
+
+mkdir -p %{buildroot}%{_datadir}/dnf5/suggest-reboot.d/
+
+echo %{name} > %{buildroot}%{_datadir}/dnf5/suggest-reboot.d/%{name}.conf
+
+echo %{name}-cuda > %{buildroot}%{_datadir}/dnf5/suggest-reboot.d/%{name}-cuda.conf
+
+%endif
+
+%check
+
+--------------------------------------------------------------------------------
+Nvidia dynamic boosting not working by default · Issue #821 · linuxmint/linuxmint · GitHub (https://github.com/linuxmint/linuxmint/issues/821)
+citeturn11search11 [wordlim: 200] Published: 10 months ago; Crawled: last month; The driver package installs the binary at /usr/bin/nvidia-powerd, but it fails to provide or install the necessary systemd service unit file.
+--------------------------------------------------------------------------------
+[LÖSUNG] Nvidia RTX 4060 Power Limit Fix (55W Sperre) - Lenovo LOQ / Legion - Ubuntu 24.04 (https://www.reddit.com/r/LenovoLOQ/comments/1qvebkg/l%C3%B6sung_nvidia_rtx_4060_power_limit_fix_55w_sperre/)
+citeturn11reddit12 [wordlim: 200] Published: 8 months ago; Crawled: 8 months ago; Create this file: `sudo nano /etc/dbus-1/system.d/nvidia-dbus.conf` ...         <allow own="nvidia.powerd.server"/>
+--------------------------------------------------------------------------------
+Internal Error ()
+citeturn11view0 [wordlim: 200] Source: open({"ref_id":"https://raw.githubusercontent.com/canonical/nvidia-graphics-drivers/595-noble/debian/nvidia-kernel-common-595.install","lineno":null}); 
+Failed to fetch https://raw.githubusercontent.com/canonical/nvidia-graphics-drivers/595-noble/debian/nvidia-kernel-common-595.install: Cache miss--------------------------------------------------------------------------------
+Internal Error ()
+citeturn11view1 [wordlim: 200] Source: open({"ref_id":"https://raw.githubusercontent.com/canonical/nvidia-graphics-drivers/595-noble/NVIDIA-Linux/nvidia-dbus.conf","lineno":null}); 
+Failed to fetch https://raw.githubusercontent.com/canonical/nvidia-graphics-drivers/595-noble/NVIDIA-Linux/nvidia-dbus.conf: Cache miss--------------------------------------------------------------------------------
+Internal Error ()
+citeturn11view2 [wordlim: 200] Source: open({"ref_id":"https://raw.githubusercontent.com/canonical/nvidia-graphics-drivers/595-noble/NVIDIA-Linux/systemd/system/nvidia-powerd.service","lineno":null}); 
+Failed to fetch https://raw.githubusercontent.com/canonical/nvidia-graphics-drivers/595-noble/NVIDIA-Linux/systemd/system/nvidia-powerd.service: Cache miss

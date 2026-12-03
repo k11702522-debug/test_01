@@ -1,0 +1,21 @@
+[external_agent_tool_result]
+N_LINES 350
+{"model":"qwen2.5:3b","created_at":"2026-10-29T18:32:14.515111919Z","response":" мед","done":false}
+{"model":"qwen2.5:3b","created_at":"2026-10-29T18:32:14.813875681Z","response":"лен","done":false}
+SAMPLES
+(0.1, 'clocks.current.graphics [MHz], utilization.gpu [%], memory.used [MiB], memory.total [MiB], power.draw [W], power.limit [W], temperature.gpu, pstate, clocks.current.memory [MHz]\n210 MHz, 27 %, 96 MiB, 4096 MiB, 5.06 W, [N/A], 47, P8, 405 MHz')
+(1.3, 'clocks.current.graphics [MHz], utilization.gpu [%], memory.used [MiB], memory.total [MiB], power.draw [W], power.limit [W], temperature.gpu, pstate, clocks.current.memory [MHz]\n210 MHz, 28 %, 96 MiB, 4096 MiB, 5.39 W, [N/A], 47, P8, 405 MHz')
+(2.4, 'clocks.current.graphics [MHz], utilization.gpu [%], memory.used [MiB], memory.total [MiB], power.draw [W], power.limit [W], temperature.gpu, pstate, clocks.current.memory [MHz]\n210 MHz, 9 %, 96 MiB, 4096 MiB, 5.56 W, [N/A], 47, P8, 405 MHz')
+(3.5, 'clocks.current.graphics [MHz], utilization.gpu [%], memory.used [MiB], memory.total [MiB], power.draw [W], power.limit [W], temperature.gpu, pstate, clocks.current.memory [MHz]\n210 MHz, 33 %, 96 MiB, 4096 MiB, 5.74 W, [N/A], 47, P8, 405 MHz')
+(4.6, 'clocks.current.graphics [MHz], utilization.gpu [%], memory.used [MiB], memory.total [MiB], power.draw [W], power.limit [W], temperature.gpu, pstate, clocks.current.memory [MHz]\n210 MHz, 27 %, 173 MiB, 4096 MiB, 5.77 W, [N/A], 47, P8, 405 MHz')
+(5.7, 'clocks.current.graphics [MHz], utilization.gpu [%], memory.used [MiB], memory.total [MiB], power.draw [W], power.limit [W], temperature.gpu, pstate, clocks.current.memory [MHz]\n210 MHz, 27 %, 173 MiB, 4096 MiB, 5.73 W, [N/A], 47, P8, 405 MHz')
+(6.9, 'clocks.current.graphics [MHz], utilization.gpu [%], memory.used [MiB], memory.total [MiB], power.draw [W], power.limit [W], temperature.gpu, pstate, clocks.current.memory [MHz]\n210 MHz, 100 %, 2009 MiB, 4096 MiB, 5.76 W, [N/A], 47, P8, 405 MHz')
+(8.0, 'clocks.current.graphics [MHz], utilization.gpu [%], memory.used [MiB], memory.total [MiB], power.draw [W], power.limit [W], temperature.gpu, pstate, clocks.current.memory [MHz]\n210 MHz, 93 %, 2009 MiB, 4096 MiB, 6.12 W, [N/A], 47, P8, 405 MHz')
+(9.1, 'clocks.current.graphics [MHz], utilization.gpu [%], memory.used [MiB], memory.total [MiB], power.draw [W], power.limit [W], temperature.gpu, pstate, clocks.current.memory [MHz]\n210 MHz, 13 %, 2249 MiB, 4096 MiB, 5.88 W, [N/A], 47, P8, 405 MHz')
+(10.2, 'clocks.current.graphics [MHz], utilization.gpu [%], memory.used [MiB], memory.total [MiB], power.draw [W], power.limit [W], temperature.gpu, pstate, clocks.current.memory [MHz]\n210 MHz, 82 %, 2257 MiB, 4096 MiB, 7.22 W, [N/A], 47, P8, 405 MHz')
+(11.4, 'clocks.current.graphics [MHz], utilization.gpu [%], memory.used [MiB], memory.total [MiB], power.draw [W], power.limit [W], temperature.gpu, pstate, clocks.current.memory [MHz]\n210 MHz, 100 %, 2257 MiB, 4096 MiB, 7.39 W, [N/A], 47, P8, 405 MHz')
+(12.6, 'clocks.current.graphics [MHz], utilization.gpu [%], memory.used [MiB], memory.total [MiB], power.draw [W], power.limit [W], temperature.gpu, pstate, clocks.current.memory [MHz]\n210 MHz, 100 %, 2257 MiB, 4096 MiB, 7.99 W, [N/A], 47, P8, 405 MHz')
+(13.9, 'clocks.current.graphics [MHz], utilization.gpu [%], memory.used [MiB], memory.total [MiB], power.draw [W], power.limit [W], temperature.gpu, pstate, clocks.current.memory [MHz]\n210 MHz, 100 %, 2257 MiB, 4096 MiB, 8.14 W, [N/A], 47, P8, 405 MHz')
+(15.1, 'clocks.current.graphics [MHz], utilization.gpu [%], memory.used [MiB], memory.total [MiB], power.draw [W], power.limit [W], temperature.gpu, pstate, clocks.current.memory [MHz]\n210 MHz, 100 %, 2257 MiB, 4096 MiB, 8.15 W, [N/A], 47, P8, 405 MHz')
+(16.4, 'clocks.current.graphics [MHz], utilization.gpu [%], memory.used [MiB], memory.total [MiB], power.draw [W], power.limit [W], temperature.gpu, pstate, clocks.current.memory [MHz]\n210 MHz, 100 %, 2257 MiB, 4096 MiB, 8.15 W, [N/A], ...
+[/external_agent_tool_result]

@@ -1,0 +1,140 @@
+            {
+                 0x00                                             // .
+            })
+            Name (ROM2, Buffer (Local1)
+            {
+                 0x00                                             // .
+            })
+            If ((Local0 < 0x8000))
+            {
+                ROM1 = RBF1 /* \_SB_.PC00.PEG1.PEGP.RBF1 */
+            }
+            ElseIf ((Local0 < 0x00010000))
+            {
+                Local0 -= 0x8000
+                ROM1 = RBF2 /* \_SB_.PC00.PEG1.PEGP.RBF2 */
+            }
+            ElseIf ((Local0 < 0x00018000))
+            {
+                Local0 -= 0x00010000
+                ROM1 = RBF3 /* \_SB_.PC00.PEG1.PEGP.RBF3 */
+            }
+            ElseIf ((Local0 < 0x00020000))
+            {
+                Local0 -= 0x00018000
+                ROM1 = RBF4 /* \_SB_.PC00.PEG1.PEGP.RBF4 */
+            }
+            ElseIf ((Local0 < 0x00028000))
+            {
+                Local0 -= 0x00020000
+                ROM1 = RBF5 /* \_SB_.PC00.PEG1.PEGP.RBF5 */
+            }
+            ElseIf ((Local0 < 0x00030000))
+            {
+                Local0 -= 0x00028000
+                ROM1 = RBF6 /* \_SB_.PC00.PEG1.PEGP.RBF6 */
+            }
+
+            Local2 = (Local0 * 0x08)
+            CreateField (ROM1, Local2, Local3, TMPB)
+            ROM2 = TMPB /* \_SB_.PC00.PEG1.PEGP._ROM.TMPB */
+            Return (ROM2) /* \_SB_.PC00.PEG1.PEGP._ROM.ROM2 */
+        }
+
+        Method (_DSM, 4, Serialized)  // _DSM: Device-Specific Method
+        {
+            CreateByteField (Arg0, 0x03, GUID)
+            Name (NBCI, Zero)
+            Name (OPCI, Zero)
+            Name (BUFF, Zero)
+            If ((Arg0 == ToUUID ("d4a50b75-65c7-46f7-bfb7-41514cea0244") /* Unknown UUID */))
+            {
+                NBCI = One
+            }
+
+            If ((Arg0 == ToUUID ("a3132d01-8cda-49ba-a52e-bc9d46df6b81") /* Unknown UUID */))
+            {
+                Return (\_SB.PC00.PEG1.PEGP.GPS (Arg0, Arg1, Arg2, Arg3))
+            }
+
+            If ((Arg0 == ToUUID ("cbeca351-067b-4924-9cbd-b46b00b86f34") /* Unknown UUID */))
+            {
+                Return (\_SB.PC00.PEG1.PEGP.NVJT (Arg0, Arg1, Arg2, Arg3))
+            }
+
+            If ((Arg0 == ToUUID ("a486d8f8-0bda-471b-a72b-6042a6b5bee0") /* Unknown UUID */))
+            {
+                OPCI = One
+            }
+
+            If ((OPCI || NBCI))
+            {
+                    VGAB = VGAR /* \_SB_.PC00.PEG1.PEGP.VGAR */
+                }
+
+                CTXT = One
+            }
+
+            If (CondRefOf (\_SB.PC00.PEG1.PXP._OFF))
+            {
+                \_SB.PC00.PEG1.PXP._OFF ()
+            }
+        }
+    }
+
+    Scope (\_SB.PC00.GFX0)
+    {
+        Method (_INI, 0, NotSerialized)  // _INI: Initialize
+        {
+            TLPK [Zero] = DID1 /* External reference */
+            TLPK [0x02] = DID2 /* External reference */
+            TLPK [0x04] = DID3 /* External reference */
+            TLPK [0x06] = DID4 /* External reference */
+            TLPK [0x08] = DID5 /* External reference */
+            TLPK [0x0A] = DID6 /* External reference */
+            TLPK [0x0C] = DID7 /* External reference */
+            TLPK [0x0E] = DID2 /* External reference */
+            TLPK [0x0F] = DID1 /* External reference */
+            TLPK [0x11] = DID2 /* External reference */
+            TLPK [0x12] = DID3 /* External reference */
+            TLPK [0x14] = DID2 /* External reference */
+            TLPK [0x15] = DID4 /* External reference */
+            TLPK [0x17] = DID2 /* External reference */
+            TLPK [0x18] = DID5 /* External reference */
+            TLPK [0x1A] = DID2 /* External reference */
+            TLPK [0x1B] = DID6 /* External reference */
+            TLPK [0x1D] = DID2 /* External reference */
+            TLPK [0x1E] = DID7 /* External reference */
+        }
+
+        OperationRegion (NVIG, SystemMemory, NVGA, 0x45)
+        Field (NVIG, DWordAcc, NoLock, Preserve)
+        {
+            NISG,   128, 
+            NISZ,   32, 
+            NIVR,   32, 
+            GPSS,   32, 
+            GACD,   16, 
+            GATD,   16, 
+            LDES,   8, 
+            DKST,   8, 
+            DACE,   8, 
+            DHPE,   8, 
+            DHPS,   8, 
+            SGNC,   8, 
+            GPPO,   8, 
+            USPM,   8, 
+            GPSP,   8, 
+            TLSN,   8, 
+            DOSF,   8, 
+            ELCL,   16
+        }
+
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/SSDT14.dsl:1177:            Name (ACBT, Zero)
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/SSDT14.dsl:1179:            Name (DCBT, Zero)
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/SSDT14.dsl:1180:            Name (DBAC, Zero)
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/SSDT14.dsl:1181:            Name (DBDC, One)
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/SSDT14.dsl:1182:            Name (AMAT, Zero)
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/SSDT14.dsl:1183:            Name (AMIT, Zero)
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/SSDT14.dsl:1184:            Name (ATPP, 0x0168)
+/tmp/maibenben-x525-acpi.G67wFK/decompiled/SSDT14.dsl:1185:            Name (DTPP, Zero)

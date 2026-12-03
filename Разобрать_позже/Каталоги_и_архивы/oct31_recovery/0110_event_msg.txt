@@ -1,0 +1,5 @@
+[external_agent_tool_call: Bash]
+command: echo '=== /proc power ==='; cat /proc/driver/nvidia/gpus/0000:01:00.0/power 2>&1
+echo '=== nvidia-settings DynamicBoostSupport ==='; if command -v nvidia-settings >/dev/null 2>&1; then nvidia-settings -q DynamicBoostSupport 2>&1; else echo 'nvidia-settings not installed'; fi
+echo '=== nvidia-smi -q POWER,PERFORMANCE,TEMPERATURE ==='; nvidia-smi -q -d POWER,PERFORMANCE,TEMPERATURE 2>&1 | sed -n '1,90p'
+[/external_agent_tool_call]

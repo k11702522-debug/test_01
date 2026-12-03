@@ -1,0 +1,94 @@
+Chapter 23. Dynamic Boost on Linux (https://download.nvidia.com/XFree86/Linux-x86_64/595.99.02/README/dynamicboost.html)
+citeturn1view0 [wordlim: 200] Crawled: today; Content type: text/html; Source: open({"ref_id":"https://download.nvidia.com/XFree86/Linux-x86_64/595.99.02/README/dynamicboost.html","lineno":null}); Total lines: 92
+L0: Chapter 23. Dynamic Boost on Linux
+L1: ---
+L2: 【0†Prev】   | Part I. Installation and Configuration Instructions  |  【1†Next】
+L3: 
+L4: * * *
+L5: 
+L6: ## Chapter 23. Dynamic Boost on Linux
+L7: 
+L8: Table of Contents
+L9: 
+L10: 【2†Introduction】
+L11: 【3†Hardware Requirements】
+L12: 【4†Software Requirements】
+L13: 【5†Configuration Steps】
+L14: ## Introduction
+L15: 
+L16: The `nvidia-powerd` daemon provides support for the NVIDIA Dynamic Boost feature on Linux platforms. Dynamic Boost is a system-wide power controller which manages GPU and CPU power, according to the workload on the system. By shifting power between the GPU and the CPU, Dynamic Boost can deliver more power to the component that would benefit most from it, without impacting the system's total thermal and electrical budgets. This optimizes overall system performance per watt.
+L17: Dynamic Boost will be active when the notebook system is powered by AC or running on battery, provided there is enough load on the GPU. Dynamic Boost is intended to improve performance on balanced as well as heavily GPU-bound or CPU-bound applications. Dynamic Boost requests the CPUFreq Governor to set the CPU frequency by updating the `/sys/devices/system/cpu/cpu*/cpufreq/scaling_max_freq` sysfs entries.
+L18: 
+L19: Note:
+L20:   1. Dynamic Boost will enforce that the total power consumption of the system remains within the total power limit reported by the SBIOS. In some rare cases when running on DC battery, this may result in a performance loss relative to performance with Dynamic Boost disabled, but will help preserve battery life.
+L21:   2. The firmware of the system controls the behavior of Dynamic Boost and may disable the controller under certain conditions, for example, when the battery has low residual charge. Dynamic Boost will be enabled automatically when the system firmware notifies the driver that the conditions are favorable to enable it again.
+L22: ## Hardware Requirements
+L23: 
+L24: Dynamic Boost is supported only on platforms that meet all of the following requirements:
+L25: 
+L26:   1. Notebook form factor.
+L27: 
+L28:   2. Ampere or newer GPUs.
+L29: 
+L30:   3. Intel CometLake or newer Intel chipsets, or AMD Renoir, Cezanne, Rembrandt, or newer AMD chipsets.
+L31: 
+L32:   4. SBIOS support for Dynamic Boost
+L33: 
+L34: Run the following command to check if the SBIOS supports Dynamic Boost:
+L35: 
+L36: `cat /proc/driver/nvidia/gpus/domain:bus:device.function/power`
+L37: See 【6†“What is the format of a PCI Bus ID?”】 for information on how to determine the PCI-BUS-ID.
+L38: 
+L39: Alternatively, use the following command:
+L40: 
+L41: `nvidia-settings -q DynamicBoostSupport`
+L42: ## Software Requirements
+L43: 
+L44: The system must fulfill all of the following requirements:
+L45: 
+L46:   1. Use the systemd init daemon.
+L47: 
+L48:   2. Support the D-Bus message bus system.
+L49: 
+L50:   3. Use the cpufreq infrastructure.
+L51: 
+L52:   4. The following sysfs files are required for Dynamic Boost to function in AC mode:
+L53: 
+L54:      * `/sys/devices/system/cpu/cpu*/cpufreq/scaling_max_freq`
+L55: 
+L56:      * (Intel CPU based notebooks only) `/sys/devices/system/cpu/cpu*/cpufreq/base_frequency` `/sys/devices/system/cpu/cpu*/cpufreq/cpuinfo_max_freq`
+L57:      * (AMD CPU based notebooks only) `/sys/bus/cpu/devices/cpu*/acpi_cppc/nominal_freq`
+L58: 
+L59:   5. Additionally, the following sysfs files are required for Dynamic Boost to function in Battery (DC) mode:
+L60: 
+L61:      * `/sys/class/power_supply/BAT*/*`
+L62: 
+L63:      * `/sys/class/hwmon/hwmon*/name`
+L64: 
+L65:      * `/sys/class/hwmon/hwmon*/temp1_input`
+L66: ## Configuration Steps
+L67: 
+L68: Note: The following commands must be run with root permissions
+L69: 
+L70:   1. Copy the dbus configuration file `nvidia-dbus.conf` from `/usr/share/doc/NVIDIA_GLX-1.0/` to `/etc/dbus-1/system.d`. If the `/etc/dbus-1/system.d` directory does not exist, create it before copying the file and reboot the system so that dbus can scan the newly created directory in the next boot.
+L71: 
+L72:   2. To enable the nvidia-powerd service, causing it to start automatically on boot:
+L73: `systemctl enable nvidia-powerd.service`
+L74: 
+L75:   3. To start the nvidia-powerd service:
+L76: 
+L77: `systemctl start nvidia-powerd.service`
+L78: 
+L79: Steps to Stop and disable the nvidia-powerd service:
+L80: 
+L81:   1. To stop the service:
+L82: 
+L83: `systemctl stop nvidia-powerd.service`
+L84: 
+L85:   2. To disable the service such that it does not automatically start on boot:
+L86: 
+L87: `systemctl disable nvidia-powerd.service`
+L88: 
+L89: * * *
+L90: 【0†Prev】   | 【7†Up】  |  【1†Next】
+L91: Chapter 22. PCI-Express Runtime D3 (RTD3) Power Management   | 【8†Home】  |  Chapter 24. Using the X Composite Extension

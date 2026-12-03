@@ -1,0 +1,21 @@
+=== local unit SHA256 ===
+d9f702287262d15b61bc4df0f97622331a0d4f19f222bd7ef78ae086c23dac95  /usr/share/doc/nvidia-kernel-common-595/nvidia-powerd.service
+=== installed package ===
+nvidia-kernel-common-595	595.99.02-0ubuntu0.24.04.1	install ok installed
+=== powerd executable ===
+-rwxr-xr-x 1 nobody nogroup 2465072 Sep 15 07:16 /usr/bin/nvidia-powerd
+=== target files ===
+ABSENT /etc/systemd/system/nvidia-powerd.service
+ABSENT /etc/dbus-1/system.d/nvidia-dbus.conf
+ABSENT /lib/systemd/system/nvidia-powerd.service
+ABSENT /usr/lib/systemd/system/nvidia-powerd.service
+=== package ownership of target paths ===
+dpkg-query: no path found matching pattern /etc/systemd/system/nvidia-powerd.service
+dpkg-query: no path found matching pattern /etc/dbus-1/system.d/nvidia-dbus.conf
+dpkg-query: no path found matching pattern /lib/systemd/system/nvidia-powerd.service
+dpkg-query: no path found matching pattern /usr/lib/systemd/system/nvidia-powerd.service
+=== unit state ===
+Failed to connect to bus: Operation not permitted
+=== nvidia-smi ===
+NVIDIA-SMI has failed because it couldn't communicate with the NVIDIA driver. Make sure that the latest NVIDIA driver is installed and running.
+

@@ -1,0 +1,20 @@
+[external_agent_tool_result]
+00:02.0 VGA compatible controller [0300]: Intel Corporation Alder Lake-P GT1 [UHD Graphics] [8086:46a3] (rev 0c)
+	DeviceName: Onboard - Video
+	Subsystem: Tongfang Hongkong Limited Alder Lake-P GT1 [UHD Graphics] [1d05:1178]
+	Kernel driver in use: i915
+--
+01:00.0 VGA compatible controller [0300]: NVIDIA Corporation GA107M [GeForce RTX 3050 Mobile] [10de:25a2] (rev a1)
+	Subsystem: Tongfang Hongkong Limited GA107M [GeForce RTX 3050 Mobile] [1d05:1178]
+	Kernel driver in use: nvidia
+	Kernel modules: nvidiafb, nouveau, nvidia_drm, nvidia
+---DRIVER---
+595.99.02
+---LSMOD---
+nvidia_uvm           2056192  0
+nvidia_drm            143360  3
+nvidia_modeset       1794048  3 nvidia_drm
+nvidia              15106048  39 nvidia_uvm,nvidia_modeset
+drm_ttm_helper         20480  2 nvidia_drm,xe
+video                  77824  4 asus_wmi,xe,i915,nvidia_modeset
+[/external_agent_tool_result]

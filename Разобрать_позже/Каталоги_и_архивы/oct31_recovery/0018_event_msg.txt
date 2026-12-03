@@ -1,0 +1,3 @@
+[external_agent_tool_call: Bash]
+command: lspci -nnk | grep -A3 -E 'VGA|3D'; echo '---DRIVER---'; modinfo -F version nvidia 2>&1; echo '---LSMOD---'; lsmod | grep -i nvidia
+[/external_agent_tool_call]

@@ -1,0 +1,7 @@
+[external_agent_tool_call: Bash]
+command: echo '=== DMI BIOS ==='; cat /sys/class/dmi/id/bios_version /sys/class/dmi/id/bios_date /sys/class/dmi/id/bios_vendor /sys/class/dmi/id/board_name 2>&1
+echo '=== NVIDIA apt sources ==='; grep -riE 'nvidia' /etc/apt/sources.list /etc/apt/sources.list.d/ 2>/dev/null | head -20
+echo '=== dpkg nvidia ==='; dpkg -l 2>/dev/null | grep -iE 'nvidia' | head -20
+echo '=== driver module version ==='; modinfo -F version nvidia 2>&1
+echo '=== kernel ==='; uname -r
+[/external_agent_tool_call]

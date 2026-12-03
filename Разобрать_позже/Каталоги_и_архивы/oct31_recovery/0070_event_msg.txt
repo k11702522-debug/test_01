@@ -1,0 +1,33 @@
+[external_agent_tool_result]
+=== /proc gpus dirs ===
+итого 0
+dr-xr-xr-x 3 root root 0 окт 28 12:46 .
+dr-xr-xr-x 6 root root 0 окт 28 12:46 ..
+dr-xr-xr-x 2 root root 0 окт 28 12:46 0000:01:00.0
+--- /proc/driver/nvidia/gpus/0000:01:00.0/ ---
+итого 0
+dr-xr-xr-x 2 root root 0 окт 28 12:46 .
+dr-xr-xr-x 3 root root 0 окт 28 12:46 ..
+-r--r--r-- 1 root root 0 окт 30 00:10 information
+-r--r--r-- 1 root root 0 окт 28 12:46 power
+-rw-r--r-- 1 root root 0 окт 30 00:10 registry
+## power:
+Runtime D3 status:          Enabled (fine-grained)
+Tegra iGPU Rail-Gating:     Disabled
+Video Memory:               Active
+
+GPU Hardware Support:
+ Video Memory Self Refresh: Supported
+ Video Memory Off:          Supported
+
+S0ix Power Management:
+ Platform Support:          Supported
+ Status:                    Disabled
+
+Notebook Dynamic Boost:     Supported
+=== dmesg ===
+[    5.438763] r8169 0000:03:00.0 eth0: RTL8125B, b0:25:aa:52:1d:5e, XID 641, IRQ 134
+[    6.569839] NVRM: loading NVIDIA UNIX Open Kernel Module for x86_64  595.99.02  Release Build  (dvs-builder@U22-I3-AF05-06-2)  Wed Aug 26 05:20:50 UTC 2026
+[    9.848091] NVRM: GPU0 nvAssertOkFailedNoLog: Assertion failed: Invalid data passed [NV_ERR_INVALID_DATA] (0x00000025) returned from PlatformRequestHandler failed to get target temp from SBIOS @ platform_request_handler_ctrl.c:2174
+[    9.848141] NVRM: GPU0 nvAssertOkFailedNoLog: Assertion failed: Invalid data passed [NV_ERR_INVALID_DATA] (0x00000025) returned from PlatformRequestHandler failed to get platform power mode from SBIOS @ platform_request_handler_ctrl.c:2117
+[/external_agent_tool_result]

@@ -1,0 +1,13 @@
+/usr/src/nvidia-595.99.02
+/usr/src/nvidia-595.99.02/nvidia
+/usr/src/nvidia-595.99.02/nvidia/hal
+/usr/src/nvidia-595.99.02/nvidia/internal
+/usr/src/nvidia-595.99.02/nvidia/library
+/usr/src/nvidia-595.99.02/nvidia-uvm
+/usr/src/nvidia-595.99.02/nvidia-uvm/hwref
+/usr/src/nvidia-595.99.02/common
+/usr/src/nvidia-595.99.02/common/inc
+/usr/src/nvidia-595.99.02/nvidia-drm
+/usr/src/nvidia-595.99.02/nvidia-modeset
+/usr/src/nvidia-595.99.02/patches
+/usr/src/nvidia-595.99.02/nvidia-peermem

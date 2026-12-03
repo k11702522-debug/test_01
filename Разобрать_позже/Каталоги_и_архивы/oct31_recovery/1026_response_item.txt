@@ -1,0 +1,68 @@
+coreboot: src/mainboard/google/brox/acpi/gpu_defines.h | Fossies (https://fossies.org/linux/coreboot/src/mainboard/google/brox/acpi/gpu_defines.h)
+citeturn49search0 [wordlim: 200] Published: last month; Crawled: last month;        42 #define UUID_GPS        "a3132d01-8cda-49ba-a52e-bc9d46df6b81"
+--------------------------------------------------------------------------------
+Ampere notebook GPU never enters RTD3 on battery: legacy GPS _DSM (rev 0x100) is limited to TU10X, firmware keeps sending D-notifier 0xD2 every second · Issue #1419 · NVIDIA/open-gpu-kernel-modules · GitHub (https://github.com/NVIDIA/open-gpu-kernel-modules/issues/1419)
+citeturn49search1 [wordlim: 200] Published: 3 weeks ago; Crawled: 3 weeks ago; ### NVIDIA Open GPU Kernel Modules Version ... At start-up the driver probes the GPS _DSM (GUID `a3132d01-8cda-49ba-a52e-bc9d46df6b81`) ...     If ((Arg0 == ToUUID ("a3132d01-8cda-49ba-a52e-bc9d46df6b81")))
+--------------------------------------------------------------------------------
+Disassembled DSDT from Surface Book 1 with Performance Base i7/16GB/512GB/GTX965M · GitHub (https://gist.github.com/kitakar5525/7221bd545cbea68ef228ef8d9071b4d5)
+citeturn49search2 [wordlim: 200] Published: 7.8 years ago; Crawled: 4 weeks ago;  | If ((Arg0 == ToUUID ("a3132d01-8cda-49ba-a52e-bc9d46df6b81")))
+--------------------------------------------------------------------------------
+[BUG] S0ix Suspend Deadlock / ACPI _DSM NVD1 AE_NOT_FOUND on Lenovo Blackwell (RTX 5070 Mobile) · Issue #1389 · NVIDIA/open-gpu-kernel-modules · GitHub (https://github.com/NVIDIA/open-gpu-kernel-modules/issues/1389)
+citeturn49search3 [wordlim: 200] Published: last month; Crawled: 4 weeks ago; GPU 0: NVIDIA GeForce RTX 5070 Laptop GPU (UUID: GPU-e6788540-c312-e6cd-9cf8-a1582e20e09a) ... The root cause appears to be a Lenovo ACPI firmware defect that causes the Nvidia driver's _DSM callback initialization to fail. ... Consequently, when the dGPU transitions to D3cold, the system misinterprets it as a physical device ejection (acpiphp_disable_and_eject_slot), throwing NVRM: Attempting to remove device 0000:01:00.0 with non-zero usage count!
+--------------------------------------------------------------------------------
+nv-acpi: NPCF SSDT returns zeroed power budget — Dynamic Boost stuck at VBIOS default · Issue #1345 · NVIDIA/open-gpu-kernel-modules · GitHub (https://github.com/NVIDIA/open-gpu-kernel-modules/issues/1345)
+citeturn49search4 [wordlim: 200] Published: last month; Crawled: 2 days ago; The nvidia driver probes GPS at boot before NPCF's `_INI` sets GPSS=1. ... GPS func 0x2A (PSHAREPARAMS): Returns 40-byte buffer but `RETN=0x00000000` — no sensors declared, PPMD never populated ... _DSM"` (`nv-acpi.c:785-793`) — NPCF must be at `\_SB` scope. ...                             0x07, 0x01, 0x00, 0x00   // bit0=PMO, bit8=DC support
+--------------------------------------------------------------------------------
+ (https://docs.nvidia.com/deploy/nvidia-smi/)
+citeturn49search5 [wordlim: 200] Crawled: 5 months ago; Python bindings: http://pypi.python.org/pypi/nvidia-ml-py/ ... The specified id may be the GPU/Unit's 0-based index in the natural enumeration returned by the driver, the GPU's board serial number, the GPU's UUID, or the GPU's PCI bus ID (as domain:bus:device.function in hex). ... Set the compute mode to "PROHIBITED" for GPU with UUID "GPU-b2f5f1b745e3d23d-65a3a26d-097db358-7303e0b6-149642ff3d219f8587cde3a8".
+--------------------------------------------------------------------------------
+drivers/acpi/utils.c - kernel/common - Git at Google (https://android.googlesource.com/kernel/common/%2B/android-trusty-3.18/drivers/acpi/utils.c)
+citeturn49search6 [wordlim: 200] Crawled: yesterday;  | * Though ACPI defines the fourth parameter for _DSM should be a package, ...  | acpi_evaluate_dsm(acpi_handle handle, const u8 *uuid, int rev, int func,
+--------------------------------------------------------------------------------
+acpi-stuff/notes.txt at master · Lekensteyn/acpi-stuff · GitHub (https://github.com/Lekensteyn/acpi-stuff/blob/master/notes.txt)
+citeturn49search7 [wordlim: 200] Crawled: 2 months ago; The GNVS field in DSDT possibly groups registers for nVidia graphics stuff ... _DSM (MUID, REVS, SFNC, ARGD) ... MUID - Buffer containing UUID ... p=coreboot.git;a=blob_plain;f=src/southbridge/intel/sch/acpi/globalnvs.asl
+--------------------------------------------------------------------------------
+_DSD Device Properties Usage Rules — The Linux Kernel documentation (https://www.kernel.org/doc/html/next/firmware-guide/acpi/DSD-properties-rules.html)
+citeturn49search8 [wordlim: 200] Crawled: 2 months ago; In the ACPI _DSD context it is an element of the sub-package following the generic Device Properties UUID in the _DSD return package as specified in the section titled “Well-Known _DSD UUIDs and Data Structure Formats” sub-section “Device Properties UUID” in _DSD (Device Specific Data) Implementation Guide document [1]. ... For example, that applies to device properties which may cause kernel code (either a device driver or a library/subsystem) to access hardware in a way possibly leading to a conflict with AML methods in the ACPI namespace.
+--------------------------------------------------------------------------------
+[BUG] ACPI / NVPCF: NPCF SSDT returns zeroed power budget — Dynamic Boost stuck at VBIOS default (https://lore-kernel.gnuweeb.org/platform-driver-x86/CAGJopWKOPVKpQKwh0J%2BNUig35gixh6eOJDxeXYyZSM83KGSk7w%40mail.gmail.com/T/)
+citeturn49search9 [wordlim: 200] Published: last month; Crawled: 3 weeks ago;     AC dynamic boost) ... GPSS guard blocks GPS calls: PEGP's _DSM checks If ((GPSS ! ... GPSS is a field in an OperationRegion (NOPR ... The nvidia driver probes GPS at boot ...     But all downstream func 0x02/0x01 fields are zeroed.
+--------------------------------------------------------------------------------
+6. Device Configuration — ACPI Specification 6.4 documentation (https://uefi.org/htmlspecs/ACPI_Spec_6_4_html/06_Device_Configuration/Device_Configuration.html)
+citeturn49search10 [wordlim: 200] Crawled: 5.8 years ago; Data Structure is a set of device specific data items the format of which is uniquely determined by the UUID and the meaning of which is uniquely determined by the UUID possibly in combination with a PNP or ACPI device ID. ... The UUID used in the following examples is assumed to define the data format for Data Structure as a list of packages of length 2 (Properties) whose first element (Key) must be a String and the second element is a Value associated with that key.
+--------------------------------------------------------------------------------
+Quadro P620 (GP107) RmInitAdapter failed (0x31:0xffff:2525) on Dell Precision 3551 - all kernels - Linux - NVIDIA Developer Forums (https://forums.developer.nvidia.com/t/quadro-p620-gp107-rminitadapter-failed-0x312525-on-dell-precision-3551-all-kernels/363337)
+citeturn49search11 [wordlim: 200] Published: 7 months ago; Crawled: 6 months ago; echo 1 > /sys/bus/pci/devices/0000:01:00.0/remove ... Given that the GPU UUID is all question marks and the _DSM ACPI argument mismatch, is there a known workaround for this Dell Precision 3551 BIOS/ACPI issue? ... nvidia-bug-report.log.gz (2.0 MB)
+--------------------------------------------------------------------------------
+NVIDIA Device ID List (https://download.nvidia.com/developer/SDK/Individual_Samples/DEMOS/common/src/VendorDeviceIDsExample/docs/Device_IDs.pdf)
+citeturn49search12 [wordlim: 200] Published: 19.9 years ago; { 0x0332, 0x0000, "GeForce FX 5900XT", "GeForce FX 5900XT" }, ... { 0x014D, 0x0000, "NV43GL", "NV43GL" },
+--------------------------------------------------------------------------------
+//  Device ID    GPU ID   Chip ID name                       Adapter ID Name (https://download.nvidia.com/developer/SDK/Individual_Samples/DEMOS/common/src/VenderDeviceIDsExample/docs/Device_IDs.pdf)
+citeturn49search13 [wordlim: 200] Published: last year;   { 0x002D,      0x0000,   "RIVA TNT2 Model 64/Model 64 Pro", "RIVA TNT2 Model 64/Model 64 Pro" }, ...   { 0x01A0,      0x0000,   "GeForce2 Integrated GPU",         "GeForce2 Integrated GPU"         },
+--------------------------------------------------------------------------------
+OPTION: 97 (17) UUID/GUID (https://docs.nvidia.com/networking/display/bfswtroubleshooting/soc-platform.pdf)
+citeturn49search14 [wordlim: 200] OPTION: 97 (17) UUID/GUID ... ee8000a088c20ee8 ... NVIDIA/BF/PXE ... 2d322d6765373965 -2- ... 3032333131303800
+--------------------------------------------------------------------------------
+28/02/2020
+Ubuntu Pastebin
+Ubuntu Pastebin
+Paste f (https://forums.developer.nvidia.com/uploads/short-url/l2YaFZdh89jJ8ZfuH1L6Kqxngl6.pdf)
+citeturn49search15 [wordlim: 200] Published: 1.7 years ago;  3132 ... [    0.000000] ACPI: WSMT 0x000000006FFEA000 000028 (v01 DELL   PE_SC3   00000000 DELL 00000001) ... [    0.000000] ACPI: DMAR 0x000000006FC12000 0000F8 (v01 DELL   PE_SC3   00000001 DELL 00000001) ... [    0.000000] Kernel command line: BOOT_IMAGE=/boot/vmlinuz-4.15.0-88-generic root=UUID=ddcb0e49-44f3-4e34-9968-afd88251cf95 ro quiet splash
+--------------------------------------------------------------------------------
+Report of <LTRANPHD> (https://winraid.level1techs.com/uploads/short-url/7ADxiAABGaNweaJLeAdUPbLExtQ.pdf)
+citeturn49search16 [wordlim: 200] Published: 11.5 years ago; nVIDIA SLI: ... [ FACP: Fixed ACPI Description Table ]
+
+ACPI Table Properties: ... - Memory Address: AAFFB000h
+--------------------------------------------------------------------------------
+Weird bugs popping up on boot (https://www.reddit.com/r/voidlinux/comments/1nsxsi9)
+citeturn49reddit17 [wordlim: 200] Published: 1.1 years ago; Crawled: 1.1 years ago; `[ 2.712288] ACPI BIOS Error (bug): Could not resolve symbol [\_SB.PCI0. ... PEGP.GPS.NVD1], AE_NOT_FOUND (20250404/psargs-332)` ... _DSM due to previous error (AE_NOT_FOUND) (20250404/psparse-529)`
+--------------------------------------------------------------------------------
+Experiencing kernel panics on random shutdowns using nixos laptop. (https://www.reddit.com/r/NixOS/comments/1cnerhx)
+citeturn49reddit18 [wordlim: 200] Published: 2.5 years ago; Crawled: 2.2 years ago;     [    4.595952] ACPI BIOS Error (bug): Could not resolve symbol [\_SB.PCI0. ... PEGP.GPS.PCGP], AE_NOT_FOUND (20230628/psargs-330) ... _DSM due to previous error (AE_NOT_FOUND) (20230628/psparse-529) ...     [    5.152146] nvidia-gpu 0000:01:00.3: i2c timeout error e0000000
+--------------------------------------------------------------------------------
+Unknown device after fresh Windows installation (https://www.reddit.com/r/ROGAlly/comments/14cjpxq)
+citeturn49reddit19 [wordlim: 200] Published: 3.4 years ago; Crawled: 3.1 years ago; However, there remains a single device in device manager without drivers -- identified as ACPI\NVDA0820\NPCF ... I figured it out myself -- it's the nVidia Platform Controllers and Framework. ... Then I'd be able to grab the correct driver, but it would be a hassle. :)
+--------------------------------------------------------------------------------
+Nvidia Driver issue (https://www.reddit.com/r/redhat/comments/xuvxb8)
+citeturn49reddit20 [wordlim: 200] Published: 4.1 years ago; Crawled: 2.7 years ago; _DSM: Argument #4 type mismatch - Found [Buffer], ACPI requires [Package] (20210604/nsarguments-68)
+    Oct  3 14:57:12 localhost /usr/libexec/gdm-x-session[2126]: (II) NVIDIA(0): NVIDIA GPU NVIDIA GeForce MX550 (TU117-A) at PCI:2:0:0

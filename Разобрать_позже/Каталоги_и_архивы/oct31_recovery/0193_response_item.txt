@@ -1,0 +1,353 @@
+Blocked by robots.txt
+The following domains cannot be accessed (non-retryable error): launchpad.net, launchpad.net/ubuntu/+source/nvidia-graphics-drivers-595--------------------------------------------------------------------------------
+Ubuntu – File list of package nvidia-kernel-common-595/stonking/amd64 (https://packages.ubuntu.com/stonking/amd64/nvidia-kernel-common-595/filelist)
+citeturn2search0 [wordlim: 200] Crawled: last month; » Ubuntu » Packages » stonking » nvidia-kernel-common-595 » amd64 » File list ...     /lib/systemd/system/systemd-hibernate.service.d/nvidia-suspend-nofreeze.conf
+
+» Ubuntu » Packages » stonking » nvidia-kernel-common-595 » amd64 » File list
+
+# File list of package nvidia-kernel-common-595 in stonking of architecture amd64
+    
+    /etc/modprobe.d/nvidia-graphics-drivers-kms.conf
+    /lib/modprobe.d/nvidia-graphics-drivers.conf
+    /lib/systemd/system-sleep/nvidia
+    /lib/systemd/system/nvidia-hibernate.service
+    /lib/systemd/system/nvidia-powerd.service
+    /lib/systemd/system/nvidia-resume.service
+    /lib/systemd/system/nvidia-suspend-then-hibernate.service
+    /lib/systemd/system/nvidia-suspend.service
+    /lib/systemd/system/systemd-hibernate.service.d/nvidia-suspend-nofreeze.conf
+    /lib/systemd/system/systemd-hybrid-sleep.service.d/nvidia-suspend-nofreeze.conf
+    /lib/systemd/system/systemd-suspend-then-hibernate.service.d/nvidia-suspend-nofreeze.conf
+    /lib/systemd/system/systemd-suspend.service.d/nvidia-suspend-nofreeze.conf
+    /lib/udev/rules.d/71-nvidia.rules
+    /sbin/ub-device-create
+    /usr/bin/nvidia-powerd
+    /usr/bin/nvidia-sleep.sh
+    /usr/share/dbus-1/system.d/nvidia-dbus.conf
+    /usr/share/doc/nvidia-kernel-common-595/LICENSE
+    /usr/share/doc/nvidia-kernel-common-595/changelog.Debian.gz
+    /usr/share/doc/nvidia-kernel-common-595/copyright
+    /usr/share/doc/nvidia-kernel-common-595/supported-gpus.json
+    /usr/share/initramfs-tools/hooks/framebuffer-nvidia--------------------------------------------------------------------------------
+Index of /XFree86/nvidia-settings (https://download.nvidia.com/XFree86/nvidia-settings/)
+citeturn2search1 [wordlim: 200] Crawled: last week;   * nvidia-settings-595.99.02.tar.bz2 1.1MB 2026-08-27 13:09
+  * nvidia-settings-595.91.07.tar.bz2.sha256sum 4.0KB 2026-07-29 14:38
+  * nvidia-settings-595.99.02.tar.bz2 1.1MB 2026-08-27 13:09
+  * nvidia-settings-595.99.02.tar.bz2.md5sum 4.0KB 2026-08-27 13:09
+  * nvidia-settings-595.99.02.tar.bz2.sha256sum 4.0KB 2026-08-27 13:09
+  * nvidia-settings-595.104.02.tar.bz2 1.1MB 2026-09-17 18:19
+  * nvidia-settings-595.104.02.tar.bz2.md5sum 4.0KB 2026-09-17 18:20
+  * nvidia-settings-595.104.02.tar.bz2.sha256sum 4.0KB 2026-09-17 18:20
+  * nvidia-settings-595.112.07.tar.bz2 1.1MB 2026-10-20 10:36
+  * nvidia-settings-595.112.07.tar.bz2.md5sum 4.0KB 2026-10-20 10:38
+  * nvidia-settings-595.112.07.tar.bz2.sha256sum 4.0KB 2026-10-20 10:38
+  * nvidia-settings-610.43.02.tar.bz2 1.1MB 2026-05-21 15:34
+  * nvidia-settings-610.43.02.tar.bz2.md5sum 4.0KB 2026-05-21 15:34
+  * nvidia-settings-610.43.02.tar.bz2.sha256sum 4.0KB 2026-05-21 15:34
+  * nvidia-settings-610.43.03.tar.bz2 1.1MB 2026-07-03 15:49
+  * nvidia-settings-610.43.03.tar.bz2.md5sum 4.0KB 2026-07-03 15:49
+  * nvidia-settings-610.43.03.tar.bz2.sha256sum 4.0KB 2026-07-03 15:49
+  * nvidia-settings-610.57.04.tar.bz2 1.1MB 2026-07-29 14:34
+  * nvidia-settings-610.57.04.tar.bz2.md5sum 4.0KB 2026-07-29 14:34
+  * nvidia-settings-610.57.04.tar.bz2.sha256sum 4.0KB 2026-07-29 14:34
+  * nvidia-settings-615.71.09.tar.bz2 1.1MB 2026-09-05 00:03
+  * nvidia-settings-615.71.09.tar.bz2.md5sum 4.0KB 2026-09-05 00:03
+  * nvidia-settings-615.71.09.tar.bz2.sha256sum 4.0KB 2026-09-05 00:03
+  * nvidia-settings-615.78.08.tar.bz2 1.1MB 2026-10-06 05:54
+  * nvidia-settings-615.78.08.tar.bz2.md5sum 4.0KB 2026-10-06 05:54
+  * nvidia-settings-615.78.08.tar.bz2.sha256sum 4.0KB 2026-10-06 05:54--------------------------------------------------------------------------------
+Chapter 3. Selecting and Downloading the NVIDIA Packages for Your System (https://download.nvidia.com/XFree86/Linux-x86_64/595.99.02/README/selectdriver.html)
+citeturn2search2 [wordlim: 200] Crawled: last month; On Linux-x86_64, that file contains both the 64-bit driver binaries as well as 32-bit compatibility driver binaries; the `NVIDIA-Linux-x86_64-595.99.02-no-compat32.run` file only contains the 64-bit driver binaries.
+Chapter 3. Selecting and Downloading the NVIDIA Packages for Your System
+
+## Chapter 3. Selecting and Downloading the NVIDIA Packages for Your System
+
+NVIDIA drivers can be downloaded from the NVIDIA website (http://www.nvidia.com).
+
+The NVIDIA graphics driver uses a Unified Driver Architecture: the single graphics driver supports all modern NVIDIA GPUs. "Legacy" GPU support has been moved from the unified driver to special legacy GPU driver releases. See Appendix A, Supported NVIDIA GPU Products for a list of legacy GPUs.
+
+The NVIDIA graphics driver is bundled in a self-extracting package named `NVIDIA-Linux-x86_64-595.99.02.run`. On Linux-x86_64, that file contains both the 64-bit driver binaries as well as 32-bit compatibility driver binaries; the `NVIDIA-Linux-x86_64-595.99.02-no-compat32.run` file only contains the 64-bit driver binaries.--------------------------------------------------------------------------------
+Index of /XFree86/nvidia-xconfig (https://download.nvidia.com/XFree86/nvidia-xconfig/)
+citeturn2search3 [wordlim: 200] Crawled: last week;   * nvidia-xconfig-595.99.02.tar.bz2 112KB 2026-08-27 13:07
+  * nvidia-xconfig-595.80.tar.bz2.sha256sum 4.0KB 2026-05-22 15:26
+  * nvidia-xconfig-595.84.tar.bz2 112KB 2026-06-11 07:30
+  * nvidia-xconfig-595.84.tar.bz2.md5sum 512B 2026-06-11 07:30
+  * nvidia-xconfig-595.84.tar.bz2.sha256sum 4.0KB 2026-06-11 07:30
+  * nvidia-xconfig-595.91.07.tar.bz2 112KB 2026-07-29 14:38
+  * nvidia-xconfig-595.91.07.tar.bz2.md5sum 4.0KB 2026-07-29 14:38
+  * nvidia-xconfig-595.91.07.tar.bz2.sha256sum 4.0KB 2026-07-29 14:38
+  * nvidia-xconfig-595.99.02.tar.bz2 112KB 2026-08-27 13:07
+  * nvidia-xconfig-595.99.02.tar.bz2.md5sum 4.0KB 2026-08-27 13:07
+  * nvidia-xconfig-595.99.02.tar.bz2.sha256sum 4.0KB 2026-08-27 13:07
+  * nvidia-xconfig-595.104.02.tar.bz2 112KB 2026-09-17 18:19
+  * nvidia-xconfig-595.104.02.tar.bz2.md5sum 4.0KB 2026-09-17 18:20
+  * nvidia-xconfig-595.104.02.tar.bz2.sha256sum 4.0KB 2026-09-17 18:20
+  * nvidia-xconfig-595.112.07.tar.bz2 112KB 2026-10-20 10:36
+  * nvidia-xconfig-595.112.07.tar.bz2.md5sum 4.0KB 2026-10-20 10:38
+  * nvidia-xconfig-595.112.07.tar.bz2.sha256sum 4.0KB 2026-10-20 10:38
+  * nvidia-xconfig-610.43.02.tar.bz2 112KB 2026-05-21 15:34
+  * nvidia-xconfig-610.43.02.tar.bz2.md5sum 4.0KB 2026-05-21 15:34
+  * nvidia-xconfig-610.43.02.tar.bz2.sha256sum 4.0KB 2026-05-21 15:34
+  * nvidia-xconfig-610.43.03.tar.bz2 112KB 2026-07-03 15:49
+  * nvidia-xconfig-610.43.03.tar.bz2.md5sum 4.0KB 2026-07-03 15:49
+  * nvidia-xconfig-610.43.03.tar.bz2.sha256sum 4.0KB 2026-07-03 15:49
+  * nvidia-xconfig-610.57.04.tar.bz2 112KB 2026-07-29 14:34
+  * nvidia-xconfig-610.57.04.tar.bz2.md5sum 4.0KB 2026-07-29 14:34
+  * nvidia-xconfig-610.57.04.tar.bz2.sha256sum 4.0KB 2026-07-29 14:34
+  * nvidia-xconfig-615.71.09.tar.bz2 112KB 2026-09-05 00:03
+  * nvidia-xconfig-615.71.09.tar.bz2.md5sum 4.0KB 2026-09-05 00:03
+--------------------------------------------------------------------------------
+Ubuntu – Details of package nvidia-kernel-common in stonking (https://packages.ubuntu.com/en/stonking/nvidia-kernel-common)
+citeturn2search4 [wordlim: 200] Crawled: 2 months ago; nvidia-kernel-common-595
+
+# Virtual Package: nvidia-kernel-common
+
+This is a virtual package. See the Debian policy for a definition of virtual packages.
+
+## Packages providing nvidia-kernel-common
+
+nvidia-kernel-common-580
+    Shared files used with the kernel module
+nvidia-kernel-common-580-server
+    Shared files used with the kernel module
+nvidia-kernel-common-595
+    Shared files used with the kernel module
+nvidia-kernel-common-595-server
+    Shared files used with the kernel module
+nvidia-kernel-common-610
+    Shared files used with the kernel module
+nvidia-kernel-common-610-server
+    Shared files used with the kernel module--------------------------------------------------------------------------------
+Chapter 5. Listing of Installed Components (https://download.nvidia.com/XFree86/Linux-x86_64/595.99.02/README/installedcomponents.html)
+citeturn2search5 [wordlim: 200] Crawled: last month; Source code is available at https://download.nvidia.com/XFree86/nvidia-xconfig/. ...   * An X driver configuration file (`/usr/share/X11/xorg.conf.d/nvidia-drm-outputclass.conf`); If the X server is sufficiently new, this file will be installed to configure the X server to load the `nvidia_drv.so` driver automatically if it is started after the NVIDIA DRM kernel module (`nvidia-drm.ko`) is loaded. ...   * NGX (`/usr/lib/libnvidia-ngx.so.595.99.02`); and the NVIDIA NGX Updater (`/usr/bin/nvidia-ngx-updater`); NGX is a collection of software which provides AI features to applications.
+Chapter 5. Listing of Installed Components
+
+## Chapter 5. Listing of Installed Components
+
+The NVIDIA Accelerated Linux Graphics Driver consists of the following components (filenames in parentheses are the full names of the components after installation). Some paths may be different on different systems (e.g., X modules may be installed in /usr/X11R6/ rather than /usr/lib/xorg/).
+
+  * An X driver (`/usr/lib/xorg/modules/drivers/nvidia_drv.so`); this driver is needed by the X server to use your NVIDIA hardware.
+
+  * A GLX extension module for X (`/usr/lib/xorg/modules/extensions/libglxserver_nvidia.so.595.99.02`); this module is used by the X server to provide server-side GLX support.
+
+  * EGL and OpenGL ES libraries ( `/usr/lib/libEGL.so.1`, `/usr/lib/libGLESv1_CM.so.595.99.02`, and `/usr/lib/libGLESv2.so.595.99.02` ); these libraries provide the API entry points for all OpenGL ES and EGL function calls. They are loaded at run-time by applications.
+
+  * A Wayland EGL external platform library (`/usr/lib/libnvidia-egl-wayland.so.1`) and its corresponding configuration file ( `/usr/share/egl/egl_external_platform.d/10_nvidia_wayland.json` ); this library provides client-side Wayland EGL application support using either dmabuf or EGLStream buffer sharing protocols, as well as server-side protocol extensions enabling the client-side EGLStream-based buffer sharing path. The EGLStream path can only be used in combination with an EGLStream-enabled Wayland compositor, e.g: https://gitlab.freedesktop.org/ekurzinger/weston.
+
+More information can be found along with the EGL external interface and Wayland library source code at https://github.com/NVIDIA/eglexternalplatform and https://github.com/NVIDIA/egl-wayland.
+
+  * A GBM EGL external platform library (`/usr/lib/libnvidia-egl-gbm.so.1`) and its corresponding configuration file ( `/usr/share/egl/egl_external_platform.d/15_nvidia_gbm.json` ); this library provides GBM EGL application support.
+
+The source code for the GBM EGL external platform library can be found at https://github.com/NVIDIA/egl-gbm. See Chapter 41, GBM and GBM-based Wayland Compositors for more details on GBM support in the NVIDIA driver.
+
+  * The application nvidia-xconfig (`/usr/bin/nvidia-xconfig`) is NVIDIA's tool for manipulating X server configuration files. See Chapter 6, Configuring X for the NVIDIA Driver for more information.
+
+Source code is available at https://download.nvidia.com/XFree86/nvidia-xconfig/.
+
+  * The application nvidia-settings (`/usr/bin/nvidia-settings`) is NVIDIA's tool for dynamic configuration while the X server is running. See Chapter 25, Using the nvidia-settings Utility for more information.
+
+  * The libnvidia-gtk libraries (`/usr/lib/libnvidia-gtk2.so.595.99.02` and `/usr/lib/libnvidia-gtk3.so.595.99.02`); these libraries are required to provide the nvidia-settings user interface.
+
+Source code is available at https://download.nvidia.com/XFree86/nvidia-settings/.
+
+  * The application nvidia-smi (`/usr/bin/nvidia-smi`) is the NVIDIA System Management Interface for management and monitoring functionality. See Chapter 27, Using the nvidia-smi Utility for more information.
+
+  * The application nvidia-debugdump (`/usr/bin/nvidia-debugdump`) is NVIDIA's tool for collecting internal GPU state. It is normally invoked by the nvidia-bug-report.sh (`/usr/bin/nvidia-bug-report.sh`) script. See Chapter 29, Using the nvidia-debugdump Utility for more information.
+
+  * The daemon nvidia-persistenced (`/usr/bin/nvidia-persistenced`) is the NVIDIA Persistence Daemon for allowing the NVIDIA kernel module to maintain persistent state when no other NVIDIA driver components are running. See Chapter 30, Using the nvidia-persistenced Utility for more information.
+
+Source code is available at https://download.nvidia.com/XFree86/nvidia-persistenced/.
+
+  * The NVCUVID library (`/usr/lib/libnvcuvid.so.595.99.02`); The NVIDIA CUDA Video Decoder (NVCUVID) library provides an interface to hardware video decoding capabilities on NVIDIA GPUs with CUDA.
+
+  * The NvEncodeAPI library (`/usr/lib/libnvidia-encode.so.595.99.02`); The NVENC Video Encoding library provides an interface to video encoder hardware on supported NVIDIA GPUs.
+
+  * The NVAPI library (`/usr/lib/libnvidia-api.so.1;`); NVAPI provides an interface for managing properties of GPUs. The NVAPI library provides runtime support for NVAPI applications.
+
+  * The NvFBC library (`/usr/lib/libnvidia-fbc.so.595.99.02`); The NVIDIA Framebuffer Capture library provides an interface to capture and optionally encode the framebuffer of an X server screen.
+
+  * An X driver configuration file (`/usr/share/X11/xorg.conf.d/nvidia-drm-outputclass.conf`); If the X server is sufficiently new, this file will be installed to configure the X server to load the `nvidia_drv.so` driver automatically if it is started after the NVIDIA DRM kernel module (`nvidia-drm.ko`) is loaded. This feature is supported when running on a Linux kernel with CONFIG_DRM enabled.
+
+  * Predefined application profile keys and documentation for those keys can be found in the following files in the directory `/usr/share/nvidia/`: `nvidia-application-profiles-595.99.02-rc`, `nvidia-application-profiles-595.99.02-key-documentation`.
+
+See Appendix J, Application Profiles for more information.
+
+  * The OptiX library (`/usr/lib/libnvoptix.so.1`); This library implements the OptiX ray tracing engine. It is loaded by the `liboptix.so.*` library bundled with applications that use the OptiX API.
+
+OptiX also includes a data file `/usr/share/nvidia/nvoptix.bin`.
+
+  * The NVIDIA Optical Flow library (`/usr/lib/libnvidia-opticalflow.so.595.99.02`); The NVIDIA Optical Flow library can be used for hardware-accelerated computation of optical flow vectors and stereo disparity values on Turing and later NVIDIA GPUs. This is useful for some forms of computer vision and image analysis. The Optical Flow library depends on the NVCUVID library, which in turn depends on the CUDA library.
+
+  * NGX (`/usr/lib/libnvidia-ngx.so.595.99.02`); and the NVIDIA NGX Updater (`/usr/bin/nvidia-ngx-updater`); NGX is a collection of software which provides AI features to applications. Developers interested in using NGX in their applications should visit the following resources:
+
+    * https://developer.nvidia.com/rtx/ngx
+
+    * https://developer.nvidia.com/dlss
+
+NGX comes with nvidia-ngx-updater, a binary which updates NGX features without requiring a full application update. By default this functionality is disabled on Linux and needs to be enabled via a configuration file; see Chapter 38, NGX for details.
+
+--------------------------------------------------------------------------------
+Index of /XFree86/Linux-x86_64 (https://download.nvidia.com/XFree86/Linux-x86_64/)
+citeturn2search6 [wordlim: 200] Crawled: last week; # Index of /XFree86/Linux-x86_64 ...   * 595.99.02/
+  * 580.105.08/
+  * 580.119.02/
+  * 580.126.09/
+  * 580.126.18/
+  * 580.142/
+  * 580.159.03/
+  * 580.159.04/
+  * 580.173.02/
+  * 580.178.04/
+  * 580.196.07/
+  * 590.44.01/
+  * 590.48.01/
+  * 595.45.04/
+  * 595.58.03/
+  * 595.71.05/
+  * 595.80/
+  * 595.84/
+  * 595.91.07/
+  * 595.99.02/
+  * 595.104.02/
+  * 595.112.07/
+  * 610.43.02/
+  * 610.43.03/
+  * 610.57.04/
+  * 615.71.09/--------------------------------------------------------------------------------
+Ubuntu – Package Search Results -- nvidia-kernel-common-595 (https://packages.ubuntu.com/uk/nvidia-kernel-common-595)
+citeturn2search7 [wordlim: 200] Crawled: 2 weeks ago; You have searched for packages that names contain nvidia-kernel-common-595 in all suites, all sections, and all architectures. ...   * stonking (libs): Shared files used with the kernel module (transitional package) [restricted]
+595.99.02-0ubuntu0.22.04.1: amd64 arm64
+  * noble (24.04LTS) (libs): Shared files used with the kernel module [restricted]
+595.99.02-0ubuntu0.24.04.1 [security]: amd64
+  * noble-updates (libs): Shared files used with the kernel module [restricted]
+595.99.02-0ubuntu0.24.04.1: amd64 arm64
+  * questing (25.10) (libs): Shared files used with the kernel module [multiverse]
+595.71.05-0ubuntu0.25.10.1 [security]: amd64 arm64
+  * questing-updates (libs): Shared files used with the kernel module [multiverse]
+595.71.05-0ubuntu0.25.10.1: amd64 arm64
+  * resolute (26.04LTS) (libs): Shared files used with the kernel module [restricted]
+595.99.02-0ubuntu0.26.04.1 [security]: amd64 arm64
+  * resolute-updates (libs): Shared files used with the kernel module [restricted]
+595.99.02-0ubuntu0.26.04.1: amd64 arm64
+  * stonking (libs): Shared files used with the kernel module (transitional package) [restricted]
+615.71.09-0ubuntu1: amd64 arm64
+
+## Other hits
+
+### Package nvidia-kernel-common-595-server
+
+  * jammy (22.04LTS) (libs): Shared files used with the kernel module [multiverse]
+595.91.07-0ubuntu0.22.04.1 [security]: amd64
+  * jammy-updates (libs): Shared files used with the kernel module [multiverse]
+595.91.07-0ubuntu0.22.04.1: amd64 arm64
+  * noble (24.04LTS) (libs): Shared files used with the kernel module [multiverse]
+595.91.07-0ubuntu0.24.04.1 [security]: amd64
+  * noble-updates (libs): Shared files used with the kernel module [multiverse]
+595.91.07-0ubuntu0.24.04.1: amd64 arm64
+  * questing (25.10) (libs): Shared files used with the kernel module [multiverse]
+595.71.05-0ubuntu0.25.10.1 [security]: amd64 arm64
+  * questing-updates (libs): Shared files used with the kernel module [multiverse]
+595.71.05-0ubuntu0.25.10.1: amd64 arm64
+  * resolute (26.04LTS) (libs): Shared files used with the kernel module [restricted]
+595.91.07-0ubuntu0.26.04.2 [security]: amd64 arm64
+  * resolute-updates (libs): Shared files used with the kernel module [restricted]
+595.91.07-0ubuntu0.26.04.2: amd64 arm64
+  * stonking (libs): Shared files used with the kernel module (transitional package) [restricted]
+615.71.09-0ubuntu1: amd64 arm64--------------------------------------------------------------------------------
+Chapter 4. Installing the NVIDIA Driver (https://download.nvidia.com/XFree86/Linux-x86_64/595.99.02/README/installdriver.html)
+citeturn2search8 [wordlim: 200] Crawled: last month; After you have downloaded the file `NVIDIA-Linux-x86_64-595.99.02.run`, change to the directory containing the downloaded file, and as the `root` user run the executable: ...         # sh NVIDIA-Linux-x86_64-595.99.02.run
+
+## Chapter 4. Installing the NVIDIA Driver
+
+This chapter provides instructions for installing the NVIDIA driver. Note that after installation, but prior to using the driver, you must complete the steps described in Chapter 6, Configuring X for the NVIDIA Driver. Additional details that may be helpful for the new Linux user are provided in Appendix I, Tips for New Linux Users.
+
+## Before you Begin
+
+Before you begin the installation, exit the X server and terminate all OpenGL applications (note that it is possible that some OpenGL applications persist even after the X server has stopped). You should also set the default run level on your system such that it will boot to a VGA console, and not directly to X. Doing so will make it easier to recover if there is a problem during the installation process. See Appendix I, Tips for New Linux Users for details.
+
+If you're installing on a system that is set up to use the Nouveau driver, then you should first disable it before attempting to install the NVIDIA driver. See Q & A 8.1, “Interaction with the Nouveau Driver” for details.
+
+If you run the installer from a virtual terminal (VT) console that is being driven by the NVIDIA framebuffer console driver (see Chapter 36, Direct Rendering Manager Kernel Modesetting (DRM KMS)), the installer will detect this situation and prompt you to continue. If you choose to continue, the installer will skip unloading the existing NVIDIA kernel modules to prevent the console from going blank during installation. In this case, you will need to reboot your system after installation to ensure the newly installed driver is loaded. Alternatively, you can run the installer from a remote session (e.g., via SSH) to allow the installer to unload and reload the kernel modules normally.
+
+## Starting the Installer
+
+After you have downloaded the file `NVIDIA-Linux-x86_64-595.99.02.run`, change to the directory containing the downloaded file, and as the `root` user run the executable:
+    
+        # cd yourdirectory
+        # sh NVIDIA-Linux-x86_64-595.99.02.run
+    
+
+The `.run` file is a self-extracting archive. When executed, it extracts the contents of the archive and runs the contained `nvidia-installer` utility, which provides an interactive interface to walk you through the installation.
+
+`nvidia-installer` will also install itself to `/usr/bin/nvidia-installer`, which may be used at some later time to uninstall drivers, auto-download updated drivers, etc. The use of this utility is detailed later in this chapter.
+
+You may also supply command line options to the `.run` file. Some of the more common options are listed below.
+
+Common `.run` Options
+
+`--info`
+    
+
+Print embedded info about the `.run` file and exit.
+
+`--check`
+    
+
+Check integrity of the archive and exit.
+
+`--extract-only`
+    
+
+Extract the contents of `./NVIDIA-Linux-x86_64-595.99.02.run`, but do not run `nvidia-installer`.
+
+`--help`
+    
+
+Print usage information for the common commandline options and exit.
+
+`--advanced-options`
+    
+
+Print usage information for common command line options as well as the advanced options, and then exit.
+
+If DKMS is found, you will be given the option of registering the kernel module with DKMS. On most systems with DKMS, DKMS will take care of automatically rebuilding registered kernel modules when installing a different Linux kernel. This is typically done by hooks that Linux distributions set up to be triggered as part of the kernel installation process. If your system is not configured to automatically run DKMS to rebuild kernel modules after installing a different kernel, you may run `dkms autoinstall` to trigger the process manually.
+
+Note that while DKMS is useful for rebuilding the kernel modules after a minor kernel update, such as typical maintenance and security updates that Linux distributions may publish on a regular basis, a major kernel update may require installing a newer NVIDIA driver, as changes to the kernel APIs may not be compatible with the existing driver version.
+
+On systems which require signed kernel modules, newer versions of DKMS may assist you in generating and enrolling a Machine Owner Key (MOK), so that future automated DKMS builds can reuse the already trusted signing keys. The X.509 certificate must be trusted by the kernel before the module can be loaded: we recommend ensuring that the signing key be trusted before beginning the driver installation, so that the newly signed module can be used immediately. If you do not already have a key pair suitable for module signing use, you must generate one. Please consult your distribution's documentation for details on the types of keys suitable for module signing, and how to generate them. `nvidia-installer` can generate a key pair for you at install time, but it is preferable to have a key pair already generated and trusted by the kernel before installation begins.
+
+Once you have a key pair ready, you can use that key pair in `nvidia-installer` by passing the keys to the installer on the command line with the `--module-signing-secret-key` and `--module-signing-public-key` options. As an example, it is possible to install the driver with a signed kernel module in silent mode (i.e., non-interactively) by running:
+    
+     # sh ./NVIDIA-Linux-x86_64-595.99.02.run -s \
+    --module-signing-secret-key=/path/to/signing.key \
+    --module-signing-public-key=/path/to/signing.x509
+    
+
+In the example above, `signing.key` and `signing.x509` are a private/public key pair, and the public key is already enrolled in one of the kernel's trusted module signing key sources.
+
+On UEFI systems with secure boot enabled, nvidia-installer will present a series of interactive prompts to guide users through the module signing process. As an alternative to setting the key paths on the command line, the paths can be provided interactively in response to the prompts. These prompts will also appear when building the NVIDIA kernel module against a kernel which has CONFIG_MODULE_SIG_FORCE enabled in its configuration, or if the installer is run in expert mode.
+
+    
+     # sh ./NVIDIA-Linux-x86_64-595.99.02.run --add-this-kernel
+    
+
+This will unpack `NVIDIA-Linux-x86_64-595.99.02.run`, compile a kernel interface layer for the currently running kernel (use the `--kernel-source-path` and `--kernel-output-path` options to specify a target kernel other than the currently running one), and create a new installer package with the kernel interface layer added.
+
+Administrators of large groups of similarly configured computers that are configured to require trusted signatures in order to load kernel modules may find this feature especially useful when combined with the built-in support for module signing in `nvidia-installer`. To package a .run file with a precompiled kernel interface layer, plus a detached module signature for the linked module, just use the `--module-signing-secret-key` and `--module-signing-public-key` options alongside the `--add-this-kernel` option. The resulting package, besides being installable without kernel headers or a compiler on the target system, has the added benefit of being able to produce a signed module without needing access to the private key on the install target system. Note that the detached signature will only be valid if the result of linking the precompiled interface with `nv-kernel.o` on the target system is exactly the same as the result of linking those two files on the system that was used to create the custom installer. To ensure optimal compatibility, the linker used on both the package preparation system and the install target system should be the same.
+
+
+--------------------------------------------------------------------------------
+Index of /XFree86 (https://download.nvidia.com/XFree86/)
+citeturn2search9 [wordlim: 200] Crawled: 2.3 years ago; # Index of /XFree86 ...   * Linux-x86_64/ ...   * nvidia-xconfig/
+--------------------------------------------------------------------------------
+Ubuntu – Details of package linux-modules-nvidia-595-generic in stonking (https://packages.ubuntu.com/km/stonking/linux-modules-nvidia-595-generic)
+citeturn2search10 [wordlim: 200] Crawled: last month;   * Canonical Kernel Team (Mail Archive) ...   * linux-modules-nvidia-595-open-generic
+--------------------------------------------------------------------------------
+Ubuntu – Details of package nvidia-kernel-common-595 in noble-updates (https://packages.ubuntu.com/noble-updates/amd64/nvidia-kernel-common-595)
+citeturn2search11 [wordlim: 200] Crawled: last month; ## Other Packages Related to nvidia-kernel-common-595
+--------------------------------------------------------------------------------
+BkNVR25LinuxWeb.book (https://download.nvidia.com/XFree86/Linux-x86/1.0-4363/NVLinuxWebNotes_4363.pdf)
+citeturn2search12 [wordlim: 200] Published: 23.5 years ago; `ftp://download.nvidia.com/XFree86/nvidia-installer/`
+--------------------------------------------------------------------------------
+BkNVR25LinuxWeb.book (https://download.nvidia.com/XFree86_40/1.0-4191/NVLinuxNotes4191.pdf)
+citeturn2search13 [wordlim: 200] Published: 23.9 years ago; Chapter 4 — Configuring the NVIDIA Linux Driver ... The following options are supported by the NVIDIA XFree86 driver and should be specified in your XF86Config file.

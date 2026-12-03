@@ -1,0 +1,158 @@
+--- NVIDIA full pre-test ---
+
+==============NVSMI LOG==============
+
+Timestamp                                              : Sat Oct 31 19:23:56 2026
+Driver Version                                         : 595.99.02
+CUDA Version                                           : 13.2
+
+Attached GPUs                                          : 1
+GPU 00000000:01:00.0
+    Performance State                                  : P8
+    Clocks Event Reasons
+        Idle                                           : Not Active
+        Applications Clocks Setting                    : Not Active
+        SW Power Cap                                   : Active
+        HW Slowdown                                    : Not Active
+            HW Thermal Slowdown                        : Not Active
+            HW Power Brake Slowdown                    : Not Active
+        Sync Boost                                     : Not Active
+        SW Thermal Slowdown                            : Active
+        Display Clock Setting                          : Not Active
+    Clocks Event Reasons Counters
+        SW Power Capping                               : 1748181878 us
+        Sync Boost                                     : 0 us
+        SW Thermal Slowdown                            : 1748139153 us
+        HW Thermal Slowdown                            : 0 us
+        HW Power Braking                               : 0 us
+    Sparse Operation Mode                              : N/A
+    Temperature
+        GPU Current Temp                               : 46 C
+        GPU T.Limit Temp                               : N/A
+        GPU Shutdown Temp                              : 100 C
+        GPU Slowdown Temp                              : 97 C
+        GPU Max Operating Temp                         : 105 C
+        GPU Target Temperature                         : 87 C
+        Memory Current Temp                            : N/A
+        Memory Max Operating Temp                      : N/A
+    GPU Power Readings
+        Average Power Draw                             : 5.40 W
+        Instantaneous Power Draw                       : 5.19 W
+        Current Power Limit                            : 15.00 W
+        Requested Power Limit                          : N/A
+        Default Power Limit                            : 60.00 W
+        Min Power Limit                                : 1.00 W
+        Max Power Limit                                : 95.00 W
+    Power Samples
+        Duration                                       : Not Found
+        Number of Samples                              : Not Found
+        Max                                            : Not Found
+        Min                                            : Not Found
+        Avg                                            : Not Found
+    GPU Memory Power Readings 
+        Average Power Draw                             : N/A
+        Instantaneous Power Draw                       : N/A
+    Module Power Readings
+        Average Power Draw                             : N/A
+        Instantaneous Power Draw                       : N/A
+        Current Power Limit                            : N/A
+        Requested Power Limit                          : N/A
+        Default Power Limit                            : N/A
+        Min Power Limit                                : N/A
+        Max Power Limit                                : N/A
+    EDPp Multiplier                                    : N/A
+    Clocks
+        Graphics                                       : 210 MHz
+        SM                                             : 210 MHz
+        Memory                                         : 405 MHz
+        Video                                          : 555 MHz
+    Applications Clocks
+        Graphics                                       : Requested functionality has been deprecated
+        Memory                                         : Requested functionality has been deprecated
+    Default Applications Clocks
+        Graphics                                       : Requested functionality has been deprecated
+        Memory                                         : Requested functionality has been deprecated
+    Deferred Clocks
+        Memory                                         : N/A
+    Max Clocks
+        Graphics                                       : 2100 MHz
+        SM                                             : 2100 MHz
+        Memory                                         : 6001 MHz
+        Video                                          : 1950 MHz
+    Max Customer Boost Clocks
+        Graphics                                       : N/A
+    SM Clock Samples
+        Duration                                       : Not Found
+        Number of Samples                              : Not Found
+        Max                                            : Not Found
+        Min                                            : Not Found
+        Avg                                            : Not Found
+    Memory Clock Samples
+        Duration                                       : Not Found
+        Number of Samples                              : Not Found
+        Max                                            : Not Found
+        Min                                            : Not Found
+        Avg                                            : Not Found
+    Clock Policy
+        Auto Boost                                     : N/A
+        Auto Boost Default                             : N/A
+
+
+--- supported GPU query fields ---
+"pstate"
+Section about clocks_event_reasons properties
+"clocks_event_reasons.supported" or "clocks_throttle_reasons.supported"
+"clocks_event_reasons.active" or "clocks_throttle_reasons.active"
+"clocks_event_reasons.gpu_idle" or "clocks_throttle_reasons.gpu_idle"
+"clocks_event_reasons.applications_clocks_setting" or "clocks_throttle_reasons.applications_clocks_setting"
+"clocks_event_reasons.sw_power_cap" or "clocks_throttle_reasons.sw_power_cap"
+"clocks_event_reasons.hw_slowdown" or "clocks_throttle_reasons.hw_slowdown"
+ * May be also reported during PState or clock change
+"clocks_event_reasons.hw_thermal_slowdown" or "clocks_throttle_reasons.hw_thermal_slowdown"
+"clocks_event_reasons.hw_power_brake_slowdown" or "clocks_throttle_reasons.hw_power_brake_slowdown"
+"clocks_event_reasons.sw_thermal_slowdown" or "clocks_throttle_reasons.sw_thermal_slowdown"
+"clocks_event_reasons.sync_boost" or "clocks_throttle_reasons.sync_boost"
+Section about clocks_event_reasons_counters properties
+"clocks_event_reasons_counters.sw_power_cap"
+"clocks_event_reasons_counters.sync_boost"
+"clocks_event_reasons_counters.sw_thermal_slowdown"
+"clocks_event_reasons_counters.hw_thermal_slowdown"
+"clocks_event_reasons_counters.hw_power_brake_slowdown"
+"utilization.gpu"
+"temperature.gpu"
+"temperature.gpu.tlimit"
+"power.draw"
+"power.draw.average" or "gpu.power.draw.average"
+"power.draw.instant" or "gpu.power.draw.instant"
+"power.limit" or "gpu.power.requested_limit"
+"enforced.power.limit" or "gpu.power.current_limit"
+"module.power.draw.average"
+"module.power.draw.instant"
+"module.power.limit" or "module.power.requested_limit"
+"module.enforced.power.limit" or "module.power.current_limit"
+"clocks.current.graphics" or "clocks.gr"
+--- 10 second baseline (1s intervals) ---
+19:23:56 0, P8, 0, 96, 5.36, [N/A], 210, 210, 405, 46
+19:23:57 0, P8, 15, 96, 5.39, [N/A], 210, 210, 405, 46
+19:23:58 0, P8, 26, 96, 5.48, [N/A], 210, 210, 405, 46
+19:24:00 0, P8, 27, 96, 5.49, [N/A], 210, 210, 405, 46
+19:24:01 0, P8, 26, 96, 5.44, [N/A], 210, 210, 405, 46
+19:24:02 0, P8, 26, 96, 5.51, [N/A], 210, 210, 405, 46
+19:24:03 0, P8, 16, 96, 5.46, [N/A], 210, 210, 405, 46
+19:24:04 0, P8, 20, 96, 5.48, [N/A], 210, 210, 405, 46
+19:24:05 0, P8, 26, 96, 5.48, [N/A], 210, 210, 405, 46
+19:24:06 0, P8, 26, 96, 5.47, [N/A], 210, 210, 405, 46
+--- CPU baseline / frequencies ---
+cpu  254023 4 70867 2536757 1810 0 1871 0 0 0
+cpufreq 400000
+cpufreq 399909
+cpufreq 400000
+cpufreq 400000
+cpufreq 400000
+cpufreq 400000
+cpufreq 399997
+cpufreq 399998
+cpufreq 400017
+cpufreq 400018
+cpufreq 399963
+cpufreq 400078

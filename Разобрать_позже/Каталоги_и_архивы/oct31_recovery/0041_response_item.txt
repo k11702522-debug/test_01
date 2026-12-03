@@ -1,0 +1,3 @@
+[external_agent_tool_call: Bash]
+command: echo '=== POWERSUPPLY ==='; ls /sys/class/power_supply/ 2>&1; for p in /sys/class/power_supply/*; do echo "ENTRY: $(basename $p) | type=$(cat $p/type 2>/dev/null) | status=$(cat $p/status 2>/dev/null) | charge_now=$(cat $p/charge_now 2>/dev/null) | charge_full=$(cat $p/charge_full 2>/dev/null)"; done; echo '=== ACPI PLATFORM PROFILE ==='; cat /sys/firmware/acpi/platform_profile 2>&1; cat /sys/firmware/acpi/platform_profile_choices 2>&1; echo '=== POWERPROFILESCTL ==='; powerprofilesctl get 2>&1; powerprofilesctl list 2>&1 | head -40
+[/external_agent_tool_call]

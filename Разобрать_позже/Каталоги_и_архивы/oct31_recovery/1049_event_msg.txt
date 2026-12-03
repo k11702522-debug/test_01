@@ -1,0 +1,6 @@
+/lib/modules/7.0.0-42-generic/updates/dkms/nvidia.ko: ELF 64-bit LSB relocatable, x86-64, version 1 (SYSV), BuildID[sha1]=c639665848754a76fe6c5e193901ab9bdc527822, not stripped
+  [73] .symtab           SYMTAB           0000000000000000  00ce35f8
+  [74] .strtab           STRTAB           0000000000000000  00d73568
+src/kernel/platform/platform_request_handler_ctrl.c
+PlatformRequestHandler failed to get target temp from SBIOS
+PlatformRequestHandler failed to get platform power mode from SBIOS

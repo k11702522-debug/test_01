@@ -1,0 +1,561 @@
+Enable nvidia-powerd on Noble by Marc2629 · Pull Request #91 · canonical/nvidia-graphics-drivers · GitHub (https://github.com/canonical/nvidia-graphics-drivers/pull/91)
+citeturn6view0 [wordlim: 200] Crawled: 3 weeks ago; Content type: text/html; Source: open({"ref_id":"https://github.com/canonical/nvidia-graphics-drivers/pull/91","lineno":null}); Total lines: 233
+L0: 【0†Skip to content】
+--------------------------------------------------------------------------------
+from:"marc" (https://www.mail-archive.com/search?f=1&l=ubuntu-bugs%40lists.ubuntu.com&o=newest&q=from%3A%22marc%22)
+citeturn6view1 [wordlim: 200] Crawled: 3 weeks ago; Content type: text/html; Source: open({"ref_id":"turn5search0","lineno":null}); Redirected to URL: https://www.mail-archive.com/search?f=1&l=ubuntu-bugs@lists.ubuntu.com&o=newest&q=from:%22marc%22; Total lines: 3658
+L263: >     https://github.com/FreeRDP/FreeRDP/security/advisories/GHSA-3mq5-xh88-9v62
+L264: >     https://github.com/FreeRDP/FreeRDP/security/advisories/GHSA-mqxv-c882-m8w9
+L265: >     https://github.com/FreeRDP/FreeRDP/security/advisories/GHSA-q6pp-28g8-xqjc
+L266: >     https://github.com/FreeRDP/FreeRDP/security/advisories/GHSA-jgw9-wqvx-j495
+L267: >     https://github.com/FreeRDP/FreeRDP/security/advisories/GHSA-5cgr-vmp8-fmvj
+L268: >     https://github.com/FreeRDP/FreeRDP/security/advisories/GHSA-m7g5-gw57-cwcr
+L269: >     https://github.com/FreeRDP/FreeRDP/security/advisories/GHSA-pjxv-5j98-cqx4
+L270: >     https://github.com/FreeRDP/FreeRDP/security/advisories/GHSA-pw4j-ff39-9vjm
+L271: >     https://github.com/FreeRDP/FreeRDP/security/advisories/GHSA-87v8-2gwr-ww9j
+L272: >     https://github.com/FreeRDP/FreeRDP/security/advisories/GHSA-h7fx-22wv-4cg8
+L273: >     https://github.com/FreeRDP/FreeRDP/security/advisories/GHSA-996j-34w6-5hgm
+L274: >     https://github.com/FreeRDP/FreeRDP/security/advisories/GHSA-52xc-5973-w5vv
+L275: >     https://github.com/FreeRDP/FreeRDP/security/advisories/GHSA-qjwp-c855-hc69
+L276: >     https://github.com/FreeRDP/FreeRDP/security/advisories/GHSA-4ww8-3vqm-jgcf
+L277: >     https://github.com/FreeRDP/FreeRDP/security/advisories/GHSA-96rv-gf42-7wq9
+L278: >     https://github.com/FreeRDP/FreeRDP/security/advisories/GHSA-9qr4-rgq4-jfp8
+L279: >     https://github.com/FreeRDP/FreeRDP/security/advisories/GHSA-cq4m-gwc5-w8rc
+L280: >     https://github.com/FreeRDP/FreeRDP/security/advisories/GHSA-q9p9-j22r-577p
+L281: >     https://github.com/FreeRDP/FreeRDP/security/advisories/GHSA-2jfv-j3wx-5cg4
+L282: >     https://github.com/FreeRDP/FreeRDP/security/advisories/GHSA-g8jw-gv54-r94p
+L283: >     https://github.com/FreeRDP/FreeRDP/security/advisories/GHSA-7vfc-chg9-q5r8
+L284: >     https://github.com/FreeRDP/FreeRDP/security/advisories/GHSA-f46f-pxh9-w2rh
+L285: >     https://github.com/FreeRDP/FreeRDP/security/advisories/GHSA-pg3f-chj4-mrw6
+L286: >     https://github.com/FreeRDP/FreeRDP/security/advisories/GHSA-f526-rq4j-5ch8
+L287: >     https://github.com/FreeRDP/FreeRDP/security/advisories/GHSA-8rpr-jjjg-5qv6
+L288: >     https://github.com/FreeRDP/FreeRDP/security/advisories/GHSA-cmgx-558f-vh67
+L289: >     https://github.com/FreeRDP/FreeRDP/security/advisories/GHSA-m998-cvfm-9444
+L290: >     https://github.com/FreeRDP/FreeRDP/security/advisories/GHSA-99p4-8j24-wvj4
+L291: >     https://github.com/FreeRDP/FreeRDP/security/advisories/GHSA-97pf-pwp3-2wrv
+L292: >     https://github.com/FreeRDP/FreeRDP/security/advisories/GHSA-27m7-gwhh-6hhf
+L293: >     https://github.com/FreeRDP/FreeRDP/security/advisories/GHSA-qpfh-m9w6-xf2x
+L294: >     https://github.com/FreeRDP/FreeRDP/security/advisories/GHSA-q56j-jjh6-38jf
+L295: >     https://github.com/FreeRDP/FreeRDP/security/advisories/GHSA-f554-v4xw-5j39
+L296: >     https://github.com/FreeRDP/FreeRDP/security/advisories/GHSA-chh2-527f-x255
+L297: >     https://github.com/FreeRDP/FreeRDP/security/advisories/GHSA-xf45-j844-588v
+L298: >
+L299: >     by @DavidKorczynski
+L300: >
+L301: >     https://github.com/FreeRDP/FreeRDP/security/advisories/GHSA-qq23-mqmv-pc65
+L302: >     https://github.com/FreeRDP/FreeRDP/security/advisories/GHSA-jhxw-3hj9-9hqh
+L303: >     https://github.com/FreeRDP/FreeRDP/security/advisories/GHSA-h44v-39x6-9xvg
+L304: >     https://github.com/FreeRDP/FreeRDP/security/advisories/GHSA-6vjv-4hm3-6698
+L305: >     https://github.com/FreeRDP/FreeRDP/security/advisories/GHSA-c3rh-2hv6-7hf2
+L306: >     https://github.com/FreeRDP/FreeRDP/security/advisories/GHSA-jp2r-gm4v-wvq2
+L307: >     https://github.com/FreeRDP/FreeRDP/security/advisories/GHSA-gvq8-v2fm-ffxv
+L308: >     https://github.com/FreeRDP/FreeRDP/security/advisories/GHSA-jhv5-m83m-hxhq
+L309: >     https://github.com/FreeRDP/FreeRDP/security/advisories/GHSA-grvc-qhhp-7h6m
+L310: >
+L311: >     by @programmervuln
+L312: >
+L313: >     https://github.com/FreeRDP/FreeRDP/security/advisories/GHSA-26cc-wjh8-hjw6
+L314: >     https://github.com/FreeRDP/FreeRDP/security/advisories/GHSA-945c-qq5h-jqwp
+L315: >
+L316: >     by @HAN-BAMBO
+L317: >
+L318: >     https://github.com/FreeRDP/FreeRDP/security/advisories/GHSA-93g7-296p-j77j
+L319: >     https://github.com/FreeRDP/FreeRDP/security/advisories/GHSA-6rj3-rf6g-3vw5
+L320: >
+L321: >     by @kimaiden1984-boop
+L322: >
+L323: >     https://github.com/FreeRDP/FreeRDP/security/advisories/HSA-wf3x-658c-52m5
+L324: >     https://github.com/FreeRDP/FreeRDP/security/advisories/HSA-2hhg-8xx6-v73w
+L325: >
+L326: >     by @jimaf
+L327: >
+L328: >     https://github.com/FreeRDP/FreeRDP/security/advisories/GHSA-g4wg-67xq-8q53
+L329: >
+L330: >     by @thawkahant
+L331: >
+L332: >     https://github.com/FreeRDP/FreeRDP/security/advisories/GHSA-72qv-
+L333: >     gcph-rfwf
+L334: >
+L335: >     by @smaeljaish771
+L336: >
+L337: >     https://github.com/FreeRDP/FreeRDP/security/advisories/GHSA-
+L338: >     vqxm-9w7c-hvvx
+L339: >
+L340: >     by @D7EAD
+L341: >
+L342: >     https://github.com/FreeRDP/FreeRDP/security/advisories/GHSA-
+L343: >     hxw3-57rq-3v4m
+L344: >
+L345: >     by @manus-use
+L346: >
+L347: >     https://github.com/FreeRDP/FreeRDP/security/advisories/GHSA-f4pf-
+L348: >     pgp4-f2r3
+L349: >
+L350: >     by @router0mail
+L351: >
+L352: >
+L356: > I have modified our test scripts to support the new openssl3 package,
+L357: >     and it works as expected. Thanks!
+L358: >
+L359: >     https://git.launchpad.net/qa-regression-
+L360: >     testing/commit/?id=5929169b11ab0708ed51c46156dcc13c5275dd44
+L361: >
+L362: >     --
+L363: >     You received this bug notification because you are a member of Ubuntu
+L364: >     Bugs, which is subscribed to Ubuntu.
+L365: >     https://bugs.launchpad.net/bugs/2167636
+L366: >
+L367: >     Title:
+L368: >       [FFe] create an openssl3 compat package for stonking
+L369: >
+L370: >     To manage notifications about this bug go to:
+L371: >     https://bugs.launchpad.net/ubuntu/+source/openssl/+bug/2167636/+subscriptions
+L372: >
+L373: >
+L374: >     --
+L375: >     ubuntu-bugs mailing list
+L376: >     【4†[email protected]】
+L377: >     https://lists.ubuntu.com/mailman/listinfo/ubuntu-bugs
+L378: >
+L382: > Awesome, I'll give it a spin, thanks!
+L383: >
+L384: >     --
+L385: >     You received this bug notification because you are a member of Ubuntu
+L386: >     Bugs, which is subscribed to Ubuntu.
+L387: >     https://bugs.launchpad.net/bugs/2167636
+L388: >
+L389: >     Title:
+L390: >       [FFe] create an openssl3 compat package for stonking
+L391: >
+L392: >     To manage notifications about this bug go to:
+L393: >     https://bugs.launchpad.net/ubuntu/+source/openssl/+bug/2167636/+subscriptions
+L394: >
+L395: >
+L396: >     --
+L397: >     ubuntu-bugs mailing list
+L419: >     You received this bug notification because you are a member of Ubuntu
+L420: >     Bugs, which is subscribed to Ubuntu.
+L421: >     https://bugs.launchpad.net/bugs/2168464
+L422: >
+L423: >     Title:
+L424: >       Tests broken by curl 8.22.0 behavior change
+L451: >     To manage notifications about this bug go to:
+L452: >     https://bugs.launchpad.net/ubuntu/+source/mariadb/+bug/2158958/+subscriptions
+L453: >
+L454: >
+L455: >     --
+L456: >     ubuntu-bugs mailing list
+L457: >     【4†[email protected]】
+L458: >     https://lists.ubuntu.com/mailman/listinfo/ubuntu-bugs
+L459: >
+L463: > Had this bug happen every other package update. Original bug report -
+L464: >     https://bugs.launchpad.net/ubuntu/+source/linux-restricted-modules-
+L465: >     hwe-7.0/+bug/2164273
+L466: >
+L467: >     My workaround each time (it is CRITICAL to not restart the machine until these
+L468: >     are done):
+L469: >     1. Run sudo apt update && sudo apt upgrade
+L470: >     2. Run sudo apt upgrade again to verify everything is upgraded
+L471: >     3. Run sudo apt autoremove for cleanup
+L472: >
+L681: >     To manage notifications about this bug go to:
+L682: >     https://bugs.launchpad.net/ubuntu/+source/cups-pk-helper/+bug/2167414/+subscriptions
+L683: >
+L684: >
+L685: >     --
+L686: >     ubuntu-bugs mailing list
+L687: >     【4†[email protected]】
+L688: >     https://lists.ubuntu.com/mailman/listinfo/ubuntu-bugs
+L689: >
+L693: > Thanks for reporting this issue.
+L694: >
+L695: >     Could you give more details on what "desktop printer settings UI" you
+L696: >     are using, and what setting you are attempting to change?
+L697: >
+L698: >     --
+L699: >     You received this bug notification because you are a member of Ubuntu
+L700: >     Bugs, which is subscribed to Ubuntu.
+L701: >     https://bugs.launchpad.net/bugs/2167414
+L702: >
+L703: >     Title:
+L704: >       ServerSetSettings fails after CVE-2025-61915: non-root cups-pk-helper
+L705: >       cannot PUT cupsd.conf
+L706: >
+L707: >     To manage notifications about this bug go to:
+L708: >     https://bugs.launchpad.net/ubuntu/+source/cups-pk-helper/+bug/2167414/+subscriptions
+L709: >
+L710: >
+L711: >     --
+L712: >     ubuntu-bugs mailing list
+L713: >     【4†[email protected]】
+L714: >     https://lists.ubuntu.com/mailman/listinfo/ubuntu-bugs
+L715: >
+L719: > Which Ubuntu release are you seeing this problem on?
+L720: >
+L721: >     --
+L722: >     You received this bug notification because you are a member of Ubuntu
+L723: >     Bugs, which is subscribed to Ubuntu.
+L724: >     https://bugs.launchpad.net/bugs/2167414
+L725: >
+L726: >     Title:
+L727: >       ServerSetSettings fails after CVE-2025-61915: non-root cups-pk-helper
+L728: >       cannot PUT cupsd.conf
+L729: >
+L730: >     To manage notifications about this bug go to:
+L731: >     https://bugs.launchpad.net/ubuntu/+source/cups-pk-helper/+bug/2167414/+subscriptions
+L732: >
+L733: >
+L734: >     --
+L735: >     ubuntu-bugs mailing list
+L736: >     【4†[email protected]】
+L737: >     https://lists.ubuntu.com/mailman/listinfo/ubuntu-bugs
+L738: >
+L739: ### 【44†[Bug 2166202] Re: [SRU] Backport 0.10.0 to Resolute】
+L740: 
+L741: 【45†2026-09-11】 【46†Thread】 【3†Marc Deslauriers】
+L742: > The package has finished building in he security team PPA here, and is
+L743: >     ready to binary copy into the -proposed pocket:
+L744: >
+L745: >     https://launchpad.net/~ubuntu-security/+archive/ubuntu/ubuntu-security-
+L746: >     staging/+packages
+L747: >
+L748: >     --
+L749: >     You received this bug notification because you are a member of Ubuntu
+L750: >     Bugs, which is subscribed to Ubuntu.
+L751: >     https://bugs.launchpad.net/bugs/2166202
+L752: >
+L753: >     Title:
+L754: >       [SRU] Backport 0.10.0 to Resolute
+L755: >
+L756: >     To manage notifications about this bug go to:
+L757: >     https://bugs.launchpad.net/ubuntu/+source/rust-coreutils/+bug/2166202/+subscriptions
+L758: >
+L759: >
+L760: >     --
+L761: >     ubuntu-bugs mailing list
+L762: >     【4†[email protected]】
+L763: >     https://lists.ubuntu.com/mailman/listinfo/ubuntu-bugs
+L764: >
+L765: ### 【47†[Bug 2164581] Re: $1 in try_files returns wrong data】
+L766: 
+L767: 【48†2026-09-10】 【49†Thread】 【3†Marc Deslauriers】
+L768: > *** This bug is a duplicate of bug 2164558 ***
+L769: >     https://bugs.launchpad.net/bugs/2164558
+L770: >
+L771: >     ** This bug has been marked a duplicate of bug 2164558
+L772: >        nginx 1.24.0-2ubuntu7.16 regression: "no buffer space in script copy" with
+L773: >     FastCGI/HTTP/2
+L774: >
+L775: >     --
+L776: >     You received this bug notification because you are a member of Ubuntu
+L777: >     Bugs, which is subscribed to Ubuntu.
+L778: >     https://bugs.launchpad.net/bugs/2164581
+L779: >
+L780: >     Title:
+L781: >       $1 in try_files returns wrong data
+L782: >
+L783: >     To manage notifications about this bug go to:
+L784: >     https://bugs.launchpad.net/nginx/+bug/2164581/+subscriptions
+L785: >
+L786: >
+L787: >     --
+L788: >     ubuntu-bugs mailing list
+L789: >     【4†[email protected]】
+L790: >     https://lists.ubuntu.com/mailman/listinfo/ubuntu-bugs
+L791: >
+L792: ### 【50†[Bug 2156398] Re: lpadmin breaks automatic installation】
+L793: 
+L794: 【48†2026-09-10】 【51†Thread】 【3†Marc Deslauriers】
+L795: > @q-funk, yes, we backported the cups security fixes from 2.4.17 to
+L796: >     earlier releases, which caused this issue and required the new
+L797: >     maintainer scripts.
+L798: >
+L799: >     --
+L800: >     You received this bug notification because you are a member of Ubuntu
+L801: >     Bugs, which is subscribed to Ubuntu.
+L802: >     https://bugs.launchpad.net/bugs/2156398
+L803: >
+L804: >     Title:
+L805: >       lpadmin breaks automatic installation
+L806: >
+L807: >     To manage notifications about this bug go to:
+L808: >     https://bugs.launchpad.net/ubuntu/+source/cups-pdf/+bug/2156398/+subscriptions
+L809: >
+L810: >
+L811: >     --
+L812: >     ubuntu-bugs mailing list
+L813: >     【4†[email protected]】
+L814: >     https://lists.ubuntu.com/mailman/listinfo/ubuntu-bugs
+L815: >
+L816: ### 【52†[Bug 2166226] Re: [amdgpu][Navi 23/RX 6600] system-wide stalls followed by SDMA1 reset hang in sdma_v5_2_stop_queue on 7.0.0-30】
+L817: 
+L818: 【53†2026-09-09】 【54†Thread】 【55†Marc Ramirez】
+L819: > I'll do that ASAP and report back.
+L820: >
+L821: >     --
+L822: >     You received this bug notification because you are a member of Ubuntu
+L823: >     Bugs, which is subscribed to Ubuntu.
+L824: >     https://bugs.launchpad.net/bugs/2166226
+L825: >
+L826: >     Title:
+L827: >       [amdgpu][Navi 23/RX 6600] system-wide stalls followed by SDMA1 reset
+L828: >       hang in sdma_v5_2_stop_queue on 7.0.0-30
+L829: >
+L830: >     To manage notifications about this bug go to:
+L831: >     https://bugs.launchpad.net/ubuntu/+source/linux/+bug/2166226/+subscriptions
+L832: >
+L833: >
+L834: >     --
+L835: >     ubuntu-bugs mailing list
+L836: >     【4†[email protected]】
+L837: >     https://lists.ubuntu.com/mailman/listinfo/ubuntu-bugs
+L838: >
+L839: ### 【56†[Bug 2164558] Re: nginx 1.24.0-2ubuntu7.16 regression: "no buffer space in script copy" with FastCGI/HTTP/2】
+L840: 
+L841: 【53†2026-09-09】 【57†Thread】 【3†Marc Deslauriers】
+L842: > Hi folks,
+L843: >
+L844: >     I have reproduced the failures that caused this regression, and have a
+L845: >     new nginx update that will fix the CVE without causing it again. It
+L846: >     passes all the new tests I've created, and it also passes the upstream
+L847: >     NGINX test suite.
+L848: >
+L849: >     I have uploaded it to the security team PPA here:
+L850: >     https://launchpad.net/~ubuntu-security-proposed/+archive/ubuntu/ppa/+packages
+L851: >
+L852: >     I plan on publishing the update probably on Monday.
+L853: >
+L854: >     I would appreciate it if you could give it a spin in your environment
+L855: >     before then, to confirm that this new version works as expected. Please
+L856: >     comment here if you do.
+L857: >
+L858: >     Thanks, and once again apologies for the inconvenience.
+L859: >
+L860: >     --
+L861: >     You received this bug notification because you are a member of Ubuntu
+L862: >     Bugs, which is subscribed to Ubuntu.
+L863: >     https://bugs.launchpad.net/bugs/2164558
+L864: >
+L865: >     Title:
+L866: >       nginx 1.24.0-2ubuntu7.16 regression: "no buffer space in script copy"
+L867: >       with FastCGI/HTTP/2
+L868: >
+L869: >     To manage notifications about this bug go to:
+L870: >     https://bugs.launchpad.net/ubuntu/+source/nginx/+bug/2164558/+subscriptions
+L871: >
+L872: >
+L873: >     --
+L874: >     ubuntu-bugs mailing list
+L875: >     【4†[email protected]】
+L876: >     https://lists.ubuntu.com/mailman/listinfo/ubuntu-bugs
+L877: >
+L2523: > I have uploaded freerdp3 packages that include the upstream fix to the
+L2524: >     security team PPA for building here:
+L2525: >
+L2526: >     https://launchpad.net/~ubuntu-security-
+L2527: >     proposed/+archive/ubuntu/ppa/+packages
+L2528: >
+L2529: >     Once the packages are finished building, could you give them a try and
+L2530: >     see if they fix the issue for you? Please comment with the results in
+L2531: >     this bug.
+L2532: >
+L2533: >     If they test successfully, I will release them as a regression fix
+L2534: >     update.
+L2535: >
+L2536: >     Thanks!
+L2537: >
+L2918: >     https://bugs.launchpad.net/ubuntu/+source/remmina/+bug/2161512/+subscriptions
+L2919: >
+L2920: >
+L2921: >     --
+L2922: >     ubuntu-bugs mailing list
+L2923: >     【4†[email protected]】
+L2924: >     https://lists.ubuntu.com/mailman/listinfo/ubuntu-bugs
+L2925: >
+L2929: > ** Information type changed from Public to Public Security
+L2930: >
+L2931: >     --
+L2932: >     You received this bug notification because you are a member of Ubuntu
+L2933: >     Bugs, which is subscribed to Ubuntu.
+L2934: >     https://bugs.launchpad.net/bugs/2161512
+L2935: >
+L2936: >     Title:
+L2937: >       Before connecting” and “After connecting” commands no more working in
+L2938: >       1.4.43
+L2939: >
+L2940: >     To manage notifications about this bug go to:
+L2941: >     https://bugs.launchpad.net/ubuntu/+source/remmina/+bug/2161512/+subscriptions
+L2942: >
+L2952: > Okay, upgrading the kernel on the host did the trick. Thank you Marc for
+L2953: >     the pointer!
+L2954: >
+L2955: >     ** Changed in: tar (Ubuntu)
+L2956: >        Status: New => Invalid
+L2957: >
+L2958: >     --
+L2959: >     You received this bug notification because you are a member of Ubuntu
+L2960: >     Bugs, which is subscribed to Ubuntu.
+L2961: >     https://bugs.launchpad.net/bugs/2161288
+L2962: >
+L2963: >     Title:
+L2964: >       Regression: tar cannot create archives of /usr/share, errors out with
+L2965: >       “Cannot stat: Function not implemented”
+L2966: >
+L2967: >     To manage notifications about this bug go to:
+L2968: >     https://bugs.launchpad.net/ubuntu/+source/tar/+bug/2161288/+subscriptions
+L2969: >
+L2970: >
+L2971: >     --
+L2972: >     ubuntu-bugs mailing list
+L2973: >     【4†[email protected]】
+L2974: >     https://lists.ubuntu.com/mailman/listinfo/ubuntu-bugs
+L2975: >
+L2979: > I have uploaded an updated remmina package for building in the security
+L2980: >     team PPA here:
+L2981: >
+L2982: >     https://launchpad.net/~ubuntu-security-
+L2983: >     proposed/+archive/ubuntu/ppa/+packages
+L2984: >
+L2985: >     Once it has built, could you please give it a try and comment here, and
+L2986: >     if it fixes the issue for you, I will publish them.
+L2987: >
+L2988: >     Thanks!
+L2989: >
+L2990: >     --
+L2991: >     You received this bug notification because you are a member of Ubuntu
+L2992: >     Bugs, which is subscribed to Ubuntu.
+L2993: >     https://bugs.launchpad.net/bugs/2161512
+L2994: >
+L2995: >     Title:
+L2996: >       Before connecting” and “After connecting” commands no more working in
+L2997: >       1.4.43
+L2998: >
+L2999: >     To manage notifications about this bug go to:
+L3000: >     https://bugs.launchpad.net/ubuntu/+source/remmina/+bug/2161512/+subscriptions
+L3001: >
+L3002: >
+L3003: >     --
+L3004: >     ubuntu-bugs mailing list
+L3005: >     【4†[email protected]】
+L3006: >     https://lists.ubuntu.com/mailman/listinfo/ubuntu-bugs
+L3007: >
+L3011: > ** Changed in: remmina (Ubuntu Noble)
+L3012: >        Status: New => In Progress
+L3013: >
+L3014: >     ** Changed in: remmina (Ubuntu Resolute)
+L3015: >        Status: New => In Progress
+L3016: >
+L3017: >     ** Changed in: remmina (Ubuntu Stonking)
+L3018: >        Status: New => In Progress
+L3019: >
+L3020: >     --
+L3021: >     You received this bug notification because you are a member of Ubuntu
+L3022: >     Bugs, which is subscribed to Ubuntu.
+L3023: >     https://bugs.launchpad.net/bugs/2161512
+L3024: >
+L3025: >     Title:
+L3026: >       Before connecting” and “After connecting” commands no more working in
+L3027: >       1.4.43
+L3028: >
+L3029: >     To manage notifications about this bug go to:
+L3030: >     https://bugs.launchpad.net/ubuntu/+source/remmina/+bug/2161512/+subscriptions
+L3031: >
+L3032: >
+L3033: >     --
+L3034: >     ubuntu-bugs mailing list
+L3035: >     【4†[email protected]】
+L3036: >     https://lists.ubuntu.com/mailman/listinfo/ubuntu-bugs
+L3037: >
+L3065: >       “Cannot stat: Function not implemented”
+L3066: >
+L3067: >     To manage notifications about this bug go to:
+L3068: >     https://bugs.launchpad.net/ubuntu/+source/tar/+bug/2161288/+subscriptions
+L3069: >
+L3070: >
+L3071: >     --
+L3072: >     ubuntu-bugs mailing list
+L3073: >     【4†[email protected]】
+L3074: >     https://lists.ubuntu.com/mailman/listinfo/ubuntu-bugs
+L3075: >
+L3106: > Thanks, I'll look into the remmina issue.
+L3107: >
+L3108: >     --
+L3109: >     You received this bug notification because you are a member of Ubuntu
+L3110: >     Bugs, which is subscribed to Ubuntu.
+L3111: >     https://bugs.launchpad.net/bugs/2160301
+L3112: >
+L3113: >     Title:
+L3114: >       Freerdp3 security update tracking bug
+L3115: >
+L3116: >     To manage notifications about this bug go to:
+L3117: >     https://bugs.launchpad.net/ubuntu/+source/freerdp3/+bug/2160301/+subscriptions
+L3118: >
+L3119: >
+L3120: >     --
+L3121: >     ubuntu-bugs mailing list
+L3225: > ** Changed in: freerdp3 (Ubuntu)
+L3226: >        Status: Confirmed => Fix Released
+L3227: >
+L3228: >     --
+L3229: >     You received this bug notification because you are a member of Ubuntu
+L3230: >     Bugs, which is subscribed to Ubuntu.
+L3231: >     https://bugs.launchpad.net/bugs/2144885
+L3232: >
+L3233: >     Title:
+L3234: >       RDP Handover Regression in FreeRDP 3.5.1-0ubuntu1.4
+L3235: >
+L3236: >     To manage notifications about this bug go to:
+L3237: >     https://bugs.launchpad.net/ubuntu/+source/freerdp3/+bug/2144885/+subscriptions
+L3238: >
+L3239: >
+L3240: >     --
+L3290: >     To manage notifications about this bug go to:
+L3291: >     https://bugs.launchpad.net/ubuntu/+source/freerdp3/+bug/2144974/+subscriptions
+L3292: >
+L3293: >
+L3294: >     --
+L3295: >     ubuntu-bugs mailing list
+L3296: >     【4†[email protected]】
+L3297: >     https://lists.ubuntu.com/mailman/listinfo/ubuntu-bugs
+L3298: >
+L3318: >     https://bugs.launchpad.net/ubuntu/+source/freerdp3/+bug/2160115/+subscriptions
+L3319: >
+L3320: >
+L3321: >     --
+L3322: >     ubuntu-bugs mailing list
+L3323: >     【4†[email protected]】
+L3324: >     https://lists.ubuntu.com/mailman/listinfo/ubuntu-bugs
+L3325: >
+L3402: >       OpenSSL HollowByte DoS
+L3403: >
+L3404: >     To manage notifications about this bug go to:
+L3405: >     https://bugs.launchpad.net/ubuntu/+source/openssl/+bug/2161371/+subscriptions
+L3406: >
+L3407: >
+L3408: >     --
+L3409: >     ubuntu-bugs mailing list
+L3410: >     【4†[email protected]】
+L3411: >     https://lists.ubuntu.com/mailman/listinfo/ubuntu-bugs
+L3412: >
+L3416: > Packages are building here, and will be published ASAP:
+L3417: >
+L3418: >     https://launchpad.net/~ubuntu-security-
+L3419: >     proposed/+archive/ubuntu/ppa/+packages
+L3420: >
+L3421: >     --
+L3422: >     You received this bug notification because you are a member of Ubuntu
+L3423: >     Bugs, which is subscribed to Ubuntu.
+L3424: >     https://bugs.launchpad.net/bugs/2161362
+L3425: >
+L3426: >     Title:
+L3427: >       ABI breaking update tracking bug
+L3428: >
+L3429: >     To manage notifications about this bug go to:
+L3430: >     https://bugs.launchpad.net/ubuntu/+source/nginx/+bug/2161362/+subscriptions
+L3431: >
+L3432: >
+L3433: >     --
+L3434: >     ubuntu-bugs mailing list
+L3435: >     【4†[email protected]】
+L3436: >     https://lists.ubuntu.com/mailman/listinfo/ubuntu-bugs
+L3437: >

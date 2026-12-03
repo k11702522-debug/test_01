@@ -1,0 +1,324 @@
+
+            }
+
+            Return (0x80000002)
+        }
+    }
+
+    Scope (\_SB.PC00.PEG1.PEGP)
+    {
+        Name (NLIM, One)
+        Name (PSLS, Zero)
+        Name (CTGP, Zero)
+        Name (GPSP, Buffer (0x28){})
+        CreateDWordField (GPSP, Zero, RETN)
+        CreateDWordField (GPSP, 0x04, VRV1)
+        CreateDWordField (GPSP, 0x08, TGPU)
+        CreateDWordField (GPSP, 0x0C, PDTS)
+        CreateDWordField (GPSP, 0x10, SFAN)
+        CreateDWordField (GPSP, 0x14, SKNT)
+        CreateDWordField (GPSP, 0x18, CPUE)
+        CreateDWordField (GPSP, 0x1C, TMP1)
+        CreateDWordField (GPSP, 0x20, TMP2)
+        Method (GPS, 4, Serialized)
+        {
+            Debug = "------- NV GPS DSM --------"
+            If ((Arg1 != 0x0200))
+            {
+                Return (0x80000002)
+            }
+
+            Switch (ToInteger (Arg2))
+            {
+                Case (Zero)
+                {
+                    Debug = "GPS fun 0"
+                    Return (Buffer (0x08)
+                    {
+                         0x01, 0x00, 0x08, 0x00, 0x01, 0x04, 0x00, 0x00   // ........
+                    })
+                }
+                Case (0x13)
+                {
+                    Debug = "GPS fun 19"
+                    CreateDWordField (Arg3, Zero, TEMP)
+                    If ((TEMP == Zero))
+                    {
+                        Return (0x04)
+                    }
+
+                    If ((TEMP && 0x04))
+                    {
+                        Return (0x04)
+                    }
+                }
+                Case (0x20)
+                {
+                    Debug = "GPS fun 32"
+                    Name (RET1, Zero)
+                    CreateBitField (Arg3, 0x02, SPBI)
+                    If (NLIM)
+                    {
+                        RET1 |= One
+                    }
+
+                    If (PSLS)
+                    {
+                        RET1 |= 0x02
+                    }
+
+                    If (CTGP)
+                    {
+                        RET1 |= 0x00400000
+                    }
+
+                    Return (RET1) /* \_SB_.PC00.PEG1.PEGP.GPS_.RET1 */
+                }
+                Case (0x2A)
+                {
+                    Debug = "GPS fun 42"
+                    CreateField (Arg3, Zero, 0x04, PSH0)
+                    CreateBitField (Arg3, 0x08, GPUT)
+                    VRV1 = 0x00010000
+                    Switch (ToInteger (PSH0))
+                    {
+                        Case (Zero)
+                        {
+                            Return (GPSP) /* \_SB_.PC00.PEG1.PEGP.GPSP */
+                        }
+                        Case (One)
+                        {
+                            RETN = 0x0100
+                            RETN |= ToInteger (PSH0)
+                            Return (GPSP) /* \_SB_.PC00.PEG1.PEGP.GPSP */
+                        }
+                        Case (0x02)
+                        {
+                            RETN = 0x0102
+                            If (CondRefOf (\_SB.PC00.LPCB.EC0.CGCT))
+                            {
+                                TGPU = \_SB.PC00.LPCB.EC0.CGCT /* External reference */
+                            }
+                            Else
+                            {
+                                TGPU = 0x57
+                            }
+
+                            Return (GPSP) /* \_SB_.PC00.PEG1.PEGP.GPSP */
+                        }
+
+                    }
+
+                    Return (0x80000002)
+                }
+
+            }
+
+            Return (0x80000002)
+        }
+    }
+
+    Scope (\_SB.PC00.PEG1.PEGP)
+    {
+        Name (AFST, 0xFF)
+        Method (CAFL, 0, Serialized)
+        {
+            If ((AFST == 0xFF))
+            {
+                OperationRegion (SMIP, SystemIO, 0x0580, One)
+                Field (SMIP, ByteAcc, NoLock, Preserve)
+                {
+                    IOB2,   8
+                }
+
+                    Case (One)
+                    {
+                        Debug = "   NVPCF sub-func#1"
+                        Return (Buffer (0x1B)
+                        {
+                            /* 0000 */  0x20, 0x03, 0x01, 0x00, 0x21, 0x05, 0x02, 0x0F,  //  ...!...
+                            /* 0008 */  0x01, 0x64, 0x00, 0x01, 0x01, 0x00, 0x00, 0xE8,  // .d......
+                            /* 0010 */  0x00, 0x00, 0x66, 0x0E, 0x00, 0x10, 0x01, 0x00,  // ..f.....
+                            /* 0018 */  0x00, 0x00, 0xD1                                 // ...
+                        })
+                    }
+                    Case (0x02)
+                    {
+                        Debug = "   NVPCF sub-func#2"
+                        Name (PBD2, Buffer (0x31)
+                        {
+                             0x00                                             // .
+                        })
+                        CreateByteField (PBD2, Zero, PTV2)
+                        CreateByteField (PBD2, One, PHB2)
+                        CreateByteField (PBD2, 0x02, GSB2)
+                        CreateByteField (PBD2, 0x03, CTB2)
+                        CreateByteField (PBD2, 0x04, NCE2)
+                        PTV2 = 0x21
+                        PHB2 = 0x05
+                        GSB2 = 0x10
+                        CTB2 = 0x1C
+                        NCE2 = One
+                        CreateWordField (PBD2, 0x05, TGPA)
+                        CreateWordField (PBD2, 0x07, TGPD)
+                        CreateByteField (PBD2, 0x15, PC01)
+                        CreateByteField (PBD2, 0x16, PC02)
+                        CreateWordField (PBD2, 0x19, TPPA)
+                        CreateWordField (PBD2, 0x1B, TPPD)
+                        CreateWordField (PBD2, 0x1D, MAGA)
+                        CreateWordField (PBD2, 0x1F, MAGD)
+                        CreateWordField (PBD2, 0x21, MIGA)
+                        CreateWordField (PBD2, 0x23, MIGD)
+                        CreateDWordField (PBD2, 0x25, PA4O)
+                        CreateDWordField (PBD2, 0x29, PA5O)
+                        CreateDWordField (PBD2, 0x2D, PA6O)
+                        CreateField (Arg3, 0x28, 0x02, NIGS)
+                        CreateByteField (Arg3, 0x15, IORC)
+                        CreateField (Arg3, 0xB0, One, PWCS)
+                        CreateField (Arg3, 0xB1, One, PWTS)
+                        CreateField (Arg3, 0xB2, One, CGPS)
+                        If ((ToInteger (NIGS) == Zero))
+                        {
+                            If ((CTGP == One))
+                            {
+                                TGPA = ACBT /* \_SB_.NPCF.ACBT */
+                            }
+                            Else
+                            {
+                                TGPA = Zero
+                            }
+
+                            TGPD = DCBT /* \_SB_.NPCF.DCBT */
+                            PC01 = Zero
+                            PC02 = (DBAC | (DBDC << One))
+                            TPPA = ATPP /* \_SB_.NPCF.ATPP */
+                            TPPD = DTPP /* \_SB_.NPCF.DTPP */
+                            If ((\_SB.PC00.LPCB.EC0.DBEN == One))
+                            {
+                                MAGA = AMAT /* \_SB_.NPCF.AMAT */
+                                MIGA = AMIT /* \_SB_.NPCF.AMIT */
+                            }
+                            Else
+                            {
+                                MAGA = Zero
+                                MIGA = Zero
+                            }
+                        }
+
+                        If ((ToInteger (NIGS) == One))
+                        {
+                            If ((ToInteger (PWCS) == One))
+                            {
+                                \_SB.PC00.LPCB.EC0.DBST = One
+                            }
+                            Else
+                            {
+                                \_SB.PC00.LPCB.EC0.DBST = Zero
+                            }
+
+                            If ((ToInteger (PWTS) == One)){}
+                            Else
+                            {
+                            }
+
+                            If ((ToInteger (CGPS) == One)){}
+                            Else
+                            {
+                            }
+
+                            TGPA = Zero
+                            TGPD = Zero
+                            PC01 = Zero
+                            PC02 = Zero
+                            TPPA = Zero
+                            TPPD = Zero
+                            MAGA = Zero
+                            MIGA = Zero
+                            MAGD = Zero
+                            MIGD = Zero
+                        }
+
+                        Return (PBD2) /* \_SB_.NPCF.NPCF.PBD2 */
+                    }
+                    Case (0x03)
+                    {
+                        Debug = "   NVPCF sub-func#3"
+                        Switch (ToInteger (MOID))
+                        {
+                            Case (Zero)
+                            {
+                                Return (WTBR) /* External reference */
+                            }
+                            Case (0x02)
+                            {
+                                Return (WTBV) /* External reference */
+                            }
+                            Case (0x03)
+                            {
+                                Return (WTBO) /* External reference */
+                            }
+                            Case (0x04)
+                            {
+                                Return (WTBP) /* External reference */
+                            }
+                            Case (0x05)
+                            {
+                                Return (WTBS) /* External reference */
+                            }
+                            Case (0x06)
+                            {
+                                Return (WTBY) /* External reference */
+                            }
+                            Case (0x07)
+                            {
+                                Return (WTBW) /* External reference */
+                            }
+                            Case (0x08)
+                            {
+                                Return (WTBM) /* External reference */
+                            }
+                            Case (0x0A)
+                            {
+                                Return (WTBN) /* External reference */
+                            }
+
+                        }
+                    }
+                    Case (0x04)
+                    {
+                        Debug = "   NVPCF sub-func#4"
+                        Switch (ToInteger (MOID))
+                        {
+                            Case (Zero)
+                            {
+                                Return (WSLR) /* External reference */
+                            }
+                            Case (0x02)
+                            {
+                                Return (WSLV) /* External reference */
+                            }
+                            Case (0x03)
+                            {
+                                Return (WSLO) /* External reference */
+                            }
+                            Case (0x04)
+                            {
+                                Return (WSLP) /* External reference */
+                            }
+                            Case (0x05)
+                            {
+                                Return (WSLS) /* External reference */
+                            }
+                            Case (0x06)
+                            {
+                                Return (WSLY) /* External reference */
+                            }
+                            Case (0x07)
+                            {
+                                Return (WSLW) /* External reference */
+                            }
+                            Case (0x08)
+                            {
+                                Return (WSLM) /* External reference */
+                            }
+                            Case (0x0A)

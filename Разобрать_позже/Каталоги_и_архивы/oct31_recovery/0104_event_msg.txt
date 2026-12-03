@@ -1,0 +1,23 @@
+
+
+**Короткий отчёт по захвату Current Power Limit в момент нагрузки:**
+
+**1. Точное значение Current Power Limit / Requested / Default / Max**
+- **Current Power Limit: 15.00 W** — подтверждено.
+- Requested Power Limit: **60.00 W**; Default Power Limit: **60.00 W**; Min: 1.00 W; **Max: 95.00 W**.
+- Драйвер запрашивает 60 Вт, но платформа (SBIOS) накладывает лимит 15 Вт через SW Power Cap.
+- Average Power Draw 7.32 W / Instantaneous 6.03 W; температура 48 °C.
+
+**2. Состояние Clocks Event Reasons (в момент, когда SW Power Cap уже Active)**
+- **SW Power Cap: Active**
+- **SW Thermal Slowdown: Active**
+- HW Slowdown: Not Active; HW Thermal Slowdown: Not Active; HW Power Brake Slowdown: Not Active; Sync Boost: Not Active; Idle: Not Active; Applications Clocks Setting: Not Active; Display Clock Setting: Not Active.
+
+**3. Были ли 15 Вт?**
+- **Да.** `Current Power Limit = 15.00 W` зафиксировано при активной нагрузке (SW Power Cap: Active, частоты 210 МГц, P8, power.draw ~7.25 Вт). В CSV `power.limit` остаётся `[N/A]`, но `power.default_limit` = 60.00 W — разрыв между запрошенным 60 Вт и реальным 15 Вт подтверждён через `-q -d POWER`.
+- Финальный снимок после обрыва генерации: P8, 100 % util, 2257 MiB, 8.34 Вт, 210 МГц, 49 °C — ограничение сохраняется.
+
+**4. Один рекомендуемый следующий шаг (без выполнения):**
+- Проверить, есть ли в дистрибутиве MAIBENBEN или на вендоре обновление SBIOS/BIOS для MaiBook X525 (текущая N.1.08MBB00, 2022 г.) с исправлением интерфейса управления питанием платформы — именно он отдаёт 15 Вт вместо запрошенных 60 Вт при активном SW Power Cap. Выполнять не предлагаю.
+
+Остановка. Жду явного разрешения пользователя.

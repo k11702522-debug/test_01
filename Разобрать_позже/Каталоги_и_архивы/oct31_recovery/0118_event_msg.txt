@@ -1,0 +1,33 @@
+[external_agent_tool_result]
+=== DMI BIOS ===
+N.1.08MBB00
+09/05/2022
+American Megatrends International, LLC.
+X525
+=== NVIDIA apt sources ===
+=== dpkg nvidia ===
+ii  libnvidia-cfg1-595:amd64                         595.99.02-0ubuntu0.24.04.1                       amd64        NVIDIA binary OpenGL/GLX configuration library
+ii  libnvidia-common-595                             595.99.02-0ubuntu0.24.04.1                       amd64        Shared files used by the NVIDIA libraries
+ii  libnvidia-compute-595:amd64                      595.99.02-0ubuntu0.24.04.1                       amd64        NVIDIA libcompute package
+ii  libnvidia-compute-595:i386                       595.99.02-0ubuntu0.24.04.1                       i386         NVIDIA libcompute package
+ii  libnvidia-decode-595:amd64                       595.99.02-0ubuntu0.24.04.1                       amd64        NVIDIA Video Decoding runtime libraries
+ii  libnvidia-decode-595:i386                        595.99.02-0ubuntu0.24.04.1                       i386         NVIDIA Video Decoding runtime libraries
+ii  libnvidia-egl-wayland1:amd64                     1:1.1.13-1ubuntu0.1                              amd64        Wayland EGL External Platform library -- shared library
+ii  libnvidia-egl-wayland1:i386                      1:1.1.13-1ubuntu0.1                              i386         Wayland EGL External Platform library -- shared library
+ii  libnvidia-encode-595:amd64                       595.99.02-0ubuntu0.24.04.1                       amd64        NVENC Video Encoding runtime library
+ii  libnvidia-encode-595:i386                        595.99.02-0ubuntu0.24.04.1                       i386         NVENC Video Encoding runtime library
+ii  libnvidia-extra-595:amd64                        595.99.02-0ubuntu0.24.04.1                       amd64        Extra libraries for the NVIDIA driver
+ii  libnvidia-fbc1-595:amd64                         595.99.02-0ubuntu0.24.04.1                       amd64        NVIDIA OpenGL-based Framebuffer Capture runtime library
+ii  libnvidia-fbc1-595:i386                          595.99.02-0ubuntu0.24.04.1                       i386         NVIDIA OpenGL-based Framebuffer Capture runtime library
+ii  libnvidia-gl-595:amd64                           595.99.02-0ubuntu0.24.04.1                       amd64        NVIDIA OpenGL/GLX/EGL/GLES GLVND libraries and Vulkan ICD
+ii  libnvidia-gl-595:i386                            595.99.02-0ubuntu0.24.04.1                       i386         NVIDIA OpenGL/GLX/EGL/GLES GLVND libraries and Vulkan ICD
+ii  linux-firmware-nvidia-graphics                   20240318.git3b128b60-0ubuntu3.1                  all          Firmware for Nvidia graphics
+ii  nvidia-compute-utils-595                         595.99.02-0ubuntu0.24.04.1                       amd64        NVIDIA compute utilities
+ii  nvidia-dkms-595-open                             595.99.02-0ubuntu0.24.04.1                       amd64        NVIDIA DKMS package (open kernel module)
+ii  nvidia-driver-595-open                           595.99.02-0ubuntu0.24.04.1                       amd64        NVIDIA driver (open kernel) metapackage
+ii  nvidia-firmware-595-595.99.02                    595.99.02-0ubuntu0.24.04.1                       amd64        Firmware files used by the kernel module
+=== driver module version ===
+595.99.02
+=== kernel ===
+7.0.0-42-generic
+[/external_agent_tool_result]

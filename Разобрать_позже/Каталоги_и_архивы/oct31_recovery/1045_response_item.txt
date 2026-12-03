@@ -1,0 +1,15 @@
+ (https://raw.githubusercontent.com/NVIDIA/open-gpu-kernel-modules/595.99.02/src/common/sdk/nvidia/inc/ctrl/ctrl0000/ctrl0000system.h)
+citeturn51view0 [wordlim: 200] Crawled: 6 days ago; Content type: text/plain; Source: find({"ref_id":"turn50view0","pattern":"_PSHARE_PARAMS_STATUS_TGPU"}); Total lines: 2838
+No matching text found for "_PSHARE_PARAMS_STATUS_TGPU"--------------------------------------------------------------------------------
+ (https://raw.githubusercontent.com/NVIDIA/open-gpu-kernel-modules/595.99.02/src/common/sdk/nvidia/inc/ctrl/ctrl0000/ctrl0000system.h)
+citeturn51view1 [wordlim: 200] Crawled: 6 days ago; Content type: text/plain; Source: find({"ref_id":"turn50view0","pattern":"_PSHARE_PARAMS_STATUS_QUERY_TYPE"}); Total lines: 2838
+No matching text found for "_PSHARE_PARAMS_STATUS_QUERY_TYPE"--------------------------------------------------------------------------------
+ (https://raw.githubusercontent.com/NVIDIA/open-gpu-kernel-modules/595.99.02/src/common/sdk/nvidia/inc/ctrl/ctrl0000/ctrl0000system.h)
+citeturn51view2 [wordlim: 200] Crawled: 6 days ago; Content type: text/plain; Source: find({"ref_id":"turn50view0","pattern":"_PSHARE_PARAMS_STATUS_PPMD"}); Total lines: 2838
+No matching text found for "_PSHARE_PARAMS_STATUS_PPMD"--------------------------------------------------------------------------------
+ (https://raw.githubusercontent.com/NVIDIA/open-gpu-kernel-modules/595.99.02/src/common/sdk/nvidia/inc/ctrl/ctrl0000/ctrl0000system.h)
+citeturn51view3 [wordlim: 200] Crawled: 6 days ago; Content type: text/plain; Source: find({"ref_id":"turn50view0","pattern":"_PPL_ARGS_VERSION_IDX"}); Total lines: 2838
+No matching text found for "_PPL_ARGS_VERSION_IDX"--------------------------------------------------------------------------------
+ (https://raw.githubusercontent.com/NVIDIA/open-gpu-kernel-modules/595.99.02/src/common/sdk/nvidia/inc/ctrl/ctrl0000/ctrl0000system.h)
+citeturn51view4 [wordlim: 200] Crawled: 6 days ago; Content type: text/plain; Source: find({"ref_id":"turn50view0","pattern":"_GPS_FUNC_GETPPL"}); Total lines: 2838
+No matching text found for "_GPS_FUNC_GETPPL"

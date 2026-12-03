@@ -1,0 +1,14 @@
+[external_agent_tool_call: Bash]
+command: PID=$(cat /tmp/ollama_pid 2>/dev/null)
+if [ -n "$PID" ] && kill -0 "$PID" 2>/dev/null; then
+  kill "$PID" 2>/dev/null; wait "$PID" 2>/dev/null
+  echo "GEN_PID=$PID terminated"
+else
+  echo "GEN already finished or PID unknown"
+fi
+echo '--- хвост ответа ollama (stream) ---'; tail -c 1500 /tmp/ollama_short.out 2>/dev/null; echo
+echo '--- финальный ollama ps ---'; ollama ps
+echo '--- финальный nvidia-smi CSV ---'; nvidia-smi --query-gpu=name,pstate,utilization.gpu,memory.used,power.draw,power.limit,power.default_limit,clocks.current.graphics,temperature.gpu --format=csv
+rm -f /tmp/ollama_pid /tmp/ollama_short.out
+echo '--- временные файлы удалены ---'
+[/external_agent_tool_call]

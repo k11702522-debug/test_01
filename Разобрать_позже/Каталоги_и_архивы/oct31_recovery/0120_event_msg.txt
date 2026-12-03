@@ -1,0 +1,23 @@
+**Отчёт (read-only, без изменений):**
+
+**Поддержка Dynamic Boost — подтверждена.**
+Два независимых локальных источника:
+1. `/proc/driver/nvidia/gpus/0000:01:00.0/power` — строка `Notebook Dynamic Boost: Supported`; также `S0ix Power Management: Platform Support: Supported, Status: Disabled`, `Runtime D3 status: Enabled (fine-grained)`.
+2. `nvidia-settings -q DynamicBoostSupport` — атрибут `DynamicBoostSupport` равен `1` (on/true), read-only. (Пакет `nvidia-settings` уже был установлен; новую установку не производил.)
+
+**Лимит 15 Вт в текущем состоянии не сохраняется.**
+Снимок `nvidia-smi -q -d POWER,PERFORMANCE,TEMPERATURE` (простой, без нагрузки):
+- `Performance State: P5`
+- `Current Power Limit: 60.00 W`, `Requested Power Limit: 60.00 W`, `Default Power Limit: 60.00 W`, `Max Power Limit: 95.00 W`
+- `SW Power Cap: Not Active`, `SW Thermal Slowdown: Not Active` (HW Slowdown/Thermal/Power Brake/Sync Boost — тоже Not Active)
+- `Instantaneous Power Draw: 6.89 W`, температура 48 °C
+
+Вывод: лимит **15.00 W был подтверждён только в момент нагрузки** (ранее, при активном SW Power Cap, частоты застывали на 210 МГц / P8). В простое лимит вернулся к 60.00 Вт и SW Power Cap снят.
+
+**BIOS N113MBB06 vs текущая N.1.08MBB00.**
+Локально подтверждена только текущая ревизия: `N.1.08MBB00`, дата `09/05/2022`, вендор `American Megatrends International, LLC.`, плата `X525`. Локальной информации о BIOS `N113MBB06` и о его совместимости с ревизией `N.1.08MBB00` нет — судить о совместимости на основе доступных локально данных нельзя. (Драйвер: NVIDIA 595.99.02, open-ветка `nvidia-dkms-595-open` / `nvidia-driver-595-open`, версии из репозиториев Ubuntu `595.99.02-0ubuntu0.24.04.1`; специфических NVIDIA-источников в apt не найдено.)
+
+**Один безопасный следующий шаг (без применения):**
+Не вносить никаких изменений. Для уточнения корневой причины 15-ваттного лимита под нагрузкой — связаться с MAIBENBEN/проверить на форуме вендора наличие обновления SBIOS/BIOS для MaiBook X525 с исправлением интерфейса `PlatformRequestHandler` (ошибки в `dmesg`確認ялись ранее) и/или уточнением поддержки Dynamic Boost. Это предложение, не Acting.
+
+Остановка. Жду явного разрешения пользователя.

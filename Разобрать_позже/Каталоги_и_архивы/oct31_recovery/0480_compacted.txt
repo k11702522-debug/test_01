@@ -1,0 +1,40 @@
+## Итог выполнения
+
+### Предварительные проверки
+
+- **Успешно:** SHA256 локального unit совпал: `d9f702287262d15b61bc4df0f97622331a0d4f19f222bd7ef78ae086c23dac95`.
+- **Успешно:** установлен `nvidia-kernel-common-595` версии `595.99.02-0ubuntu0.24.04.1`.
+- **Успешно:** `/usr/bin/nvidia-powerd` существует и исполняемый.
+- **Успешно:** целевые файлы и альтернативные systemd unit отсутствовали; `dpkg-query` не обнаружил у них владельцев-пакетов.
+- **Успешно:** systemd сообщил `LoadState=not-found`, `ActiveState=inactive`.
+- **Успешно:** `nvidia-smi` отвечает; видны RTX 3050 Laptop GPU, драйвер 595.99.02, P8, 4.88 W.
+
+### Проверка D-Bus policy
+
+Во временный каталог был скачан и только извлечён официальный пакет Canonical:
+
+- Пакет: `nvidia-kernel-common-595`
+- Версия: `595.99.02-0ubuntu0.26.04.1`
+- Архитектура: `amd64`
+- SHA256 policy совпал: `67d5c6989ac21625db5a62984a0ecf0d55d241065c29c90a58bbbe63ad8f6a81`
+- XML корректен. Содержимое соответствует ранее проверенной policy.
+
+Сам пакет не устанавливался.
+
+### Результат установки
+
+Установка **не выполнена**. Конкретная ошибка:
+
+```text
+sudo: a terminal is required to read the password; either use the -S option or configure an askpass helper
+sudo: a password is required
+```
+
+Обе целевые проверки после этого подтвердили, что файлы отсутствуют:
+
+- `/etc/systemd/system/nvidia-powerd.service`
+- `/etc/dbus-1/system.d/nvidia-dbus.conf`
+
+Из-за неудачного `sudo install` не выполнялись `systemctl daemon-reload`, `systemctl enable` или запуск службы. Перезагрузки не было. Созданный временный каталог удалён.
+
+**ПЕРЕЗАГРУЗКА ОЖИДАЕТСЯ ОТ ПОЛЬЗОВАТЕЛЯ.**

@@ -1,0 +1,4 @@
+sudo: a terminal is required to read the password; either use the -S option to read from standard input or configure an askpass helper
+sudo: a password is required
+
+Error: package acpica-tools=20230628-1 not found in APT cache!

@@ -1,0 +1,42 @@
+=== DATETIME ===
+2026-11-14 19:24:23 +05
+=== DISK ===
+Файл.система   Размер Использовано  Дост Использовано% Cмонтировано в
+/dev/nvme0n1p2   468G          72G  373G           17% /
+=== OLLAMA ===
+ollama version is 0.40.11
+--- models ---
+NAME          ID              SIZE      MODIFIED    
+qwen2.5:3b    357c53fb659c    1.9 GB    2 weeks ago    
+=== NVIDIA ===
+name, driver_version, memory.total [MiB], memory.used [MiB]
+NVIDIA GeForce RTX 3050 Laptop GPU, 595.99.02, 4096 MiB, 112 MiB
+=== HERMES ===
+Hermes Agent vgit.bf0203a (2026.9.24) · stable · local bf0203a794a0
+Install directory: /home/konstantin/.hermes/hermes-agent
+Install method: git
+--- gateway ---
+active
+Fri 2026-11-13 22:14:33 +05
+=== FREECAD PRESENT? ===
+freecad    -
+FreeCAD    -
+freecadcmd -
+136705 /usr/bin/bash -c source /home/konstantin/.hermes/cache/scratch/hermes-snap-2d6e5bb15b67.sh >/dev/null 2>&1 || true export AI_AGENT="${AI_AGENT:-hermes-agent}" HERMES_AGENT="${HERMES_AGENT:-true}" export GIT_PAGER="${GIT_PAGER:-cat}" PAGER="${PAGER:-cat}" builtin cd -- /home/konstantin/Hermes_Workspace/AI_Woodworking_Studio || exit 126 eval 'BASE=~/Hermes_Workspace/AI_Woodworking_Studio cd "$BASE" { echo "=== DATETIME ==="; date '\''+%Y-%m-%d %H:%M:%S %Z'\'' echo "=== DISK ==="; df -h / echo "=== OLLAMA ==="; ollama --version 2>&1; echo "--- models ---"; ollama list echo "=== NVIDIA ==="; nvidia-smi --query-gpu=name,driver_version,memory.total,memory.used --format=csv echo "=== HERMES ==="; hermes --version 2>&1 | head -3 echo "--- gateway ---"; systemctl --user is-active hermes-gateway.service; systemctl --user show -p ActiveEnterTimestamp --value hermes-gateway.service echo "=== FREECAD PRESENT? ===" for b in freecad FreeCAD freecadcmd; do printf "%-10s " "$b"; command -v $b || echo "-"; done pgrep -af -i freecad || echo "no freecad process" ls ~/*.AppImage ~/Applications/*.AppImage 2>/dev/null || true echo "=== DEV TOOLS ===" for t in python3 pip3 uv node npm git gcc g++ make cmake; do printf "%-8s " "$t"; p=$(command -v $t 2>/dev/null); [ -n "$p" ] && echo -n "$p | " && ($t --version 2>&1 | head -1) || echo "-"; done echo "=== PACKAGE COUNT ==="; dpkg -l | grep -c '\''^ii'\'' echo "=== KERNEL/OS ==="; uname -r; . /etc/os-release; echo "$PRETTY_NAME" } > reports/phase_01_baseline.txt 2>&1 cat reports/phase_01_baseline.txt dpkg -l 2>/dev/null > reports/packages_baseline_$(date +%Y%m%d_%H%M).txt ls -l reports/' __hermes_ec=$? umask 077 __hermes_snap_tmp=$(mktemp /home/konstantin/.hermes/cache/scratch/hermes-snap-2d6e5bb15b67.sh.tmp.XXXXXXXXXX) && { { ( unset ${!HERMES_SESSION_*} ${!HERMES_CRON_AUTO_DELIVER_*} ${!HERMES_BROWSER_CONTROL_*} AI_AGENT HERMES_AGENT HERMES_DELEGATED_CHILD_CONTEXT HERMES_CRON_SESSION ${!HERMES_RPC_*} HERMES_KERNEL_DIR HERMES_UI_SESSION_ID 2>/dev/null; export -p; ) || true; } > "$__hermes_snap_tmp" && mv -f "$__hermes_snap_tmp" /home/konstantin/.hermes/cache/scratch/hermes-snap-2d6e5bb15b67.sh; } 2>/dev/null || rm -f "$__hermes_snap_tmp" 2>/dev/null || true printf '\n__HERMES_CWD_2d6e5bb15b67__%s__HERMES_CWD_2d6e5bb15b67__\n' "$(pwd -P)" exit $__hermes_ec
+/home/konstantin/Handy_0.10.0_amd64.AppImage
+=== DEV TOOLS ===
+python3  /home/konstantin/.hermes/installs/734146ec98056153/environments/2094810586f94450b9b26cfa808cabac/venv/bin/python3 | Python 3.14.9
+pip3     /home/konstantin/.hermes/tools/python-3.14.9+20261021-linux-x64/bin/pip3 | pip 26.2.2 from /home/konstantin/.hermes/tools/python-3.14.9+20261021-linux-x64/lib/python3.14/site-packages/pip (python 3.14)
+uv       /home/konstantin/.local/bin/uv | uv 0.13.6 (x86_64-unknown-linux-gnu)
+node     /home/konstantin/.nvm/versions/node/v22.23.4/bin/node | v22.23.4
+npm      /home/konstantin/.nvm/versions/node/v22.23.4/bin/npm | 10.9.9
+git      /usr/bin/git | git version 2.43.0
+gcc      /usr/bin/gcc | gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+g++      /usr/bin/g++ | g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+make     /usr/bin/make | GNU Make 4.3
+cmake    -
+=== PACKAGE COUNT ===
+2476
+=== KERNEL/OS ===
+7.0.0-43-generic
+Linux Mint 22.3

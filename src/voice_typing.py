@@ -4,13 +4,16 @@
 from __future__ import annotations
 
 import fcntl
+import array
 import json
+import math
 import os
 import signal
 import subprocess
 import sys
 import tempfile
 import time
+import wave
 from pathlib import Path
 
 APP = "Voice typing"
@@ -29,9 +32,21 @@ def runtime_dir() -> Path:
 RUNTIME = runtime_dir()
 STATE = RUNTIME / "state.json"
 LOCK = RUNTIME / "lock"
+LOG_PATH = Path.home() / ".local/state/voice-typing/voice-typing.log"
+
+
+def log_event(message: str) -> None:
+    """Write diagnostics only; never log recognized text or audio contents."""
+    try:
+        LOG_PATH.parent.mkdir(parents=True, exist_ok=True)
+        with LOG_PATH.open("a", encoding="utf-8") as handle:
+            handle.write(f"{time.strftime('%Y-%m-%d %H:%M:%S')} {message}\n")
+    except OSError:
+        pass
 
 
 def notify(message: str, urgency: str = "normal") -> None:
+    log_event(f"notification urgency={urgency}: {message}")
     try:
         subprocess.run(
             [
@@ -115,6 +130,7 @@ def start_recording() -> None:
             "audio": str(audio),
             "started_at": time.time(),
         })
+        log_event(f"recording started pid={process.pid} target={target_id} file={audio.name}")
         notify("Идёт запись. Нажми горячую клавишу ещё раз, чтобы остановить.")
     except (OSError, ValueError, subprocess.SubprocessError) as exc:
         notify(f"Не удалось начать запись: {exc}", "critical")
@@ -163,13 +179,19 @@ def transcribe(audio: Path, output_base: Path) -> str:
         text=True,
         timeout=240,
     )
+    stderr_lines = [line.strip() for line in (result.stderr or "").splitlines() if line.strip()]
+    log_event(
+        f"whisper finished returncode={result.returncode} device={device} "
+        f"stderr_tail={' | '.join(stderr_lines[-8:]) or '(empty)'}"
+    )
     if result.returncode:
-        details = [line.strip() for line in (result.stderr or "").splitlines() if line.strip()]
-        details = details[-3:]
+        details = stderr_lines[-3:]
         suffix = ": " + " | ".join(details) if details else ""
         raise RuntimeError(f"whisper-cli завершился с кодом {result.returncode}{suffix}")
     transcript_path = output_base.with_suffix(".txt")
-    return transcript_path.read_text(encoding="utf-8").strip()
+    transcript = transcript_path.read_text(encoding="utf-8").strip()
+    log_event(f"transcript characters={len(transcript)}")
+    return transcript
 
 
 def paste_text(text: str, target_window: int) -> None:
@@ -244,6 +266,23 @@ def finish_recording(state: dict) -> None:
             raise RuntimeError("Не удалось штатно остановить запись")
         if not audio.is_file() or audio.stat().st_size < 4096:
             raise RuntimeError("Запись пустая или слишком короткая")
+        try:
+            with wave.open(str(audio), "rb") as wav_file:
+                sample_rate = wav_file.getframerate()
+                frame_count = wav_file.getnframes()
+                samples = array.array("h")
+                samples.frombytes(wav_file.readframes(frame_count))
+                if sys.byteorder != "little":
+                    samples.byteswap()
+                peak = max((abs(sample) for sample in samples), default=0)
+                rms = math.sqrt(sum(sample * sample for sample in samples) / len(samples)) if samples else 0.0
+                duration = frame_count / sample_rate if sample_rate else 0.0
+                log_event(
+                    f"audio size={audio.stat().st_size} duration={duration:.2f}s "
+                    f"rate={sample_rate}Hz peak={peak} rms={rms:.1f}"
+                )
+        except (OSError, EOFError, wave.Error, ZeroDivisionError) as exc:
+            log_event(f"audio metadata failed: {exc}")
         notify("Распознаю речь локально…")
         transcript = transcribe(audio, output_base)
         if not transcript:
@@ -251,6 +290,7 @@ def finish_recording(state: dict) -> None:
         paste_text(transcript, int(state["target_window"]))
         notify("Текст распознан и вставлен. Проверь его и нажми Enter для отправки.")
     except (OSError, ValueError, KeyError, RuntimeError, subprocess.SubprocessError) as exc:
+        log_event(f"dictation failed: {type(exc).__name__}: {exc}")
         notify(f"Диктовка не завершена: {exc}", "critical")
     finally:
         audio.unlink(missing_ok=True)

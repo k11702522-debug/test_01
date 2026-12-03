@@ -47,4 +47,6 @@ The listener grabs F8 globally. Press F8 once to begin recording and again to st
 
 The same action remains available from a terminal with `bin/voice-typing toggle`.
 
+If Vulkan cannot allocate enough GPU memory, the tool automatically retries recognition on the CPU; this fallback can take longer. Diagnostic details are written to `~/.local/state/voice-typing/voice-typing.log`. The log contains audio duration/level and Whisper errors, never the recording or recognized text.
+
 Herdr and other terminal windows use their terminal paste shortcut (`Ctrl+Shift+V`, or `Shift+Insert` for XTerm). Other application windows use `Ctrl+V`.

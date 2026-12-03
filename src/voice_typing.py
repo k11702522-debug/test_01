@@ -167,21 +167,35 @@ def transcribe(audio: Path, output_base: Path) -> str:
         raise RuntimeError(f"Не найден whisper-cli: {whisper}")
     if not model.is_file():
         raise RuntimeError(f"Не найдена модель распознавания: {model}")
+    common_args = [
+        str(whisper), "--model", str(model), "--file", str(audio),
+        "--language", "ru", "--output-txt", "--output-file", str(output_base),
+        "--no-timestamps", "--suppress-nst",
+    ]
     result = subprocess.run(
-        [
-            str(whisper), "--model", str(model), "--file", str(audio),
-            "--language", "ru", "--device", device, "--output-txt",
-            "--output-file", str(output_base), "--no-timestamps", "--suppress-nst",
-        ],
-        check=False,
-        stdout=subprocess.DEVNULL,
-        stderr=subprocess.PIPE,
-        text=True,
-        timeout=240,
+        [*common_args, "--device", device], check=False,
+        stdout=subprocess.DEVNULL, stderr=subprocess.PIPE, text=True, timeout=240,
     )
     stderr_lines = [line.strip() for line in (result.stderr or "").splitlines() if line.strip()]
+    mode = f"Vulkan device={device}"
+    stderr_lower = " ".join(stderr_lines).lower().replace(" ", "")
+    gpu_oom = result.returncode != 0 and any(
+        marker in stderr_lower
+        for marker in ("outofdevicememory", "failedtoreservegraphbuffers", "failedtoallocate")
+    )
+    if gpu_oom:
+        log_event("GPU memory exhausted; retrying transcription on CPU")
+        notify("На видеокарте не хватило памяти. Повторяю распознавание на процессоре; это может занять дольше.")
+        output_file = output_base.with_suffix(".txt")
+        output_file.unlink(missing_ok=True)
+        result = subprocess.run(
+            [*common_args, "--no-gpu"], check=False,
+            stdout=subprocess.DEVNULL, stderr=subprocess.PIPE, text=True, timeout=240,
+        )
+        stderr_lines = [line.strip() for line in (result.stderr or "").splitlines() if line.strip()]
+        mode = "CPU fallback"
     log_event(
-        f"whisper finished returncode={result.returncode} device={device} "
+        f"whisper finished mode={mode} returncode={result.returncode} "
         f"stderr_tail={' | '.join(stderr_lines[-8:]) or '(empty)'}"
     )
     if result.returncode:

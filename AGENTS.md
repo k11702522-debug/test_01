@@ -5,8 +5,15 @@ GitHub CLI авторизован как k11702522-debug (HTTPS + credential hel
 
 Каждый проект публикуется в свою ветку этого репозитория:
 
-- ~/Hermes_Workspace/codex_test   -> ветка `codex_test`
-- ~/Hermes_Workspace/voice-typing -> ветка `feature/dictation-prototype` (ветка `main` — отдельно)
+- ~/Hermes_Workspace                 -> ветка `workspace` (корень пространства: правила, ТЗ, общие документы)
+- ~/Hermes_Workspace/AI_Woodworking_Studio -> ветка `ai_woodworking`
+- ~/Hermes_Workspace/codex_test      -> ветка `codex_test`
+- ~/Hermes_Workspace/voice-typing    -> ветка `feature/dictation-prototype` (ветка `main` — отдельно)
+
+Репозиторий корня (~/Hermes_Workspace/.git) виден из любого подкаталога: `git status` внутри
+любой папки пространства работает. Из произвольного каталога вне пространства используйте
+`git -C ~/Hermes_Workspace ...`. Ветка `workspace` не отслеживает вложенные репозитории
+(codex_test, voice-typing, AI_Woodworking_Studio) — они пушатся каждый в свою ветку.
 
 Правила для агентов (Codex, Claude Code, Hermes и другие):
 
@@ -17,3 +24,5 @@ GitHub CLI авторизован как k11702522-debug (HTTPS + credential hel
 - Если push отклонён (истории разошлись) — остановиться и сообщить человеку, не форсить.
 - Секреты, токены и пароли в репозиторий не коммитить.
 - Отчёт о работе: что изменено, чем проверено, что осталось.
+- Отчёты команды: `team report "<текст>"` пишет в ~/.hermes/team/reports (доступно на запись
+  пользователю konstantin; агент в песочнице должен иметь этот путь в разрешённых на запись).
